@@ -1,65 +1,75 @@
-import Image from "next/image";
+import {
+  Nav,
+  Hero,
+  ProfessionsSection,
+  HowItWorks,
+  ResultPreview,
+  VocabPreview,
+  Testimonials,
+  BlogTeaser,
+  FinalCTA,
+  Footer,
+} from "@/components/landing";
+import type { ProfessionCardData } from "@/components/landing/professions";
+import type { VocabPreviewRow } from "@/components/landing/vocab-preview";
+import SmoothScrollProvider from "@/components/smooth-scroll-provider";
+import { getActiveProfessions, getVocabPreview } from "@/lib/public/content";
 
-export default function Home() {
+export const revalidate = 3600;
+
+// ─── Landing page ─────────────────────────────────────────────────────────────
+// Server component: pulls live professions + a vocab sample from Supabase and
+// feeds them into the (client) landing sections. When the database is empty the
+// sections fall back to their built-in static showcase so the page never looks
+// broken pre-launch.
+async function loadLandingData() {
+  try {
+    const [professions, vocab] = await Promise.all([
+      getActiveProfessions(),
+      getVocabPreview(5),
+    ]);
+    return { professions, vocab };
+  } catch {
+    // Never let a transient DB issue break the landing page — fall back to the
+    // sections' built-in static showcase.
+    return { professions: [], vocab: [] };
+  }
+}
+
+export default async function LandingPage() {
+  const { professions, vocab } = await loadLandingData();
+
+  const professionCards: ProfessionCardData[] = professions.map((p, i) => ({
+    slug: p.slug,
+    en: p.nameEn,
+    de: p.nameDe,
+    category: p.category,
+    desc: p.description,
+    code: `PF-${String(i + 1).padStart(2, "0")}`,
+  }));
+
+  const vocabRows: VocabPreviewRow[] = vocab.map((v) => ({
+    de: v.wordDe,
+    en: v.wordEn,
+    phonetic: v.pronunciationIpa,
+    prof: v.professionName,
+    category: v.category,
+  }));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <SmoothScrollProvider>
+      <main className="landing-base antialiased">
+        <Nav />
+        <Hero />
+        <ProfessionsSection items={professionCards} />
+        <HowItWorks />
+        <ResultPreview />
+        <VocabPreview items={vocabRows} />
+        <Testimonials />
+        <BlogTeaser />
+        <FinalCTA />
+        <Footer />
       </main>
-    </div>
+    </SmoothScrollProvider>
   );
 }

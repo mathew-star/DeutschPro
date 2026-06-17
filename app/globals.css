@@ -1,26 +1,318 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─── Dark mode variant (shadcn pattern) ──────────────────────────────────── */
+@custom-variant dark (&:is(.dark *));
 
+/* ─── Tailwind v4 @theme — maps CSS vars to utility classes ───────────────── */
+/* "inline" means tokens resolve at build time (faster, no runtime lookup)     */
 @theme inline {
+  /* ── shadcn/ui system tokens (DO NOT REMOVE — admin panel needs these) ──── */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* ── Radius scale ──────────────────────────────────────────────────────── */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ── Font system ───────────────────────────────────────────────────────── */
+  /* next/font injects --font-unbounded, --font-plex-sans, --font-plex-mono   */
+  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", monospace;
+  --font-heading: var(--font-unbounded), var(--font-sans);
+  --font-display: var(--font-unbounded), var(--font-sans);
+
+  --font-syne: var(--font-syne), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
+  /* ── DeutschPro landing page brand tokens ──────────────────────────────── */
+  /* Scoped with --brand- prefix so they never collide with shadcn tokens     */
+  --color-brand-base: #0A0A0F;
+  --color-brand-surface: #1A1A2E;
+  --color-brand-raised: #2A2A3E;
+  --color-brand-accent: #D4A853;
+  --color-brand-prose: #F5F0E8;
+  --color-brand-muted: #8A8578;
+
+  /* ── DeutschPro brand tokens — "Prüfprotokoll" paper & ink system ───────── */
+  --color-brand-ink: #15171B;
+  --color-brand-ink-raised: #1D2025;
+  --color-brand-paper: #EFEAE0;
+  --color-brand-paper-raised: #E4DCC7;
+  --color-brand-signal: #D9481E;
+  --color-brand-signal-dark: #AD3A15;
+  --color-brand-cobalt: #2A4470;
+  --color-brand-moss: #4C7A5E;
+  --color-brand-ochre: #B9842D;
+  --color-brand-graphite: #6F6C61;
+  --color-brand-fog: #A6A296;
+  --color-brand-prose: #F4F1E9;
+
+  /* ── Animations ───────────────────────────────────────────────────────── */
+  --animate-ticket-scroll: ticket-scroll 32s linear infinite;
+  --animate-float-soft: float-soft 4s ease-in-out infinite;
+
+  @keyframes ticket-scroll {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes float-soft {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes stamp-drop {
+    0% {
+      transform: scale(2.4) rotate(-18deg);
+      opacity: 0;
+    }
+
+    55% {
+      transform: scale(0.92) rotate(-8deg);
+      opacity: 1;
+    }
+
+    75% {
+      transform: scale(1.04) rotate(-10deg);
+    }
+
+    100% {
+      transform: scale(1) rotate(-9deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes dash-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ═══════════════════════════════════════════════════════════════════════════
+   SHADCN SEMANTIC TOKENS
+   These are the values shadcn components and your admin panel read at runtime.
+   Light mode is :root, dark mode overrides are in .dark {}
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.62 0.19 256);
+  --chart-2: oklch(0.70 0.15 162);
+  --chart-3: oklch(0.77 0.16 70);
+  --chart-4: oklch(0.62 0.21 293);
+  --chart-5: oklch(0.64 0.21 13);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.70 0.16 256);
+  --chart-2: oklch(0.75 0.15 162);
+  --chart-3: oklch(0.80 0.16 75);
+  --chart-4: oklch(0.70 0.19 293);
+  --chart-5: oklch(0.70 0.19 13);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE LAYER
+   Applied globally — both admin and user sides inherit these.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better font rendering globally */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Selection colour — uses brand accent */
+  ::selection {
+    background: rgba(212, 168, 83, 0.25);
+    color: #F5F0E8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(217, 72, 30, 0.35);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 72, 30, 0.55);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9481E;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   LANDING PAGE UTILITIES
+   Only apply on the user-facing side. The admin uses shadcn components
+   and its own bg-background/text-foreground tokens — these don't interfere.
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(217, 72, 30, 0.35);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(217, 72, 30, 0.55);
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9481E;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -33,7 +33,7 @@ export default function BlogTeaser() {
             </h2>
           </div>
           <motion.a
-            href="#"
+            href="/#blog"
             whileHover={{ x: 4 }}
             className="shrink-0 flex items-center gap-2 text-sm font-semibold group"
             style={{ color: t.signal }}
@@ -49,7 +49,7 @@ export default function BlogTeaser() {
             return (
               <motion.a
                 key={post.title}
-                href="#"
+                href="/#blog"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
@@ -147,7 +147,7 @@ export default function BlogTeaser() {
             </p>
           </div>
           <motion.a
-            href="#"
+            href="/#blog"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="relative z-10 shrink-0 flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-bold"

@@ -202,7 +202,7 @@ export default function ResultPreview() {
                     Share protocol
                   </motion.a>
                   <motion.a
-                    href="#"
+                    href="/test"
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.98 }}
                     className="flex-1 flex items-center justify-center gap-2 py-3 text-[12.5px] font-semibold"

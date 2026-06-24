@@ -1,0 +1,73 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
+import { t } from "@/lib/design/tokens";
+
+export function AiInsightCard({ summary }: { summary: string }) {
+  const [visible, setVisible] = useState("");
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!summary) return;
+    setVisible("");
+    setDone(false);
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 1;
+      setVisible(summary.slice(0, i));
+      if (i >= summary.length) {
+        window.clearInterval(id);
+        setDone(true);
+      }
+    }, 12);
+    return () => window.clearInterval(id);
+  }, [summary]);
+
+  if (!summary) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.25 }}
+      className="relative p-6 sm:p-7 overflow-hidden"
+      style={{ background: t.ink, border: `1px solid ${t.cobalt}` }}
+    >
+      <div
+        className="absolute top-0 left-0 h-full w-[3px]"
+        style={{ background: t.cobalt }}
+      />
+      <div
+        className="absolute -right-8 -top-8 h-32 w-32 rounded-full pointer-events-none"
+        style={{
+          background: `radial-gradient(circle, ${t.cobalt}33 0%, transparent 70%)`,
+        }}
+      />
+      <div className="flex items-center gap-2 mb-4 relative">
+        <Sparkles size={16} style={{ color: t.cobalt }} />
+        <span
+          className="font-mono-tag text-[11px] uppercase tracking-[0.08em]"
+          style={{ color: t.cobalt }}
+        >
+          Written analysis · AI coach
+        </span>
+      </div>
+      <p
+        className="text-[15px] leading-[1.8] relative"
+        style={{ color: t.prose, fontFamily: "var(--font-plex-sans), sans-serif" }}
+      >
+        {visible}
+        {!done ? (
+          <motion.span
+            animate={{ opacity: [1, 0] }}
+            transition={{ duration: 0.6, repeat: Infinity }}
+            className="inline-block w-[2px] h-[1em] ml-0.5 align-middle"
+            style={{ background: t.signal }}
+          />
+        ) : null}
+      </p>
+    </motion.div>
+  );
+}

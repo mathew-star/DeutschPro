@@ -88,7 +88,7 @@ export default function FinalCTA() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <motion.a
-              href="#"
+              href="/test/general"
               whileHover={{ scale: 1.04, boxShadow: `0 0 60px ${t.signal}30` }}
               whileTap={{ scale: 0.97 }}
               className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-9 py-4.5 rounded-2xl font-bold text-[15px] group relative overflow-hidden"
@@ -109,7 +109,7 @@ export default function FinalCTA() {
             </motion.a>
 
             <motion.a
-              href="#professions"
+              href="/test"
               whileHover={{ scale: 1.04, borderColor: t.graphite }}
               whileTap={{ scale: 0.97 }}
               className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-9 py-4.5 rounded-2xl font-bold text-[15px] group transition-all duration-300"

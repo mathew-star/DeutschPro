@@ -50,10 +50,10 @@ export default function ProfessionsSection({
               <span style={{ color: t.signal }}>Your German.</span>
             </h2>
           </div>
-          <motion.a href="/vocabulary" whileHover={{ x: 4 }} className="shrink-0 flex items-center gap-2 text-sm font-semibold group" style={{ color: t.ink }}>
-            See all professions
+          <Link href="/test" className="shrink-0 flex items-center gap-2 text-sm font-semibold group" style={{ color: t.ink }}>
+            Start a test
             <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-          </motion.a>
+          </Link>
         </motion.div>
 
         {/* Grid */}
@@ -98,21 +98,21 @@ export default function ProfessionsSection({
                     {CATEGORY_LABEL[prof.category]}
                   </span>
                   <span className="flex items-center gap-1 text-[12px] font-semibold" style={{ color: t.ink }}>
-                    {prof.slug ? "Browse" : "Start"}
+                    Start test
                     <ChevronRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                 </div>
               </motion.div>
             );
 
-            return prof.slug ? (
-              <Link key={prof.en} href={`/vocabulary/${prof.slug}`} className="block h-full">
+            return (
+              <Link
+                key={prof.en}
+                href={prof.slug ? `/test/${prof.slug}` : "/test/general"}
+                className="block h-full"
+              >
                 {card}
               </Link>
-            ) : (
-              <div key={prof.en} className="h-full">
-                {card}
-              </div>
             );
           })}
         </div>

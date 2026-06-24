@@ -39,6 +39,13 @@ export function PublicHeader() {
 
         <nav className="flex items-center gap-6">
           <Link
+            href="/test"
+            className="hidden sm:inline text-[13px] font-medium uppercase tracking-[0.08em]"
+            style={{ color: t.fog, fontFamily: "var(--font-plex-mono), monospace" }}
+          >
+            Tests
+          </Link>
+          <Link
             href="/vocabulary"
             className="hidden sm:inline text-[13px] font-medium uppercase tracking-[0.08em]"
             style={{ color: t.fog, fontFamily: "var(--font-plex-mono), monospace" }}
@@ -46,7 +53,7 @@ export function PublicHeader() {
             Vocabulary
           </Link>
           <Link
-            href="/#professions"
+            href="/test"
             className="px-4 py-2 text-[13px] font-semibold flex items-center gap-1.5"
             style={{ background: t.signal, color: t.prose }}
           >
@@ -81,8 +88,8 @@ export function PublicFooter() {
           <Link href="/vocabulary" style={{ color: t.fog }}>
             Vocabulary
           </Link>
-          <Link href="/#professions" style={{ color: t.fog }}>
-            Professions
+          <Link href="/test" style={{ color: t.fog }}>
+            Tests
           </Link>
           <Link href="/" style={{ color: t.fog }}>
             Home

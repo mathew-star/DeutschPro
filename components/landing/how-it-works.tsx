@@ -126,7 +126,7 @@ export default function HowItWorks() {
           className="mt-16 flex justify-start pl-12"
         >
           <motion.a
-            href="#"
+            href="/test"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="flex items-center gap-2.5 px-7 py-3.5 text-sm font-semibold group"

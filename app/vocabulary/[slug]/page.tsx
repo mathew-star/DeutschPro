@@ -152,13 +152,21 @@ export default async function VocabularyDetailPage({
                     <Layers size={13} style={{ color }} />
                     {profession.vocabCount} {profession.vocabCount === 1 ? "term" : "terms"}
                   </span>
+                  <Link
+                    href={`/test/${profession.slug}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
+                    style={{ background: t.signal, color: t.prose }}
+                  >
+                    <GraduationCap size={15} />
+                    Take the {profession.nameEn} test
+                  </Link>
                   {vocab.length > 0 ? (
                     <a
                       href="#flashcards"
                       className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-                      style={{ background: t.signal, color: t.prose }}
+                      style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
                     >
-                      <GraduationCap size={15} />
+                      <Layers size={15} />
                       Practice with flashcards
                     </a>
                   ) : null}
@@ -275,9 +283,19 @@ export default async function VocabularyDetailPage({
                 Quick self-test
               </h2>
               <VocabFlashcards items={vocab} accent={color} limit={10} />
-              <p className="mt-10 font-mono-tag text-[11px]" style={{ color: t.fog }}>
-                A full graded {profession.nameEn} test is coming soon.
-              </p>
+              <div className="mt-10 flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/test/${profession.slug}`}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
+                  style={{ background: t.signal, color: t.prose }}
+                >
+                  <GraduationCap size={15} />
+                  Take the graded {profession.nameEn} test
+                </Link>
+                <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
+                  Scored, with a CEFR estimate and AI feedback.
+                </span>
+              </div>
             </div>
           </section>
         ) : null}

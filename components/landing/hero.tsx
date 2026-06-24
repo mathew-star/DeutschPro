@@ -243,7 +243,7 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center gap-3.5 w-full max-w-md sm:max-w-none sm:w-auto mb-16"
         >
           <motion.a
-            href="#"
+            href="/test"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.97 }}
             className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-4 text-[15px] font-semibold group"
@@ -255,7 +255,7 @@ export default function Hero() {
           </motion.a>
 
           <motion.a
-            href="#professions"
+            href="/test"
             whileHover={{ y: -2, borderColor: t.fog }}
             whileTap={{ scale: 0.97 }}
             className="w-full sm:w-auto flex items-center justify-center gap-2.5 px-7 py-4 text-[15px] font-semibold transition-colors duration-300"

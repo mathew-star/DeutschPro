@@ -1,0 +1,388 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
+import { toast } from "sonner";
+import { t } from "@/lib/design/tokens";
+import { useRunnerStore } from "@/lib/stores/test-runner-store";
+import type { SanitizedQuestion, TestSettings } from "@/lib/public/test-types";
+import { QuestionCard } from "@/components/test/question-card";
+import { TimerBar } from "@/components/test/timer-bar";
+import { AnalysingOverlay } from "@/components/test/protocol-visuals";
+
+interface TestRunnerProps {
+  token: string;
+  questions: SanitizedQuestion[];
+  settings: TestSettings;
+  testType: "general" | "profession";
+  professionName: string | null;
+}
+
+const TICK_MS = 250;
+
+export function TestRunner({
+  token,
+  questions,
+  settings,
+  testType,
+  professionName,
+}: TestRunnerProps) {
+  const router = useRouter();
+
+  const initialized = useRunnerStore((s) => s.token === token);
+  const currentIndex = useRunnerStore((s) => s.currentIndex);
+  const answers = useRunnerStore((s) => s.answers);
+  const status = useRunnerStore((s) => s.status);
+  const startedAt = useRunnerStore((s) => s.startedAt);
+  const init = useRunnerStore((s) => s.init);
+  const select = useRunnerStore((s) => s.select);
+  const setIndex = useRunnerStore((s) => s.setIndex);
+  const nextAction = useRunnerStore((s) => s.next);
+  const prevAction = useRunnerStore((s) => s.prev);
+  const setStatus = useRunnerStore((s) => s.setStatus);
+
+  const lastIndex = questions.length - 1;
+  const [confirming, setConfirming] = useState(false);
+
+  const elapsedRef = useRef<Record<string, number>>({});
+  const segStartRef = useRef<number>(Date.now());
+  const activeQidRef = useRef<string>(questions[0]?.id ?? "");
+
+  useEffect(() => {
+    init(token, questions.map((q) => q.id));
+    elapsedRef.current = {};
+    segStartRef.current = Date.now();
+    activeQidRef.current = questions[0]?.id ?? "";
+  }, [token, questions, init]);
+
+  const flushElapsed = useCallback(() => {
+    const now = Date.now();
+    const qid = activeQidRef.current;
+    if (qid) {
+      elapsedRef.current[qid] =
+        (elapsedRef.current[qid] ?? 0) + (now - segStartRef.current);
+    }
+    segStartRef.current = now;
+  }, []);
+
+  useEffect(() => {
+    if (!initialized) return;
+    const newQid = questions[currentIndex]?.id ?? "";
+    if (newQid !== activeQidRef.current) {
+      flushElapsed();
+      activeQidRef.current = newQid;
+    }
+  }, [currentIndex, initialized, questions, flushElapsed]);
+
+  const submit = useCallback(
+    async (auto: boolean) => {
+      const state = useRunnerStore.getState();
+      if (state.status === "submitting" || state.status === "submitted") return;
+
+      flushElapsed();
+      setStatus("submitting");
+
+      const payload = {
+        token,
+        durationMs: Date.now() - state.startedAt,
+        answers: questions.map((q) => ({
+          questionId: q.id,
+          selectedOption: state.answers[q.id] ?? null,
+          elapsedMs: Math.round(elapsedRef.current[q.id] ?? 0),
+        })),
+      };
+
+      try {
+        const res = await fetch("/api/test/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const data = await res.json().catch(() => null);
+          throw new Error(data?.error ?? "Submit failed");
+        }
+        setStatus("submitted");
+        if (auto) toast.info("Time's up — submitting your test.");
+        router.push(`/test/result/${token}`);
+      } catch {
+        setStatus("running");
+        toast.error("Could not submit your test. Please try again.");
+      }
+    },
+    [token, questions, flushElapsed, setStatus, router]
+  );
+
+  const [remaining, setRemaining] = useState<number | null>(null);
+  const totalDeadlineRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!initialized) return;
+    if (settings.timerMode !== "total" || !settings.timerSeconds) return;
+
+    totalDeadlineRef.current = startedAt + settings.timerSeconds * 1000;
+    const id = setInterval(() => {
+      const left = Math.max(0, ((totalDeadlineRef.current ?? 0) - Date.now()) / 1000);
+      setRemaining(left);
+      if (left <= 0) {
+        clearInterval(id);
+        void submit(true);
+      }
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [initialized, settings.timerMode, settings.timerSeconds, startedAt, submit]);
+
+  const [perQRemaining, setPerQRemaining] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (!initialized) return;
+    if (settings.timerMode !== "perQuestion" || !settings.timerSeconds) return;
+
+    const deadline = Date.now() + settings.timerSeconds * 1000;
+    setPerQRemaining(settings.timerSeconds);
+
+    const id = setInterval(() => {
+      const left = Math.max(0, (deadline - Date.now()) / 1000);
+      setPerQRemaining(left);
+      if (left <= 0) {
+        clearInterval(id);
+        if (currentIndex >= lastIndex) void submit(true);
+        else nextAction(lastIndex);
+      }
+    }, TICK_MS);
+    return () => clearInterval(id);
+  }, [
+    initialized,
+    settings.timerMode,
+    settings.timerSeconds,
+    currentIndex,
+    lastIndex,
+    nextAction,
+    submit,
+  ]);
+
+  const answeredCount = useMemo(
+    () => questions.filter((q) => answers[q.id] != null).length,
+    [questions, answers]
+  );
+  const unanswered = questions.length - answeredCount;
+
+  const question = questions[currentIndex];
+  const isLast = currentIndex >= lastIndex;
+  const submitting = status === "submitting" || status === "submitted";
+
+  const handleSubmitClick = useCallback(() => {
+    if (unanswered > 0 && !confirming) {
+      setConfirming(true);
+      return;
+    }
+    void submit(false);
+  }, [unanswered, confirming, submit]);
+
+  // Keyboard: 1–4 select, arrows navigate, Enter advances/submits.
+  useEffect(() => {
+    if (!initialized || submitting || !question) return;
+
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
+        return;
+      }
+      if (e.key >= "1" && e.key <= "4") {
+        const idx = Number(e.key) - 1;
+        if (idx < question.options.length) select(question.id, idx);
+        return;
+      }
+      if (e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        if (isLast) handleSubmitClick();
+        else {
+          setConfirming(false);
+          nextAction(lastIndex);
+        }
+      }
+      if (e.key === "ArrowLeft" && currentIndex > 0) {
+        setConfirming(false);
+        prevAction();
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [
+    initialized,
+    submitting,
+    question,
+    select,
+    isLast,
+    handleSubmitClick,
+    nextAction,
+    prevAction,
+    currentIndex,
+    lastIndex,
+  ]);
+
+  if (!initialized || questions.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center py-24 gap-4">
+        <motion.span
+          className="h-10 w-10 border-2 border-t-transparent rounded-full"
+          style={{ borderColor: t.signal, borderTopColor: "transparent" }}
+          animate={{ rotate: 360 }}
+          transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
+        />
+        <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.fog }}>
+          Loading session…
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <AnimatePresence>{submitting ? <AnalysingOverlay /> : null}</AnimatePresence>
+
+      <div className="max-w-2xl mx-auto">
+        <div
+          className="mb-4 px-4 py-3 flex items-center justify-between gap-4"
+          style={{ border: `1px solid ${t.lineOnInk}`, background: t.inkRaised }}
+        >
+          <div>
+            <p className="font-mono-tag text-[10px] uppercase" style={{ color: t.signal }}>
+              Active examination
+            </p>
+            <p className="text-[13px] font-semibold mt-0.5" style={{ color: t.prose }}>
+              {testType === "profession" && professionName
+                ? professionName
+                : "General German"}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="font-mono-tag text-[9px] uppercase mb-0.5" style={{ color: t.fog }}>
+              Progress
+            </p>
+            <span className="font-mono-tag text-[13px] font-bold" style={{ color: t.prose }}>
+              {String(currentIndex + 1).padStart(2, "0")}
+              <span style={{ color: t.fog }}> / {String(questions.length).padStart(2, "0")}</span>
+            </span>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <div className="flex gap-[3px] mb-3">
+            {questions.map((q, i) => {
+              const answered = answers[q.id] != null;
+              const active = i === currentIndex;
+              return (
+                <motion.span
+                  key={q.id}
+                  className="h-[6px] flex-1"
+                  animate={{
+                    background: active ? t.signal : answered ? t.cobalt : t.lineOnInk,
+                    opacity: active ? 1 : answered ? 0.85 : 0.5,
+                  }}
+                  transition={{ duration: 0.2 }}
+                />
+              );
+            })}
+          </div>
+
+          {settings.timerMode === "total" && remaining != null ? (
+            <TimerBar
+              remaining={remaining}
+              total={settings.timerSeconds ?? 0}
+              label="Time remaining"
+              variant="total"
+            />
+          ) : null}
+        </div>
+
+        {settings.timerMode === "perQuestion" && perQRemaining != null ? (
+          <div className="mb-4">
+            <TimerBar
+              remaining={perQRemaining}
+              total={settings.timerSeconds ?? 0}
+              label="This question"
+              variant="perQuestion"
+            />
+          </div>
+        ) : null}
+
+        <div
+          className="corner-brackets p-6 sm:p-8 mb-6"
+          style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
+        >
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={question.id}
+              initial={{ opacity: 0, x: 28, filter: "blur(4px)" }}
+              animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, x: -28, filter: "blur(4px)" }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <QuestionCard
+                question={question}
+                selected={answers[question.id] ?? null}
+                onSelect={(option) => select(question.id, option)}
+                index={currentIndex}
+                total={questions.length}
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              setConfirming(false);
+              prevAction();
+            }}
+            disabled={currentIndex === 0 || submitting}
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-semibold transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            style={{ background: t.ink, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+          >
+            <ArrowLeft size={15} />
+            Back
+          </button>
+
+          {isLast ? (
+            <motion.button
+              type="button"
+              onClick={handleSubmitClick}
+              disabled={submitting}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-2 px-6 py-2.5 text-[13px] font-semibold disabled:opacity-50"
+              style={{ background: t.signal, color: t.prose }}
+            >
+              <Flag size={15} />
+              {confirming ? `Submit (${unanswered} blank)` : "Finish & submit"}
+            </motion.button>
+          ) : (
+            <motion.button
+              type="button"
+              onClick={() => {
+                setConfirming(false);
+                nextAction(lastIndex);
+              }}
+              disabled={submitting}
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-1.5 px-6 py-2.5 text-[13px] font-semibold disabled:opacity-50"
+              style={{ background: t.prose, color: t.ink }}
+            >
+              Next
+              <ArrowRight size={15} />
+            </motion.button>
+          )}
+        </div>
+
+        <p className="mt-6 text-center font-mono-tag text-[10px]" style={{ color: t.fog }}>
+          Keys 1–4 select · Enter next · {answeredCount} of {questions.length} answered
+        </p>
+      </div>
+    </>
+  );
+}

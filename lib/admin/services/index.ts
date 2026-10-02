@@ -1,1 +1,72 @@
-export * from "@/lib/admin/services/supabase-store";
+/**
+ * Client-facing admin data API used by the TanStack Query managers. Each
+ * function calls the matching server action (where authorization and
+ * validation happen) and unwraps its typed result, throwing on failure so
+ * queries/mutations surface the message as usual.
+ */
+import * as actions from "@/lib/admin/services/actions";
+import type { ActionResult } from "@/lib/admin/services/actions";
+import type {
+  BlogPost,
+  CreateProfessionInput,
+  CreateQuestionInput,
+  CreateVocabInput,
+  UpdateProfessionInput,
+  UpdateQuestionInput,
+  UpdateVocabInput,
+} from "@/lib/admin/types";
+
+// Filters stay loosely typed (UI select values are plain strings); the server
+// action validates them against the real enums.
+type LooseFilters = Record<string, string | number | boolean | undefined>;
+
+async function unwrap<T>(pending: Promise<ActionResult<T>>): Promise<T> {
+  const result = await pending;
+  if (!result.ok) throw new Error(result.error);
+  return result.data;
+}
+
+export const listProfessions = () => unwrap(actions.listProfessionsAction());
+export const getProfession = (id: string) => unwrap(actions.getProfessionAction(id));
+export const createProfession = (input: CreateProfessionInput) =>
+  unwrap(actions.createProfessionAction(input));
+export const updateProfession = (id: string, input: UpdateProfessionInput) =>
+  unwrap(actions.updateProfessionAction(id, input));
+export const deleteProfession = (id: string) => unwrap(actions.deleteProfessionAction(id));
+
+export const listQuestions = (filters: LooseFilters = {}) =>
+  unwrap(actions.listQuestionsAction(filters));
+export const getQuestion = (id: string) => unwrap(actions.getQuestionAction(id));
+export const createQuestion = (input: CreateQuestionInput) =>
+  unwrap(actions.createQuestionAction(input));
+export const updateQuestion = (id: string, input: UpdateQuestionInput) =>
+  unwrap(actions.updateQuestionAction(id, input));
+export const deleteQuestion = (id: string) => unwrap(actions.deleteQuestionAction(id));
+export const importQuestionsCsv = (csvText: string, commit: boolean) =>
+  unwrap(actions.importQuestionsCsvAction(csvText, commit));
+
+export const listVocab = (professionScope: string, filters: LooseFilters = {}) =>
+  unwrap(actions.listVocabAction(professionScope, filters));
+export const createVocab = (input: CreateVocabInput) => unwrap(actions.createVocabAction(input));
+export const updateVocab = (id: string, input: UpdateVocabInput) =>
+  unwrap(actions.updateVocabAction(id, input));
+export const deleteVocab = (id: string) => unwrap(actions.deleteVocabAction(id));
+export const importVocabCsv = (csvText: string, commit: boolean) =>
+  unwrap(actions.importVocabCsvAction(csvText, commit));
+export const reorderVocab = (professionScope: string, orderedIds: string[]) =>
+  unwrap(actions.reorderVocabAction(professionScope, orderedIds));
+
+export const listBlogPosts = (filters: LooseFilters = {}) =>
+  unwrap(actions.listBlogPostsAction(filters));
+export const getBlogPost = (id: string) => unwrap(actions.getBlogPostAction(id));
+export const updateBlogPost = (
+  id: string,
+  input: Partial<Pick<BlogPost, "title" | "bodyMarkdown" | "professionTag" | "levelTag">>
+) => unwrap(actions.updateBlogPostAction(id, input));
+export const approveBlogPost = (id: string) => unwrap(actions.approveBlogPostAction(id));
+export const rejectBlogPost = (id: string, reason: string) =>
+  unwrap(actions.rejectBlogPostAction(id, reason));
+export const featureBlogPost = (id: string) => unwrap(actions.featureBlogPostAction(id));
+
+export const getDashboardMetrics = () => unwrap(actions.getDashboardMetricsAction());
+export const getAnalytics = () => unwrap(actions.getAnalyticsAction());

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
-import { getActiveProfessions } from "@/lib/public/content";
+import { ChevronRight, Globe } from "lucide-react";
+import { getActiveProfessions, getGeneralVocabCount } from "@/lib/public/content";
 import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
@@ -16,11 +16,15 @@ export const metadata: Metadata = {
 };
 
 async function loadProfessions() {
-  return getActiveProfessions();
+  const [professions, generalVocabCount] = await Promise.all([
+    getActiveProfessions(),
+    getGeneralVocabCount(),
+  ]);
+  return { professions, generalVocabCount };
 }
 
 export default async function VocabularyIndexPage() {
-  const professions = await loadProfessions();
+  const { professions, generalVocabCount } = await loadProfessions();
 
   return (
     <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
@@ -44,15 +48,15 @@ export default async function VocabularyIndexPage() {
               The German you actually <span style={{ color: t.signal }}>use at work.</span>
             </h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed" style={{ color: t.graphite }}>
-              Pick your trade. Every list is built from vocabulary used on a real
-              shift — with pronunciation and example sentences. Free, no sign-up.
+              Start with everyday German, then dive into your trade. Every list
+              includes pronunciation and example sentences. Free, no sign-up.
             </p>
           </div>
         </section>
 
         <section className="px-5 sm:px-8 pb-24">
           <div className="max-w-6xl mx-auto">
-            {professions.length === 0 ? (
+            {professions.length === 0 && generalVocabCount === 0 ? (
               <div
                 className="flex flex-col items-center justify-center py-24 text-center"
                 style={{ border: `1px dashed ${t.line}` }}
@@ -64,11 +68,44 @@ export default async function VocabularyIndexPage() {
                   Vocabulary is on its way
                 </p>
                 <p className="mt-2 max-w-sm text-sm" style={{ color: t.graphite }}>
-                  Profession word lists are being prepared. Check back shortly.
+                  Word lists are being prepared. Check back shortly.
                 </p>
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <Link
+                  href="/vocabulary/general"
+                  className="corner-brackets group relative flex flex-col p-5"
+                  style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
+                >
+                  <div className="absolute top-0 left-5 right-5 h-[2px]" style={{ background: t.signal, opacity: 0.7 }} />
+                  <div className="flex items-start justify-between mb-5">
+                    <div className="w-10 h-10 flex items-center justify-center" style={{ border: `1.5px solid ${t.signal}55` }}>
+                      <Globe size={18} style={{ color: t.signal }} />
+                    </div>
+                    <span className="font-mono-tag text-[10px]" style={{ color: t.graphite }}>
+                      {generalVocabCount} {generalVocabCount === 1 ? "term" : "terms"}
+                    </span>
+                  </div>
+                  <span className="font-semibold text-[15px] mb-1 block" style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}>
+                    General German
+                  </span>
+                  <span className="font-mono-tag text-[11px] mb-3 block" style={{ color: t.signal }}>
+                    Allgemein
+                  </span>
+                  <p className="text-[13px] leading-relaxed mb-5 line-clamp-2" style={{ color: t.graphite }}>
+                    Everyday words and phrases for life and work in Germany — not tied to a single trade.
+                  </p>
+                  <div className="mt-auto flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${t.line}` }}>
+                    <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
+                      General
+                    </span>
+                    <span className="flex items-center gap-1 text-[12px] font-semibold" style={{ color: t.ink }}>
+                      Browse
+                      <ChevronRight size={12} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
                 {professions.map((prof) => {
                   const color = CATEGORY_COLOR[prof.category];
                   const Icon = CATEGORY_ICON[prof.category];

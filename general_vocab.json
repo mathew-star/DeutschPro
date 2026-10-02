@@ -1,0 +1,182 @@
+[
+    {
+    "profession":"General",
+    "category":"Communication",
+    "german_word":"sprechen",
+    "english_word":"to speak",
+    "ipa":"/ˈʃpʁɛçn̩/",
+    "german_example":"Ich spreche jeden Tag Deutsch.",
+    "english_example":"I speak German every day."
+    },
+    {
+    "profession":"General",
+    "category":"Communication",
+    "german_word":"fragen",
+    "english_word":"to ask",
+    "ipa":"/ˈfʁaːɡn̩/",
+    "german_example":"Darf ich etwas fragen?",
+    "english_example":"May I ask something?"
+    },
+    {
+    "profession":"General",
+    "category":"Communication",
+    "german_word":"antworten",
+    "english_word":"to answer",
+    "ipa":"/ˈantvɔʁtn̩/",
+    "german_example":"Bitte antworten Sie auf die Frage.",
+    "english_example":"Please answer the question."
+    },
+    {
+    "profession":"General",
+    "category":"Action",
+    "german_word":"gehen",
+    "english_word":"to go",
+    "ipa":"/ˈɡeːən/",
+    "german_example":"Ich gehe zur Arbeit.",
+    "english_example":"I go to work."
+    },
+    {
+    "profession":"General",
+    "category":"Action",
+    "german_word":"kommen",
+    "english_word":"to come",
+    "ipa":"/ˈkɔmən/",
+    "german_example":"Wann kommst du nach Hause?",
+    "english_example":"When are you coming home?"
+    },
+    {
+    "profession":"General",
+    "category":"Action",
+    "german_word":"lernen",
+    "english_word":"to learn",
+    "ipa":"/ˈlɛʁnən/",
+    "german_example":"Sie lernt Deutsch.",
+    "english_example":"She is learning German."
+    },
+    {
+    "profession":"General",
+    "category":"Daily Life",
+    "german_word":"Haus",
+    "english_word":"house",
+    "ipa":"/haʊ̯s/",
+    "german_example":"Das Haus ist groß.",
+    "english_example":"The house is big."
+    },
+    {
+    "profession":"General",
+    "category":"Daily Life",
+    "german_word":"Auto",
+    "english_word":"car",
+    "ipa":"/ˈaʊ̯to/",
+    "german_example":"Mein Auto ist neu.",
+    "english_example":"My car is new."
+    },
+    {
+    "profession":"General",
+    "category":"Food & Drink",
+    "german_word":"Wasser",
+    "english_word":"water",
+    "ipa":"/ˈvasɐ/",
+    "german_example":"Ich trinke Wasser.",
+    "english_example":"I drink water."
+    },
+    {
+    "profession":"General",
+    "category":"Food & Drink",
+    "german_word":"Brot",
+    "english_word":"bread",
+    "ipa":"/bʁoːt/",
+    "german_example":"Ich esse Brot.",
+    "english_example":"I eat bread."
+    },
+    {
+    "profession":"General",
+    "category":"Time",
+    "german_word":"heute",
+    "english_word":"today",
+    "ipa":"/ˈhɔʏ̯tə/",
+    "german_example":"Heute ist Montag.",
+    "english_example":"Today is Monday."
+    },
+    {
+    "profession":"General",
+    "category":"Time",
+    "german_word":"morgen",
+    "english_word":"tomorrow",
+    "ipa":"/ˈmɔʁɡn̩/",
+    "german_example":"Wir treffen uns morgen.",
+    "english_example":"We will meet tomorrow."
+    },
+    {
+    "profession":"General",
+    "category":"Places",
+    "german_word":"Bahnhof",
+    "english_word":"train station",
+    "ipa":"/ˈbaːnhoːf/",
+    "german_example":"Der Bahnhof ist nah.",
+    "english_example":"The train station is nearby."
+    },
+    {
+    "profession":"General",
+    "category":"Places",
+    "german_word":"Schule",
+    "english_word":"school",
+    "ipa":"/ˈʃuːlə/",
+    "german_example":"Die Schule beginnt um acht Uhr.",
+    "english_example":"School starts at eight."
+    },
+    {
+    "profession":"General",
+    "category":"Numbers",
+    "german_word":"eins",
+    "english_word":"one",
+    "ipa":"/aɪ̯ns/",
+    "german_example":"Ich habe eins.",
+    "english_example":"I have one."
+    },
+    {
+    "profession":"General",
+    "category":"Numbers",
+    "german_word":"zehn",
+    "english_word":"ten",
+    "ipa":"/tseːn/",
+    "german_example":"Wir haben zehn Bücher.",
+    "english_example":"We have ten books."
+    },
+    {
+    "profession":"General",
+    "category":"Communication",
+    "german_word":"verstehen",
+    "english_word":"to understand",
+    "ipa":"/fɛɐ̯ˈʃteːən/",
+    "german_example":"Ich verstehe die Aufgabe.",
+    "english_example":"I understand the task."
+    },
+    {
+    "profession":"General",
+    "category":"Communication",
+    "german_word":"erklären",
+    "english_word":"to explain",
+    "ipa":"/ɛɐ̯ˈklɛːʁən/",
+    "german_example":"Kannst du das erklären?",
+    "english_example":"Can you explain that?"
+    },
+    {
+    "profession":"General",
+    "category":"Daily Life",
+    "german_word":"Freund",
+    "english_word":"friend",
+    "ipa":"/fʁɔʏ̯nt/",
+    "german_example":"Er ist mein Freund.",
+    "english_example":"He is my friend."
+    },
+    {
+    "profession":"General",
+    "category":"Daily Life",
+    "german_word":"Familie",
+    "english_word":"family",
+    "ipa":"/faˈmiːli̯ə/",
+    "german_example":"Meine Familie lebt in Kerala.",
+    "english_example":"My family lives in Kerala."
+    }
+    ]

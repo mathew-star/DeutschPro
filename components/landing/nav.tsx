@@ -9,7 +9,7 @@ import { t } from "./constants";
 const NAV_LINKS = [
   { label: "Professions", href: "/test" },
   { label: "Vocabulary", href: "/vocabulary" },
-  { label: "Blog", href: "/#blog" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/#how-it-works" },
 ] as const;
 

@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DeutschPro
 
-## Getting Started
+German tests, trade vocabulary and a community blog for people moving to Germany to work.
+Next.js 16 (App Router) · Neon Postgres · Drizzle ORM · Better Auth · Tailwind v4.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env        # fill in the values (see comments in the file)
+pnpm db:migrate             # apply db/migrations to Neon (direct URL)
+pnpm seed:admin             # create/reset the admin from ADMIN_SEED_* (idempotent)
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> **WSL / IPv6-less networks:** `lib/net-defaults.ts` (applied in `db/client.ts` and the scripts) prefers IPv4
+> and widens Node's connect timeout, which fixes intermittent `fetch failed` / `ETIMEDOUT` errors from Neon.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+|---|---|
+| `pnpm dev` / `pnpm build` / `pnpm start` | Next.js |
+| `pnpm lint` · `pnpm exec tsc --noEmit` · `pnpm test` | Quality gates (Vitest unit tests in `tests/`) |
+| `pnpm db:generate` | Generate a migration from `db/schema/*` changes (review the SQL!) |
+| `pnpm db:migrate` | Apply migrations using `DATABASE_URL_UNPOOLED` |
+| `pnpm db:studio` | Inspect the database |
+| `pnpm seed:admin` | Create the admin user or reset its password |
+| `pnpm import:general-vocab` | Import `general_vocab.json` (skips existing words) |
+| `pnpm migrate:supabase [--dry-run] [--table=name]` | One-time copy of legacy Supabase data → Neon |
 
-## Learn More
+## Architecture
 
-To learn more about Next.js, take a look at the following resources:
+```
+db/schema/*        Drizzle tables (single source of truth) · db/migrations (drizzle-kit)
+db/queries/*       Repositories: Drizzle queries only, narrow selects, bounded lists
+lib/**             Services: business rules (scoring, sampling, moderation), mapping to DTOs
+lib/auth/*         Better Auth instance, client, session helpers (requireUser/requireAdmin)
+lib/security/*     Rate limiting, client-IP hashing, safe redirects, JSON-LD escaping
+app/**             Routes, route handlers and server actions — thin; parse → authorize → call service
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Auth & authorization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Better Auth (email + password; Google when `GOOGLE_CLIENT_*` is set). Tables: `user`, `session`, `account`, `verification`, `rate_limit`.
+- `user.role` (`user | moderator | editor | admin | super_admin`) can't be set through sign-up; only `pnpm seed:admin` or trusted server code changes it.
+- Postgres RLS no longer exists, so **authorization lives in server code**:
+  - `proxy.ts` only redirects visitors without a session cookie (it's an optimization, not a security check).
+  - `app/admin/(protected)/layout.tsx` checks the admin role.
+  - **Every admin server action** (`lib/admin/services/actions.ts`) calls `requireAdmin()` and Zod-validates its input. This is the real boundary.
+  - Blog writes enforce ownership in SQL `WHERE` clauses (`db/queries/blog.ts`).
+- Passwords migrated from Supabase are bcrypt hashes. `lib/auth/password.ts` verifies bcrypt as well as Better Auth's scrypt, so existing users keep their passwords.
 
-## Deploy on Vercel
+### Abuse protection
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Postgres-backed fixed-window rate limits (`lib/security/rate-limit.ts`, limits in `RATE_LIMITS`) on test start/submit, upvote, view, blog post/edit, comments and admin sign-in. Better Auth rate-limits its own `/api/auth/*` endpoints.
+- IPs are stored only as an HMAC (`IP_HASH_SALT`). Anonymous upvotes use a server-signed `httpOnly` cookie, and the database stores only an HMAC of the voter id.
+- Security headers (CSP, `frame-ancestors 'none'`, `nosniff`, HSTS, …) are set in `next.config.ts`. JSON bodies are size-capped.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## CSV import (admin)
+
+**Admin → Questions / Vocabulary → Import CSV.** Download the template from the dialog. Uploading only *previews*: rows are validated and checked for duplicates, and nothing is saved. **Import** then inserts everything in one statement, and it's refused if any row has an error.
+
+- `profession` column: a profession **slug** (e.g. `nurse`). Blank, `general` or `none` means general.
+- Questions: `correct_option` is A–D (0–3 also accepted), `cefr_level` A1–C2, `skill_tag` grammar/vocabulary/reading/comprehension. Optional: `explanation`, `difficulty_score` (default 5), `is_active` (default true).
+- Vocabulary: `word_de`, `word_en` are required. Optional: `sentence_de`, `sentence_en`, `pronunciation_ipa` (slashes are stripped), `category_tag` (default other), `image_url` (http/https only), `is_active`.
+- Duplicates (same question text / German word, ignoring case and spacing, in the same scope) are skipped, both within the file and against the database. New vocabulary is appended to the end of each list.
+- Limits: 1,000 rows and 900 KB per file. Save from Excel as "CSV UTF-8" so umlauts survive.
+
+Code: `lib/csv/parse.ts` (parser), `lib/admin/import/*` (pure validators, unit-tested), `importQuestionsCsv` / `importVocabCsv` in `lib/admin/services/admin-service.ts`.
+
+## Supabase → Neon cutover runbook
+
+1. Add `SUPABASE_DB_URL` to `.env`. Use the **Session pooler** string (`postgres.<ref>@aws-…pooler.supabase.com:5432`), not the direct `db.<ref>.supabase.co` host, which is IPv6-only and unreachable from many networks.
+2. `pnpm migrate:supabase --dry-run` and check the row counts.
+3. Pause admin edits and blog writing on the old app.
+4. `pnpm migrate:supabase`. It upserts every table, preserves IDs and timestamps, then prints a source → target verification table and exits non-zero on any mismatch.
+   - Run it **before** `pnpm seed:admin`. If an email already exists in Neon under a different id, that user is skipped and reported.
+5. Deploy the Neon build. Re-run `pnpm migrate:supabase` to pick up anything written in between (it's idempotent).
+6. Keep the Supabase project untouched as a rollback until you've signed off. The old SQL migrations are archived in `supabase/_archive/`.
+
+## Not yet implemented
+
+- Email delivery (verification, password reset, rejection notices). There's no email provider yet.
+- File uploads for profession icons and vocab images (URLs only for now).
+- Playwright end-to-end tests.

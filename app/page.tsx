@@ -14,6 +14,7 @@ import type { ProfessionCardData } from "@/components/landing/professions";
 import type { VocabPreviewRow } from "@/components/landing/vocab-preview";
 import SmoothScrollProvider from "@/components/smooth-scroll-provider";
 import { getActiveProfessions, getVocabPreview } from "@/lib/public/content";
+import { getFeaturedBlogPosts, professionCategoryHint } from "@/lib/public/blog";
 
 export const revalidate = 3600;
 
@@ -24,20 +25,19 @@ export const revalidate = 3600;
 // broken pre-launch.
 async function loadLandingData() {
   try {
-    const [professions, vocab] = await Promise.all([
+    const [professions, vocab, blogPosts] = await Promise.all([
       getActiveProfessions(),
       getVocabPreview(5),
+      getFeaturedBlogPosts(3),
     ]);
-    return { professions, vocab };
+    return { professions, vocab, blogPosts };
   } catch {
-    // Never let a transient DB issue break the landing page — fall back to the
-    // sections' built-in static showcase.
-    return { professions: [], vocab: [] };
+    return { professions: [], vocab: [], blogPosts: [] };
   }
 }
 
 export default async function LandingPage() {
-  const { professions, vocab } = await loadLandingData();
+  const { professions, vocab, blogPosts } = await loadLandingData();
 
   const professionCards: ProfessionCardData[] = professions.map((p, i) => ({
     slug: p.slug,
@@ -56,6 +56,16 @@ export default async function LandingPage() {
     category: v.category,
   }));
 
+  const blogTeaserPosts = blogPosts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    authorName: post.authorName,
+    professionTag: post.professionTag,
+    readTimeMinutes: post.readTimeMinutes,
+    category: professionCategoryHint(post.professionTag),
+  }));
+
   return (
     <SmoothScrollProvider>
       <main className="landing-base antialiased">
@@ -66,7 +76,7 @@ export default async function LandingPage() {
         <ResultPreview />
         <VocabPreview items={vocabRows} />
         <Testimonials />
-        <BlogTeaser />
+        <BlogTeaser posts={blogTeaserPosts} />
         <FinalCTA />
         <Footer />
       </main>

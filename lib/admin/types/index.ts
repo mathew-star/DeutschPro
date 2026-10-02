@@ -54,7 +54,7 @@ export interface Profession {
 
 export interface VocabularyItem {
   id: string;
-  professionId: string;
+  professionId: string | null;
   wordDe: string;
   wordEn: string;
   sentenceDe: string;

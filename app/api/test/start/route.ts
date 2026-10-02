@@ -1,40 +1,30 @@
-import { createHash } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
+import { invalidBody, serverError } from "@/lib/api/responses";
 import { startTestSchema } from "@/lib/public/test-validation";
 import {
   startTestSession,
   TestServiceError,
 } from "@/lib/public/test-service";
 import type { TestSettings } from "@/lib/public/test-types";
+import { clientIp, hashIp } from "@/lib/security/client-ip";
+import { RATE_LIMITS, rateLimit, tooManyRequests } from "@/lib/security/rate-limit";
+import { readJsonBody } from "@/lib/security/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function hashClient(request: NextRequest): string | null {
-  const ip =
-    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
-    "";
-  const ua = request.headers.get("user-agent") ?? "";
-  if (!ip && !ua) return null;
-  return createHash("sha256").update(`${ip}|${ua}`).digest("hex").slice(0, 40);
-}
-
 export async function POST(request: NextRequest) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json(
-      { error: "Invalid JSON body." },
-      { status: 400 }
-    );
-  }
+  const ipHash = hashIp(clientIp(request.headers));
+  const limited = await rateLimit(`test-start:${ipHash}`, RATE_LIMITS.testStart);
+  if (!limited.ok) return tooManyRequests(limited);
 
-  const parsed = startTestSchema.safeParse(body);
+  const body = await readJsonBody(request, 4 * 1024);
+  if (!body.ok) return invalidBody(body.status);
+
+  const parsed = startTestSchema.safeParse(body.data);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid settings.", issues: parsed.error.flatten() },
+      { error: "Invalid settings.", issues: parsed.error.flatten().fieldErrors },
       { status: 400 }
     );
   }
@@ -51,9 +41,7 @@ export async function POST(request: NextRequest) {
   };
 
   try {
-    const result = await startTestSession(settings, {
-      ipHash: hashClient(request),
-    });
+    const result = await startTestSession(settings, { ipHash });
     return NextResponse.json(result, { status: 201 });
   } catch (error) {
     if (error instanceof TestServiceError) {
@@ -63,10 +51,6 @@ export async function POST(request: NextRequest) {
         { status }
       );
     }
-    console.error("[api/test/start] error:", error);
-    return NextResponse.json(
-      { error: "Could not start the test. Please try again." },
-      { status: 500 }
-    );
+    return serverError("api/test/start", error);
   }
 }

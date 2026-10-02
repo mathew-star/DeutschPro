@@ -6,7 +6,8 @@ import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 
-export const dynamic = "force-dynamic";
+// Static, refreshed every minute and on admin question edits (revalidatePath).
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "General German Proficiency Test | DeutschPro",

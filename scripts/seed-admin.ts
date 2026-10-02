@@ -1,111 +1,70 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { isAdminRole } from "@/lib/types/roles";
-
-const PROFILE_COLUMNS = "id, username, role, created_at, updated_at";
-const SEED_ADMIN_ROLE = "super_admin" as const;
+import { and, eq } from "drizzle-orm";
+import type { Db } from "../db/client";
+import { account, user } from "../db/schema";
+import { hash } from "../lib/auth/password";
+import { isAdminRole, type AdminRole } from "../lib/types/roles";
 
 export type SeedAdminConfig = {
-  supabaseUrl: string;
-  serviceRoleKey: string;
   email: string;
   password: string;
   username?: string;
-  role?: "admin" | "super_admin";
+  role?: AdminRole;
 };
 
 export type SeedAdminResult = {
   userId: string;
   email: string;
-  role: "admin" | "super_admin";
+  role: AdminRole;
   created: boolean;
 };
 
-export function createServiceRoleClient(
-  supabaseUrl: string,
-  serviceRoleKey: string
-): SupabaseClient {
-  return createClient(supabaseUrl, serviceRoleKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false,
-    },
-  });
-}
+/**
+ * Idempotently ensures an admin exists with the given password. Writes the same
+ * rows Better Auth's email sign-up would (user + "credential" account with a
+ * scrypt hash), then promotes the role — something sign-up can never do.
+ */
+export async function seedAdminUser(db: Db, config: SeedAdminConfig): Promise<SeedAdminResult> {
+  const email = config.email.trim().toLowerCase();
+  const username = config.username?.trim() || email.split("@")[0];
+  const role = config.role ?? "super_admin";
+  if (config.password.length < 10) {
+    throw new Error("ADMIN_SEED_PASSWORD must be at least 10 characters.");
+  }
+  const passwordHash = await hash(config.password);
 
-export async function seedAdminUser(
-  config: SeedAdminConfig
-): Promise<SeedAdminResult> {
-  const supabase = createServiceRoleClient(
-    config.supabaseUrl,
-    config.serviceRoleKey
-  );
+  const [existing] = await db
+    .select({ id: user.id })
+    .from(user)
+    .where(eq(user.email, email))
+    .limit(1);
 
-  const username = config.username ?? config.email.split("@")[0];
-  const role = config.role ?? SEED_ADMIN_ROLE;
+  const [saved] = existing
+    ? await db
+        .update(user)
+        .set({ role, username, emailVerified: true })
+        .where(eq(user.id, existing.id))
+        .returning({ id: user.id, role: user.role })
+    : await db
+        .insert(user)
+        .values({ email, name: username, username, role, emailVerified: true })
+        .returning({ id: user.id, role: user.role });
 
-  const { data: listData, error: listError } =
-    await supabase.auth.admin.listUsers();
-
-  if (listError) {
-    throw new Error(`Failed to list users: ${listError.message}`);
+  if (!saved || !isAdminRole(saved.role)) {
+    throw new Error("Admin verification failed after seed.");
   }
 
-  const existing = listData.users.find(
-    (u) => u.email?.toLowerCase() === config.email.toLowerCase()
-  );
-
-  let userId: string;
-  let created = false;
-
-  if (existing) {
-    userId = existing.id;
-    const { error: updateError } = await supabase.auth.admin.updateUserById(
-      userId,
-      { password: config.password, email_confirm: true }
-    );
-    if (updateError) {
-      throw new Error(`Failed to update existing user: ${updateError.message}`);
-    }
+  const credential = and(eq(account.userId, saved.id), eq(account.providerId, "credential"));
+  const [cred] = await db.select({ id: account.id }).from(account).where(credential).limit(1);
+  if (cred) {
+    await db.update(account).set({ password: passwordHash }).where(eq(account.id, cred.id));
   } else {
-    const { data, error } = await supabase.auth.admin.createUser({
-      email: config.email,
-      password: config.password,
-      email_confirm: true,
-      user_metadata: { username },
+    await db.insert(account).values({
+      userId: saved.id,
+      accountId: saved.id,
+      providerId: "credential",
+      password: passwordHash,
     });
-
-    if (error || !data.user) {
-      throw new Error(
-        `Failed to create admin user: ${error?.message ?? "unknown error"}`
-      );
-    }
-
-    userId = data.user.id;
-    created = true;
   }
 
-  const { error: profileError } = await supabase.from("profiles").upsert(
-    {
-      id: userId,
-      username,
-      role,
-    },
-    { onConflict: "id" }
-  );
-
-  if (profileError) {
-    throw new Error(`Failed to upsert profile: ${profileError.message}`);
-  }
-
-  const { data: profile, error: verifyError } = await supabase
-    .from("profiles")
-    .select(PROFILE_COLUMNS)
-    .eq("id", userId)
-    .single();
-
-  if (verifyError || !profile?.role || !isAdminRole(profile.role)) {
-    throw new Error("Admin profile verification failed after seed.");
-  }
-
-  return { userId, email: config.email, role: profile.role, created };
+  return { userId: saved.id, email, role: saved.role, created: !existing };
 }

@@ -1,3 +1,4 @@
+import { serializeJsonLd } from "@/lib/security/json-ld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -46,6 +47,8 @@ export async function generateMetadata({
     title,
     description,
     alternates: { canonical: `/vocabulary/${profession.slug}` },
+    // An empty list is thin content; keep it out of search until terms exist.
+    ...(profession.vocabCount === 0 && { robots: { index: false, follow: true } }),
     openGraph: {
       title,
       description,
@@ -100,7 +103,7 @@ export default async function VocabularyDetailPage({
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <main className="flex-1">

@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import {
   createQuestion,
   deleteQuestion,
+  importQuestionsCsv,
   listProfessions,
   listQuestions,
   updateQuestion,
@@ -32,7 +33,9 @@ import {
   DEFAULT_PAGE_SIZE,
   SKILL_TAGS,
 } from "@/lib/admin/constants";
+import { CsvImportDialog } from "@/components/admin/csv-import-dialog";
 import { EmptyState } from "@/components/admin/empty-state";
+import { QUESTION_CSV_TEMPLATE } from "@/lib/admin/import/questions-csv";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -290,7 +293,7 @@ export function QuestionsManager() {
       setEditingQuestion(null);
       form.reset(defaultValues);
     },
-    onError: () => toast.error("Failed to save question"),
+    onError: (error) => toast.error(error.message || "Failed to save question"),
   });
 
   const deleteMutation = useMutation({
@@ -300,7 +303,7 @@ export function QuestionsManager() {
       toast.success("Question deleted");
       setDeleteTarget(null);
     },
-    onError: () => toast.error("Failed to delete question"),
+    onError: (error) => toast.error(error.message || "Failed to delete question"),
   });
 
   function openCreate() {
@@ -582,28 +585,36 @@ export function QuestionsManager() {
         </DialogContent>
       </Dialog>
 
-      <Dialog open={importOpen} onOpenChange={setImportOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Bulk Import Questions</DialogTitle>
-            <DialogDescription>
-              Upload a CSV with columns: question_text, option_a, option_b,
-              option_c, option_d, correct_option, explanation, cefr_level,
-              skill_tag, profession_id, difficulty_score, is_active.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="rounded-lg border border-dashed p-8 text-center">
-            <Upload className="mx-auto mb-2 size-8 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
-              CSV import UI is ready. Backend parsing will connect when Supabase
-              storage integration is added.
+      <CsvImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        title="Import questions from CSV"
+        noun="question"
+        templateCsv={QUESTION_CSV_TEMPLATE}
+        templateFileName="deutschpro-questions-template.csv"
+        runImport={importQuestionsCsv}
+        onImported={(result) => {
+          queryClient.invalidateQueries({ queryKey: ["admin", "questions"] });
+          toast.success(
+            `Imported ${result.inserted} question${result.inserted === 1 ? "" : "s"}` +
+              (result.duplicateRows ? ` · ${result.duplicateRows} duplicates skipped` : "")
+          );
+        }}
+        columnsHelp={
+          <>
+            <p>
+              Required: <code>question_text</code>, <code>option_a</code>–<code>option_d</code>,{" "}
+              <code>correct_option</code> (A–D), <code>cefr_level</code> (A1–C2),{" "}
+              <code>skill_tag</code> (grammar, vocabulary, reading, comprehension).
             </p>
-            <Button className="mt-4" variant="outline" disabled>
-              Choose CSV File
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+            <p>
+              Optional: <code>explanation</code>, <code>profession</code> (profession slug, blank
+              = general), <code>difficulty_score</code> (1–10, default 5), <code>is_active</code>{" "}
+              (default true). Questions that already exist in the same scope are skipped.
+            </p>
+          </>
+        }
+      />
 
       <AlertDialog open={!!deleteTarget} onOpenChange={() => setDeleteTarget(null)}>
         <AlertDialogContent>

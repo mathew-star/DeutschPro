@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut, User as UserIcon } from "lucide-react";
 import { toast } from "sonner";
-import { createClient } from "@/lib/supabase/client";
+import { authClient } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -29,8 +29,7 @@ export function UserMenu({ email, username, role }: UserMenuProps) {
 
   async function handleSignOut() {
     setLoading(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signOut();
+    const { error } = await authClient.signOut();
     if (error) {
       toast.error("Failed to sign out");
       setLoading(false);

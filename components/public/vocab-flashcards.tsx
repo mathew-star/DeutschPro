@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import type { PublicVocabItem } from "@/lib/public/content";
@@ -97,15 +97,20 @@ function Flashcard({ item, accent }: { item: PublicVocabItem; accent: string }) 
   );
 }
 
-export function VocabFlashcards({ items, accent, limit = 10 }: FlashcardsProps) {
-  const [nonce, setNonce] = useState(0);
+/** Fisher–Yates; `Array.sort` with a random comparator is biased. */
+function shuffled<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
-  const cards = useMemo(() => {
-    const shuffled = [...items].sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, limit);
-    // re-shuffle when nonce changes
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [items, limit, nonce]);
+export function VocabFlashcards({ items, accent, limit = 10 }: FlashcardsProps) {
+  // Start in the curated (admin) order so server HTML and hydration match;
+  // randomness only happens in the Shuffle click handler.
+  const [cards, setCards] = useState(() => items.slice(0, limit));
 
   if (items.length === 0) return null;
 
@@ -117,7 +122,7 @@ export function VocabFlashcards({ items, accent, limit = 10 }: FlashcardsProps) 
         </p>
         <button
           type="button"
-          onClick={() => setNonce((n) => n + 1)}
+          onClick={() => setCards(shuffled(items).slice(0, limit))}
           className="flex items-center gap-1.5 text-[12px] font-semibold"
           style={{ color: t.signal }}
         >

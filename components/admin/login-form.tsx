@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
-import { isAdminRole } from "@/lib/types/roles";
+import { adminSignIn } from "@/app/admin/login/actions";
+import { safeRedirectPath } from "@/lib/security/safe-redirect";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,7 +18,7 @@ import {
 export function AdminLoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") ?? "/admin";
+  const redirect = safeRedirectPath(searchParams.get("redirect"), "/admin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -29,27 +29,9 @@ export function AdminLoginForm() {
     setError(null);
     setLoading(true);
 
-    const supabase = createClient();
-    const { data, error: signInError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (signInError) {
-      setError(signInError.message);
-      setLoading(false);
-      return;
-    }
-
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", data.user.id)
-      .single();
-
-    if (profileError || !profile?.role || !isAdminRole(profile.role)) {
-      await supabase.auth.signOut();
-      setError("This account does not have admin access.");
+    const result = await adminSignIn({ email, password });
+    if (!result.ok) {
+      setError(result.error);
       setLoading(false);
       return;
     }

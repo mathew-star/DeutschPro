@@ -1,3 +1,10 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# @hookform/resolvers imports zod without declaring it, so pnpm resolved it via
+# the hidden hoist (zod 3 from tooling). Make it use the app's zod.
+packageExtensions:
+  "@hookform/resolvers":
+    peerDependencies:
+      zod: "*"

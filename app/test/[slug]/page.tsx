@@ -2,13 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { getProfessionBySlug } from "@/lib/public/content";
+import { getActiveProfessionSlugs, getProfessionBySlug } from "@/lib/public/content";
 import { getAvailability } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 
-export const dynamic = "force-dynamic";
+// Static per profession, refreshed every minute and on admin edits (revalidatePath).
+export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const slugs = await getActiveProfessionSlugs();
+    return slugs.map((slug) => ({ slug }));
+  } catch {
+    // DB unreachable at build time — pages still render on demand via ISR.
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,

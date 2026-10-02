@@ -39,6 +39,13 @@ export function PublicHeader() {
 
         <nav className="flex items-center gap-6">
           <Link
+            href="/blog"
+            className="hidden sm:inline text-[13px] font-medium uppercase tracking-[0.08em]"
+            style={{ color: t.fog, fontFamily: "var(--font-plex-mono), monospace" }}
+          >
+            Blog
+          </Link>
+          <Link
             href="/test"
             className="hidden sm:inline text-[13px] font-medium uppercase tracking-[0.08em]"
             style={{ color: t.fog, fontFamily: "var(--font-plex-mono), monospace" }}

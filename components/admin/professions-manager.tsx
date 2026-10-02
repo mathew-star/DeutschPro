@@ -100,7 +100,7 @@ export function ProfessionsManager() {
       setEditing(null);
       form.reset(defaultValues);
     },
-    onError: () => toast.error("Failed to save profession"),
+    onError: (error) => toast.error(error.message || "Failed to save profession"),
   });
 
   const deleteMutation = useMutation({
@@ -110,7 +110,7 @@ export function ProfessionsManager() {
       toast.success("Profession deleted");
       setDeleteTarget(null);
     },
-    onError: () => toast.error("Failed to delete profession"),
+    onError: (error) => toast.error(error.message || "Failed to delete profession"),
   });
 
   function openCreate() {

@@ -105,7 +105,7 @@ export function BlogModerationManager() {
       invalidate();
       toast.success("Post approved");
     },
-    onError: () => toast.error("Failed to approve post"),
+    onError: (error) => toast.error(error.message || "Failed to approve post"),
   });
 
   const rejectMutation = useMutation({
@@ -117,7 +117,7 @@ export function BlogModerationManager() {
       setRejectPost(null);
       rejectForm.reset();
     },
-    onError: () => toast.error("Failed to reject post"),
+    onError: (error) => toast.error(error.message || "Failed to reject post"),
   });
 
   const featureMutation = useMutation({
@@ -126,7 +126,7 @@ export function BlogModerationManager() {
       invalidate();
       toast.success("Post featured on homepage");
     },
-    onError: () => toast.error("Failed to feature post"),
+    onError: (error) => toast.error(error.message || "Failed to feature post"),
   });
 
   const editMutation = useMutation({
@@ -140,7 +140,7 @@ export function BlogModerationManager() {
       toast.success("Post updated");
       setEditPost(null);
     },
-    onError: () => toast.error("Failed to update post"),
+    onError: (error) => toast.error(error.message || "Failed to update post"),
   });
 
   function openEdit(post: BlogPost) {

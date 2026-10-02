@@ -1,25 +1,32 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { invalidBody, serverError } from "@/lib/api/responses";
 import { submitTestSchema } from "@/lib/public/test-validation";
 import {
   submitTestSession,
   TestServiceError,
 } from "@/lib/public/test-service";
+import { clientIp, hashIp } from "@/lib/security/client-ip";
+import { RATE_LIMITS, rateLimit, tooManyRequests } from "@/lib/security/rate-limit";
+import { readJsonBody } from "@/lib/security/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
-  }
+  // Also caps Groq spend: each fresh submit may trigger one AI call.
+  const limited = await rateLimit(
+    `test-submit:${hashIp(clientIp(request.headers))}`,
+    RATE_LIMITS.testSubmit
+  );
+  if (!limited.ok) return tooManyRequests(limited);
 
-  const parsed = submitTestSchema.safeParse(body);
+  const body = await readJsonBody(request, 32 * 1024);
+  if (!body.ok) return invalidBody(body.status);
+
+  const parsed = submitTestSchema.safeParse(body.data);
   if (!parsed.success) {
     return NextResponse.json(
-      { error: "Invalid submission.", issues: parsed.error.flatten() },
+      { error: "Invalid submission.", issues: parsed.error.flatten().fieldErrors },
       { status: 400 }
     );
   }
@@ -40,10 +47,6 @@ export async function POST(request: NextRequest) {
         { status }
       );
     }
-    console.error("[api/test/submit] error:", error);
-    return NextResponse.json(
-      { error: "Could not submit the test. Please try again." },
-      { status: 500 }
-    );
+    return serverError("api/test/submit", error);
   }
 }

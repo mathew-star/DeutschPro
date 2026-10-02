@@ -21,23 +21,27 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, MoreHorizontal, Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { GripVertical, MoreHorizontal, Pencil, Plus, Search, Trash2, Upload } from "lucide-react";
 import { toast } from "sonner";
 import {
   createVocab,
   deleteVocab,
+  importVocabCsv,
   listProfessions,
   listVocab,
   reorderVocab,
   updateVocab,
 } from "@/lib/admin/services";
 import type { VocabularyItem } from "@/lib/admin/types";
+import { GENERAL_PROFESSION_FILTER } from "@/lib/admin/types";
 import {
   vocabSchema,
   type VocabFormValues,
 } from "@/lib/admin/validation/schemas";
 import { VOCAB_CATEGORY_TAGS } from "@/lib/admin/constants";
+import { CsvImportDialog } from "@/components/admin/csv-import-dialog";
 import { EmptyState } from "@/components/admin/empty-state";
+import { VOCAB_CSV_TEMPLATE } from "@/lib/admin/import/vocab-csv";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -79,15 +83,17 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function SortableVocabRow({
   item,
+  canReorder,
   onEdit,
   onDelete,
 }: {
   item: VocabularyItem;
+  canReorder: boolean;
   onEdit: (item: VocabularyItem) => void;
   onDelete: (item: VocabularyItem) => void;
 }) {
   const { attributes, listeners, setNodeRef, transform, transition } =
-    useSortable({ id: item.id });
+    useSortable({ id: item.id, disabled: !canReorder });
 
   const style = {
     transform: CSS.Transform.toString(transform),
@@ -102,7 +108,9 @@ function SortableVocabRow({
     >
       <button
         type="button"
-        className="cursor-grab text-muted-foreground hover:text-foreground"
+        className="cursor-grab text-muted-foreground hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+        disabled={!canReorder}
+        title={canReorder ? undefined : "Clear search and category filters to reorder"}
         {...attributes}
         {...listeners}
         aria-label="Drag to reorder"
@@ -146,40 +154,37 @@ function SortableVocabRow({
 
 export function VocabularyManager() {
   const queryClient = useQueryClient();
-  const [selectedProfessionId, setSelectedProfessionId] = useState<string>("");
+  const [selectedScope, setSelectedScope] = useState<string>(GENERAL_PROFESSION_FILTER);
   const [search, setSearch] = useState("");
   const [categoryTag, setCategoryTag] = useState("all");
   const [items, setItems] = useState<VocabularyItem[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<VocabularyItem | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<VocabularyItem | null>(null);
+  const [importOpen, setImportOpen] = useState(false);
 
   const professionsQuery = useQuery({
     queryKey: ["admin", "professions"],
     queryFn: listProfessions,
   });
 
-  useEffect(() => {
-    if (!selectedProfessionId && professionsQuery.data?.[0]) {
-      setSelectedProfessionId(professionsQuery.data[0].id);
-    }
-  }, [professionsQuery.data, selectedProfessionId]);
-
   const vocabQuery = useQuery({
-    queryKey: ["admin", "vocab", selectedProfessionId, search, categoryTag],
-    queryFn: () =>
-      listVocab(selectedProfessionId, { search, categoryTag }),
-    enabled: !!selectedProfessionId,
+    queryKey: ["admin", "vocab", selectedScope, search, categoryTag],
+    queryFn: () => listVocab(selectedScope, { search, categoryTag }),
   });
 
   useEffect(() => {
     if (vocabQuery.data) setItems(vocabQuery.data);
   }, [vocabQuery.data]);
 
+  // Reordering a filtered subset would renumber it 1..n and collide with the
+  // hidden items' positions, so only allow it on the full list.
+  const canReorder = search.trim() === "" && categoryTag === "all";
+
   const form = useForm<VocabFormValues>({
     resolver: zodResolver(vocabSchema),
     defaultValues: {
-      professionId: "",
+      professionId: null,
       wordDe: "",
       wordEn: "",
       sentenceDe: "",
@@ -213,7 +218,7 @@ export function VocabularyManager() {
       setDialogOpen(false);
       setEditing(null);
     },
-    onError: () => toast.error("Failed to save vocabulary"),
+    onError: (error) => toast.error(error.message || "Failed to save vocabulary"),
   });
 
   const deleteMutation = useMutation({
@@ -223,22 +228,31 @@ export function VocabularyManager() {
       toast.success("Vocabulary deleted");
       setDeleteTarget(null);
     },
-    onError: () => toast.error("Failed to delete vocabulary"),
+    onError: (error) => toast.error(error.message || "Failed to delete vocabulary"),
   });
 
   const reorderMutation = useMutation({
     mutationFn: (orderedIds: string[]) =>
-      reorderVocab(selectedProfessionId, orderedIds),
+      reorderVocab(selectedScope, orderedIds),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin", "vocab"] });
       toast.success("Order updated");
     },
+    onError: (error) => {
+      // Roll the optimistic order back to what the server has.
+      if (vocabQuery.data) setItems(vocabQuery.data);
+      toast.error(error.message || "Failed to update order");
+    },
   });
+
+  function scopeProfessionId(): string | null {
+    return selectedScope === GENERAL_PROFESSION_FILTER ? null : selectedScope;
+  }
 
   function openCreate() {
     setEditing(null);
     form.reset({
-      professionId: selectedProfessionId,
+      professionId: scopeProfessionId(),
       wordDe: "",
       wordEn: "",
       sentenceDe: "",
@@ -271,7 +285,7 @@ export function VocabularyManager() {
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
-    if (!over || active.id === over.id) return;
+    if (!canReorder || !over || active.id === over.id) return;
 
     const oldIndex = items.findIndex((i) => i.id === active.id);
     const newIndex = items.findIndex((i) => i.id === over.id);
@@ -286,24 +300,30 @@ export function VocabularyManager() {
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Vocabulary</h1>
           <p className="text-sm text-muted-foreground">
-            Manage profession-specific vocabulary items. Drag to reorder.
+            Manage general and profession-specific vocabulary. Drag to reorder.
           </p>
         </div>
-        <Button onClick={openCreate} disabled={!selectedProfessionId}>
-          <Plus className="size-4" />
-          Add Term
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" onClick={() => setImportOpen(true)}>
+            <Upload className="size-4" />
+            Import CSV
+          </Button>
+          <Button onClick={openCreate}>
+            <Plus className="size-4" />
+            Add Term
+          </Button>
+        </div>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Select
-          value={selectedProfessionId}
-          onValueChange={setSelectedProfessionId}
-        >
+        <Select value={selectedScope} onValueChange={setSelectedScope}>
           <SelectTrigger className="w-full sm:w-56">
-            <SelectValue placeholder="Select profession" />
+            <SelectValue placeholder="Select scope" />
           </SelectTrigger>
           <SelectContent>
+            <SelectItem value={GENERAL_PROFESSION_FILTER}>
+              General (no profession)
+            </SelectItem>
             {professionsQuery.data?.map((p) => (
               <SelectItem key={p.id} value={p.id}>
                 {p.nameEn}
@@ -335,12 +355,7 @@ export function VocabularyManager() {
         </Select>
       </div>
 
-      {!professionsQuery.isLoading && professionsQuery.data?.length === 0 ? (
-        <EmptyState
-          title="No professions yet"
-          description="Create a profession first — vocabulary is always tied to a profession."
-        />
-      ) : vocabQuery.isLoading || professionsQuery.isLoading ? (
+      {vocabQuery.isLoading || professionsQuery.isLoading ? (
         <div className="space-y-2">
           {Array.from({ length: 4 }).map((_, i) => (
             <Skeleton key={i} className="h-16 w-full" />
@@ -349,9 +364,13 @@ export function VocabularyManager() {
       ) : items.length === 0 ? (
         <EmptyState
           title="No vocabulary items"
-          description="Add terms for this profession to build the vocabulary library."
-          actionLabel={selectedProfessionId ? "Add Term" : undefined}
-          onAction={selectedProfessionId ? openCreate : undefined}
+          description={
+            selectedScope === GENERAL_PROFESSION_FILTER
+              ? "Add general German terms used across everyday work and life in Germany."
+              : "Add terms for this profession to build the vocabulary library."
+          }
+          actionLabel="Add Term"
+          onAction={openCreate}
         />
       ) : (
         <DndContext
@@ -368,6 +387,7 @@ export function VocabularyManager() {
                 <SortableVocabRow
                   key={item.id}
                   item={item}
+                  canReorder={canReorder}
                   onEdit={openEdit}
                   onDelete={setDeleteTarget}
                 />
@@ -377,6 +397,38 @@ export function VocabularyManager() {
         </DndContext>
       )}
 
+      <CsvImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        title="Import vocabulary from CSV"
+        noun="term"
+        templateCsv={VOCAB_CSV_TEMPLATE}
+        templateFileName="deutschpro-vocabulary-template.csv"
+        runImport={importVocabCsv}
+        onImported={(result) => {
+          queryClient.invalidateQueries({ queryKey: ["admin", "vocab"] });
+          toast.success(
+            `Imported ${result.inserted} term${result.inserted === 1 ? "" : "s"}` +
+              (result.duplicateRows ? ` · ${result.duplicateRows} duplicates skipped` : "")
+          );
+        }}
+        columnsHelp={
+          <>
+            <p>
+              Required: <code>word_de</code>, <code>word_en</code>.
+            </p>
+            <p>
+              Optional: <code>profession</code> (profession slug, blank = general),{" "}
+              <code>sentence_de</code>, <code>sentence_en</code>, <code>pronunciation_ipa</code>,{" "}
+              <code>category_tag</code> (tool, action, safety, communication, other),{" "}
+              <code>image_url</code>, <code>is_active</code> (default true). Terms whose German
+              word already exists in the same scope are skipped; new terms are added at the end of
+              each list.
+            </p>
+          </>
+        }
+      />
+
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-lg">
           <DialogHeader>
@@ -384,13 +436,35 @@ export function VocabularyManager() {
               {editing ? "Edit Vocabulary" : "Add Vocabulary"}
             </DialogTitle>
             <DialogDescription>
-              Terms appear on profession vocabulary pages and flashcard quizzes.
+              Terms appear on vocabulary pages and flashcard quizzes — general or
+              profession-specific.
             </DialogDescription>
           </DialogHeader>
           <form
             onSubmit={form.handleSubmit((values) => saveMutation.mutate(values))}
             className="grid gap-4"
           >
+            <div className="grid gap-2">
+              <Label>Scope</Label>
+              <Select
+                value={form.watch("professionId") ?? "none"}
+                onValueChange={(v) =>
+                  form.setValue("professionId", v === "none" ? null : v)
+                }
+              >
+                <SelectTrigger>
+                  <SelectValue placeholder="General vocabulary" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">General (no profession)</SelectItem>
+                  {professionsQuery.data?.map((p) => (
+                    <SelectItem key={p.id} value={p.id}>
+                      {p.nameEn}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="grid gap-2">
                 <Label htmlFor="wordDe">German Word</Label>

@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+const RESERVED_PROFESSION_SLUGS = ["general", "none"];
+
 export const questionSchema = z.object({
   questionText: z.string().min(10, "Question must be at least 10 characters"),
   optionA: z.string().min(1, "Option A is required"),
@@ -29,7 +31,9 @@ export const professionSchema = z.object({
     .regex(
       /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
       "Use lowercase letters, numbers and hyphens only"
-    ),
+    )
+    // These collide with the static /vocabulary/general and /test/general routes.
+    .refine((slug) => !RESERVED_PROFESSION_SLUGS.includes(slug), "This slug is reserved"),
   category: z.enum([
     "healthcare",
     "trades",
@@ -44,7 +48,7 @@ export const professionSchema = z.object({
 });
 
 export const vocabSchema = z.object({
-  professionId: z.string().min(1, "Profession is required"),
+  professionId: z.string().nullable(),
   wordDe: z.string().min(1, "German word is required"),
   wordEn: z.string().min(1, "English word is required"),
   sentenceDe: z.string().min(5, "German example sentence is required"),

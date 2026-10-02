@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { getAdminUser } from "@/lib/admin/auth";
+import { getAdminUser } from "@/lib/auth/session";
 import { AdminShell } from "@/components/admin/admin-shell";
 
 export default async function AdminProtectedLayout({

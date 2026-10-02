@@ -1,10 +1,57 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronRight } from "lucide-react";
-import { BLOG_POSTS, CATEGORY_COLOR, t } from "./constants";
+import { CATEGORY_COLOR, t } from "./constants";
+import type { CategoryKey } from "@/lib/design/tokens";
 
-export default function BlogTeaser() {
+export type BlogTeaserPost = {
+  slug: string;
+  title: string;
+  excerpt: string;
+  authorName: string;
+  professionTag: string;
+  readTimeMinutes: number;
+  category: CategoryKey;
+};
+
+const FALLBACK_POSTS: BlogTeaserPost[] = [
+  {
+    slug: "",
+    title: "How I learned enough German to survive my first week as a nurse in Berlin",
+    excerpt:
+      "I arrived with A2 on paper and panicked on day one. Here's what actually helped on the ward.",
+    authorName: "Priya M.",
+    professionTag: "Nurse",
+    readTimeMinutes: 6,
+    category: "healthcare",
+  },
+  {
+    slug: "",
+    title: "The 20 electrical terms I memorised before my German apprenticeship",
+    excerpt:
+      "My Meister didn't care about my textbook German. He cared whether I knew Werkzeug and Sicherung.",
+    authorName: "Marco R.",
+    professionTag: "Electrician",
+    readTimeMinutes: 5,
+    category: "trades",
+  },
+  {
+    slug: "",
+    title: "My B2 exam story — what worked and what didn't",
+    excerpt:
+      "Three attempts, two failures, one pass. The difference wasn't more grammar — it was better listening practice.",
+    authorName: "Ana K.",
+    professionTag: "General",
+    readTimeMinutes: 8,
+    category: "other",
+  },
+];
+
+export default function BlogTeaser({ posts = [] }: { posts?: BlogTeaserPost[] }) {
+  const cards = posts.length > 0 ? posts.slice(0, 3) : FALLBACK_POSTS;
+
   return (
     <section id="blog" className="py-28 px-5 sm:px-8" style={{ background: t.ink }}>
       <div className="max-w-6xl mx-auto">
@@ -32,92 +79,93 @@ export default function BlogTeaser() {
               <span style={{ color: t.signal }}>who did it.</span>
             </h2>
           </div>
-          <motion.a
-            href="/#blog"
-            whileHover={{ x: 4 }}
-            className="shrink-0 flex items-center gap-2 text-sm font-semibold group"
-            style={{ color: t.signal }}
-          >
-            Read all stories
-            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-          </motion.a>
+          <motion.div whileHover={{ x: 4 }}>
+            <Link
+              href="/blog"
+              className="shrink-0 flex items-center gap-2 text-sm font-semibold group"
+              style={{ color: t.signal }}
+            >
+              Read all stories
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {BLOG_POSTS.map((post, i) => {
+          {cards.map((post, i) => {
             const tagColor = CATEGORY_COLOR[post.category] || t.signal;
+            const href = post.slug ? `/blog/${post.slug}` : "/blog";
             return (
-              <motion.a
-                key={post.title}
-                href="/#blog"
+              <motion.div
+                key={post.slug || post.title}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 relative"
-                style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
               >
-                {/* Top gradient accent bar */}
-                <div
-                  className="h-1 w-full"
-                  style={{
-                    background: `linear-gradient(90deg, ${tagColor}60, ${tagColor}20)`,
-                  }}
-                />
+                <Link
+                  href={href}
+                  className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 relative h-full"
+                  style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
+                >
+                  <div
+                    className="h-1 w-full"
+                    style={{
+                      background: `linear-gradient(90deg, ${tagColor}60, ${tagColor}20)`,
+                    }}
+                  />
 
-                <div className="p-6 flex flex-col flex-1">
-                  <div className="flex items-center gap-2 mb-4">
-                    <span
-                      className="px-3 py-1 rounded-lg text-[11px] font-bold"
-                      style={{
-                        background: `${tagColor}15`,
-                        color: tagColor,
-                        border: `1px solid ${tagColor}25`,
-                      }}
+                  <div className="p-6 flex flex-col flex-1">
+                    <div className="flex items-center gap-2 mb-4">
+                      <span
+                        className="px-3 py-1 rounded-lg text-[11px] font-bold"
+                        style={{
+                          background: `${tagColor}15`,
+                          color: tagColor,
+                          border: `1px solid ${tagColor}25`,
+                        }}
+                      >
+                        {post.professionTag || "General"}
+                      </span>
+                      <span className="text-xs font-medium" style={{ color: t.fog }}>
+                        {post.readTimeMinutes} min read
+                      </span>
+                    </div>
+
+                    <h3
+                      className="font-bold text-[15px] leading-snug mb-3 transition-colors duration-300"
+                      style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
                     >
-                      {post.tag}
-                    </span>
-                    <span className="text-xs font-medium" style={{ color: t.fog }}>
-                      {post.readTime} read
-                    </span>
+                      {post.title}
+                    </h3>
+
+                    <p className="text-xs leading-relaxed mb-6 flex-1" style={{ color: t.fog }}>
+                      {post.excerpt}
+                    </p>
+
+                    <div className="flex items-center gap-2 mt-auto pt-4" style={{ borderTop: `1px solid ${t.lineOnInk}` }}>
+                      <span className="text-xs font-semibold" style={{ color: t.fog }}>
+                        {post.authorName}
+                      </span>
+                      <ChevronRight
+                        size={13}
+                        className="ml-auto transition-all duration-300 group-hover:translate-x-1"
+                        style={{ color: t.signal }}
+                      />
+                    </div>
                   </div>
 
-                  <h3
-                    className="font-bold text-[15px] leading-snug mb-3 transition-colors duration-300"
-                    style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
-                  >
-                    {post.title}
-                  </h3>
-
-                  <p className="text-xs leading-relaxed mb-6 flex-1" style={{ color: t.fog }}>
-                    {post.excerpt}
-                  </p>
-
-                  <div className="flex items-center gap-2 mt-auto pt-4" style={{ borderTop: `1px solid ${t.lineOnInk}` }}>
-                    <span className="text-base">{post.flag}</span>
-                    <span className="text-xs font-semibold" style={{ color: t.fog }}>
-                      {post.author}
-                    </span>
-                    <ChevronRight
-                      size={13}
-                      className="ml-auto transition-all duration-300 group-hover:translate-x-1"
-                      style={{ color: t.signal }}
-                    />
-                  </div>
-                </div>
-
-                {/* Hover border glow */}
-                <div
-                  className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                  style={{ border: `1px solid ${tagColor}25` }}
-                />
-              </motion.a>
+                  <div
+                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+                    style={{ border: `1px solid ${tagColor}25` }}
+                  />
+                </Link>
+              </motion.div>
             );
           })}
         </div>
 
-        {/* Write CTA banner */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -129,7 +177,6 @@ export default function BlogTeaser() {
             border: `1px solid ${t.signal}15`,
           }}
         >
-          {/* Background pattern */}
           <div
             className="absolute inset-0 opacity-[0.03]"
             style={{
@@ -143,19 +190,19 @@ export default function BlogTeaser() {
               Have your own story?
             </h3>
             <p className="text-sm" style={{ color: t.fog }}>
-              Share your experience moving to Germany for work. Help the next person who's where you were.
+              Share your experience moving to Germany for work. Help the next person who&apos;s where you were.
             </p>
           </div>
-          <motion.a
-            href="/#blog"
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            className="relative z-10 shrink-0 flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-bold"
-            style={{ background: t.signal, color: t.prose }}
-          >
-            <BookOpen size={15} />
-            Write your story
-          </motion.a>
+          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}>
+            <Link
+              href="/blog/write"
+              className="relative z-10 shrink-0 flex items-center gap-2.5 px-7 py-3.5 rounded-xl text-sm font-bold"
+              style={{ background: t.signal, color: t.prose }}
+            >
+              <BookOpen size={15} />
+              Write your story
+            </Link>
+          </motion.div>
         </motion.div>
       </div>
     </section>

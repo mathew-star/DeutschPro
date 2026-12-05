@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/public/site-url";
 
 // next/font injects --font-syne and --font-inter as CSS variables on <html>.
 // globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
@@ -40,6 +41,8 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
+    // Resolves relative canonical/OG URLs to absolute ones.
+    metadataBase: new URL(SITE_URL),
     title: "DeutschPro — German Language Tests for Skilled Workers",
     description:
         "Free German proficiency tests built for nurses, electricians, mechanics, engineers and 20+ professions. Get your CEFR level + AI feedback in 5 minutes. No sign-up required.",

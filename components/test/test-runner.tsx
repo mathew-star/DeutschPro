@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
 import { toast } from "sonner";
 import { t } from "@/lib/design/tokens";
 import { useRunnerStore } from "@/lib/stores/test-runner-store";
+import { clearProgress, saveProgress } from "@/lib/stores/test-progress";
 import type { SanitizedQuestion, TestSettings } from "@/lib/public/test-types";
 import { QuestionCard } from "@/components/test/question-card";
 import { TimerBar } from "@/components/test/timer-bar";
@@ -57,6 +58,12 @@ export function TestRunner({
     activeQidRef.current = questions[0]?.id ?? "";
   }, [token, questions, init]);
 
+  // Persist progress so a refresh mid-test restores answers and cursor.
+  useEffect(() => {
+    if (!initialized || status !== "running") return;
+    saveProgress(token, { currentIndex, answers, startedAt });
+  }, [initialized, status, token, currentIndex, answers, startedAt]);
+
   const flushElapsed = useCallback(() => {
     const now = Date.now();
     const qid = activeQidRef.current;
@@ -105,6 +112,7 @@ export function TestRunner({
           throw new Error(data?.error ?? "Submit failed");
         }
         setStatus("submitted");
+        clearProgress(token);
         if (auto) toast.info("Time's up — submitting your test.");
         router.push(`/test/result/${token}`);
       } catch {

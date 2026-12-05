@@ -43,6 +43,7 @@ export function QuestionCard({
       </div>
 
       <h2
+        id={`question-${question.id}`}
         className="font-semibold mb-7 leading-snug"
         style={{
           fontSize: "clamp(1.15rem, 2.6vw, 1.65rem)",
@@ -54,13 +55,21 @@ export function QuestionCard({
         {question.questionText}
       </h2>
 
-      <div className="flex flex-col gap-2.5">
+      {/* Radio semantics so assistive tech announces which answer is selected. */}
+      <div
+        role="radiogroup"
+        aria-labelledby={`question-${question.id}`}
+        className="flex flex-col gap-2.5"
+      >
         {question.options.map((option, optionIndex) => {
           const active = selected === optionIndex;
           return (
             <motion.button
               key={optionIndex}
               type="button"
+              role="radio"
+              aria-checked={active}
+              aria-label={`${OPTION_LABELS[optionIndex]}: ${option}`}
               onClick={() => onSelect(optionIndex)}
               whileHover={{ x: 4 }}
               whileTap={{ scale: 0.985 }}

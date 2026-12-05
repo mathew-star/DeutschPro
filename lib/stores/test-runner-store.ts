@@ -1,9 +1,12 @@
 import { create } from "zustand";
+import { loadProgress } from "@/lib/stores/test-progress";
 
 /**
  * Transient client-only state for an in-progress test run. The server session
  * (addressed by token in the URL) remains the source of truth; this store only
  * holds the learner's selections and cursor while they work through questions.
+ * `init` restores progress saved in localStorage (see test-progress.ts), so a
+ * refresh mid-test keeps the learner's answers.
  */
 interface RunnerStore {
   token: string | null;
@@ -29,13 +32,16 @@ export const useRunnerStore = create<RunnerStore>((set) => ({
   startedAt: Date.now(),
 
   init: (token, questionIds) =>
-    set(() => ({
-      token,
-      currentIndex: 0,
-      answers: Object.fromEntries(questionIds.map((id) => [id, null])),
-      status: "running",
-      startedAt: Date.now(),
-    })),
+    set(() => {
+      const saved = loadProgress(token, questionIds);
+      return {
+        token,
+        currentIndex: saved?.currentIndex ?? 0,
+        answers: saved?.answers ?? Object.fromEntries(questionIds.map((id) => [id, null])),
+        status: "running",
+        startedAt: saved?.startedAt ?? Date.now(),
+      };
+    }),
 
   select: (questionId, option) =>
     set((state) => ({

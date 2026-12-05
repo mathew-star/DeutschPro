@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { authClient } from "@/lib/auth/client";
@@ -17,6 +17,11 @@ export function BlogAuthForm({ mode }: { mode: "login" | "signup" }) {
   const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const fieldId = useId();
+  const nameId = `${fieldId}-name`;
+  const emailId = `${fieldId}-email`;
+  const passwordId = `${fieldId}-password`;
+  const passwordHintId = `${fieldId}-password-hint`;
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -53,10 +58,12 @@ export function BlogAuthForm({ mode }: { mode: "login" | "signup" }) {
     <form onSubmit={handleSubmit} className="space-y-5">
       {mode === "signup" ? (
         <div className="space-y-2">
-          <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+          <label htmlFor={nameId} className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
             Display name
           </label>
           <input
+            id={nameId}
+            autoComplete="nickname"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder="e.g. Priya from Kerala"
@@ -67,11 +74,13 @@ export function BlogAuthForm({ mode }: { mode: "login" | "signup" }) {
       ) : null}
 
       <div className="space-y-2">
-        <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+        <label htmlFor={emailId} className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
           Email
         </label>
         <input
+          id={emailId}
           type="email"
+          autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           required
@@ -81,11 +90,13 @@ export function BlogAuthForm({ mode }: { mode: "login" | "signup" }) {
       </div>
 
       <div className="space-y-2">
-        <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+        <label htmlFor={passwordId} className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
           Password
         </label>
         <input
+          id={passwordId}
           type="password"
+          aria-describedby={mode === "signup" ? passwordHintId : undefined}
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           required
@@ -95,10 +106,15 @@ export function BlogAuthForm({ mode }: { mode: "login" | "signup" }) {
           className="w-full px-4 py-3 text-[14px] outline-none"
           style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
         />
+        {mode === "signup" ? (
+          <p id={passwordHintId} className="text-[12px]" style={{ color: t.graphite }}>
+            At least 10 characters.
+          </p>
+        ) : null}
       </div>
 
       {error ? (
-        <p className="text-[13px]" style={{ color: t.signal }}>
+        <p role="alert" className="text-[13px]" style={{ color: t.signal }}>
           {error}
         </p>
       ) : null}

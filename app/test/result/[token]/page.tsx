@@ -1,3 +1,5 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RotateCcw, BookOpen, Share2 } from "lucide-react";
@@ -10,10 +12,21 @@ import { AnswerReview } from "@/components/test/answer-review";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Your German test result | DeutschPro",
-  robots: { index: false, follow: false },
-};
+// Deduplicates the lookup between generateMetadata and the page render.
+const loadResult = cache(getSessionResult);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}): Promise<Metadata> {
+  const { token } = await params;
+  const view = await loadResult(token);
+  return {
+    title: view ? "Your German test result | DeutschPro" : "Result not found | DeutschPro",
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function TestResultPage({
   params,
@@ -21,7 +34,7 @@ export default async function TestResultPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
-  const view = await getSessionResult(token);
+  const view = await loadResult(token);
 
   if (!view) notFound();
 

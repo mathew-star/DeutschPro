@@ -1,0 +1,38 @@
+import type { MetadataRoute } from "next";
+import { getActiveProfessionSlugs } from "@/lib/public/content";
+import { getPublishedBlogSlugs } from "@/lib/public/blog";
+import { SITE_URL } from "@/lib/public/site-url";
+
+// Rebuilt hourly so new professions and approved stories get listed.
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [professionSlugs, blogSlugs] = await Promise.all([
+    getActiveProfessionSlugs(),
+    getPublishedBlogSlugs(),
+  ]);
+
+  const page = (
+    path: string,
+    priority: number,
+    changeFrequency: "daily" | "weekly" | "monthly"
+  ): MetadataRoute.Sitemap[number] => ({
+    url: `${SITE_URL}${path}`,
+    changeFrequency,
+    priority,
+  });
+
+  return [
+    page("/", 1, "weekly"),
+    page("/test", 0.9, "weekly"),
+    page("/test/general", 0.9, "weekly"),
+    page("/vocabulary", 0.9, "weekly"),
+    page("/vocabulary/general", 0.8, "weekly"),
+    page("/blog", 0.6, "daily"),
+    ...professionSlugs.flatMap((slug) => [
+      page(`/test/${slug}`, 0.8, "weekly"),
+      page(`/vocabulary/${slug}`, 0.8, "weekly"),
+    ]),
+    ...blogSlugs.map((slug) => page(`/blog/${slug}`, 0.5, "monthly")),
+  ];
+}

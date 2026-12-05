@@ -6,6 +6,7 @@ import { getGeneralVocab, getGeneralVocabCount } from "@/lib/public/content";
 import { t, CATEGORY_COLOR } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { VocabFlashcards } from "@/components/public/vocab-flashcards";
+import { SpeakButton } from "@/components/public/speak-button";
 
 export const revalidate = 60;
 
@@ -198,19 +199,33 @@ export default async function GeneralVocabularyPage() {
                           {v.wordEn}
                         </td>
                         <td className="px-4 py-4 align-top">
-                          {v.pronunciationIpa ? (
-                            <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
-                              /{v.pronunciationIpa}/
-                            </span>
-                          ) : (
-                            <span style={{ color: t.graphite }}>—</span>
-                          )}
+                          <span className="inline-flex items-center gap-1">
+                            <SpeakButton
+                              text={v.wordDe}
+                              label={`Listen to ${v.wordDe}`}
+                              color={t.signal}
+                              size={16}
+                              rate={0.8}
+                            />
+                            {v.pronunciationIpa ? (
+                              <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
+                                /{v.pronunciationIpa}/
+                              </span>
+                            ) : null}
+                          </span>
                         </td>
                         <td className="px-4 py-4 align-top text-[13px]" style={{ color: t.graphite }}>
                           {v.sentenceDe ? (
                             <>
                               <span className="block" style={{ color: t.ink }}>
                                 {v.sentenceDe}
+                                <SpeakButton
+                                  text={v.sentenceDe}
+                                  label={`Listen to the example for ${v.wordDe}`}
+                                  color={t.graphite}
+                                  size={12}
+                                  className="ml-1 align-middle"
+                                />
                               </span>
                               {v.sentenceEn ? (
                                 <span className="block mt-1 italic">{v.sentenceEn}</span>
@@ -242,7 +257,7 @@ export default async function GeneralVocabularyPage() {
               >
                 Quick self-test
               </h2>
-              <VocabFlashcards items={vocab} accent={t.signal} limit={10} />
+              <VocabFlashcards items={vocab} accent={t.signal} scope="general" limit={10} />
             </div>
           </section>
         ) : null}

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/public/site-url";
@@ -69,6 +69,12 @@ export const metadata: Metadata = {
             "Test your German for the job you're moving to. Free, no sign-up, instant results.",
     },
     robots: { index: true, follow: true },
+    appleWebApp: { capable: true, title: "DeutschPro", statusBarStyle: "black-translucent" },
+    icons: { apple: "/icons/192" },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#15171B",
 };
 
 export default function RootLayout({

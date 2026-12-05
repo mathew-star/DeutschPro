@@ -12,6 +12,7 @@ import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { VocabFlashcards } from "@/components/public/vocab-flashcards";
+import { SpeakButton } from "@/components/public/speak-button";
 
 export const revalidate = 60;
 
@@ -190,7 +191,7 @@ export default async function VocabularyDetailPage({
             </h2>
             <p className="mb-8 max-w-2xl text-[14px] leading-relaxed" style={{ color: t.graphite }}>
               Each term includes the German word with its article, the English
-              meaning, a pronunciation guide, and an example sentence as you would
+              meaning, audio pronunciation, and an example sentence as you would
               hear it on the job.
             </p>
 
@@ -240,19 +241,33 @@ export default async function VocabularyDetailPage({
                           {v.wordEn}
                         </td>
                         <td className="px-4 py-4 align-top">
-                          {v.pronunciationIpa ? (
-                            <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
-                              /{v.pronunciationIpa}/
-                            </span>
-                          ) : (
-                            <span style={{ color: t.graphite }}>—</span>
-                          )}
+                          <span className="inline-flex items-center gap-1">
+                            <SpeakButton
+                              text={v.wordDe}
+                              label={`Listen to ${v.wordDe}`}
+                              color={t.signal}
+                              size={16}
+                              rate={0.8}
+                            />
+                            {v.pronunciationIpa ? (
+                              <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
+                                /{v.pronunciationIpa}/
+                              </span>
+                            ) : null}
+                          </span>
                         </td>
                         <td className="px-4 py-4 align-top text-[13px]" style={{ color: t.graphite }}>
                           {v.sentenceDe ? (
                             <>
                               <span className="block" style={{ color: t.ink }}>
                                 {v.sentenceDe}
+                                <SpeakButton
+                                  text={v.sentenceDe}
+                                  label={`Listen to the example for ${v.wordDe}`}
+                                  color={t.graphite}
+                                  size={12}
+                                  className="ml-1 align-middle"
+                                />
                               </span>
                               {v.sentenceEn ? (
                                 <span className="block mt-1 italic">{v.sentenceEn}</span>
@@ -285,7 +300,7 @@ export default async function VocabularyDetailPage({
               >
                 Quick self-test
               </h2>
-              <VocabFlashcards items={vocab} accent={color} limit={10} />
+              <VocabFlashcards items={vocab} accent={color} scope={profession.slug} limit={10} />
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Link
                   href={`/test/${profession.slug}`}

@@ -1,101 +1,171 @@
 "use client";
 
-import { useState } from "react";
-import { RotateCcw, Volume2 } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Check, RotateCcw, Shuffle, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import type { PublicVocabItem } from "@/lib/public/content";
+import {
+  BOX_INTERVAL_DAYS,
+  buildDeck,
+  grade,
+  loadReviewStates,
+  saveReviewStates,
+  summarize,
+  type ReviewStates,
+} from "@/lib/public/review-schedule";
+import { SpeakButton } from "@/components/public/speak-button";
 
 interface FlashcardsProps {
   items: PublicVocabItem[];
   accent: string;
+  /** Storage scope for review progress, e.g. the profession slug. */
+  scope: string;
   limit?: number;
 }
 
-function Flashcard({ item, accent }: { item: PublicVocabItem; accent: string }) {
+function Flashcard({
+  item,
+  accent,
+  result,
+  nextBox,
+  onGrade,
+}: {
+  item: PublicVocabItem;
+  accent: string;
+  result: boolean | undefined;
+  nextBox: number | undefined;
+  onGrade: (knew: boolean) => void;
+}) {
   const [flipped, setFlipped] = useState(false);
+  const days = BOX_INTERVAL_DAYS[nextBox ?? 1];
 
   return (
-    <button
-      type="button"
-      onClick={() => setFlipped((f) => !f)}
-      className="relative text-left cursor-pointer"
-      style={{ perspective: "1000px" }}
-      aria-label={`Flip card for ${item.wordDe}`}
-    >
-      <div
-        className="relative w-full transition-transform duration-500"
-        style={{
-          transformStyle: "preserve-3d",
-          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
-        }}
-      >
-        {/* Front — German */}
-        <div
-          className="flex min-h-[140px] flex-col justify-between p-5"
-          style={{
-            backfaceVisibility: "hidden",
-            background: t.inkRaised,
-            border: `1px solid ${accent}30`,
-          }}
+    <div className="flex flex-col gap-2">
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setFlipped((f) => !f)}
+          className="relative block w-full text-left cursor-pointer"
+          style={{ perspective: "1000px" }}
+          aria-label={`Flip card for ${item.wordDe}`}
         >
-          <span
-            className="font-mono-tag text-[9px] uppercase"
-            style={{ color: t.fog }}
+          <div
+            className="relative w-full transition-transform duration-500"
+            style={{
+              transformStyle: "preserve-3d",
+              transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+            }}
           >
-            tap to flip
-          </span>
-          <div>
-            <span
-              className="block text-[17px] font-semibold mb-1.5"
-              style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
+            {/* Front — German */}
+            <div
+              className="flex min-h-[140px] flex-col justify-between p-5"
+              style={{
+                backfaceVisibility: "hidden",
+                background: t.inkRaised,
+                border: `1px solid ${accent}30`,
+              }}
             >
-              {item.wordDe}
-            </span>
-            {item.pronunciationIpa ? (
-              <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
-                /{item.pronunciationIpa}/
+              <span className="font-mono-tag text-[9px] uppercase" style={{ color: t.fog }}>
+                tap to flip
               </span>
-            ) : null}
-          </div>
-        </div>
-
-        {/* Back — English */}
-        <div
-          className="absolute inset-0 flex flex-col justify-between p-5"
-          style={{
-            backfaceVisibility: "hidden",
-            transform: "rotateY(180deg)",
-            background: accent,
-            border: `1px solid ${accent}`,
-          }}
-        >
-          <span
-            className="font-mono-tag text-[9px] uppercase"
-            style={{ color: t.ink, opacity: 0.7 }}
-          >
-            English
-          </span>
-          <div>
-            <span
-              className="block font-bold text-[19px] mb-2"
-              style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
-            >
-              {item.wordEn}
-            </span>
-            {item.pronunciationIpa ? (
-              <div className="flex items-center gap-2">
-                <Volume2 size={13} style={{ color: t.ink, opacity: 0.7 }} />
-                <span className="font-mono-tag text-[11px]" style={{ color: t.ink, opacity: 0.7 }}>
-                  {item.pronunciationIpa}
+              <div>
+                <span
+                  className="block text-[17px] font-semibold mb-1.5"
+                  style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
+                >
+                  {item.wordDe}
                 </span>
+                {item.pronunciationIpa ? (
+                  <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
+                    /{item.pronunciationIpa}/
+                  </span>
+                ) : null}
               </div>
-            ) : null}
+            </div>
+
+            {/* Back — English */}
+            <div
+              className="absolute inset-0 flex flex-col justify-between p-5"
+              style={{
+                backfaceVisibility: "hidden",
+                transform: "rotateY(180deg)",
+                background: accent,
+                border: `1px solid ${accent}`,
+              }}
+            >
+              <span className="font-mono-tag text-[9px] uppercase" style={{ color: t.ink, opacity: 0.7 }}>
+                English
+              </span>
+              <div>
+                <span
+                  className="block font-bold text-[19px] mb-2"
+                  style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
+                >
+                  {item.wordEn}
+                </span>
+                {item.sentenceDe ? (
+                  <span className="block text-[12px] leading-snug" style={{ color: t.ink, opacity: 0.8 }}>
+                    {item.sentenceDe}
+                  </span>
+                ) : null}
+              </div>
+            </div>
           </div>
-        </div>
+        </button>
+        {/* Outside the flip button: a button may not contain another button. */}
+        <SpeakButton
+          text={flipped && item.sentenceDe ? item.sentenceDe : item.wordDe}
+          label={flipped && item.sentenceDe ? `Listen to the example for ${item.wordDe}` : `Listen to ${item.wordDe}`}
+          color={flipped ? t.ink : t.fog}
+          rate={flipped ? 0.9 : 0.8}
+          className="absolute top-2.5 right-2.5 z-10"
+        />
       </div>
-    </button>
+
+      <div className="flex min-h-[34px] items-center gap-2">
+        {result === undefined ? (
+          flipped ? (
+            <>
+              <button
+                type="button"
+                onClick={() => onGrade(false)}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-[12px] font-semibold"
+                style={{ color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+              >
+                <X size={13} aria-hidden /> Again
+              </button>
+              <button
+                type="button"
+                onClick={() => onGrade(true)}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-[12px] font-semibold"
+                style={{ background: t.moss, color: t.prose }}
+              >
+                <Check size={13} aria-hidden /> Knew it
+              </button>
+            </>
+          ) : (
+            <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.fog }}>
+              Flip, then rate yourself
+            </span>
+          )
+        ) : (
+          <span
+            className="font-mono-tag text-[10px] uppercase"
+            style={{ color: result ? t.moss : t.ochre }}
+            role="status"
+          >
+            {result
+              ? `Next review in ${days} day${days === 1 ? "" : "s"}`
+              : "Coming back in the next set"}
+          </span>
+        )}
+      </div>
+    </div>
   );
 }
+
+/** Wall clock, read only in effects and event handlers. */
+const clock = () => Date.now();
 
 /** Fisher–Yates; `Array.sort` with a random comparator is biased. */
 function shuffled<T>(items: readonly T[]): T[] {
@@ -107,34 +177,120 @@ function shuffled<T>(items: readonly T[]): T[] {
   return copy;
 }
 
-export function VocabFlashcards({ items, accent, limit = 10 }: FlashcardsProps) {
+export function VocabFlashcards({ items, accent, scope, limit = 10 }: FlashcardsProps) {
   // Start in the curated (admin) order so server HTML and hydration match;
-  // randomness only happens in the Shuffle click handler.
+  // saved progress is applied after mount.
   const [cards, setCards] = useState(() => items.slice(0, limit));
+  const [states, setStates] = useState<ReviewStates>({});
+  const [graded, setGraded] = useState<Record<string, boolean>>({});
+  const [round, setRound] = useState(0);
+  const [now, setNow] = useState<number | null>(null);
+
+  useEffect(() => {
+    const saved = loadReviewStates(scope);
+    const ts = clock();
+    /* eslint-disable react-hooks/set-state-in-effect -- localStorage is only readable after mount */
+    setStates(saved);
+    setCards(buildDeck(items, saved, ts, limit));
+    setNow(ts);
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [items, scope, limit]);
+
+  const ids = useMemo(() => items.map((i) => i.id), [items]);
+  const stats = now === null ? null : summarize(ids, states, now);
 
   if (items.length === 0) return null;
 
+  const onGrade = (id: string, knew: boolean) => {
+    const ts = clock();
+    const next = { ...states, [id]: grade(states[id], knew, ts) };
+    setStates(next);
+    setGraded((g) => ({ ...g, [id]: knew }));
+    setNow(ts);
+    saveReviewStates(scope, next);
+  };
+
+  const startRound = (deck: PublicVocabItem[]) => {
+    setCards(deck);
+    setGraded({});
+    setRound((r) => r + 1);
+    setNow(clock());
+  };
+
+  const allGraded = cards.length > 0 && cards.every((c) => graded[c.id] !== undefined);
+  const caughtUp = now !== null && cards.length === 0;
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
-        <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.fog }}>
-          {cards.length} card{cards.length === 1 ? "" : "s"} · tap to flip
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.fog }} aria-live="polite">
+          {stats
+            ? `${stats.learned} learned · ${stats.due} due · ${stats.total - stats.seen} new`
+            : `${cards.length} card${cards.length === 1 ? "" : "s"} · tap to flip`}
         </p>
-        <button
-          type="button"
-          onClick={() => setCards(shuffled(items).slice(0, limit))}
-          className="flex items-center gap-1.5 text-[12px] font-semibold"
-          style={{ color: t.signal }}
-        >
-          <RotateCcw size={13} />
-          Shuffle
-        </button>
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => startRound(buildDeck(items, states, clock(), limit))}
+            className="flex items-center gap-1.5 text-[12px] font-semibold"
+            style={{ color: t.signal }}
+          >
+            <RotateCcw size={13} aria-hidden />
+            Next set
+          </button>
+          <button
+            type="button"
+            onClick={() => startRound(shuffled(items).slice(0, limit))}
+            className="flex items-center gap-1.5 text-[12px] font-semibold"
+            style={{ color: t.fog }}
+          >
+            <Shuffle size={13} aria-hidden />
+            Shuffle
+          </button>
+        </div>
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {cards.map((item) => (
-          <Flashcard key={item.id} item={item} accent={accent} />
-        ))}
-      </div>
+
+      {caughtUp ? (
+        <div className="py-12 text-center" style={{ border: `1px dashed ${t.lineOnInk}` }}>
+          <p className="text-[15px] font-semibold" style={{ color: t.prose }}>
+            All caught up: no words are due right now.
+          </p>
+          <p className="mt-2 text-[13px]" style={{ color: t.fog }}>
+            Come back tomorrow, or press Shuffle to practise any words.
+          </p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {cards.map((item) => (
+            <Flashcard
+              key={`${round}-${item.id}`}
+              item={item}
+              accent={accent}
+              result={graded[item.id]}
+              nextBox={states[item.id]?.box}
+              onGrade={(knew) => onGrade(item.id, knew)}
+            />
+          ))}
+        </div>
+      )}
+
+      {allGraded ? (
+        <div className="mt-6 flex justify-center">
+          <button
+            type="button"
+            onClick={() => startRound(buildDeck(items, states, clock(), limit))}
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
+            style={{ background: t.signal, color: t.prose }}
+          >
+            <RotateCcw size={14} aria-hidden />
+            Set done: next {limit} cards
+          </button>
+        </div>
+      ) : null}
+
+      <p className="mt-6 font-mono-tag text-[10px]" style={{ color: t.fog }}>
+        Progress is saved on this device. Words you know come back after 1, 3, 7, 14 and 30 days.
+      </p>
     </div>
   );
 }

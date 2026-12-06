@@ -12,8 +12,27 @@ export async function readJsonBody(
   const declared = Number(request.headers.get("content-length") ?? 0);
   if (declared > maxBytes) return { ok: false, status: 413 };
 
-  const text = await request.text();
-  if (Buffer.byteLength(text) > maxBytes) return { ok: false, status: 413 };
+  const reader = request.body?.getReader();
+  if (!reader) return { ok: false, status: 400 };
+
+  const decoder = new TextDecoder();
+  let text = "";
+  let bytes = 0;
+  try {
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      bytes += part.value.byteLength;
+      if (bytes > maxBytes) {
+        await reader.cancel();
+        return { ok: false, status: 413 };
+      }
+      text += decoder.decode(part.value, { stream: true });
+    }
+    text += decoder.decode();
+  } catch {
+    return { ok: false, status: 400 };
+  }
 
   try {
     return { ok: true, data: JSON.parse(text) };

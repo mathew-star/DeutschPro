@@ -153,31 +153,31 @@ export async function groqConversation(options: {
   turns: GroqTurn[];
   temperature?: number;
   maxTokens?: number;
+  signal?: AbortSignal;
 }): Promise<string | null> {
   const groq = getClient();
   if (!groq) return null;
 
   const model = resolveModel(process.env.GROQ_MODEL);
 
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      const completion = await groq.chat.completions.create({
-        model,
-        temperature: options.temperature ?? 0.5,
-        ...modelParams(model, options.maxTokens ?? 450),
-        messages: [{ role: "system", content: options.system }, ...options.turns],
-      });
-      const raw = completion.choices[0]?.message?.content?.trim();
-      if (raw) return raw;
-    } catch (error) {
-      const retryable = error instanceof Error && /rate|timeout|503|502|429/i.test(error.message);
-      console.error(`[groq:chat] attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, error);
-      if (attempt < MAX_RETRIES && retryable) {
-        await sleep(400 * (attempt + 1));
-        continue;
-      }
-      break;
-    }
+  try {
+    // Do not multiply anonymous requests through SDK retries; the visitor can retry deliberately.
+    const completion = await groq.chat.completions.create({
+      model,
+      temperature: options.temperature ?? 0.35,
+      ...modelParams(model, options.maxTokens ?? 400),
+      messages: [{ role: "system", content: options.system }, ...options.turns],
+    }, {
+      maxRetries: 0,
+      timeout: 12_000,
+      signal: options.signal
+        ? AbortSignal.any([options.signal, AbortSignal.timeout(12_000)])
+        : AbortSignal.timeout(12_000),
+    });
+    return completion.choices[0]?.message?.content?.trim() ?? null;
+  } catch (error) {
+    // SDK errors can include request data. Log only the type, never a learner's text.
+    console.error("[groq:tutor] request failed:", error instanceof Error ? error.name : "unknown");
+    return null;
   }
-  return null;
 }

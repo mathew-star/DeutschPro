@@ -20,7 +20,7 @@ export function tutorPageContext(pathname: string | null): {
     path.startsWith("/vocabulary/");
   if (!onPublicPage || path.startsWith("/test/session/")) return hidden;
 
-  const match = path.match(/^\/(?:test|vocabulary)\/([a-z0-9-]+)\/?$/);
+  const match = path.match(/^\/(?:test|vocabulary)\/([a-z0-9-]+)(?:\/page\/[1-9][0-9]*)?\/?$/);
   const slug = match && !RESERVED.has(match[1]) ? match[1] : null;
   return { visible: true, professionSlug: slug };
 }

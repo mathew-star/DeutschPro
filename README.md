@@ -60,6 +60,7 @@ app/**             Routes, route handlers and server actions — thin; parse →
 - Postgres-backed fixed-window rate limits (`lib/security/rate-limit.ts`, limits in `RATE_LIMITS`) on test start/submit, upvote, view, blog post/edit, comments and admin sign-in. Better Auth rate-limits its own `/api/auth/*` endpoints.
 - IPs are stored only as an HMAC (`IP_HASH_SALT`). Anonymous upvotes use a server-signed `httpOnly` cookie, and the database stores only an HMAC of the voter id.
 - Security headers (CSP, `frame-ancestors 'none'`, `nosniff`, HSTS, …) are set in `next.config.ts`. JSON bodies are size-capped.
+- The anonymous tutor uses Groq only for German practice. It accepts same-origin JSON, validates each message, signs conversation history, and applies separate per-IP burst (5/minute) and hourly (30/hour) limits. Tutor traffic fails closed if the limiter is unavailable. Groq calls have a 12-second timeout, no automatic retries, and a bounded plain-text reply. The browser keeps the chat in `sessionStorage` for the current tab; messages are sent to Groq and are not written to the application database.
 
 ## CSV import (admin)
 

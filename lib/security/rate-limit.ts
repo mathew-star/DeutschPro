@@ -22,6 +22,7 @@ export const RATE_LIMITS = {
   adminSignIn: { limit: 5, windowSec: 15 * 60 },
   profileUpdate: { limit: 10, windowSec: 10 * 60 },
   usernameCheck: { limit: 60, windowSec: 60 },
+  tutorBurst: { limit: 5, windowSec: 60 },
   tutorChat: { limit: 30, windowSec: 60 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
@@ -32,7 +33,11 @@ const PRUNE_PROBABILITY = 0.01;
  * across serverless instances without another service. Fails open on DB
  * errors: a limiter outage must not take the product down.
  */
-export async function rateLimit(key: string, rule: RateLimitRule): Promise<RateLimitResult> {
+export async function rateLimit(
+  key: string,
+  rule: RateLimitRule,
+  options: { failClosed?: boolean } = {}
+): Promise<RateLimitResult> {
   const now = new Date();
   try {
     const result = await db.execute<{ count: number; window_start: string | Date }>(sql`
@@ -58,6 +63,7 @@ export async function rateLimit(key: string, rule: RateLimitRule): Promise<RateL
     if (!row) throw new Error("rate limit upsert returned no row");
     return evaluateWindow(Number(row.count), new Date(row.window_start), rule, now);
   } catch (error) {
+    if (options.failClosed) throw error;
     console.error("[rate-limit] failing open:", error);
     return { ok: true, remaining: rule.limit, resetAt: now, retryAfterSec: 0 };
   }

@@ -162,3 +162,18 @@ export type CreateVocabInput = Omit<
 >;
 
 export type UpdateVocabInput = Partial<CreateVocabInput>;
+
+export type LevelFeedbackRating = "accurate" | "too_high" | "too_low";
+
+export interface LevelFeedbackData {
+  counts: Record<LevelFeedbackRating, number>;
+  recent: {
+    rating: LevelFeedbackRating;
+    comment: string | null;
+    createdAt: string;
+    cefr: CefrLevel | null;
+    score: number | null;
+    difficulty: string | null;
+    profession: string | null;
+  }[];
+}

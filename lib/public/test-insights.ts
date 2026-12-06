@@ -34,6 +34,7 @@ export function buildCacheKey(input: InsightInput): string {
     t: input.testType,
     p: input.professionSlug ?? "general",
     c: input.result.cefrEstimate,
+    b: input.result.levelBound ?? "exact",
     s: scoreBucket(input.result.scorePercent),
     w: weak,
     q: wrongIds,
@@ -60,9 +61,13 @@ function fallbackInsight(input: InsightInput): string {
 
   return (
     `You scored ${result.scorePercent}% (${result.correctCount} of ${result.totalCount}) on ${context}, ` +
-    `which places you at an estimated ${result.cefrEstimate} level. ${weakPhrase} ` +
+    `which places you at an estimated ${result.cefrEstimate}${boundSuffix(result)} level. ${weakPhrase} ` +
     `Review the explanations for the questions you missed, then take another test in a week to track your progress.`
   );
+}
+
+function boundSuffix(result: InsightInput["result"]): string {
+  return result.levelBound === "atLeast" ? " or higher" : result.levelBound === "atMost" ? " or lower" : "";
 }
 
 function buildPrompt(input: InsightInput): { system: string; user: string } {
@@ -105,7 +110,12 @@ function buildPrompt(input: InsightInput): { system: string; user: string } {
 
   const user = [
     contextLine,
-    `Estimated CEFR level: ${result.cefrEstimate}.`,
+    `Estimated CEFR level: ${result.cefrEstimate}${boundSuffix(result)}` +
+      (result.levelBound === "atLeast"
+        ? " (the learner passed the hardest level this test contained, so they may be higher; suggest a harder test)."
+        : result.levelBound === "atMost"
+          ? " (the learner missed the easiest level this test contained; suggest an easier test)."
+          : "."),
     `Score: ${result.scorePercent}% (${result.correctCount} of ${result.totalCount} correct).`,
     `Skill breakdown: ${breakdown || "n/a"}.`,
     "",

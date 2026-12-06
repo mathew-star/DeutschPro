@@ -13,6 +13,7 @@ export type { RateLimitResult, RateLimitRule };
 export const RATE_LIMITS = {
   testStart: { limit: 10, windowSec: 10 * 60 },
   testSubmit: { limit: 20, windowSec: 10 * 60 },
+  testFeedback: { limit: 10, windowSec: 10 * 60 },
   blogUpvote: { limit: 30, windowSec: 60 * 60 },
   blogView: { limit: 1, windowSec: 10 * 60 },
   blogCreate: { limit: 3, windowSec: 60 * 60 },

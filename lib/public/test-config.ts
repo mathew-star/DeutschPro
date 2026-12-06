@@ -79,3 +79,46 @@ export const CEFR_THRESHOLDS = {
   comfortable: 0.6,
   borderline: 0.35,
 } as const;
+
+/** Difficulty presets in the order a learner would step through them. */
+const PRESET_FOR_LEVEL: Record<CefrLevel, TestDifficulty> = {
+  A1: "beginner",
+  A2: "beginner",
+  B1: "intermediate",
+  B2: "intermediate",
+  C1: "advanced",
+  C2: "advanced",
+};
+
+const PRESET_LABEL: Record<TestDifficulty, string> = {
+  beginner: "Beginner",
+  intermediate: "Intermediate",
+  advanced: "Advanced",
+  mixed: "Mixed",
+};
+
+/**
+ * Wording for an estimate the test could not see past, with the preset to
+ * try next. Returns null when the estimate is pinned down from both sides.
+ */
+export function levelBoundNote(
+  level: CefrLevel,
+  bound: "exact" | "atLeast" | "atMost" | undefined
+): { suffix: string; hint: string } | null {
+  const i = cefrIndex(level);
+  if (bound === "atLeast") {
+    const next = PRESET_LABEL[PRESET_FOR_LEVEL[CEFR_ORDER[Math.min(i + 1, CEFR_ORDER.length - 1)]]];
+    return {
+      suffix: "or higher",
+      hint: `You passed the hardest questions in this test. Take the ${next} test to see how far you get.`,
+    };
+  }
+  if (bound === "atMost") {
+    const below = PRESET_LABEL[PRESET_FOR_LEVEL[level]];
+    return {
+      suffix: "or lower",
+      hint: `This test started above ${level}. Take the ${below} test to pin down your level.`,
+    };
+  }
+  return null;
+}

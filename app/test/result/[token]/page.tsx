@@ -10,7 +10,9 @@ import { ResultSummary } from "@/components/test/result-summary";
 import { AiInsightCard } from "@/components/test/ai-insight-card";
 import { AnswerReview } from "@/components/test/answer-review";
 import { ShareResultButton } from "@/components/test/share-result-button";
+import { ResultFeedback } from "@/components/test/result-feedback";
 import { shareResultText } from "@/lib/public/share-result";
+import { levelBoundNote } from "@/lib/public/test-config";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +33,7 @@ export async function generateMetadata({
     cefr: view.result.cefrEstimate,
     scorePercent: view.result.scorePercent,
     professionName: view.testType === "profession" ? view.professionName : null,
+    levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
   });
   return {
     title: "Your German test result | DeutschPro",
@@ -107,6 +110,8 @@ export default async function TestResultPage({
               subtitle={subtitle}
             />
 
+            <ResultFeedback token={token} />
+
             <AiInsightCard summary={view.aiSummary} />
 
             <div className="flex flex-wrap gap-3">
@@ -116,6 +121,7 @@ export default async function TestResultPage({
                   cefr: view.result.cefrEstimate,
                   scorePercent: view.result.scorePercent,
                   professionName: view.testType === "profession" ? view.professionName : null,
+                  levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
                 })}
               />
               <Link

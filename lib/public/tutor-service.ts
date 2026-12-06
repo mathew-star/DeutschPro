@@ -3,7 +3,13 @@ import { groqConversation } from "@/lib/ai/groq";
 import { readTutorHistory, signTutorHistory } from "@/lib/ai/tutor-history";
 import { serverEnv } from "@/lib/env";
 import { getProfessionBySlug } from "@/lib/public/content";
-import { normalizeTutorReply, prepareTurns, tutorRefusal, tutorSystemPrompt } from "@/lib/public/tutor";
+import {
+  detectLearnerLanguage,
+  normalizeTutorReply,
+  prepareTurns,
+  tutorRefusal,
+  tutorSystemPrompt,
+} from "@/lib/public/tutor";
 
 type TutorFailure = "expired" | "unknown-profession" | "model-unavailable";
 type TutorResult =
@@ -27,7 +33,7 @@ export async function answerTutorMessage(input: {
   const turns = prepareTurns(history, input.message);
   const refusal = tutorRefusal(input.message);
   const raw = refusal ?? await groqConversation({
-    system: tutorSystemPrompt(profession),
+    system: tutorSystemPrompt(profession, detectLearnerLanguage(input.message)),
     turns,
     signal: input.signal,
   });

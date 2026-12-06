@@ -5,6 +5,7 @@ import {
   prepareTurns,
   tutorRefusal,
   tutorRequestSchema,
+  detectLearnerLanguage,
   tutorSystemPrompt,
   type TutorTurn,
 } from "@/lib/public/tutor";
@@ -78,5 +79,33 @@ describe("tutorSystemPrompt", () => {
     expect(prompt).toContain("For corrections");
     expect(prompt).toContain("For role-play");
     expect(tutorSystemPrompt(null)).toContain("Ask about their job");
+  });
+});
+
+describe("detectLearnerLanguage", () => {
+  it("spots English questions about a German word", () => {
+    expect(detectLearnerLanguage('What does "die Spritze" mean? Give one example sentence.')).toBe("en");
+    expect(detectLearnerLanguage("What is the difference between der and das?")).toBe("en");
+  });
+
+  it("spots German messages", () => {
+    expect(detectLearnerLanguage("Bitte korrigiere: Ich habe gestern zum Arzt gegangen.")).toBe("de");
+    expect(detectLearnerLanguage("Was bedeutet Blutdruck?")).toBe("de");
+  });
+
+  it("falls back when unsure", () => {
+    expect(detectLearnerLanguage("Spritze?")).toBe("other");
+  });
+});
+
+describe("tutorSystemPrompt language rule", () => {
+  it("tells the model to explain in English for English messages", () => {
+    const prompt = tutorSystemPrompt(null, "en");
+    expect(prompt).toContain("The learner wrote in English");
+    expect(prompt).toContain("always give its English meaning");
+  });
+
+  it("asks for simple German with glosses for German messages", () => {
+    expect(tutorSystemPrompt(null, "de")).toContain("Reply in simple German");
   });
 });

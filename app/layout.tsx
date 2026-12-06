@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/public/site-url";
+import { TutorChat } from "@/components/public/tutor-chat";
 
 // next/font injects --font-syne and --font-inter as CSS variables on <html>.
 // globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
@@ -86,7 +87,10 @@ export default function RootLayout({
         // Font CSS variables injected here — available to ALL pages (admin + user)
         // No background forced at body level — each page/layout owns its own bg
         <html lang="en" className={`${syne.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable}`}>
-            <body>{children}</body>
+            <body>
+                {children}
+                <TutorChat />
+            </body>
         </html>
     );
 }

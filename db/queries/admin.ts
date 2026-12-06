@@ -2,7 +2,15 @@ import "server-only";
 import { and, asc, count, desc, eq, ilike, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import { escapeLike } from "@/db/sql-utils";
-import { blogPosts, professions, questions, testSessions, user, vocabItems } from "@/db/schema";
+import {
+  blogPosts,
+  professions,
+  questions,
+  resultFeedback,
+  testSessions,
+  user,
+  vocabItems,
+} from "@/db/schema";
 import { GENERAL_PROFESSION_FILTER } from "@/lib/admin/types";
 
 export type ProfessionRow = typeof professions.$inferSelect;
@@ -377,4 +385,30 @@ export async function analyticsAggregates() {
   ]);
 
   return { byDay: byDay.rows, popular, avgByLevel, blog };
+}
+
+/** Learner verdicts on their CEFR estimate: totals plus the latest comments. */
+export async function levelFeedbackSummary(recentLimit = 20) {
+  const [totals, recent] = await Promise.all([
+    db
+      .select({ rating: resultFeedback.rating, count: sql<number>`count(*)::int` })
+      .from(resultFeedback)
+      .groupBy(resultFeedback.rating),
+    db
+      .select({
+        rating: resultFeedback.rating,
+        comment: resultFeedback.comment,
+        createdAt: resultFeedback.createdAt,
+        cefr: testSessions.cefrEstimate,
+        score: testSessions.scorePercent,
+        settings: testSessions.settingsJson,
+        profession: professions.nameEn,
+      })
+      .from(resultFeedback)
+      .innerJoin(testSessions, eq(resultFeedback.sessionId, testSessions.id))
+      .leftJoin(professions, eq(testSessions.professionId, professions.id))
+      .orderBy(desc(resultFeedback.updatedAt))
+      .limit(recentLimit),
+  ]);
+  return { totals, recent };
 }

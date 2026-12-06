@@ -3,7 +3,9 @@ export function shareResultText(opts: {
   cefr: string;
   scorePercent: number;
   professionName: string | null;
+  levelSuffix?: string;
 }): string {
   const test = opts.professionName ? `the ${opts.professionName} German test` : "the general German test";
-  return `I reached level ${opts.cefr} (${opts.scorePercent}%) in ${test} on DeutschPro. Free, no sign-up. Test your German:`;
+  const level = opts.levelSuffix ? `${opts.cefr} ${opts.levelSuffix}` : opts.cefr;
+  return `I reached level ${level} (${opts.scorePercent}%) in ${test} on DeutschPro. Free, no sign-up. Test your German:`;
 }

@@ -11,6 +11,7 @@ import {
 } from "@/lib/admin/services/mappers";
 import type {
   AnalyticsData,
+  LevelFeedbackData,
   BlogPost,
   CreateProfessionInput,
   CreateQuestionInput,
@@ -298,6 +299,24 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
     pendingBlogPosts: Number(posts?.pending ?? 0),
     publishedPosts: Number(posts?.published ?? 0),
     activeProfessions,
+  };
+}
+
+export async function getLevelFeedback(): Promise<LevelFeedbackData> {
+  const { totals, recent } = await q.levelFeedbackSummary();
+  const counts = { accurate: 0, too_high: 0, too_low: 0 };
+  for (const row of totals) counts[row.rating] = Number(row.count);
+  return {
+    counts,
+    recent: recent.map((r) => ({
+      rating: r.rating,
+      comment: r.comment,
+      createdAt: r.createdAt.toISOString(),
+      cefr: r.cefr,
+      score: r.score === null ? null : Number(r.score),
+      difficulty: r.settings?.difficulty ?? null,
+      profession: r.profession,
+    })),
   };
 }
 

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { t } from "@/lib/design/tokens";
-import { SKILL_LABEL } from "@/lib/public/test-config";
+import { SKILL_LABEL, levelBoundNote } from "@/lib/public/test-config";
 import type { TestResult } from "@/lib/public/test-types";
 import { StampSeal, TickGauge } from "@/components/test/protocol-visuals";
 
@@ -27,6 +27,7 @@ export function ResultSummary({
   subtitle,
 }: ResultSummaryProps) {
   const ref = protocolNo ?? result.totalCount.toString().padStart(5, "0");
+  const bound = levelBoundNote(result.cefrEstimate, result.levelBound);
 
   return (
     <motion.div
@@ -66,10 +67,20 @@ export function ResultSummary({
                 >
                   {result.cefrEstimate}
                 </span>
+                {bound ? (
+                  <span className="text-[15px] font-semibold" style={{ color: t.ink }}>
+                    {bound.suffix}
+                  </span>
+                ) : null}
                 <span className="text-[13px] font-medium" style={{ color: t.graphite }}>
                   {CEFR_DESCRIPTION[result.cefrEstimate]?.split(" — ")[1] ?? "CEFR"}
                 </span>
               </div>
+              {bound ? (
+                <p className="mt-2 max-w-sm text-[12.5px] leading-snug" style={{ color: t.signalDark }}>
+                  {bound.hint}
+                </p>
+              ) : null}
               {subtitle ? (
                 <p className="font-mono-tag text-[10.5px] mt-2" style={{ color: t.graphite }}>
                   {subtitle}

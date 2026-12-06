@@ -6,6 +6,7 @@ import {
 } from "@/lib/public/test-config";
 import type {
   GradedAnswer,
+  LevelBound,
   QuestionSnapshot,
   SkillBreakdownEntry,
   SubmittedAnswer,
@@ -72,10 +73,10 @@ export function computeSkillBreakdown(
  *   - a clear miss (< 35%) caps the estimate just below the failing level.
  * Levels with no questions are skipped so sparse banks don't distort results.
  */
-export function estimateCefr(
+function accuracyByLevel(
   snapshots: QuestionSnapshot[],
   graded: GradedAnswer[]
-): CefrLevel {
+): Map<CefrLevel, { correct: number; total: number }> {
   const correctById = new Map(graded.map((g) => [g.questionId, g.isCorrect]));
   const byLevel = new Map<CefrLevel, { correct: number; total: number }>();
 
@@ -85,6 +86,14 @@ export function estimateCefr(
     if (correctById.get(q.id)) bucket.correct += 1;
     byLevel.set(q.cefrLevel, bucket);
   }
+  return byLevel;
+}
+
+export function estimateCefr(
+  snapshots: QuestionSnapshot[],
+  graded: GradedAnswer[]
+): CefrLevel {
+  const byLevel = accuracyByLevel(snapshots, graded);
 
   let estimateIdx = 0;
   let placed = false;
@@ -111,6 +120,34 @@ export function estimateCefr(
   return CEFR_ORDER[Math.min(Math.max(estimateIdx, 0), CEFR_ORDER.length - 1)];
 }
 
+/**
+ * Says whether the test could actually see past the estimate. A learner who
+ * passes the hardest level a test contains (say A2 on the Beginner preset) is
+ * "at least" that level; one who misses the easiest level it contains (say B1
+ * on Intermediate) is placed below anything they were tested on.
+ */
+export function estimateLevelBound(
+  snapshots: QuestionSnapshot[],
+  graded: GradedAnswer[],
+  estimate: CefrLevel
+): LevelBound {
+  const byLevel = accuracyByLevel(snapshots, graded);
+  const tested = CEFR_ORDER.filter((l) => (byLevel.get(l)?.total ?? 0) > 0);
+  if (tested.length === 0) return "exact";
+
+  const highest = tested[tested.length - 1];
+  const top = byLevel.get(highest)!;
+  if (
+    estimate === highest &&
+    highest !== CEFR_ORDER[CEFR_ORDER.length - 1] &&
+    top.correct / top.total >= CEFR_THRESHOLDS.comfortable
+  ) {
+    return "atLeast";
+  }
+  if (cefrIndex(estimate) < cefrIndex(tested[0])) return "atMost";
+  return "exact";
+}
+
 export function buildResult(
   snapshots: QuestionSnapshot[],
   submitted: SubmittedAnswer[]
@@ -121,11 +158,13 @@ export function buildResult(
   const scorePercent =
     totalCount === 0 ? 0 : Math.round((correctCount / totalCount) * 100);
 
+  const cefrEstimate = estimateCefr(snapshots, graded);
   const result: TestResult = {
     scorePercent,
     correctCount,
     totalCount,
-    cefrEstimate: estimateCefr(snapshots, graded),
+    cefrEstimate,
+    levelBound: estimateLevelBound(snapshots, graded, cefrEstimate),
     skillBreakdown: computeSkillBreakdown(snapshots, graded),
   };
 

@@ -70,3 +70,4 @@ export const featureBlogPost = (id: string) => unwrap(actions.featureBlogPostAct
 
 export const getDashboardMetrics = () => unwrap(actions.getDashboardMetricsAction());
 export const getAnalytics = () => unwrap(actions.getAnalyticsAction());
+export const getLevelFeedback = () => unwrap(actions.getLevelFeedbackAction());

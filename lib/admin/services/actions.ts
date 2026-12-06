@@ -314,3 +314,7 @@ export async function getDashboardMetricsAction() {
 export async function getAnalyticsAction() {
   return run("getAnalytics", () => svc.getAnalytics());
 }
+
+export async function getLevelFeedbackAction() {
+  return run("getLevelFeedback", () => svc.getLevelFeedback());
+}

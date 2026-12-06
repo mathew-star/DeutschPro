@@ -91,3 +91,16 @@ export const submitTestSchema = z.object({
 });
 
 export type SubmitTestInput = z.infer<typeof submitTestSchema>;
+
+export const LEVEL_FEEDBACK_RATINGS = ["accurate", "too_high", "too_low"] as const;
+
+export const levelFeedbackSchema = z.object({
+  token: z.string().uuid(),
+  rating: z.enum(LEVEL_FEEDBACK_RATINGS),
+  comment: z
+    .string()
+    .trim()
+    .max(500)
+    .optional()
+    .transform((v) => (v ? v : null)),
+});

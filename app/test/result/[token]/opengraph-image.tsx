@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
+import { levelBoundNote } from "@/lib/public/test-config";
 
 export const alt = "DeutschPro German test result";
 export const size = { width: 1200, height: 630 };
@@ -20,6 +21,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
   const { token } = await params;
   const view = await getSessionResult(token);
   const level = view?.result.cefrEstimate ?? "?";
+  const suffix = view ? levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix : undefined;
   const test =
     view?.testType === "profession" && view.professionName
       ? `${view.professionName} German test`
@@ -60,7 +62,9 @@ export default async function Image({ params }: { params: Promise<{ token: strin
           <div style={{ fontSize: 34, color: t.fog }}>{test}</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 28, marginTop: 8 }}>
             <div style={{ fontSize: 200, fontWeight: 800, color: t.signal, lineHeight: 1 }}>{level}</div>
-            <div style={{ fontSize: 48, fontWeight: 600 }}>{LEVEL_LABEL[level] ?? "German level"}</div>
+            <div style={{ fontSize: 48, fontWeight: 600 }}>
+              {suffix ? `${suffix} · ${LEVEL_LABEL[level] ?? "German level"}` : (LEVEL_LABEL[level] ?? "German level")}
+            </div>
           </div>
           {view ? (
             <div style={{ fontSize: 32, color: t.fog, marginTop: 16 }}>

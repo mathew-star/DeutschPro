@@ -1,7 +1,7 @@
 import "server-only";
 import { and, desc, eq, inArray, isNotNull, isNull, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
-import { professions, questions, testSessions } from "@/db/schema";
+import { professions, questions, resultFeedback, testSessions } from "@/db/schema";
 import type { CefrLevel, SkillTag, TestType } from "@/lib/admin/types";
 
 export type TestSessionRow = typeof testSessions.$inferSelect;
@@ -128,4 +128,21 @@ export async function completeSession(
     .where(and(eq(testSessions.sessionToken, token), isNull(testSessions.completedAt)))
     .returning();
   return row ?? null;
+}
+
+export type LevelFeedbackRating = (typeof resultFeedback.$inferInsert)["rating"];
+
+/** One verdict per session: a second submission replaces the first. */
+export async function upsertResultFeedback(
+  sessionId: string,
+  rating: LevelFeedbackRating,
+  comment: string | null
+) {
+  await db
+    .insert(resultFeedback)
+    .values({ sessionId, rating, comment })
+    .onConflictDoUpdate({
+      target: resultFeedback.sessionId,
+      set: { rating, comment, updatedAt: sql`now()` },
+    });
 }

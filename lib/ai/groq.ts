@@ -1,8 +1,25 @@
 import "server-only";
 import Groq from "groq-sdk";
 
-/** Default Groq model — override with GROQ_MODEL in .env */
-const DEFAULT_MODEL = "llama-3.3-70b-versatile";
+/**
+ * Default Groq model — override with GROQ_MODEL in .env.
+ * Groq shut down llama-3.3-70b-versatile on 2026-08-16; this is its
+ * recommended replacement.
+ */
+export const DEFAULT_MODEL = "openai/gpt-oss-120b";
+
+/** Model IDs Groq has shut down. A GROQ_MODEL set to one of these is ignored. */
+const RETIRED_MODELS = new Set([
+  "llama-3.3-70b-versatile",
+  "llama-3.1-8b-instant",
+  "llama3-70b-8192",
+  "llama3-8b-8192",
+  "mixtral-8x7b-32768",
+  "gemma2-9b-it",
+]);
+
+/** Extra completion tokens for a reasoning model's hidden thinking. */
+const REASONING_TOKEN_BUDGET = 1024;
 const MAX_RETRIES = 2;
 const REQUEST_TIMEOUT_MS = 25_000;
 
@@ -35,6 +52,35 @@ export function sanitizeInsightText(text: string): string {
     .trim();
 }
 
+export function resolveModel(configured: string | undefined): string {
+  const model = configured?.trim();
+  if (!model || RETIRED_MODELS.has(model)) return DEFAULT_MODEL;
+  return model;
+}
+
+/**
+ * gpt-oss and Qwen 3 models think before answering, and that thinking counts
+ * against max_tokens. Keep it short, leave it out of the reply, and add room
+ * for it so the visible answer is not cut off or empty.
+ */
+export function modelParams(model: string, maxTokens: number) {
+  if (/gpt-oss/i.test(model)) {
+    return {
+      max_tokens: maxTokens + REASONING_TOKEN_BUDGET,
+      reasoning_effort: "low" as const,
+      include_reasoning: false,
+    };
+  }
+  if (/qwen3/i.test(model)) {
+    return {
+      max_tokens: maxTokens + REASONING_TOKEN_BUDGET,
+      reasoning_effort: "none" as const,
+      include_reasoning: false,
+    };
+  }
+  return { max_tokens: maxTokens };
+}
+
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -45,14 +91,14 @@ export async function groqChat(
   const groq = getClient();
   if (!groq) return null;
 
-  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+  const model = resolveModel(process.env.GROQ_MODEL);
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       const completion = await groq.chat.completions.create({
         model,
         temperature: options.temperature ?? 0.55,
-        max_tokens: options.maxTokens ?? 280,
+        ...modelParams(model, options.maxTokens ?? 280),
         messages: [
           { role: "system", content: options.system },
           { role: "user", content: options.user },
@@ -90,7 +136,7 @@ export function isGroqConfigured(): boolean {
 }
 
 export function getGroqModelName(): string {
-  return process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+  return resolveModel(process.env.GROQ_MODEL);
 }
 
 export interface GroqTurn {
@@ -111,14 +157,14 @@ export async function groqConversation(options: {
   const groq = getClient();
   if (!groq) return null;
 
-  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+  const model = resolveModel(process.env.GROQ_MODEL);
 
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
     try {
       const completion = await groq.chat.completions.create({
         model,
         temperature: options.temperature ?? 0.5,
-        max_tokens: options.maxTokens ?? 450,
+        ...modelParams(model, options.maxTokens ?? 450),
         messages: [{ role: "system", content: options.system }, ...options.turns],
       });
       const raw = completion.choices[0]?.message?.content?.trim();

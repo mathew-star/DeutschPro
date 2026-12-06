@@ -177,7 +177,11 @@ export async function submitTestSession(
 
   const cacheKey = buildCacheKey(insightInput);
   const cached = await findCachedSummary(cacheKey);
-  const summary = cached ?? (await generateInsight(insightInput)).summary;
+  const generated = cached === null ? await generateInsight(insightInput) : null;
+  const summary = cached ?? generated?.summary ?? null;
+  // Only real AI summaries are shared through the cache. A fallback (Groq down
+  // or misconfigured) stays on this session alone, so later tests try the AI again.
+  const shareable = cached !== null || generated?.source === "groq";
 
   const updated = await completeSession(token, {
     answersJson: { answers: graded, durationMs },
@@ -185,7 +189,7 @@ export async function submitTestSession(
     cefrEstimate: result.cefrEstimate,
     skillBreakdownJson: result.skillBreakdown,
     aiSummary: summary,
-    aiCacheKey: cacheKey,
+    aiCacheKey: shareable ? cacheKey : null,
   });
 
   // A concurrent submit won the race; return the result it stored.

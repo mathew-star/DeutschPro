@@ -19,6 +19,8 @@ export const RATE_LIMITS = {
   blogUpdate: { limit: 20, windowSec: 60 * 60 },
   blogComment: { limit: 5, windowSec: 60 },
   adminSignIn: { limit: 5, windowSec: 15 * 60 },
+  profileUpdate: { limit: 10, windowSec: 10 * 60 },
+  usernameCheck: { limit: 60, windowSec: 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
 const PRUNE_PROBABILITY = 0.01;

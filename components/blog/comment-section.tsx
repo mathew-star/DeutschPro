@@ -48,8 +48,9 @@ export function CommentSection({
         {
           id: data.comment.id,
           postId,
-          userId: "self",
-          authorName: "You",
+          userId: session?.user.id ?? "self",
+          authorName: session?.user.name ?? "You",
+          authorUsername: session?.user.username ?? null,
           body: body.trim(),
           createdAt: data.comment.created_at,
         },
@@ -106,7 +107,7 @@ export function CommentSection({
           className="px-5 py-4 text-[14px]"
           style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
         >
-          <Link href={`/blog/login?next=${encodeURIComponent(`/blog/${postSlug}`)}`} className="font-semibold" style={{ color: t.signal }}>
+          <Link href={`/login?next=${encodeURIComponent(`/blog/${postSlug}`)}`} className="font-semibold" style={{ color: t.signal }}>
             Sign in
           </Link>{" "}
           to join the conversation.
@@ -126,9 +127,19 @@ export function CommentSection({
               style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
             >
               <div className="mb-2 flex items-center justify-between gap-3">
-                <span className="text-[13px] font-semibold" style={{ color: t.ink }}>
-                  {comment.authorName}
-                </span>
+                {comment.authorUsername ? (
+                  <Link
+                    href={`/u/${comment.authorUsername}`}
+                    className="text-[13px] font-semibold hover:underline"
+                    style={{ color: t.ink }}
+                  >
+                    {comment.authorName}
+                  </Link>
+                ) : (
+                  <span className="text-[13px] font-semibold" style={{ color: t.ink }}>
+                    {comment.authorName}
+                  </span>
+                )}
                 <time
                   className="font-mono-tag text-[10px] uppercase"
                   style={{ color: t.graphite }}

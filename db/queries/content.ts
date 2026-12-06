@@ -25,7 +25,7 @@ const vocabColumns = {
 };
 
 export type ProfessionWithCountRow = Awaited<ReturnType<typeof listActiveProfessionsWithCounts>>[number];
-export type VocabPublicRow = Awaited<ReturnType<typeof listActiveVocab>>[number];
+export type VocabPublicRow = Awaited<ReturnType<typeof listActiveVocabPage>>[number];
 
 const activeVocabCount = sql<number>`count(${vocabItems.id})::int`;
 
@@ -57,8 +57,12 @@ export async function findActiveProfessionWithCount(slug: string) {
   return row ?? null;
 }
 
-/** Active vocab for a profession, or general vocab when `professionId` is null. */
-export function listActiveVocab(professionId: string | null) {
+/**
+ * One page of active vocab for a profession, or general vocab when
+ * `professionId` is null. Ordered by the admin's sort order; `id` breaks ties
+ * so pages never overlap or skip rows.
+ */
+export function listActiveVocabPage(professionId: string | null, limit: number, offset: number) {
   return db
     .select(vocabColumns)
     .from(vocabItems)
@@ -68,7 +72,9 @@ export function listActiveVocab(professionId: string | null) {
         eq(vocabItems.isActive, true)
       )
     )
-    .orderBy(asc(vocabItems.sortOrder), asc(vocabItems.createdAt));
+    .orderBy(asc(vocabItems.sortOrder), asc(vocabItems.id))
+    .limit(limit)
+    .offset(offset);
 }
 
 export async function countActiveGeneralVocab(): Promise<number> {

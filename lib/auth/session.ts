@@ -9,6 +9,7 @@ import { isAdminRole, type AdminRole, type UserRole } from "@/lib/types/roles";
 
 export interface SessionUser {
   id: string;
+  name: string;
   email: string;
   username: string | null;
   role: UserRole;
@@ -19,9 +20,9 @@ export type AdminUser = SessionUser & { role: AdminRole };
 /**
  * The signed-in user for this request, or null. Deduped per request.
  *
- * The session itself may come from Better Auth's short-lived cookie cache, so
- * the role is always re-read from the database: a demoted admin loses access
- * immediately instead of when the cache expires.
+ * Sessions are validated against the database on every call (the cookie
+ * cache is disabled in lib/auth/index.ts), and the role is re-read from the
+ * user row, so revocations and demotions take effect immediately.
  */
 export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const session = await auth.api.getSession({ headers: await headers() });
@@ -30,6 +31,7 @@ export const getCurrentUser = cache(async (): Promise<SessionUser | null> => {
   const [row] = await db
     .select({
       id: userTable.id,
+      name: userTable.name,
       email: userTable.email,
       username: userTable.username,
       role: userTable.role,

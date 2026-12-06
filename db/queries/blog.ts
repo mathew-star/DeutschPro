@@ -22,13 +22,15 @@ const postColumns = {
   createdAt: blogPosts.createdAt,
   publishedAt: blogPosts.publishedAt,
   updatedAt: blogPosts.updatedAt,
-  authorName: user.username,
+  authorName: user.name,
+  authorUsername: user.username,
 };
 
 export type BlogPostRow = Awaited<ReturnType<typeof listPublishedPosts>>[number];
 
 export function listPublishedPosts(options: {
   featuredOnly?: boolean;
+  authorId?: string;
   professionTag?: string;
   levelTag?: string;
   limit?: number;
@@ -42,6 +44,7 @@ export function listPublishedPosts(options: {
     filters.push(ilike(blogPosts.professionTag, escapeLike(options.professionTag)));
   }
   if (options.levelTag) filters.push(eq(blogPosts.levelTag, options.levelTag));
+  if (options.authorId) filters.push(eq(blogPosts.userId, options.authorId));
 
   return db
     .select(postColumns)
@@ -88,7 +91,8 @@ export function listCommentsForPost(postId: string) {
       userId: comments.userId,
       body: comments.body,
       createdAt: comments.createdAt,
-      authorName: user.username,
+      authorName: user.name,
+      authorUsername: user.username,
     })
     .from(comments)
     .innerJoin(user, eq(comments.userId, user.id))

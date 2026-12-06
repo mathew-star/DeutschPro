@@ -1,11 +1,52 @@
 import "server-only";
+import { revalidatePath } from "next/cache";
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { serverEnv } from "@/lib/env";
 import { hash, verify } from "@/lib/auth/password";
+import { activeProfessionExists, usernameTaken } from "@/db/queries/users";
+import { BIO_MAX } from "@/lib/account/profile";
+import {
+  displayNameSchema,
+  suggestUsername,
+  usernameSchema,
+  withSuffix,
+} from "@/lib/auth/username";
+import { isAdminRole } from "@/lib/types/roles";
+
+function badRequest(message: string, code: string): never {
+  throw new APIError("BAD_REQUEST", { message, code });
+}
+
+/** Validates a chosen handle and checks it's free (excluding the user's own). */
+async function assertUsernameAvailable(raw: unknown, excludeUserId?: string): Promise<string> {
+  const parsed = usernameSchema.safeParse(typeof raw === "string" ? raw : "");
+  if (!parsed.success) badRequest(parsed.error.issues[0]?.message ?? "Invalid username", "INVALID_USERNAME");
+  if (await usernameTaken(parsed.data, excludeUserId)) {
+    badRequest("That username is already taken", "USERNAME_TAKEN");
+  }
+  return parsed.data;
+}
+
+/** For sign-ups that don't choose a handle (Google): derive a free one. */
+async function generateUsername(source: string): Promise<string> {
+  const base = suggestUsername(source);
+  if (!(await usernameTaken(base))) return base;
+  for (let i = 0; i < 5; i++) {
+    const candidate = withSuffix(base, Math.floor(1000 + Math.random() * 9000));
+    if (!(await usernameTaken(candidate))) return candidate;
+  }
+  return withSuffix(base, Date.now() % 1_000_000);
+}
+
+function cleanName(raw: unknown, fallback: string): string {
+  const parsed = displayNameSchema.safeParse(typeof raw === "string" ? raw : "");
+  return parsed.success ? parsed.data : fallback;
+}
 
 const env = serverEnv();
 const google =
@@ -32,19 +73,45 @@ export const auth = betterAuth({
     minPasswordLength: 10,
     maxPasswordLength: 128,
     password: { hash, verify },
+    // Without an email provider there is no reset/verification mail yet, so
+    // verification can't be required; see README "Not yet implemented".
+    requireEmailVerification: false,
+    autoSignIn: true,
   },
   socialProviders: google ? { google } : {},
   user: {
     additionalFields: {
+      // Validated and uniqueness-checked in databaseHooks below, for every path
+      // (sign-up, Google, /update-user, the account page).
       username: { type: "string", required: false, input: true },
+      bio: { type: "string", required: false, input: true },
+      professionId: { type: "string", required: false, input: true },
       // Never settable from sign-up/update; changed only by trusted server code.
       role: { type: "string", required: false, defaultValue: "user", input: false },
+    },
+    // Changing email needs a verification mail; enable with an email provider.
+    changeEmail: { enabled: false },
+    deleteUser: {
+      enabled: true,
+      // Admin accounts are managed by operators, not deleted from the app.
+      beforeDelete: async (user) => {
+        const role = (user as { role?: unknown }).role;
+        if (typeof role === "string" && isAdminRole(role)) {
+          throw new APIError("FORBIDDEN", {
+            message: "Admin accounts can't be deleted here.",
+            code: "ADMIN_DELETE_FORBIDDEN",
+          });
+        }
+      },
     },
   },
   session: {
     expiresIn: 60 * 60 * 24 * 7,
     updateAge: 60 * 60 * 24,
-    cookieCache: { enabled: true, maxAge: 5 * 60 },
+    // Off on purpose: with the cookie cache a revoked or signed-out session
+    // stays valid on that device until the cache expires. One indexed
+    // session lookup per authenticated request is cheap at our scale.
+    cookieCache: { enabled: false },
   },
   rateLimit: {
     enabled: true,
@@ -66,12 +133,59 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          const fallback = user.email.split("@")[0];
+          const localPart = user.email.split("@")[0] ?? "user";
+          // Email sign-up must supply a valid, free handle; OAuth gets one generated.
           const username =
             typeof user.username === "string" && user.username.trim()
-              ? user.username.trim().slice(0, 40)
-              : fallback;
-          return { data: { ...user, username, name: user.name?.trim() || username, role: "user" } };
+              ? await assertUsernameAvailable(user.username)
+              : await generateUsername(user.name || localPart);
+          return {
+            data: {
+              ...user,
+              username,
+              name: cleanName(user.name, username),
+              bio: null,
+              professionId: null,
+              role: "user",
+            },
+          };
+        },
+      },
+      update: {
+        before: async (data, ctx) => {
+          const userId = ctx?.context.session?.user.id;
+          const patch: Record<string, unknown> = { ...data };
+          // Belt and braces: role is `input: false`, but never let an update carry it.
+          delete patch.role;
+          if ("username" in data) {
+            if (!userId) badRequest("Not signed in", "UNAUTHORIZED");
+            patch.username = await assertUsernameAvailable(data.username, userId);
+          }
+          if ("name" in data) {
+            const parsed = displayNameSchema.safeParse(data.name ?? "");
+            if (!parsed.success) badRequest(parsed.error.issues[0]?.message ?? "Invalid name", "INVALID_NAME");
+            patch.name = parsed.data;
+          }
+          if ("bio" in data) {
+            const bio = typeof data.bio === "string" ? data.bio.trim() : "";
+            if (bio.length > BIO_MAX) badRequest(`Bio must be at most ${BIO_MAX} characters`, "INVALID_BIO");
+            patch.bio = bio || null;
+          }
+          if ("professionId" in data) {
+            const id = typeof data.professionId === "string" ? data.professionId : "";
+            if (id && !(await activeProfessionExists(id).catch(() => false))) {
+              badRequest("Choose a profession from the list", "INVALID_PROFESSION");
+            }
+            patch.professionId = id || null;
+          }
+          return { data: patch };
+        },
+      },
+      delete: {
+        after: async () => {
+          // Their stories, comments and profile disappear from cached pages.
+          revalidatePath("/u/[username]", "page");
+          revalidatePath("/blog", "layout");
         },
       },
     },

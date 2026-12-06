@@ -1,5 +1,4 @@
 import {
-  Nav,
   Hero,
   ProfessionsSection,
   HowItWorks,
@@ -8,8 +7,8 @@ import {
   Testimonials,
   BlogTeaser,
   FinalCTA,
-  Footer,
 } from "@/components/landing";
+import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import type { ProfessionCardData } from "@/components/landing/professions";
 import type { VocabPreviewRow } from "@/components/landing/vocab-preview";
 import SmoothScrollProvider from "@/components/smooth-scroll-provider";
@@ -68,8 +67,8 @@ export default async function LandingPage() {
 
   return (
     <SmoothScrollProvider>
+      <PublicHeader />
       <main className="landing-base antialiased">
-        <Nav />
         <Hero />
         <ProfessionsSection items={professionCards} />
         <HowItWorks />
@@ -78,8 +77,8 @@ export default async function LandingPage() {
         <Testimonials />
         <BlogTeaser posts={blogTeaserPosts} />
         <FinalCTA />
-        <Footer />
       </main>
+      <PublicFooter />
     </SmoothScrollProvider>
   );
 }

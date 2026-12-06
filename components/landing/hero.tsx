@@ -142,7 +142,7 @@ export default function Hero() {
   const tailWords = ["you're", "about", "to", "start."];
 
   return (
-    <section ref={sectionRef} id="hero" className="relative min-h-screen flex flex-col overflow-hidden" style={{ background: t.ink }}>
+    <section ref={sectionRef} id="hero" className="relative min-h-[calc(100svh-4rem)] flex flex-col overflow-hidden" style={{ background: t.ink }}>
       {/* Static blueprint grid — ambient texture, not a moving glow */}
       <div className="absolute inset-0 blueprint-grid-ink pointer-events-none" />
       <div
@@ -150,7 +150,6 @@ export default function Hero() {
         style={{ background: "linear-gradient(180deg, rgba(21,23,27,0) 40%, rgba(21,23,27,0.9) 100%)" }}
       />
 
-      <div className="h-[68px]" />
       <div className="relative z-10">
         <Ticker />
       </div>

@@ -17,7 +17,7 @@ export default async function BlogWritePage({
 }) {
   const user = await getCurrentUser();
   if (!user) {
-    redirect("/blog/login?next=/blog/write");
+    redirect("/login?next=/blog/write");
   }
 
   const { edit } = await searchParams;
@@ -43,9 +43,16 @@ export default async function BlogWritePage({
         >
           {editing ? "Revise your story" : "Share your German journey"}
         </h1>
-        <p className="mb-8 max-w-2xl text-[14px] leading-relaxed" style={{ color: t.graphite }}>
+        <p className="mb-3 max-w-2xl text-[14px] leading-relaxed" style={{ color: t.graphite }}>
           Write about what actually helped you — first week on the job, exam prep,
           vocabulary that stuck, mistakes you made. Markdown formatting is supported.
+        </p>
+        <p className="mb-8 text-[13px]" style={{ color: t.graphite }}>
+          Publishing as <strong style={{ color: t.ink }}>{user.name}</strong>
+          {user.username ? <> (@{user.username})</> : null} ·{" "}
+          <Link href="/account" style={{ color: t.signal }}>
+            Edit profile
+          </Link>
         </p>
 
         <BlogEditor

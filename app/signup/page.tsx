@@ -1,0 +1,15 @@
+import type { Metadata } from "next";
+import { AuthPage } from "@/components/auth/auth-page";
+import { isGoogleEnabled } from "@/lib/auth/providers";
+
+export const metadata: Metadata = {
+  title: "Create your account | DeutschPro",
+  description: "Join the DeutschPro community to share your German-for-work story and comment on others.",
+  alternates: { canonical: "/signup" },
+};
+
+export default function SignupPage() {
+  return (
+    <AuthPage mode="signup" googleEnabled={isGoogleEnabled()} />
+  );
+}

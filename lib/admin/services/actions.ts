@@ -130,6 +130,8 @@ function revalidateContent() {
 function revalidateBlog() {
   revalidatePath("/blog", "layout");
   revalidatePath("/");
+  // Author profiles list their published stories.
+  revalidatePath("/u/[username]", "page");
 }
 
 // Professions ---------------------------------------------------------------

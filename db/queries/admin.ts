@@ -237,7 +237,7 @@ const adminPostColumns = {
   createdAt: blogPosts.createdAt,
   publishedAt: blogPosts.publishedAt,
   updatedAt: blogPosts.updatedAt,
-  authorName: user.username,
+  authorName: user.name,
 };
 
 export type AdminBlogPostRow = NonNullable<Awaited<ReturnType<typeof findAdminBlogPost>>>;

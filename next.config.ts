@@ -30,6 +30,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    // Sign-in moved from the blog to app-wide routes.
+    return [
+      { source: "/blog/login", destination: "/login", permanent: true },
+      { source: "/blog/signup", destination: "/signup", permanent: true },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

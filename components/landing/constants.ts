@@ -176,19 +176,3 @@ export const BLOG_POSTS = [
     excerpt: "I failed the B2 test twice. Here's what actually worked once I stopped studying like a student.",
   },
 ];
-
-// ─── Footer columns ─────────────────────────────────────────────────────────
-export const FOOTER_COLUMNS = [
-  {
-    heading: "Tests",
-    links: ["General German", "Profession tests", "A1–A2 beginner", "B1–B2 intermediate", "C1–C2 advanced"],
-  },
-  {
-    heading: "Vocabulary",
-    links: ["Nursing German", "Electrician German", "Mechanic German", "Engineering German", "All professions"],
-  },
-  {
-    heading: "Community",
-    links: ["Blog", "Write a story", "About", "Privacy", "Contact"],
-  },
-];

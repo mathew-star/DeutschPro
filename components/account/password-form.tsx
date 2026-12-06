@@ -1,0 +1,119 @@
+"use client";
+
+import { useState } from "react";
+import { authClient } from "@/lib/auth/client";
+import { passwordSchema } from "@/lib/account/profile";
+import {
+  FieldLabel,
+  inputClass,
+  inputStyle,
+  StatusMessage,
+  SubmitButton,
+  type Status,
+} from "@/components/account/primitives";
+
+export function PasswordForm() {
+  const [current, setCurrent] = useState("");
+  const [next, setNext] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [pending, setPending] = useState(false);
+  const [status, setStatus] = useState<Status>(null);
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setStatus(null);
+    const parsed = passwordSchema.safeParse(next);
+    if (!parsed.success) {
+      setStatus({ kind: "error", message: parsed.error.issues[0]?.message ?? "Invalid password." });
+      return;
+    }
+    if (next !== confirm) {
+      setStatus({ kind: "error", message: "The new passwords don't match." });
+      return;
+    }
+    if (next === current) {
+      setStatus({ kind: "error", message: "Choose a password you haven't used here." });
+      return;
+    }
+
+    setPending(true);
+    // Signing out other devices on a password change limits damage from a leaked password.
+    const { error } = await authClient.changePassword({
+      currentPassword: current,
+      newPassword: next,
+      revokeOtherSessions: true,
+    });
+    setPending(false);
+
+    if (error) {
+      setStatus({
+        kind: "error",
+        message:
+          error.status === 429
+            ? "Too many attempts. Wait a minute and try again."
+            : error.code === "INVALID_PASSWORD"
+              ? "Your current password is incorrect."
+              : "Could not change your password. Please try again.",
+      });
+      return;
+    }
+    setCurrent("");
+    setNext("");
+    setConfirm("");
+    setStatus({ kind: "success", message: "Password changed. Your other devices were signed out." });
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-4" noValidate>
+      <div>
+        <FieldLabel htmlFor="current-password">Current password</FieldLabel>
+        <input
+          id="current-password"
+          type="password"
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
+          autoComplete="current-password"
+          required
+          className={inputClass}
+          style={inputStyle}
+        />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <FieldLabel htmlFor="new-password">New password</FieldLabel>
+          <input
+            id="new-password"
+            type="password"
+            value={next}
+            onChange={(e) => setNext(e.target.value)}
+            autoComplete="new-password"
+            minLength={10}
+            maxLength={128}
+            required
+            className={inputClass}
+            style={inputStyle}
+          />
+        </div>
+        <div>
+          <FieldLabel htmlFor="confirm-password">Confirm new password</FieldLabel>
+          <input
+            id="confirm-password"
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            autoComplete="new-password"
+            required
+            className={inputClass}
+            style={inputStyle}
+          />
+        </div>
+      </div>
+      <div>
+        <SubmitButton pending={pending} disabled={!current || !next || !confirm}>
+          Change password
+        </SubmitButton>
+      </div>
+      <StatusMessage status={status} />
+    </form>
+  );
+}

@@ -15,7 +15,7 @@ export default async function MyPostsPage({
   searchParams: Promise<{ submitted?: string }>;
 }) {
   const user = await getCurrentUser();
-  if (!user) redirect("/blog/login?next=/blog/my-posts");
+  if (!user) redirect("/login?next=/blog/my-posts");
 
   const posts = await getUserBlogPosts(user.id);
   const { submitted } = await searchParams;
@@ -35,7 +35,20 @@ export default async function MyPostsPage({
               My posts
             </h1>
             <p className="mt-2 text-[14px]" style={{ color: t.graphite }}>
-              Signed in as <strong>{user.username ?? "Author"}</strong>
+              Signed in as <strong>{user.name}</strong>
+              {user.username ? (
+                <>
+                  {" "}
+                  ·{" "}
+                  <Link href={`/u/${user.username}`} style={{ color: t.signal }}>
+                    @{user.username}
+                  </Link>
+                </>
+              ) : null}{" "}
+              ·{" "}
+              <Link href="/account" style={{ color: t.signal }}>
+                Edit profile
+              </Link>
             </p>
           </div>
           <Link

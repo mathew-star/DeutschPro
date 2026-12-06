@@ -20,7 +20,7 @@ DeutschPro is a German-language platform for people moving to Germany **to work*
 
 Next.js 16 (App Router, Turbopack, `proxy.ts`) · React 19.2 · TypeScript strict · Tailwind v4 · shadcn/ui + Radix · **Neon Postgres + Drizzle ORM/drizzle-kit** · Zod · react-hook-form · TanStack Query v5 (client interactive data only) · Zustand (ephemeral UI state only) · Groq SDK · recharts · @dnd-kit · react-markdown + remark-gfm · `motion` (the one animation lib) · sonner · **pnpm** · Vercel.
 
-**Supabase is legacy and being removed.** Don't extend `lib/supabase/*`, `supabase-store.ts`, or `supabase/migrations/*`. Auth and file-storage replacements are not yet decided (recommended: Better Auth + Vercel Blob/R2). Don't invent one, so ask or propose.
+**Supabase has been removed** (only `scripts/migrate-from-supabase.ts` and `supabase/_archive/` remain). **Auth = Better Auth** (`lib/auth/*`): users sign in at `/login` / `/signup`; admins use the separate `/admin/login`. Identity is `user.name` (display) + `user.username` (unique lowercase handle → `/u/[username]`). File storage is still undecided; don't invent one, so ask or propose.
 
 ## Database rules (Drizzle + Neon)
 

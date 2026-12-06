@@ -16,6 +16,8 @@ export interface PublicBlogPost {
   id: string;
   userId: string;
   authorName: string;
+  /** Public handle for /u/[username]; null for legacy accounts without one. */
+  authorUsername: string | null;
   title: string;
   slug: string;
   bodyMarkdown: string;
@@ -37,6 +39,7 @@ export interface PublicBlogComment {
   postId: string;
   userId: string;
   authorName: string;
+  authorUsername: string | null;
   body: string;
   createdAt: string;
 }
@@ -50,7 +53,8 @@ function mapBlogRow(row: BlogPostRow): PublicBlogPost {
   return {
     id: row.id,
     userId: row.userId,
-    authorName: row.authorName ?? "Anonymous",
+    authorName: row.authorName,
+    authorUsername: row.authorUsername,
     title: row.title,
     slug: row.slug,
     bodyMarkdown: row.bodyMarkdown,
@@ -70,6 +74,7 @@ function mapBlogRow(row: BlogPostRow): PublicBlogPost {
 
 export async function getPublishedBlogPosts(options: {
   featuredOnly?: boolean;
+  authorId?: string;
   professionTag?: string;
   levelTag?: string;
   limit?: number;
@@ -102,7 +107,8 @@ export async function getBlogComments(postId: string): Promise<PublicBlogComment
     id: row.id,
     postId: row.postId,
     userId: row.userId,
-    authorName: row.authorName ?? "Anonymous",
+    authorName: row.authorName,
+    authorUsername: row.authorUsername,
     body: row.body,
     createdAt: row.createdAt.toISOString(),
   }));

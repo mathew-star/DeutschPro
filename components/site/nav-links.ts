@@ -1,0 +1,12 @@
+/** The one navigation set used by the site header (desktop + mobile). */
+export const SITE_NAV = [
+  { label: "Tests", href: "/test", match: "/test" },
+  { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
+  { label: "Blog", href: "/blog", match: "/blog" },
+  { label: "How it works", href: "/#how-it-works", match: null },
+] as const;
+
+export function isActivePath(pathname: string, match: string | null): boolean {
+  if (!match) return false;
+  return pathname === match || pathname.startsWith(`${match}/`);
+}

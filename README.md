@@ -42,6 +42,10 @@ app/**             Routes, route handlers and server actions — thin; parse →
 
 ### Auth & authorization
 
+- **App users**: `/signup` (display name, unique @username, email, password ≥10) → `/login` → `/account` (edit profile, change password, see/sign out devices, delete account). Public profiles live at `/u/[username]`; blog posts and comments show the author's name, linked to their profile.
+- **Admins** sign in at the separate `/admin/login`. It refuses non-admin accounts before issuing a session.
+- Sessions are checked against the database on every request (cookie cache off), so sign-out, device revocation and password changes take effect immediately.
+
 - Better Auth (email + password; Google when `GOOGLE_CLIENT_*` is set). Tables: `user`, `session`, `account`, `verification`, `rate_limit`.
 - `user.role` (`user | moderator | editor | admin | super_admin`) can't be set through sign-up; only `pnpm seed:admin` or trusted server code changes it.
 - Postgres RLS no longer exists, so **authorization lives in server code**:
@@ -81,6 +85,6 @@ Code: `lib/csv/parse.ts` (parser), `lib/admin/import/*` (pure validators, unit-t
 
 ## Not yet implemented
 
-- Email delivery (verification, password reset, rejection notices). There's no email provider yet.
+- Email delivery: verification, **password reset ("forgot password")**, changing email, and rejection notices. There's no email provider yet, so a user who forgets their password currently needs an admin. Better Auth supports all of these once `sendResetPassword` / `sendVerificationEmail` are wired to a provider (e.g. Resend).
 - File uploads for profession icons and vocab images (URLs only for now).
 - Playwright end-to-end tests.

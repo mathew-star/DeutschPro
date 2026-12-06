@@ -1,15 +1,17 @@
 import "server-only";
+import { cache } from "react";
 import {
   countActiveGeneralVocab,
   findActiveProfessionWithCount,
   listActiveProfessionSlugs,
   listActiveProfessionsWithCounts,
-  listActiveVocab,
+  listActiveVocabPage,
   listRecentVocabWithProfession,
   type ProfessionWithCountRow,
   type VocabPublicRow,
 } from "@/db/queries/content";
 import type { CategoryKey } from "@/lib/design/tokens";
+import { pageCountFor, VOCAB_PAGE_SIZE } from "@/lib/public/pagination";
 
 export interface PublicProfession {
   id: string;
@@ -79,19 +81,45 @@ export async function getProfessionBySlug(
   return row ? mapProfession(row) : null;
 }
 
-/** Active vocabulary for a profession, ordered for display. */
-export async function getVocabForProfession(
-  professionId: string
-): Promise<PublicVocabItem[]> {
-  const rows = await listActiveVocab(professionId);
-  return rows.map(mapVocab);
+export interface VocabPage {
+  items: PublicVocabItem[];
+  page: number;
+  pageCount: number;
+  total: number;
+  /** 1-based position of the first item on this page (for "Showing 51–100"). */
+  firstIndex: number;
 }
 
-/** Active general vocabulary (no profession), ordered for display. */
-export async function getGeneralVocab(): Promise<PublicVocabItem[]> {
-  const rows = await listActiveVocab(null);
-  return rows.map(mapVocab);
+/** Null when `page` is past the end, so routes can 404 instead of rendering empty pages. */
+async function loadVocabPage(
+  professionId: string | null,
+  total: number,
+  page: number
+): Promise<VocabPage | null> {
+  const pageCount = pageCountFor(total, VOCAB_PAGE_SIZE);
+  if (page < 1 || page > pageCount) return null;
+  const offset = (page - 1) * VOCAB_PAGE_SIZE;
+  const rows = total === 0 ? [] : await listActiveVocabPage(professionId, VOCAB_PAGE_SIZE, offset);
+  return { items: rows.map(mapVocab), page, pageCount, total, firstIndex: offset + 1 };
 }
+
+/**
+ * A profession and one page of its vocabulary. Deduped per request so
+ * `generateMetadata` and the page share one set of queries.
+ */
+export const getProfessionVocabPage = cache(
+  async (slug: string, page: number) => {
+    const profession = await getProfessionBySlug(slug);
+    if (!profession) return null;
+    const vocab = await loadVocabPage(profession.id, profession.vocabCount, page);
+    return vocab ? { profession, vocab } : null;
+  }
+);
+
+export const getGeneralVocabPage = cache(async (page: number) => {
+  const total = await countActiveGeneralVocab();
+  return loadVocabPage(null, total, page);
+});
 
 /** Count of active general vocabulary terms. */
 export async function getGeneralVocabCount(): Promise<number> {

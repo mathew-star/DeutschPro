@@ -69,7 +69,11 @@ export default async function BlogPostPage({
     "@type": "BlogPosting",
     headline: post.title,
     description: post.excerpt,
-    author: { "@type": "Person", name: post.authorName },
+    author: {
+      "@type": "Person",
+      name: post.authorName,
+      ...(post.authorUsername && { url: `${SITE_URL}/u/${post.authorUsername}` }),
+    },
     datePublished: post.publishedAt ?? post.createdAt,
     url: `${SITE_URL}/blog/${post.slug}`,
   };
@@ -128,9 +132,20 @@ export default async function BlogPostPage({
           </h1>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 text-[13px]" style={{ color: t.fog }}>
-            <span className="font-semibold" style={{ color: t.prose }}>
-              {post.authorName}
-            </span>
+            {post.authorUsername ? (
+              <Link
+                href={`/u/${post.authorUsername}`}
+                rel="author"
+                className="font-semibold hover:underline"
+                style={{ color: t.prose }}
+              >
+                {post.authorName}
+              </Link>
+            ) : (
+              <span className="font-semibold" style={{ color: t.prose }}>
+                {post.authorName}
+              </span>
+            )}
             <span className="flex items-center gap-1 font-mono-tag text-[10px] uppercase">
               <Clock size={12} />
               {post.readTimeMinutes} min read

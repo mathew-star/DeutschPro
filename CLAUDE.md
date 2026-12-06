@@ -83,7 +83,10 @@ The app runs on **Neon + Drizzle**. The Supabase code has been removed. All that
 
 ### Auth & storage
 
-- **Auth = Better Auth** (`lib/auth/*`, Drizzle adapter, email+password, optional Google). `user.role` replaces Supabase `profiles` and is `input: false`. Use `getCurrentUser()` / `requireUser()` / `requireAdmin()` from `lib/auth/session.ts`. These re-read the role from the DB, so never trust the cookie cache for roles. `lib/auth/password.ts` verifies legacy Supabase bcrypt hashes as well as scrypt.
+- **Auth = Better Auth** (`lib/auth/*`, Drizzle adapter, email+password, optional Google). `user.role` replaces Supabase `profiles` and is `input: false`. Use `getCurrentUser()` / `requireUser()` / `requireAdmin()` from `lib/auth/session.ts`; the role is re-read from the DB. The session cookie cache is **disabled** on purpose so sign-out/revocation is immediate; don't re-enable it. `lib/auth/password.ts` verifies legacy Supabase bcrypt hashes as well as scrypt.
+- **Two sign-in doors, one account table.** App users: `/login`, `/signup`, `/account` (profile, password, devices, delete). Admins: `/admin/login` (server action that refuses non-admins before issuing a session). Never link the public UI to `/admin/login`.
+- **Identity everywhere**: `user.name` = display name, `user.username` = unique lowercase handle (`^[a-z0-9_]{3,30}$`, reserved words blocked; `lib/auth/username.ts`) used for `/u/[username]`, plus `bio` and optional `professionId`. Show authors by `name` and link to `/u/[username]`. Username/name/bio/profession are validated in Better Auth `databaseHooks` (so every path, including `/api/auth/update-user`, is covered); profile edits go through `updateProfileAction` (`lib/account/actions.ts`).
+- Session-aware UI in public headers uses `authClient.useSession()` in the client leaf `components/auth/user-nav.tsx`. Never read cookies in public pages; it makes them dynamic.
 - **File storage is still undecided** (recommended: Vercel Blob or R2). `icon_url`/`image_url` are plain http(s) URLs for now. Don't invent an upload pipeline without asking.
 
 ---

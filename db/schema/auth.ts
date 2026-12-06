@@ -8,8 +8,10 @@ import {
   pgTable,
   text,
   timestamp,
+  uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
+import { professions } from "./professions";
 
 /**
  * Better Auth core tables. Property names are what Better Auth expects;
@@ -18,6 +20,10 @@ import {
  *
  * `username` and `role` replace the old Supabase `profiles` table. `role` is
  * declared `input: false` in the auth config so sign-up can never set it.
+ *
+ * Identity: `name` is the free-form display name; `username` is the unique,
+ * lowercase public handle used in profile URLs (/u/[username]). Its format is
+ * enforced in lib/auth/username.ts and by a CHECK constraint here.
  */
 export const user = pgTable(
   "user",
@@ -29,6 +35,10 @@ export const user = pgTable(
     image: text("image"),
     username: text("username"),
     role: text("role").notNull().default("user"),
+    bio: text("bio"),
+    professionId: uuid("profession_id").references(() => professions.id, {
+      onDelete: "set null",
+    }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()
@@ -40,6 +50,9 @@ export const user = pgTable(
       "user_role_check",
       sql`${t.role} IN ('user', 'moderator', 'editor', 'admin', 'super_admin')`
     ),
+    check("user_username_format_check", sql`${t.username} ~ '^[a-z0-9_]{3,30}$'`),
+    check("user_bio_length_check", sql`char_length(${t.bio}) <= 280`),
+    uniqueIndex("idx_user_username").on(t.username),
     index("idx_user_admin_role")
       .on(t.role)
       .where(sql`${t.role} IN ('admin', 'super_admin')`),

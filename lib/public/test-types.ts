@@ -64,11 +64,23 @@ export interface SkillBreakdownEntry {
   percent: number;
 }
 
+/**
+ * How firmly the questions pin down the estimate:
+ *  - "exact": the learner was tested above and below the estimate.
+ *  - "atLeast": they passed the hardest level this test contained, so they may
+ *    be higher (e.g. a strong learner on the Beginner preset).
+ *  - "atMost": they missed the easiest level the test contained, so the
+ *    estimate sits below anything they were tested on.
+ */
+export type LevelBound = "exact" | "atLeast" | "atMost";
+
 export interface TestResult {
   scorePercent: number;
   correctCount: number;
   totalCount: number;
   cefrEstimate: CefrLevel;
+  /** Absent on results computed before the bound was introduced. */
+  levelBound?: LevelBound;
   skillBreakdown: SkillBreakdownEntry[];
 }
 

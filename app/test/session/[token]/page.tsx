@@ -1,3 +1,5 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { t } from "@/lib/design/tokens";
 import {
@@ -10,10 +12,28 @@ import { TestRunner } from "@/components/test/test-runner";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Your German test in progress | DeutschPro",
-  robots: { index: false, follow: false },
-};
+/** Null when the token matches no session; deduplicated across metadata and page. */
+const loadSession = cache(async (token: string): Promise<RunnerSession | null> => {
+  try {
+    return await getRunnerSession(token);
+  } catch (error) {
+    if (error instanceof TestServiceError) return null;
+    throw error;
+  }
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}): Promise<Metadata> {
+  const { token } = await params;
+  const session = await loadSession(token);
+  return {
+    title: session ? "Your German test in progress | DeutschPro" : "Test not found | DeutschPro",
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function TestSessionPage({
   params,
@@ -22,13 +42,8 @@ export default async function TestSessionPage({
 }) {
   const { token } = await params;
 
-  let session: RunnerSession;
-  try {
-    session = await getRunnerSession(token);
-  } catch (error) {
-    if (error instanceof TestServiceError) notFound();
-    throw error;
-  }
+  const session = await loadSession(token);
+  if (!session) notFound();
 
   if (session.meta.isCompleted) {
     redirect(`/test/result/${token}`);

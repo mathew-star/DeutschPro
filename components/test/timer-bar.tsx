@@ -6,15 +6,17 @@ import { t } from "@/lib/design/tokens";
 
 const TICK_COUNT = 24;
 
+// Countdowns round up so the display starts at the full time and reads 0:00
+// exactly when time runs out (matching the per-question ring).
 export function formatTimer(seconds: number): string {
-  const safe = Math.max(0, Math.floor(seconds));
+  const safe = Math.max(0, Math.ceil(seconds));
   const m = Math.floor(safe / 60);
   const s = safe % 60;
   return `${m}:${s.toString().padStart(2, "0")}`;
 }
 
 function formatTimerVerbose(seconds: number): string {
-  const safe = Math.max(0, Math.floor(seconds));
+  const safe = Math.max(0, Math.ceil(seconds));
   const m = Math.floor(safe / 60);
   const s = safe % 60;
   if (m === 0) return `${s}s`;

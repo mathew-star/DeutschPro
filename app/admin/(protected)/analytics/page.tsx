@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AnalyticsCharts } from "@/components/admin/analytics-charts";
+import { LevelFeedbackCard } from "@/components/admin/level-feedback-card";
 
 export const metadata: Metadata = {
   title: "Analytics | DeutschPro Admin",
@@ -15,6 +16,7 @@ export default function AdminAnalyticsPage() {
         </p>
       </div>
       <AnalyticsCharts />
+      <LevelFeedbackCard />
     </div>
   );
 }

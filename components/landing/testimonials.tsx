@@ -97,19 +97,22 @@ export default function Testimonials() {
           </div>
 
           <div className="flex items-center justify-center gap-4 mt-8">
-            <motion.button whileTap={{ scale: 0.9 }} onClick={prev} className="w-9 h-9 flex items-center justify-center" style={{ border: `1px solid ${t.line}` }}>
+            <motion.button type="button" aria-label="Previous story" whileTap={{ scale: 0.9 }} onClick={prev} className="w-9 h-9 flex items-center justify-center" style={{ border: `1px solid ${t.line}` }}>
               <ChevronLeft size={15} style={{ color: t.ink }} />
             </motion.button>
             <div className="flex gap-2">
               {TESTIMONIALS.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`Show story ${i + 1} of ${TESTIMONIALS.length}`}
+                  aria-current={current === i ? "true" : undefined}
                   onClick={() => setCurrent(i)}
                   style={{ width: current === i ? 22 : 7, height: 7, background: current === i ? t.signal : t.line, transition: "all 0.3s" }}
                 />
               ))}
             </div>
-            <motion.button whileTap={{ scale: 0.9 }} onClick={next} className="w-9 h-9 flex items-center justify-center" style={{ border: `1px solid ${t.line}` }}>
+            <motion.button type="button" aria-label="Next story" whileTap={{ scale: 0.9 }} onClick={next} className="w-9 h-9 flex items-center justify-center" style={{ border: `1px solid ${t.line}` }}>
               <ChevronRight size={15} style={{ color: t.ink }} />
             </motion.button>
           </div>

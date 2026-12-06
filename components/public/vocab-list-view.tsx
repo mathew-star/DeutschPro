@@ -7,6 +7,7 @@ import { serializeJsonLd } from "@/lib/security/json-ld";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { VocabFlashcards } from "@/components/public/vocab-flashcards";
 import { VocabPagination } from "@/components/public/vocab-pagination";
+import { SpeakButton } from "@/components/public/speak-button";
 
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://deutschpro.dev";
@@ -230,19 +231,33 @@ export function VocabListView({
                             {v.wordEn}
                           </td>
                           <td className="px-4 py-4 align-top">
-                            {v.pronunciationIpa ? (
-                              <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
-                                /{v.pronunciationIpa}/
-                              </span>
-                            ) : (
-                              <span style={{ color: t.graphite }}>—</span>
-                            )}
+                            <span className="inline-flex items-center gap-1">
+                              <SpeakButton
+                                text={v.wordDe}
+                                label={`Listen to ${v.wordDe}`}
+                                color={t.signal}
+                                size={16}
+                                rate={0.8}
+                              />
+                              {v.pronunciationIpa ? (
+                                <span className="font-mono-tag text-[12px]" style={{ color: t.graphite }}>
+                                  /{v.pronunciationIpa}/
+                                </span>
+                              ) : null}
+                            </span>
                           </td>
                           <td className="px-4 py-4 align-top text-[13px]" style={{ color: t.graphite }}>
                             {v.sentenceDe ? (
                               <>
                                 <span className="block" style={{ color: t.ink }}>
                                   {v.sentenceDe}
+                                  <SpeakButton
+                                    text={v.sentenceDe}
+                                    label={`Listen to the example for ${v.wordDe}`}
+                                    color={t.graphite}
+                                    size={12}
+                                    className="ml-1 align-middle"
+                                  />
                                 </span>
                                 {v.sentenceEn ? (
                                   <span className="block mt-1 italic">{v.sentenceEn}</span>
@@ -280,7 +295,7 @@ export function VocabListView({
               >
                 Quick self-test
               </h2>
-              <VocabFlashcards key={page} items={items} accent={accent} limit={10} />
+              <VocabFlashcards key={page} items={items} accent={accent} scope={basePath} limit={10} />
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <Link
                   href={test.href}

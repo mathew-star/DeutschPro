@@ -1,19 +1,48 @@
+import { cache } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { RotateCcw, BookOpen, Share2 } from "lucide-react";
+import { RotateCcw, BookOpen, LayoutGrid } from "lucide-react";
 import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { ResultSummary } from "@/components/test/result-summary";
 import { AiInsightCard } from "@/components/test/ai-insight-card";
 import { AnswerReview } from "@/components/test/answer-review";
+import { ShareResultButton } from "@/components/test/share-result-button";
+import { ResultFeedback } from "@/components/test/result-feedback";
+import { shareResultText } from "@/lib/public/share-result";
+import { levelBoundNote } from "@/lib/public/test-config";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = {
-  title: "Your German test result | DeutschPro",
-  robots: { index: false, follow: false },
-};
+// Deduplicates the lookup between generateMetadata and the page render.
+const loadResult = cache(getSessionResult);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ token: string }>;
+}): Promise<Metadata> {
+  const { token } = await params;
+  const view = await loadResult(token);
+  if (!view) {
+    return { title: "Result not found | DeutschPro", robots: { index: false, follow: false } };
+  }
+  const description = shareResultText({
+    cefr: view.result.cefrEstimate,
+    scorePercent: view.result.scorePercent,
+    professionName: view.testType === "profession" ? view.professionName : null,
+    levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
+  });
+  return {
+    title: "Your German test result | DeutschPro",
+    description,
+    // Shared links get a preview card; the page itself stays out of search.
+    openGraph: { title: `German level ${view.result.cefrEstimate} | DeutschPro`, description, type: "website" },
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function TestResultPage({
   params,
@@ -21,7 +50,7 @@ export default async function TestResultPage({
   params: Promise<{ token: string }>;
 }) {
   const { token } = await params;
-  const view = await getSessionResult(token);
+  const view = await loadResult(token);
 
   if (!view) notFound();
 
@@ -81,9 +110,20 @@ export default async function TestResultPage({
               subtitle={subtitle}
             />
 
+            <ResultFeedback token={token} />
+
             <AiInsightCard summary={view.aiSummary} />
 
             <div className="flex flex-wrap gap-3">
+              <ShareResultButton
+                path={`/test/result/${token}`}
+                text={shareResultText({
+                  cefr: view.result.cefrEstimate,
+                  scorePercent: view.result.scorePercent,
+                  professionName: view.testType === "profession" ? view.professionName : null,
+                  levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
+                })}
+              />
               <Link
                 href={retakeHref}
                 className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold transition-transform hover:-translate-y-0.5"
@@ -115,7 +155,7 @@ export default async function TestResultPage({
                   border: `1px solid ${t.line}`,
                 }}
               >
-                <Share2 size={15} />
+                <LayoutGrid size={15} />
                 All tests
               </Link>
             </div>

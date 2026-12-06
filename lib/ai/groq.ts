@@ -92,3 +92,46 @@ export function isGroqConfigured(): boolean {
 export function getGroqModelName(): string {
   return process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
 }
+
+export interface GroqTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+
+/**
+ * Multi-turn chat for the tutor. Unlike groqChat, line breaks are kept (the
+ * widget renders them) and short replies such as "Richtig!" are allowed.
+ */
+export async function groqConversation(options: {
+  system: string;
+  turns: GroqTurn[];
+  temperature?: number;
+  maxTokens?: number;
+}): Promise<string | null> {
+  const groq = getClient();
+  if (!groq) return null;
+
+  const model = process.env.GROQ_MODEL?.trim() || DEFAULT_MODEL;
+
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      const completion = await groq.chat.completions.create({
+        model,
+        temperature: options.temperature ?? 0.5,
+        max_tokens: options.maxTokens ?? 450,
+        messages: [{ role: "system", content: options.system }, ...options.turns],
+      });
+      const raw = completion.choices[0]?.message?.content?.trim();
+      if (raw) return raw;
+    } catch (error) {
+      const retryable = error instanceof Error && /rate|timeout|503|502|429/i.test(error.message);
+      console.error(`[groq:chat] attempt ${attempt + 1}/${MAX_RETRIES + 1} failed:`, error);
+      if (attempt < MAX_RETRIES && retryable) {
+        await sleep(400 * (attempt + 1));
+        continue;
+      }
+      break;
+    }
+  }
+  return null;
+}

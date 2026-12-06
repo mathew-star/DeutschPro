@@ -11,7 +11,7 @@ import {
 } from "@/db/queries/tests";
 import { DIFFICULTY_CEFR } from "@/lib/public/test-config";
 import { sampleQuestions } from "@/lib/public/test-sampling";
-import { buildResult } from "@/lib/public/test-scoring";
+import { buildResult, estimateLevelBound } from "@/lib/public/test-scoring";
 import { buildCacheKey, generateInsight } from "@/lib/public/test-insights";
 import {
   toSanitizedQuestion,
@@ -197,6 +197,7 @@ async function buildResultView(row: TestSessionRow): Promise<SessionResultView> 
   const graded = row.answersJson?.answers ?? [];
   const snapshots = row.questionsJson ?? [];
   const correctCount = graded.filter((g) => g.isCorrect).length;
+  const cefrEstimate = row.cefrEstimate ?? "A1";
 
   return {
     ...meta,
@@ -208,7 +209,8 @@ async function buildResultView(row: TestSessionRow): Promise<SessionResultView> 
       scorePercent: Number(row.scorePercent ?? 0),
       correctCount,
       totalCount: snapshots.length,
-      cefrEstimate: row.cefrEstimate ?? "A1",
+      cefrEstimate,
+      levelBound: estimateLevelBound(snapshots, graded, cefrEstimate),
       skillBreakdown: row.skillBreakdownJson ?? [],
     },
   };

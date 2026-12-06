@@ -1,6 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/public/site-url";
+import { TutorChat } from "@/components/public/tutor-chat";
 
 // next/font injects --font-syne and --font-inter as CSS variables on <html>.
 // globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
@@ -40,6 +42,8 @@ const unbounded = Unbounded({
 });
 
 export const metadata: Metadata = {
+    // Resolves relative canonical/OG URLs to absolute ones.
+    metadataBase: new URL(SITE_URL),
     title: "DeutschPro — German Language Tests for Skilled Workers",
     description:
         "Free German proficiency tests built for nurses, electricians, mechanics, engineers and 20+ professions. Get your CEFR level + AI feedback in 5 minutes. No sign-up required.",
@@ -66,6 +70,12 @@ export const metadata: Metadata = {
             "Test your German for the job you're moving to. Free, no sign-up, instant results.",
     },
     robots: { index: true, follow: true },
+    appleWebApp: { capable: true, title: "DeutschPro", statusBarStyle: "black-translucent" },
+    icons: { apple: "/icons/192" },
+};
+
+export const viewport: Viewport = {
+    themeColor: "#15171B",
 };
 
 export default function RootLayout({
@@ -77,7 +87,10 @@ export default function RootLayout({
         // Font CSS variables injected here — available to ALL pages (admin + user)
         // No background forced at body level — each page/layout owns its own bg
         <html lang="en" className={`${syne.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable}`}>
-            <body>{children}</body>
+            <body>
+                {children}
+                <TutorChat />
+            </body>
         </html>
     );
 }

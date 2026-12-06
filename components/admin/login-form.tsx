@@ -43,7 +43,10 @@ export function AdminLoginForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader className="text-center">
-        <CardTitle>DeutschPro Admin</CardTitle>
+        <CardTitle>
+          {/* CardTitle renders a div; the page needs a real top-level heading. */}
+          <h1>DeutschPro Admin</h1>
+        </CardTitle>
         <CardDescription>Sign in with your admin account</CardDescription>
       </CardHeader>
       <CardContent>

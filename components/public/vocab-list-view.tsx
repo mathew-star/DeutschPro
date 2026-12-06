@@ -205,7 +205,9 @@ export function VocabListView({
                           <th
                             key={h}
                             scope="col"
-                            className="px-4 py-3 font-mono-tag text-[10px] uppercase tracking-wider"
+                            className={`px-4 py-3 font-mono-tag text-[10px] uppercase tracking-wider ${
+                              h === "Pronunciation" ? "hidden sm:table-cell" : ""
+                            }`}
                             style={{ color: t.graphite, borderBottom: `1px solid ${t.line}` }}
                           >
                             {h}
@@ -220,17 +222,33 @@ export function VocabListView({
                             <span className="font-semibold text-[15px]" style={{ color: t.ink }}>
                               {v.wordDe}
                             </span>
+                            {/* Phones: the Pronunciation column is hidden to save width, so its speaker and IPA sit by the word. */}
+                            <span className="sm:hidden">
+                              <SpeakButton
+                                text={v.wordDe}
+                                label={`Listen to ${v.wordDe}`}
+                                color={t.signal}
+                                size={16}
+                                rate={0.8}
+                                className="ml-1 align-middle"
+                              />
+                            </span>
                             <span
                               className="ml-2 inline-block font-mono-tag text-[9px] uppercase px-1.5 py-0.5"
                               style={{ color: accent, border: `1px solid ${accent}40` }}
                             >
                               {v.categoryTag}
                             </span>
+                            {v.pronunciationIpa ? (
+                              <span className="sm:hidden mt-1 block font-mono-tag text-[11px]" style={{ color: t.graphite }}>
+                                /{v.pronunciationIpa}/
+                              </span>
+                            ) : null}
                           </td>
                           <td className="px-4 py-4 align-top text-[14px]" style={{ color: t.ink }}>
                             {v.wordEn}
                           </td>
-                          <td className="px-4 py-4 align-top">
+                          <td className="hidden sm:table-cell px-4 py-4 align-top">
                             <span className="inline-flex items-center gap-1">
                               <SpeakButton
                                 text={v.wordDe}

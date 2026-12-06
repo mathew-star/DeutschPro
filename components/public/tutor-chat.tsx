@@ -265,11 +265,13 @@ export function TutorChat() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open German tutor chat"
-          className="fixed z-50 bottom-5 right-5 inline-flex items-center gap-2 px-4 py-3 text-[13px] font-semibold shadow-lg transition-transform hover:-translate-y-0.5"
+          title="Ask the tutor"
+          className="fixed z-50 bottom-4 right-4 sm:bottom-5 sm:right-5 inline-flex items-center gap-2 rounded-full p-3.5 sm:rounded-none sm:px-4 sm:py-3 text-[13px] font-semibold shadow-lg transition-transform hover:-translate-y-0.5"
           style={{ background: t.signal, color: t.prose }}
         >
-          <MessageCircle size={18} aria-hidden />
-          Ask the tutor
+          <MessageCircle size={20} aria-hidden />
+          {/* Icon only on phones so it doesn't cover the content underneath. */}
+          <span className="hidden sm:inline">Ask the tutor</span>
         </button>
       ) : null}
     </>

@@ -31,6 +31,8 @@ export function buildCacheKey(input: InsightInput): string {
     .sort();
 
   const payload = JSON.stringify({
+    // v2: summaries cached before the Groq model fix may be fallback text.
+    v: 2,
     t: input.testType,
     p: input.professionSlug ?? "general",
     c: input.result.cefrEstimate,

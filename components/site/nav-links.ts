@@ -2,6 +2,7 @@
 export const SITE_NAV = [
   { label: "Tests", href: "/test", match: "/test" },
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
+  { label: "Reading", href: "/reading", match: "/reading" },
   { label: "Blog", href: "/blog", match: "/blog" },
   { label: "How it works", href: "/#how-it-works", match: null },
 ] as const;

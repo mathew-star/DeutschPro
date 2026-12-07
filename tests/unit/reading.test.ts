@@ -1,0 +1,99 @@
+import { describe, expect, it } from "vitest";
+import {
+  READING_PROFESSIONS,
+  allReadingStoryParams,
+  getReadingStory,
+  scoreReading,
+  splitSentences,
+} from "@/lib/public/reading";
+
+describe("reading stories content", () => {
+  const stories = READING_PROFESSIONS.flatMap((p) => p.stories);
+
+  it("has 15 stories across 3 professions", () => {
+    expect(READING_PROFESSIONS).toHaveLength(3);
+    expect(stories).toHaveLength(15);
+  });
+
+  it("uses unique profession and story slugs", () => {
+    const pSlugs = READING_PROFESSIONS.map((p) => p.slug);
+    expect(new Set(pSlugs).size).toBe(pSlugs.length);
+    for (const p of READING_PROFESSIONS) {
+      const sSlugs = p.stories.map((s) => s.slug);
+      expect(new Set(sSlugs).size).toBe(sSlugs.length);
+      for (const slug of sSlugs) expect(slug).toMatch(/^[a-z0-9-]+$/);
+    }
+  });
+
+  it.each(stories.map((s) => [s.slug, s] as const))("%s is well formed", (_slug, s) => {
+    expect(["A2", "B1"]).toContain(s.level);
+    expect(s.text.length).toBeGreaterThan(200);
+    expect(s.textEn.length).toBeGreaterThan(200);
+    expect(s.keyWords.length).toBeGreaterThan(0);
+    expect(s.questions).toHaveLength(5);
+    for (const q of s.questions) {
+      expect(q.options.length).toBeGreaterThanOrEqual(2);
+      expect(q.options.length).toBeLessThanOrEqual(3);
+      expect(Number.isInteger(q.answer)).toBe(true);
+      expect(q.answer).toBeGreaterThanOrEqual(0);
+      expect(q.answer).toBeLessThan(q.options.length);
+    }
+  });
+
+  it("lists every story for static params", () => {
+    expect(allReadingStoryParams()).toHaveLength(15);
+  });
+});
+
+describe("getReadingStory", () => {
+  it("finds a story and its next story", () => {
+    const first = READING_PROFESSIONS[0];
+    const found = getReadingStory(first.slug, first.stories[0].slug);
+    expect(found?.story.slug).toBe(first.stories[0].slug);
+    expect(found?.next?.slug).toBe(first.stories[1].slug);
+  });
+
+  it("has no next story after the last one", () => {
+    const first = READING_PROFESSIONS[0];
+    const last = first.stories[first.stories.length - 1];
+    expect(getReadingStory(first.slug, last.slug)?.next).toBeNull();
+  });
+
+  it("returns null for unknown slugs", () => {
+    expect(getReadingStory("nope", "nope")).toBeNull();
+    expect(getReadingStory(READING_PROFESSIONS[0].slug, "nope")).toBeNull();
+  });
+});
+
+describe("scoreReading", () => {
+  const questions = [
+    { prompt: "a", options: ["x", "y"], answer: 0 },
+    { prompt: "b", options: ["x", "y", "z"], answer: 2 },
+    { prompt: "c", options: ["x", "y"], answer: 1 },
+  ];
+
+  it("counts correct answers", () => {
+    expect(scoreReading(questions, [0, 2, 0])).toEqual({ correct: 2, total: 3, results: [true, true, false] });
+  });
+
+  it("treats unanswered questions as wrong", () => {
+    expect(scoreReading(questions, [null, null, null]).correct).toBe(0);
+  });
+});
+
+describe("splitSentences", () => {
+  it("splits on sentence ends", () => {
+    expect(splitSentences("Ich bin hier. Bist du da? Ja!")).toEqual(["Ich bin hier.", "Bist du da?", "Ja!"]);
+  });
+
+  it("keeps a closing quote with its sentence", () => {
+    expect(splitSentences("Sie sagt: „Gut gemacht.“ Dann geht sie.")).toEqual([
+      "Sie sagt: „Gut gemacht.“",
+      "Dann geht sie.",
+    ]);
+  });
+
+  it("does not split before a lowercase word", () => {
+    expect(splitSentences("Um 6 Uhr beginnt der Dienst. um")).toHaveLength(1);
+  });
+});

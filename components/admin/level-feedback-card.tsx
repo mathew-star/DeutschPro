@@ -40,7 +40,7 @@ export function LevelFeedbackCard() {
           <p className="text-sm text-muted-foreground">No feedback yet.</p>
         ) : (
           <div className="space-y-5">
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 min-[420px]:grid-cols-3">
               {(Object.keys(LABEL) as LevelFeedbackRating[]).map((r) => (
                 <div key={r} className="rounded-md border p-3">
                   <p className="text-xs text-muted-foreground">{LABEL[r]}</p>
@@ -53,8 +53,8 @@ export function LevelFeedbackCard() {
                 </div>
               ))}
             </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+            <div className="mobile-card-table-shell overflow-x-auto">
+              <table className="mobile-card-table w-full text-left text-sm">
                 <thead className="text-xs text-muted-foreground">
                   <tr>
                     <th className="py-2 pr-3 font-medium">When</th>
@@ -67,19 +67,19 @@ export function LevelFeedbackCard() {
                 <tbody>
                   {data.recent.map((f, i) => (
                     <tr key={i} className="border-t align-top">
-                      <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
+                      <td data-label="When" className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
                         {new Date(f.createdAt).toLocaleDateString()}
                       </td>
-                      <td className="py-2 pr-3 whitespace-nowrap">{LABEL[f.rating]}</td>
-                      <td className="py-2 pr-3 whitespace-nowrap">
+                      <td data-label="Verdict" className="py-2 pr-3 whitespace-nowrap">{LABEL[f.rating]}</td>
+                      <td data-label="Result" className="py-2 pr-3 whitespace-nowrap">
                         {f.cefr ?? "—"}
                         {f.score !== null ? ` · ${f.score}%` : ""}
                       </td>
-                      <td className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
+                      <td data-label="Test" className="py-2 pr-3 whitespace-nowrap text-muted-foreground">
                         {f.profession ?? "General"}
                         {f.difficulty ? ` · ${f.difficulty}` : ""}
                       </td>
-                      <td className="py-2 break-words">{f.comment ?? ""}</td>
+                      <td data-label="Comment" className="py-2 break-words">{f.comment ?? ""}</td>
                     </tr>
                   ))}
                 </tbody>

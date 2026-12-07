@@ -197,8 +197,8 @@ export function VocabListView({
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto" style={{ border: `1px solid ${t.line}` }}>
-                  <table className="w-full border-collapse text-left">
+                <div className="vocab-table-shell overflow-x-auto" style={{ border: `1px solid ${t.line}` }}>
+                  <table className="vocab-table w-full border-collapse text-left">
                     <thead>
                       <tr style={{ background: t.paperRaised }}>
                         {["German", "English", "Pronunciation", "Example"].map((h) => (
@@ -304,7 +304,7 @@ export function VocabListView({
           <section id="flashcards" className="px-5 sm:px-8 py-16 relative" style={{ background: t.ink }}>
             <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
             <div className="max-w-5xl mx-auto relative z-10">
-              <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: t.signal }}>
+              <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: t.signalOnInk }}>
                 Flashcards{pageCount > 1 ? ` · page ${page}` : null}
               </p>
               <h2

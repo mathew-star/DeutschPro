@@ -76,7 +76,7 @@ export default async function TestResultPage({
         >
           <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
           <div className="max-w-3xl mx-auto relative z-10">
-            <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: t.signal }}>
+            <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: t.signalOnInk }}>
               Form DP-02 · Result protocol
             </p>
             <h1

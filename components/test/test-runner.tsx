@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
 import { toast } from "sonner";
 import { t } from "@/lib/design/tokens";
@@ -39,7 +39,6 @@ export function TestRunner({
   const startedAt = useRunnerStore((s) => s.startedAt);
   const init = useRunnerStore((s) => s.init);
   const select = useRunnerStore((s) => s.select);
-  const setIndex = useRunnerStore((s) => s.setIndex);
   const nextAction = useRunnerStore((s) => s.next);
   const prevAction = useRunnerStore((s) => s.prev);
   const setStatus = useRunnerStore((s) => s.setStatus);
@@ -48,7 +47,7 @@ export function TestRunner({
   const [confirming, setConfirming] = useState(false);
 
   const elapsedRef = useRef<Record<string, number>>({});
-  const segStartRef = useRef<number>(Date.now());
+  const segStartRef = useRef<number>(0);
   const activeQidRef = useRef<string>(questions[0]?.id ?? "");
 
   useEffect(() => {
@@ -149,7 +148,7 @@ export function TestRunner({
     if (settings.timerMode !== "perQuestion" || !settings.timerSeconds) return;
 
     const deadline = Date.now() + settings.timerSeconds * 1000;
-    setPerQRemaining(settings.timerSeconds);
+    const resetId = window.setTimeout(() => setPerQRemaining(settings.timerSeconds), 0);
 
     const id = setInterval(() => {
       const left = Math.max(0, (deadline - Date.now()) / 1000);
@@ -160,7 +159,10 @@ export function TestRunner({
         else nextAction(lastIndex);
       }
     }, TICK_MS);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(resetId);
+      clearInterval(id);
+    };
   }, [
     initialized,
     settings.timerMode,
@@ -251,13 +253,13 @@ export function TestRunner({
     <>
       <AnimatePresence>{submitting ? <AnalysingOverlay /> : null}</AnimatePresence>
 
-      <div className="max-w-2xl mx-auto">
+      <div className="mx-auto max-w-2xl min-w-0">
         <div
           className="mb-4 px-4 py-3 flex items-center justify-between gap-4"
           style={{ border: `1px solid ${t.lineOnInk}`, background: t.inkRaised }}
         >
           <div>
-            <p className="font-mono-tag text-[10px] uppercase" style={{ color: t.signal }}>
+              <p className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalOnInk }}>
               Active examination
             </p>
             <p className="text-[13px] font-semibold mt-0.5" style={{ color: t.prose }}>
@@ -318,7 +320,7 @@ export function TestRunner({
         ) : null}
 
         <div
-          className="corner-brackets p-6 sm:p-8 mb-6"
+          className="corner-brackets mb-6 p-4 sm:p-8"
           style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
         >
           <AnimatePresence mode="wait">
@@ -340,7 +342,7 @@ export function TestRunner({
           </AnimatePresence>
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex items-stretch justify-between gap-3 sm:items-center">
           <button
             type="button"
             onClick={() => {
@@ -348,7 +350,7 @@ export function TestRunner({
               prevAction();
             }}
             disabled={currentIndex === 0 || submitting}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-[13px] font-semibold transition-opacity disabled:opacity-40 disabled:cursor-not-allowed"
+            className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-semibold transition-opacity disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none"
             style={{ background: t.ink, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
           >
             <ArrowLeft size={15} />
@@ -362,7 +364,7 @@ export function TestRunner({
               disabled={submitting}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 px-6 py-2.5 text-[13px] font-semibold disabled:opacity-50"
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[13px] font-semibold disabled:opacity-50 sm:flex-none sm:px-6"
               style={{ background: t.signal, color: t.prose }}
             >
               <Flag size={15} />
@@ -378,7 +380,7 @@ export function TestRunner({
               disabled={submitting}
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-1.5 px-6 py-2.5 text-[13px] font-semibold disabled:opacity-50"
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-semibold disabled:opacity-50 sm:flex-none sm:px-6"
               style={{ background: t.prose, color: t.ink }}
             >
               Next

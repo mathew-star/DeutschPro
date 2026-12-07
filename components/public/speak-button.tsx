@@ -31,7 +31,7 @@ export function SpeakButton({ text, label, color, size = 14, rate, className }: 
       }}
       aria-label={label}
       title={label}
-      className={`inline-flex items-center justify-center p-1.5 transition-opacity hover:opacity-70 ${className ?? ""}`}
+      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1.5 transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 sm:min-h-0 sm:min-w-0 ${className ?? ""}`}
       style={{ color }}
     >
       <Volume2 size={size} aria-hidden />

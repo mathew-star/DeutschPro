@@ -148,7 +148,7 @@ export function ResultFeedback({ token }: { token: string }) {
         </div>
       )}
       {error ? (
-        <p className="mt-2 text-[12.5px]" style={{ color: t.signalDark }} role="alert">
+              <p className="mt-2 text-[12.5px]" style={{ color: t.error }} role="alert">
           Could not send your feedback. Please try again.
         </p>
       ) : null}

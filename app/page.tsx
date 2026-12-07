@@ -1,86 +1,89 @@
+import "@/components/landing/landing.css";
 import {
   Hero,
+  Pillars,
   ProfessionsSection,
   HowItWorks,
-  ResultPreview,
   VocabPreview,
-  PracticePreview,
-  Testimonials,
   BlogTeaser,
   FinalCTA,
+  LandingHeader,
+  LandingFooter,
 } from "@/components/landing";
-import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import type { ProfessionCardData } from "@/components/landing/professions";
-import type { VocabPreviewRow } from "@/components/landing/vocab-preview";
-import SmoothScrollProvider from "@/components/smooth-scroll-provider";
-import { getActiveProfessions, getVocabPreview } from "@/lib/public/content";
-import { getFeaturedBlogPosts, professionCategoryHint } from "@/lib/public/blog";
+import type { TradeRow } from "@/components/landing/professions";
+import type { DeckWord } from "@/components/landing/vocab-preview";
+import type { FieldNote } from "@/components/landing/blog-teaser";
+import { landingFontVariables } from "@/components/landing/fonts";
+import { getActiveProfessions, getGeneralVocabCount, getVocabSampleAcrossProfessions } from "@/lib/public/content";
+import { getFeaturedBlogPosts } from "@/lib/public/blog";
+import { cn } from "@/lib/utils";
 
 export const revalidate = 3600;
 
-// ─── Landing page ─────────────────────────────────────────────────────────────
-// Server component: pulls live professions + a vocab sample from Supabase and
-// feeds them into the (client) landing sections. When the database is empty the
-// sections fall back to their built-in static showcase so the page never looks
-// broken pre-launch.
+// The landing renders statically from live content. If the database is
+// unreachable at build time every section has an honest empty state, so the
+// page still ships instead of failing the build.
 async function loadLandingData() {
   try {
-    const [professions, vocab, blogPosts] = await Promise.all([
+    const [professions, vocab, blogPosts, generalVocabCount] = await Promise.all([
       getActiveProfessions(),
-      getVocabPreview(5),
+      getVocabSampleAcrossProfessions(5),
       getFeaturedBlogPosts(3),
+      getGeneralVocabCount(),
     ]);
-    return { professions, vocab, blogPosts };
+    return { professions, vocab, blogPosts, generalVocabCount };
   } catch {
-    return { professions: [], vocab: [], blogPosts: [] };
+    return { professions: [], vocab: [], blogPosts: [], generalVocabCount: 0 };
   }
 }
 
 export default async function LandingPage() {
-  const { professions, vocab, blogPosts } = await loadLandingData();
+  const { professions, vocab, blogPosts, generalVocabCount } = await loadLandingData();
 
-  const professionCards: ProfessionCardData[] = professions.map((p, i) => ({
+  const trades: TradeRow[] = professions.map((p) => ({
     slug: p.slug,
     en: p.nameEn,
     de: p.nameDe,
     category: p.category,
-    desc: p.description,
-    code: `PF-${String(i + 1).padStart(2, "0")}`,
+    wordCount: p.vocabCount,
   }));
 
-  const vocabRows: VocabPreviewRow[] = vocab.map((v) => ({
+  const deck: DeckWord[] = vocab.map((v) => ({
     de: v.wordDe,
     en: v.wordEn,
-    phonetic: v.pronunciationIpa,
-    prof: v.professionName,
+    ipa: v.pronunciationIpa,
+    sentenceDe: v.sentenceDe,
+    sentenceEn: v.sentenceEn,
+    profession: v.professionName,
+    professionSlug: v.professionSlug,
     category: v.category,
   }));
 
-  const blogTeaserPosts = blogPosts.map((post) => ({
+  const notes: FieldNote[] = blogPosts.map((post) => ({
     slug: post.slug,
     title: post.title,
     excerpt: post.excerpt,
     authorName: post.authorName,
+    authorUsername: post.authorUsername,
     professionTag: post.professionTag,
     readTimeMinutes: post.readTimeMinutes,
-    category: professionCategoryHint(post.professionTag),
   }));
 
+  const wordCount = trades.reduce((sum, p) => sum + p.wordCount, 0) + generalVocabCount;
+
   return (
-    <SmoothScrollProvider>
-      <PublicHeader />
-      <main className="landing-base antialiased">
-        <Hero />
-        <ProfessionsSection items={professionCards} />
+    <div className={cn("lp", landingFontVariables)}>
+      <LandingHeader />
+      <main>
+        <Hero professionCount={trades.length} words={deck} />
+        <Pillars />
+        <ProfessionsSection items={trades} generalWordCount={generalVocabCount} />
         <HowItWorks />
-        <ResultPreview />
-        <VocabPreview items={vocabRows} />
-        <PracticePreview />
-        <Testimonials />
-        <BlogTeaser posts={blogTeaserPosts} />
-        <FinalCTA />
+        <VocabPreview items={deck} />
+        <BlogTeaser posts={notes} />
+        <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>
-      <PublicFooter />
-    </SmoothScrollProvider>
+      <LandingFooter />
+    </div>
   );
 }

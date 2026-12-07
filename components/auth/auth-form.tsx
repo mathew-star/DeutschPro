@@ -16,8 +16,7 @@ type Mode = "login" | "signup";
 type FieldName = "name" | "username" | "email" | "password";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
-const mono = { fontFamily: "var(--font-plex-mono), monospace" };
-const display = { fontFamily: "var(--font-unbounded), sans-serif" };
+const mono = { fontFamily: "var(--font-onest), sans-serif" };
 
 /** Why the visitor was sent here, read from `?next=` (shown above the form). */
 function reasonFor(next: string): string | null {
@@ -81,24 +80,24 @@ function FieldRow({
     <div className="group">
       <div className="mb-1 flex items-baseline justify-between gap-3">
         <label htmlFor={id} className="flex items-baseline gap-2.5">
-          <span className="text-[10px]" style={{ ...mono, color: error ? t.signal : t.graphite }}>
+          <span className="text-[11px] font-semibold" style={{ ...mono, color: error ? t.error : "#2546E8" }}>
             {index}
           </span>
-          <span className="text-[11px] uppercase tracking-[0.1em]" style={{ ...mono, color: t.ink }}>
+          <span className="text-[13px] font-semibold" style={{ ...mono, color: t.ink }}>
             {label}
           </span>
         </label>
         {aside}
       </div>
       <div
-        className="flex items-stretch border-b-[1.5px] transition-[border-color,box-shadow] focus-within:border-[#D9481E] focus-within:shadow-[0_1.5px_0_0_#D9481E]"
-        style={{ borderColor: error ? t.signal : t.ink }}
+        className="auth-field-control flex items-stretch transition-[border-color,box-shadow]"
+        style={{ borderColor: error ? t.error : "#D6D6CF" }}
       >
         {children}
       </div>
       <div id={`${id}-msg`} className="mt-1.5 min-h-[18px] text-[12px] leading-snug" aria-live="polite">
         {error ? (
-          <span className="inline-flex items-start gap-1.5" style={{ color: t.signal }}>
+          <span className="inline-flex items-start gap-1.5" style={{ color: t.error }}>
             <X size={12} className="mt-[3px] shrink-0" aria-hidden /> {error}
           </span>
         ) : (
@@ -110,7 +109,7 @@ function FieldRow({
 }
 
 const inputClass =
-  "w-full bg-transparent py-2.5 text-[16px] outline-none focus-visible:outline-none focus-visible:ring-0 placeholder:text-[#6F6C61]/60";
+  "w-full min-w-0 bg-transparent py-3 text-[16px] outline-none focus-visible:outline-none focus-visible:ring-0 placeholder:text-[#686863]/70";
 
 export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: boolean }) {
   const router = useRouter();
@@ -292,7 +291,7 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
         <Check size={12} aria-hidden /> Available
       </span>
     ) : usernameCheck ? (
-      <span style={{ color: t.signal }}>{usernameCheck.message}</span>
+      <span style={{ color: t.error }}>{usernameCheck.message}</span>
     ) : (
       <span style={{ color: t.graphite }}>Lowercase letters, numbers and _ · 3–30 characters</span>
     );
@@ -430,7 +429,7 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
           <p
             role="alert"
             className="px-3 py-2.5 text-[13px] leading-snug"
-            style={{ background: `${t.signal}12`, borderLeft: `3px solid ${t.signal}`, color: t.ink }}
+            style={{ background: `${t.error}12`, borderLeft: `3px solid ${t.error}`, color: t.ink }}
           >
             {shownFormError}
           </p>
@@ -440,8 +439,8 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
       <button
         type="submit"
         disabled={loading}
-        className="group mt-1 flex w-full items-center justify-between px-5 py-4 text-[15px] font-semibold transition-colors hover:bg-[#AD3A15] disabled:opacity-60"
-        style={{ background: t.signal, color: t.prose }}
+        className="auth-submit group mt-1 flex w-full items-center justify-between px-5 py-4 text-[15px] font-semibold transition-colors disabled:opacity-60"
+        style={{ background: "#2546E8", color: "#fff" }}
       >
         <span>{mode === "signup" ? "Create account" : "Sign in"}</span>
         {loading ? (
@@ -464,8 +463,8 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
             type="button"
             onClick={handleGoogle}
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2.5 py-3.5 text-[14px] font-semibold transition-colors hover:bg-black/[0.03] disabled:opacity-60"
-            style={{ color: t.ink, border: `1.5px solid ${t.ink}` }}
+            className="auth-google flex w-full items-center justify-center gap-2.5 py-3.5 text-[14px] font-semibold transition-colors disabled:opacity-60"
+            style={{ color: t.ink, border: "1px solid #D6D6CF" }}
           >
             <svg aria-hidden width="16" height="16" viewBox="0 0 48 48">
               <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" />
@@ -501,152 +500,47 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
   const signedIn = !sessionPending && session;
 
   return (
-    <div className="grid overflow-hidden lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" style={{ border: `1.5px solid ${t.ink}` }}>
-      {/* Context panel: what the account is for, and (on sign-up) a live preview of the public identity */}
-      <aside
-        className="relative order-2 flex flex-col justify-between gap-10 p-7 sm:p-9 lg:order-1"
-        style={{ background: t.ink, color: t.prose }}
-      >
-        <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" aria-hidden />
-        {mode === "signup" ? (
-          <div className="relative">
-            <p className="mb-5 text-[11px] uppercase tracking-[0.1em]" style={{ ...mono, color: t.fog }}>
-              Preview · how others see you
-            </p>
-            <MemberPass name={name} username={username} />
-            <ul className="mt-7 space-y-2.5 text-[13px] leading-relaxed" style={{ color: t.fog }}>
-              <li className="flex gap-3">
-                <span style={{ ...mono, color: t.signal }}>✓</span> Public: your name and @username
-              </li>
-              <li className="flex gap-3">
-                <span style={{ ...mono, color: t.signal }}>✓</span> Private: your email, always
-              </li>
-              <li className="flex gap-3">
-                <span style={{ ...mono, color: t.signal }}>✓</span> Stories are reviewed before they go live
-              </li>
-            </ul>
-          </div>
-        ) : (
-          <div className="relative">
-            <p className="text-[11px] uppercase tracking-[0.1em]" style={{ ...mono, color: t.signal }}>
-              Willkommen zurück
-            </p>
-            <p className="mt-3 text-[22px] font-bold leading-tight" style={display}>
-              Pick up where you left off.
-            </p>
-            <ol className="mt-8 space-y-0">
-              {[
-                ["A", "Write about your German journey"],
-                ["B", "Comment on other workers' stories"],
-                ["C", "Keep your profile and posts in one place"],
-              ].map(([code, text]) => (
-                <li
-                  key={code}
-                  className="flex items-baseline gap-4 py-3 text-[14px]"
-                  style={{ borderTop: `1px solid ${t.lineOnInk}`, color: t.prose }}
-                >
-                  <span className="text-[11px]" style={{ ...mono, color: t.signal }}>
-                    {code}
-                  </span>
-                  {text}
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-        <p className="relative text-[12px] leading-relaxed" style={{ color: t.fog }}>
-          Tests and vocabulary never need an account.{" "}
-          <Link
-            href="/test"
-            className="whitespace-nowrap font-semibold underline-offset-4 hover:underline"
-            style={{ color: t.prose }}
-          >
-            Take a free test →
-          </Link>
-        </p>
-      </aside>
+    <div className="auth-layout">
+      <section className="auth-intro" aria-labelledby="auth-intro-heading">
+        <div className="auth-intro__eyebrow"><span className="auth-intro__dot" /> WortSchicht community</div>
+        <p id="auth-intro-heading" className="auth-intro__headline">Your German journey has a place here<span>.</span></p>
+        <p>Learn the language for the work you do. Share what you discover with people on the same path.</p>
+        <div className="auth-intro__visual" aria-hidden="true">
+          <div className="auth-intro__visual-top"><span>WORKING WORDS</span><span>DE → EN</span></div>
+          <div className="auth-intro__word">Zusammen<span>arbeit</span></div>
+          <div className="auth-intro__translation">/tsuˈzamənˌaʁbaɪ̯t/ &nbsp;·&nbsp; collaboration</div>
+          <div className="auth-intro__visual-bottom"><span>01 / Learn</span><span>02 / Practice</span><span>03 / Share</span></div>
+        </div>
+        <p className="auth-intro__note">Tests and vocabulary are always free, with no account needed. <Link href="/test">Try a test <ArrowRight size={14} aria-hidden /></Link></p>
+      </section>
 
-      {/* The form sheet */}
-      <div className="order-1 lg:order-2" style={{ background: t.paper }}>
-        <nav aria-label="Account" className="grid grid-cols-2" style={{ borderBottom: `1.5px solid ${t.ink}` }}>
-          {(
-            [
-              ["login", "Anmelden", "Sign in"],
-              ["signup", "Registrieren", "Create account"],
-            ] as const
-          ).map(([tab, de, en]) => {
-            const active = tab === mode;
-            return (
-              <Link
-                key={tab}
-                href={`/${tab}${query}`}
-                aria-current={active ? "page" : undefined}
-                className="relative px-5 py-4 transition-colors sm:px-7"
-                style={{
-                  background: active ? t.paper : t.paperRaised,
-                  borderRight: tab === "login" ? `1.5px solid ${t.ink}` : undefined,
-                }}
-              >
-                {active ? (
-                  <span className="absolute inset-x-0 top-0 h-[3px]" style={{ background: t.signal }} aria-hidden />
-                ) : null}
-                <span className="block text-[10px] uppercase tracking-[0.1em]" style={{ ...mono, color: active ? t.signal : t.graphite }}>
-                  {de}
-                </span>
-                <span className="block text-[14px] font-semibold" style={{ color: active ? t.ink : t.graphite }}>
-                  {en}
-                </span>
-              </Link>
-            );
-          })}
+      <section className="auth-form-panel" aria-labelledby="auth-title">
+        <div className="auth-form-panel__topline"><span>{mode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK"}</span><span>WS / 01</span></div>
+        <nav className="auth-tabs" aria-label="Account">
+          <Link href={`/login${query}`} aria-current={mode === "login" ? "page" : undefined}>Sign in</Link>
+          <Link href={`/signup${query}`} aria-current={mode === "signup" ? "page" : undefined}>Create account</Link>
         </nav>
-
-        <div className="p-7 sm:p-10">
-          <h1 className="text-[26px] font-bold leading-tight sm:text-[30px]" style={{ ...display, color: t.ink }}>
-            {mode === "signup" ? "Join the community" : "Sign in"}
-          </h1>
-          <p className="mt-2 text-[14px] leading-relaxed" style={{ color: t.graphite }}>
+        <div className="auth-form-panel__content">
+          <h1 id="auth-title">{mode === "signup" ? "Start your story." : "Good to see you again."}</h1>
+          <p className="auth-form-panel__lede">
             {reason
               ? `${mode === "signup" ? "Create a free account" : "Sign in"} to ${reason}.`
               : mode === "signup"
-                ? "Free. Takes under a minute."
-                : "Welcome back. Use the email you signed up with."}
+                ? "Create a free account to write and join the conversation."
+                : "Sign in to continue your journey."}
           </p>
-
-          <div className="mt-8">
+          <div className="auth-form-panel__fields">
             {signedIn ? (
-              <div className="space-y-5">
-                <p className="text-[15px]" style={{ color: t.ink }}>
-                  You&apos;re signed in as <strong>{session.user.name}</strong>
-                  {session.user.username ? <span style={{ color: t.graphite }}> · @{session.user.username}</span> : null}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link
-                    href={next}
-                    className="inline-flex items-center gap-2 px-5 py-3 text-[14px] font-semibold"
-                    style={{ background: t.signal, color: t.prose }}
-                  >
-                    Continue <ArrowRight size={15} aria-hidden />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      await authClient.signOut();
-                      router.refresh();
-                    }}
-                    className="px-5 py-3 text-[14px] font-semibold"
-                    style={{ color: t.ink, border: `1.5px solid ${t.ink}` }}
-                  >
-                    Use another account
-                  </button>
-                </div>
+              <div className="auth-signed-in">
+                <p>You&apos;re signed in as <strong>{session.user.name}</strong>{session.user.username ? ` · @${session.user.username}` : null}</p>
+                <Link href={next} className="auth-continue">Continue <ArrowRight size={16} aria-hidden /></Link>
+                <button type="button" onClick={async () => { await authClient.signOut(); router.refresh(); }}>Use another account</button>
               </div>
-            ) : (
-              form
-            )}
+            ) : form}
           </div>
+          {mode === "signup" && !signedIn ? <div className="auth-member-preview"><p>Your public profile preview</p><MemberPass name={name} username={username} /></div> : null}
         </div>
-      </div>
+      </section>
     </div>
   );
 }

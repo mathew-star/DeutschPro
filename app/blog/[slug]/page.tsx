@@ -113,7 +113,7 @@ export default async function BlogPostPage({
               </span>
             ) : null}
             {post.status === "featured" ? (
-              <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signal }}>
+                  <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalOnInk }}>
                 Featured
               </span>
             ) : null}

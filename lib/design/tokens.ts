@@ -1,24 +1,26 @@
 // ═══════════════════════════════════════════════════════════════════════════
-// DESIGN TOKENS — "Prüfprotokoll" system
+// DESIGN TOKENS — WortSchicht public palette
 // Shared by the public landing, vocabulary, and test pages so the whole
 // visitor-facing surface speaks one visual language. The admin panel uses the
 // separate shadcn token set and is intentionally unaffected.
 // ═══════════════════════════════════════════════════════════════════════════
 export const t = {
-  ink: "#15171B",
-  inkRaised: "#1D2025",
-  paper: "#EFEAE0",
-  paperRaised: "#E4DCC7",
-  signal: "#D9481E",
-  signalDark: "#AD3A15",
-  cobalt: "#2A4470",
-  moss: "#4C7A5E",
-  ochre: "#B9842D",
-  graphite: "#6F6C61",
-  fog: "#A6A296",
-  prose: "#F4F1E9",
-  line: "rgba(21,23,27,0.14)",
-  lineOnInk: "rgba(244,241,233,0.14)",
+  ink: "#191919",
+  inkRaised: "#242424",
+  paper: "#FCFCFA",
+  paperRaised: "#F5F5F1",
+  signal: "#2546E8",
+  signalDark: "#1C3AD2",
+  signalOnInk: "#B8C5FF",
+  cobalt: "#2546E8",
+  moss: "#26744B",
+  ochre: "#A56518",
+  graphite: "#686863",
+  fog: "#B8B8B3",
+  prose: "#FFFFFF",
+  error: "#C42B1C",
+  line: "rgba(25,25,25,0.12)",
+  lineOnInk: "rgba(255,255,255,0.16)",
 } as const;
 
 export type CategoryKey =

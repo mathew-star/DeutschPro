@@ -7,7 +7,6 @@ import {
   BookOpen,
   Briefcase,
   FileText,
-  GraduationCap,
   HelpCircle,
   LayoutDashboard,
   Settings,
@@ -31,6 +30,7 @@ import { Separator } from "@/components/ui/separator";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { UserMenu } from "@/components/admin/user-menu";
 import { ADMIN_NAV_ITEMS } from "@/lib/admin/constants";
+import "./mobile.css";
 
 const iconMap = {
   LayoutDashboard,
@@ -55,12 +55,14 @@ function AdminSidebar() {
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-            <GraduationCap className="size-[18px]" />
+          <span className="flex size-9 shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl bg-primary" aria-hidden>
+            <span className="h-1 w-5 rounded-full bg-white" />
+            <span className="ml-1.5 h-1 w-5 rounded-full bg-white" />
+            <span className="mr-2 h-1 w-3.5 rounded-full bg-[#FF633D]" />
           </span>
           <span className="flex flex-col gap-0.5 leading-none">
             <span className="text-sm font-semibold tracking-tight">
-              DeutschPro
+              WortSchicht
             </span>
             <span className="text-xs text-muted-foreground">Admin Panel</span>
           </span>
@@ -95,7 +97,7 @@ function AdminSidebar() {
       </SidebarContent>
       <SidebarFooter className="border-t border-sidebar-border p-4">
         <p className="text-xs text-muted-foreground">
-          DeutschPro · Phase 1
+          WortSchicht · Admin
         </p>
       </SidebarFooter>
     </Sidebar>
@@ -143,11 +145,11 @@ export function AdminShell({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
+    <SidebarProvider className="admin-shell">
       <AdminSidebar />
       <SidebarInset>
         <AdminHeader user={user} />
-        <div className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-6 lg:p-8">
+        <div className="mx-auto w-full min-w-0 max-w-7xl flex-1 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:p-6 lg:p-8">
           {children}
         </div>
       </SidebarInset>

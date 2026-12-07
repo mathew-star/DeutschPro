@@ -13,6 +13,12 @@ pnpm seed:admin             # create/reset the admin from ADMIN_SEED_* (idempote
 pnpm dev
 ```
 
+## Mobile app and offline behavior
+
+On HTTPS, the site can be installed from the browser menu. The manifest and icons are served by Next.js; `public/sw.js` is registered in production. Previously visited public landing, test setup, vocabulary, and published blog pages may reopen offline. Test sessions, scoring, account, admin, and API requests always require a connection and are never cached. If a page is unavailable, the service worker shows `public/offline.html`.
+
+To verify a deployment, open it on a phone, install it, revisit a public page, then switch to airplane mode. Check that the offline screen appears for a page you have not visited and that test submission waits for a connection.
+
 > **WSL / IPv6-less networks:** `lib/net-defaults.ts` (applied in `db/client.ts` and the scripts) prefers IPv4
 > and widens Node's connect timeout, which fixes intermittent `fetch failed` / `ETIMEDOUT` errors from Neon.
 

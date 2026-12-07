@@ -204,7 +204,7 @@ export function BlogModerationManager() {
       ) : (
         <>
           <div className="rounded-lg border">
-            <Table>
+              <Table className="mobile-card-table">
               <TableHeader>
                 <TableRow>
                   <TableHead>Title</TableHead>
@@ -219,21 +219,21 @@ export function BlogModerationManager() {
               <TableBody>
                 {postsQuery.data?.data.map((post) => (
                   <TableRow key={post.id}>
-                    <TableCell className="max-w-xs truncate font-medium">
+                    <TableCell data-label="Title" className="max-w-xs truncate font-medium">
                       {post.title}
                     </TableCell>
-                    <TableCell>{post.authorName}</TableCell>
-                    <TableCell>{post.professionTag}</TableCell>
-                    <TableCell>{post.wordCount}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
+                    <TableCell data-label="Author">{post.authorName}</TableCell>
+                    <TableCell data-label="Profession">{post.professionTag}</TableCell>
+                    <TableCell data-label="Words">{post.wordCount}</TableCell>
+                    <TableCell data-label="Date" className="text-sm text-muted-foreground">
                       {format(new Date(post.createdAt), "MMM d, yyyy")}
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Status">
                       <Badge variant={statusVariant[post.status]} className="capitalize">
                         {post.status}
                       </Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Actions">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon-sm">

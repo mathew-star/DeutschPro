@@ -237,7 +237,12 @@
   body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+  }
+
+  /* clip, not hidden: hidden makes body a scroll container and breaks position: sticky */
+  html,
+  body {
+    overflow-x: clip;
   }
 
   /* Selection colour — uses brand accent */

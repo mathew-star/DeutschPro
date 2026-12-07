@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, count, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, asc, count, eq, isNull, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { professions, vocabItems } from "@/db/schema";
 
@@ -92,9 +92,10 @@ export function listActiveProfessionSlugs() {
     .where(eq(professions.isActive, true));
 }
 
-export function listRecentVocabWithProfession(limit: number) {
+/** The first word (by sort order) of each active profession; served by idx_vocab_items_sort_order. */
+export function listFirstVocabPerProfession(limit: number) {
   return db
-    .select({
+    .selectDistinctOn([vocabItems.professionId], {
       ...vocabColumns,
       professionName: professions.nameEn,
       professionSlug: professions.slug,
@@ -103,6 +104,6 @@ export function listRecentVocabWithProfession(limit: number) {
     .from(vocabItems)
     .innerJoin(professions, eq(vocabItems.professionId, professions.id))
     .where(and(eq(vocabItems.isActive, true), eq(professions.isActive, true)))
-    .orderBy(desc(vocabItems.createdAt))
+    .orderBy(vocabItems.professionId, asc(vocabItems.sortOrder))
     .limit(limit);
 }

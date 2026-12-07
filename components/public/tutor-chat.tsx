@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUp, ArrowUpRight, BookOpenText, Languages, MessageCircle, MessagesSquare, PenLine, RotateCcw, Square, Trash2, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { tutorPageContext } from "@/lib/public/tutor-context";
+import { OPEN_TUTOR_EVENT } from "./tutor-events";
 import type { TutorTurn } from "@/lib/public/tutor";
 
 const MAX_INPUT = 800;
@@ -84,6 +85,12 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
     setSession(loadSession(scope));
     return () => requestRef.current?.abort();
   }, [scope]);
+
+  useEffect(() => {
+    const onOpen = () => setOpen(true);
+    window.addEventListener(OPEN_TUTOR_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_TUTOR_EVENT, onOpen);
+  }, []);
 
   useEffect(() => {
     if (open) listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -338,7 +345,7 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
               </button>
             </form>
             <div id="tutor-hint" className="mt-2 flex items-start justify-between gap-2 text-[10px] leading-snug" style={{ color: t.graphite }}>
-              <span>AI can make mistakes · Sent to Groq · Saved in this tab</span>
+              <span>AI can make mistakes .Saved in this tab</span>
               {input.length > 600 ? <span className="shrink-0">{input.length}/{MAX_INPUT}</span> : null}
             </div>
             {remaining !== null ? <p className="mt-1 text-[10px]" style={{ color: t.graphite }}>{remaining} messages available this hour</p> : null}
@@ -348,7 +355,7 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
 
       {!open ? (
         <button ref={openerRef} type="button" onClick={() => setOpen(true)} aria-label="Open German tutor chat"
-          className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2.5 rounded-full p-3.5 text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transform-none sm:bottom-6 sm:right-6 sm:px-4 sm:py-3"
+          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 inline-flex min-h-12 min-w-12 items-center justify-center gap-2.5 rounded-full p-3.5 text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transform-none sm:bottom-6 sm:right-6 sm:px-4 sm:py-3"
           style={{ background: t.signal, color: t.prose }}>
           <MessageCircle size={19} aria-hidden />
           <span className="hidden sm:inline">Practice German</span>

@@ -32,7 +32,7 @@ export default async function TestHubPage() {
         <section className="px-5 sm:px-8 pt-14 pb-12 relative" style={{ background: t.ink }}>
           <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-50" />
           <div className="max-w-5xl mx-auto relative z-10">
-            <p className="font-mono-tag text-[11px] uppercase mb-4" style={{ color: t.signal }}>
+            <p className="font-mono-tag text-[11px] uppercase mb-4" style={{ color: t.signalOnInk }}>
               § Test your German
             </p>
             <h1
@@ -44,7 +44,7 @@ export default async function TestHubPage() {
                 letterSpacing: "-0.02em",
               }}
             >
-              Find your level. <span style={{ color: t.signal }}>Free, in minutes.</span>
+              Find your level. <span style={{ color: t.signalOnInk }}>Free, in minutes.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
               Pick a general proficiency test or one built around your trade. Set
@@ -66,10 +66,10 @@ export default async function TestHubPage() {
                   className="flex h-14 w-14 shrink-0 items-center justify-center"
                   style={{ border: `1.5px solid ${t.signal}` }}
                 >
-                  <Globe size={26} style={{ color: t.signal }} />
+                    <Globe size={26} style={{ color: t.signalOnInk }} />
                 </div>
                 <div className="flex-1">
-                  <p className="font-mono-tag text-[11px] uppercase mb-1" style={{ color: t.signal }}>
+                  <p className="font-mono-tag text-[11px] uppercase mb-1" style={{ color: t.signalOnInk }}>
                     Recommended starting point
                   </p>
                   <h2

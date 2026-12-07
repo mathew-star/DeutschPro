@@ -1,18 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 
 export function AiInsightCard({ summary }: { summary: string }) {
+  if (!summary) return null;
+  return <AnimatedInsight key={summary} summary={summary} />;
+}
+
+function AnimatedInsight({ summary }: { summary: string }) {
   const [visible, setVisible] = useState("");
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (!summary) return;
-    setVisible("");
-    setDone(false);
     let i = 0;
     const id = window.setInterval(() => {
       i += 1;
@@ -24,8 +26,6 @@ export function AiInsightCard({ summary }: { summary: string }) {
     }, 12);
     return () => window.clearInterval(id);
   }, [summary]);
-
-  if (!summary) return null;
 
   return (
     <motion.div
@@ -46,10 +46,10 @@ export function AiInsightCard({ summary }: { summary: string }) {
         }}
       />
       <div className="flex items-center gap-2 mb-4 relative">
-        <Sparkles size={16} style={{ color: t.cobalt }} />
+        <Sparkles size={16} style={{ color: t.signalOnInk }} />
         <span
           className="font-mono-tag text-[11px] uppercase tracking-[0.08em]"
-          style={{ color: t.cobalt }}
+          style={{ color: t.signalOnInk }}
         >
           Written analysis · AI coach
         </span>

@@ -2,7 +2,7 @@ import { Loader2 } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 
 export const inputStyle = { background: t.paper, border: `1px solid ${t.line}`, color: t.ink };
-export const inputClass = "w-full px-4 py-2.5 text-[14px] outline-none focus-visible:ring-2";
+export const inputClass = "w-full rounded-xl px-4 py-2.5 text-[14px] outline-none focus-visible:ring-2";
 
 export function Section({
   id,
@@ -20,16 +20,16 @@ export function Section({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="p-6"
+      className="rounded-2xl p-6"
       style={{
         background: t.paperRaised,
-        border: `1px solid ${tone === "danger" ? `${t.signal}66` : t.line}`,
+        border: `1px solid ${tone === "danger" ? `${t.error}66` : t.line}`,
       }}
     >
       <h2
         id={`${id}-title`}
         className="text-[17px] font-bold"
-        style={{ color: tone === "danger" ? t.signal : t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
+        style={{ color: tone === "danger" ? t.error : t.ink, fontFamily: "var(--font-onest), sans-serif" }}
       >
         {title}
       </h2>
@@ -71,13 +71,13 @@ export function SubmitButton({
   const style =
     tone === "secondary"
       ? { color: t.ink, border: `1px solid ${t.line}` }
-      : { background: t.signal, color: t.prose };
+      : { background: tone === "danger" ? t.error : t.signal, color: t.prose };
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={pending || disabled}
-      className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold disabled:opacity-50"
+      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[13px] font-semibold disabled:opacity-50"
       style={style}
     >
       {pending ? <Loader2 size={14} className="animate-spin" /> : null}
@@ -95,7 +95,7 @@ export function StatusMessage({ status }: { status: Status }) {
         <p
           role={status.kind === "error" ? "alert" : undefined}
           className="text-[13px]"
-          style={{ color: status.kind === "error" ? t.signal : "#15803d" }}
+          style={{ color: status.kind === "error" ? t.error : t.moss }}
         >
           {status.message}
         </p>

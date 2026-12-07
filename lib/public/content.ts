@@ -6,7 +6,7 @@ import {
   listActiveProfessionSlugs,
   listActiveProfessionsWithCounts,
   listActiveVocabPage,
-  listRecentVocabWithProfession,
+  listFirstVocabPerProfession,
   type ProfessionWithCountRow,
   type VocabPublicRow,
 } from "@/db/queries/content";
@@ -132,9 +132,9 @@ export async function getActiveProfessionSlugs(): Promise<string[]> {
   return rows.map((r) => r.slug);
 }
 
-/** A small cross-profession vocab sample for the landing preview. */
-export async function getVocabPreview(limit = 5): Promise<PublicVocabPreview[]> {
-  const rows = await listRecentVocabWithProfession(limit);
+/** One word from each of up to `limit` professions, for the landing word deck. */
+export async function getVocabSampleAcrossProfessions(limit = 5): Promise<PublicVocabPreview[]> {
+  const rows = await listFirstVocabPerProfession(limit);
   return rows.map((row) => ({
     ...mapVocab(row),
     professionName: row.professionName,

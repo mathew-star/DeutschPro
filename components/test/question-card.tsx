@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { SKILL_LABEL } from "@/lib/public/test-config";
@@ -29,7 +29,7 @@ export function QuestionCard({
         <div className="flex items-center gap-2">
           <span
             className="font-mono-tag text-[10px] uppercase px-2 py-0.5"
-            style={{ color: t.signal, border: `1px solid ${t.signal}55` }}
+          style={{ color: t.signalOnInk, border: `1px solid ${t.signalOnInk}55` }}
           >
             {question.cefrLevel}
           </span>
@@ -73,7 +73,7 @@ export function QuestionCard({
               onClick={() => onSelect(optionIndex)}
               whileHover={{ x: 4 }}
               whileTap={{ scale: 0.985 }}
-              className="group flex items-center gap-3 p-3.5 text-left w-full"
+              className="group flex w-full items-center gap-3 rounded-xl p-3.5 text-left"
               style={{
                 background: active ? t.signal : t.ink,
                 border: `1px solid ${active ? t.signal : t.lineOnInk}`,

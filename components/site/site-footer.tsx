@@ -2,7 +2,7 @@ import Link from "next/link";
 import { t } from "@/lib/design/tokens";
 import { BrandMark } from "@/components/site/brand-mark";
 
-const COLUMNS = [
+export const FOOTER_COLUMNS = [
   {
     heading: "Tests",
     links: [
@@ -49,7 +49,7 @@ export function SiteFooter() {
             </p>
           </div>
 
-          {COLUMNS.map((col) => (
+          {FOOTER_COLUMNS.map((col) => (
             <nav key={col.heading} aria-label={col.heading}>
               <p className="mb-4 text-[11px] uppercase tracking-[0.12em]" style={{ ...mono, color: t.prose }}>
                 {col.heading}

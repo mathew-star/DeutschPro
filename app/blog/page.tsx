@@ -23,7 +23,7 @@ export default async function BlogIndexPage() {
       <section className="relative px-5 sm:px-8 pt-16 pb-20" style={{ background: t.ink }}>
         <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
         <div className="relative z-10 mx-auto max-w-6xl">
-          <p className="font-mono-tag mb-4 text-[11px] uppercase" style={{ color: t.signal }}>
+          <p className="font-mono-tag mb-4 text-[11px] uppercase" style={{ color: t.signalOnInk }}>
             § Community stories
           </p>
           <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
@@ -38,7 +38,7 @@ export default async function BlogIndexPage() {
                 }}
               >
                 Stories from people who{" "}
-                <span style={{ color: t.signal }}>actually did it.</span>
+                  <span style={{ color: t.signalOnInk }}>actually did it.</span>
               </h1>
               <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
                 Not a company blog. Real experiences learning German for work in

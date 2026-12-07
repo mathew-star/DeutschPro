@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowRight, Loader2, Timer, AlertTriangle } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import {
@@ -132,7 +132,7 @@ export function TestSetupCard({
       </div>
 
       <div className="p-6 sm:p-8">
-        <p className="font-mono-tag text-[11px] uppercase mb-2" style={{ color: t.signal }}>
+        <p className="font-mono-tag text-[11px] uppercase mb-2" style={{ color: t.signalOnInk }}>
           {testType === "general"
             ? "General German proficiency"
             : `Profession test · ${professionName ?? ""}`}
@@ -153,7 +153,7 @@ export function TestSetupCard({
         </p>
 
         <Field label="Difficulty">
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
             {DIFFICULTY_OPTIONS.map((opt) => {
               const count = availabilityByDifficulty[opt.value] ?? 0;
               const active = difficulty === opt.value;

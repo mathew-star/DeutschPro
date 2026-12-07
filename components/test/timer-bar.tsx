@@ -37,8 +37,8 @@ function getPhase(remaining: number, total: number): TimerPhase {
 const PHASE_COLOR: Record<TimerPhase, string> = {
   comfortable: t.moss,
   warning: t.ochre,
-  critical: t.signal,
-  expired: t.signal,
+  critical: t.error,
+  expired: t.error,
 };
 
 interface TimerBarProps {

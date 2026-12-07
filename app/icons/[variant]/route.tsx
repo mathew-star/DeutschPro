@@ -19,6 +19,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
 
   const { size, padding } = spec;
   const box = Math.round(size * (1 - padding * 2) * 0.72);
+  const barHeight = Math.round(box * 0.18);
 
   return new ImageResponse(
     (
@@ -29,7 +30,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: t.ink,
+          background: t.paper,
         }}
       >
         <div
@@ -37,18 +38,17 @@ export async function GET(_req: Request, { params }: { params: Promise<{ variant
             width: box,
             height: box,
             display: "flex",
-            alignItems: "center",
+            flexDirection: "column",
             justifyContent: "center",
-            border: `${Math.max(4, Math.round(box * 0.05))}px solid ${t.signal}`,
-            color: t.prose,
-            fontSize: Math.round(box * 0.45),
-            fontWeight: 700,
+            gap: Math.round(box * 0.08),
           }}
         >
-          D.
+          <div style={{ width: Math.round(box * 0.72), height: barHeight, borderRadius: barHeight / 2, background: t.signal }} />
+          <div style={{ width: Math.round(box * 0.72), height: barHeight, marginLeft: Math.round(box * 0.28), borderRadius: barHeight / 2, background: t.signal }} />
+          <div style={{ width: Math.round(box * 0.5), height: barHeight, borderRadius: barHeight / 2, background: "#FF633D" }} />
         </div>
       </div>
     ),
-    { width: size, height: size, headers: { "Cache-Control": "public, max-age=86400, immutable" } }
+    { width: size, height: size, headers: { "Cache-Control": "public, max-age=86400" } }
   );
 }

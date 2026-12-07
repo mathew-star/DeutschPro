@@ -424,7 +424,7 @@ export function QuestionsManager() {
       ) : (
         <>
           <div className="rounded-lg border">
-            <Table>
+              <Table className="mobile-card-table">
               <TableHeader>
                 <TableRow>
                   <TableHead>Question</TableHead>
@@ -438,24 +438,24 @@ export function QuestionsManager() {
               <TableBody>
                 {questionsQuery.data?.data.map((question) => (
                   <TableRow key={question.id}>
-                    <TableCell className="max-w-xs truncate font-medium">
+                    <TableCell data-label="Question" className="max-w-xs truncate font-medium">
                       {question.questionText}
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Level">
                       <Badge variant="outline">{question.cefrLevel}</Badge>
                     </TableCell>
-                    <TableCell className="capitalize">{question.skillTag}</TableCell>
-                    <TableCell>
+                    <TableCell data-label="Skill" className="capitalize">{question.skillTag}</TableCell>
+                    <TableCell data-label="Profession">
                       {question.professionId
                         ? professionMap.get(question.professionId) ?? "—"
                         : "General"}
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Status">
                       <Badge variant={question.isActive ? "default" : "secondary"}>
                         {question.isActive ? "Active" : "Inactive"}
                       </Badge>
                     </TableCell>
-                    <TableCell>
+                    <TableCell data-label="Actions">
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="icon-sm">

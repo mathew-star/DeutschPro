@@ -84,7 +84,7 @@ export default async function ProfessionTestSetupPage({
 
           <p className="mt-5 text-center font-mono-tag text-[11px]" style={{ color: t.fog }}>
             Want the words first?{" "}
-            <Link href={`/vocabulary/${profession.slug}`} style={{ color: t.signal }}>
+              <Link href={`/vocabulary/${profession.slug}`} style={{ color: t.signalOnInk }}>
               Study {profession.nameEn} vocabulary
             </Link>
           </p>

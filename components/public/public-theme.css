@@ -1,0 +1,98 @@
+/* Shared public product typography and surface rhythm. Admin has its own theme. */
+body:has(.lp-header) {
+  font-family: var(--font-onest), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body:has(.lp-header) :is(h1, h2, h3),
+body:has(.lp-header) [style*="--font-unbounded"],
+body:has(.lp-header) .font-mono-tag {
+  font-family: var(--font-onest), sans-serif !important;
+  letter-spacing: -0.035em;
+}
+
+body:has(.lp-header) :is(button, a):focus-visible {
+  outline: 2px solid #2546e8;
+  outline-offset: 3px;
+}
+
+body:has(.lp-header) .corner-brackets {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+body:has(.lp-header) .corner-brackets::before,
+body:has(.lp-header) .corner-brackets::after,
+body:has(.lp-header) .tear-edge {
+  display: none;
+}
+
+body:has(.lp-header) .protocol-sheet {
+  border-color: #eaeae5;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 28px -10px rgb(25 25 25 / 0.14);
+}
+
+body:has(.lp-header) main a[style*="background"] {
+  min-height: 44px;
+  border-radius: 12px;
+}
+
+@media (max-width: 639px) {
+  body:has(.lp-header) main :is(button, input, select, textarea) {
+    border-radius: 12px;
+  }
+
+  body:has(.lp-header) main button { min-height: 44px; }
+
+  body:has(.lp-header) :is(input, select, textarea) {
+    font-size: max(16px, 1em);
+  }
+
+  .vocab-table-shell {
+    overflow: visible;
+    border: 0 !important;
+  }
+
+  .vocab-table,
+  .vocab-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .vocab-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .vocab-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .vocab-table tbody tr {
+    display: block;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #eaeae5 !important;
+    border-radius: 16px;
+    background: white;
+  }
+
+  .vocab-table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .vocab-table tbody td:nth-child(2) { margin-top: 4px; }
+  .vocab-table tbody td:nth-child(3) { display: none; }
+  .vocab-table tbody td:nth-child(4) { margin-top: 14px; padding-top: 12px; border-top: 1px solid #eaeae5; }
+  .vocab-table tbody td:nth-child(4)::before { content: "Example"; display: block; margin-bottom: 6px; color: #686863; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+}

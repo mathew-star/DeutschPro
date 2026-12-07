@@ -11,7 +11,7 @@ const STATUS_STYLE: Record<
 > = {
   pending: { label: "Pending review", color: t.ochre, icon: Clock },
   approved: { label: "Published", color: t.moss, icon: CheckCircle2 },
-  rejected: { label: "Rejected", color: t.signal, icon: XCircle },
+  rejected: { label: "Rejected", color: t.error, icon: XCircle },
   featured: { label: "Featured", color: t.signal, icon: Star },
 };
 

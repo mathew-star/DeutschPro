@@ -1,0 +1,42 @@
+.admin-shell {
+  --primary: #2546e8;
+  --primary-foreground: #fff;
+  --sidebar-primary: #2546e8;
+  --sidebar-primary-foreground: #fff;
+  --ring: #2546e8;
+  --radius: 0.85rem;
+}
+
+@media (max-width: 639px) {
+  .admin-shell [data-slot="sidebar-inset"] { min-width: 0; }
+  .admin-shell [data-slot="sidebar-trigger"] { min-width: 44px; min-height: 44px; }
+  .admin-shell :is(button, [role="combobox"]) { min-height: 44px; }
+  .admin-shell :is(input, select, textarea) { font-size: max(16px, 1em); }
+
+  .admin-shell [data-slot="table-container"]:has(> .mobile-card-table) { overflow: visible; }
+  .admin-shell .mobile-card-table-shell { overflow: visible; }
+  .mobile-card-table,
+  .mobile-card-table tbody { display: block; width: 100%; }
+
+  .mobile-card-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .mobile-card-table tbody { display: grid; gap: 12px; }
+  .mobile-card-table tbody tr { display: block; min-width: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--card); box-shadow: 0 4px 18px -12px rgb(0 0 0 / .18); }
+  .mobile-card-table tbody td { display: grid; grid-template-columns: minmax(76px, 30%) minmax(0, 1fr); gap: 8px; align-items: start; max-width: none; padding: 8px 0; overflow: visible; text-overflow: clip; white-space: normal; overflow-wrap: anywhere; }
+  .mobile-card-table tbody td::before { content: attr(data-label); color: var(--muted-foreground); font-size: 12px; font-weight: 500; }
+  .mobile-card-table tbody td:first-child { display: block; padding-bottom: 12px; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 650; }
+  .mobile-card-table tbody td:first-child::before { display: block; margin-bottom: 5px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+  .mobile-card-table tbody td:last-child { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border); }
+  .mobile-card-table tbody td:last-child::before { display: inline; }
+  .mobile-card-table tbody td:last-child button { min-width: 44px; min-height: 44px; }
+}
+
+@media (max-width: 767px) {
+  [data-slot="dialog-content"] { max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; }
+}

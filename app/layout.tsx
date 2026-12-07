@@ -3,6 +3,8 @@ import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/
 import "./globals.css";
 import { SITE_URL } from "@/lib/public/site-url";
 import { TutorChat } from "@/components/public/tutor-chat";
+import { landingFontVariables } from "@/components/landing/fonts";
+import { PwaRegistration } from "@/components/public/pwa-registration";
 
 // next/font injects --font-syne and --font-inter as CSS variables on <html>.
 // globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
@@ -70,12 +72,12 @@ export const metadata: Metadata = {
             "Test your German for the job you're moving to. Free, no sign-up, instant results.",
     },
     robots: { index: true, follow: true },
-    appleWebApp: { capable: true, title: "DeutschPro", statusBarStyle: "black-translucent" },
+    appleWebApp: { capable: true, title: "WortSchicht", statusBarStyle: "default" },
     icons: { apple: "/icons/192" },
 };
 
 export const viewport: Viewport = {
-    themeColor: "#15171B",
+    themeColor: "#FCFCFA",
 };
 
 export default function RootLayout({
@@ -86,10 +88,11 @@ export default function RootLayout({
     return (
         // Font CSS variables injected here — available to ALL pages (admin + user)
         // No background forced at body level — each page/layout owns its own bg
-        <html lang="en" className={`${syne.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable}`}>
+        <html lang="en" className={`${syne.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} ${landingFontVariables}`}>
             <body>
                 {children}
                 <TutorChat />
+                <PwaRegistration />
             </body>
         </html>
     );

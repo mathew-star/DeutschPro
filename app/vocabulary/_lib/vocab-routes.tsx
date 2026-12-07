@@ -70,7 +70,7 @@ export async function ProfessionVocabRoute({ slug, page }: { slug: string; page:
       eyebrow={`${CATEGORY_LABEL[profession.category]} · ${profession.nameDe}`}
       heading={
         <>
-          German for <span style={{ color: t.signal }}>{profession.nameEn}s</span>
+          German for <span style={{ color: t.signalOnInk }}>{profession.nameEn}s</span>
         </>
       }
       description={profession.description}
@@ -122,7 +122,7 @@ export async function GeneralVocabRoute({ page }: { page: number }) {
       eyebrow="General · Allgemein"
       heading={
         <>
-          Everyday <span style={{ color: t.signal }}>German</span>
+          Everyday <span style={{ color: t.signalOnInk }}>German</span>
         </>
       }
       description={GENERAL_DESCRIPTION}

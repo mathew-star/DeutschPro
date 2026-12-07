@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { RouteStatus } from "@/components/public/route-status";
 
 export const metadata: Metadata = {
-  title: "Page not found | DeutschPro",
+  title: "Page not found | WortSchicht",
   robots: { index: false, follow: true },
 };
 

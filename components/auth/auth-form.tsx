@@ -487,7 +487,7 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
           </>
         ) : (
           <>
-            New to DeutschPro?{" "}
+            New to WortSchicht?{" "}
             <Link href={`/signup${query}`} className="font-semibold underline-offset-4 hover:underline" style={{ color: t.ink }}>
               Create an account
             </Link>

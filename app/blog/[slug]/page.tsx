@@ -36,10 +36,10 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
-  if (!post) return { title: "Story not found | DeutschPro" };
+  if (!post) return { title: "Story not found | WortSchicht" };
 
   return {
-    title: `${post.title} | DeutschPro Blog`,
+    title: `${post.title} | WortSchicht Blog`,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {

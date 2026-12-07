@@ -30,10 +30,10 @@ export async function generateMetadata({
   const profession = await getProfessionBySlug(slug).catch(() => null);
 
   if (!profession) {
-    return { title: "Test not found | DeutschPro" };
+    return { title: "Test not found | WortSchicht" };
   }
 
-  const title = `${profession.nameEn} German Test — Profession-Specific | DeutschPro`;
+  const title = `${profession.nameEn} German Test — Profession-Specific | WortSchicht`;
   const description = `Take a free German test built for ${profession.nameEn.toLowerCase()}s. Set your difficulty and timer, then get a CEFR estimate and AI insight.`;
 
   return {

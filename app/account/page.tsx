@@ -11,7 +11,7 @@ import { SessionsList } from "@/components/account/sessions-list";
 import { DeleteAccount } from "@/components/account/delete-account";
 
 export const metadata: Metadata = {
-  title: "Account settings | DeutschPro",
+  title: "Account settings | WortSchicht",
   robots: { index: false, follow: false },
 };
 
@@ -77,7 +77,7 @@ export default async function AccountPage() {
             description={
               view.hasPassword
                 ? "Use at least 10 characters. Changing it signs out your other devices."
-                : "You sign in with Google, so there's no DeutschPro password to change."
+                : "You sign in with Google, so there's no WortSchicht password to change."
             }
           >
             {view.hasPassword ? <PasswordForm /> : null}

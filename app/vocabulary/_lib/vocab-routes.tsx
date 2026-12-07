@@ -35,11 +35,11 @@ export function resolvePagedParam(raw: string, basePath: string): number {
 
 export async function professionVocabMetadata(slug: string, page: number): Promise<Metadata> {
   const data = await getProfessionVocabPage(slug, page);
-  if (!data) return { title: "Vocabulary not found | DeutschPro" };
+  if (!data) return { title: "Vocabulary not found | WortSchicht" };
 
   const { profession, vocab } = data;
   const path = pageHref(professionPath(profession.slug), page);
-  const title = `${profession.nameEn} German Vocabulary — Words & Phrases${pageSuffix(page, vocab.pageCount)} | DeutschPro`;
+  const title = `${profession.nameEn} German Vocabulary — Words & Phrases${pageSuffix(page, vocab.pageCount)} | WortSchicht`;
   const description = `Essential German vocabulary for ${profession.nameEn.toLowerCase()}s (${profession.nameDe}). Real on-the-job terms with pronunciation and example sentences. Free, no sign-up.`;
 
   return {
@@ -93,10 +93,10 @@ const GENERAL_DESCRIPTION =
 
 export async function generalVocabMetadata(page: number): Promise<Metadata> {
   const vocab = await getGeneralVocabPage(page);
-  if (!vocab) return { title: "Vocabulary not found | DeutschPro" };
+  if (!vocab) return { title: "Vocabulary not found | WortSchicht" };
 
   const path = pageHref(GENERAL_PATH, page);
-  const title = `General German Vocabulary — Everyday Words & Phrases${pageSuffix(page, vocab.pageCount)} | DeutschPro`;
+  const title = `General German Vocabulary — Everyday Words & Phrases${pageSuffix(page, vocab.pageCount)} | WortSchicht`;
   const description =
     "Essential everyday German vocabulary for life and work in Germany. Real terms with pronunciation and example sentences. Free, no sign-up.";
 

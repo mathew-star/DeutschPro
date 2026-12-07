@@ -46,7 +46,7 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
     // Resolves relative canonical/OG URLs to absolute ones.
     metadataBase: new URL(SITE_URL),
-    title: "DeutschPro — German Language Tests for Skilled Workers",
+    title: "WortSchicht — German Language Tests for Skilled Workers",
     description:
         "Free German proficiency tests built for nurses, electricians, mechanics, engineers and 20+ professions. Get your CEFR level + AI feedback in 5 minutes. No sign-up required.",
     keywords: [
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
         "Deutsch Test",
     ],
     openGraph: {
-        title: "DeutschPro — Test Your German For The Job You're Moving To",
+        title: "WortSchicht — Test Your German For The Job You're Moving To",
         description:
             "German proficiency tests for skilled workers. Pick your profession, take the test, get AI feedback. Free, no sign-up.",
         type: "website",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     },
     twitter: {
         card: "summary_large_image",
-        title: "DeutschPro — German Tests for Workers",
+        title: "WortSchicht — German Tests for Workers",
         description:
             "Test your German for the job you're moving to. Free, no sign-up, instant results.",
     },

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Clock, Play, RotateCcw, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { BOTTOM_BAR, PANEL, PANEL_BUTTON, PANEL_MUTED, TINT } from "../practice-styles";
 import {
   PASS_RATE,
   examSectionPath,
@@ -161,15 +162,15 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
   return (
     <div className="max-w-3xl mx-auto pb-28">
       {done && score ? (
-        <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={{ background: t.ink, color: t.prose }} role="status">
-          <p className="font-mono-tag text-[11px] uppercase" style={{ color: score.passed ? "#7FB08F" : t.signal }}>
+        <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={PANEL} role="status">
+          <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
             {score.passed ? "Passed" : "Not passed yet"}
             {timedOut ? " · time was up" : ""}
           </p>
           <p className="font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", ...unbounded }}>
             {score.correct} / {score.total} · {percent(score)}%
           </p>
-          <p className="text-[14px]" style={{ color: t.fog }}>
+          <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
             {score.passed
               ? `You reached the ${Math.round(PASS_RATE * 100)}% pass line for ${section.titleDe}. Check the answers below to see what you missed.`
               : `You need ${Math.ceil(score.total * PASS_RATE)} correct answers to pass. Go through the answers below, then try again.`}
@@ -179,7 +180,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               <Link
                 href={examSectionPath(mockSlug, next.id)}
                 className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-                style={{ background: t.signal, color: t.prose }}
+                style={{ background: t.prose, color: t.signal }}
               >
                 Next: {next.title} <ArrowRight size={15} />
               </Link>
@@ -187,7 +188,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
             <Link
               href={mockExamPath(mockSlug)}
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-              style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+              style={PANEL_BUTTON}
             >
               {next ? "All parts" : "See your full result"}
             </Link>
@@ -195,7 +196,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               type="button"
               onClick={start}
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-              style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+              style={PANEL_BUTTON}
             >
               <RotateCcw size={14} /> Try again
             </button>
@@ -234,18 +235,18 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
       {!done ? (
         <div
           className="fixed bottom-0 left-0 right-0 z-40"
-          style={{ background: "rgba(21,23,27,0.96)", borderTop: `1px solid ${t.lineOnInk}` }}
+          style={BOTTOM_BAR}
         >
           <div className="max-w-3xl mx-auto flex items-center justify-between gap-4 px-5 py-3">
             <div className="flex items-center gap-4">
               <span
                 className="inline-flex items-center gap-2 font-mono-tag text-[15px] font-semibold"
-                style={{ color: secondsLeft <= 60 ? t.signal : t.prose }}
+                style={{ color: secondsLeft <= 60 ? t.error : t.ink }}
                 aria-label={`Time left ${clock(secondsLeft)}`}
               >
                 <Clock size={16} aria-hidden /> {clock(secondsLeft)}
               </span>
-              <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
+              <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }}>
                 {answered} / {questions.length} answered
               </span>
             </div>
@@ -263,7 +264,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
 
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
-          {mockTitle} is DeutschPro practice material in the style of B1 exams. It is not an official Goethe-Institut or
+          {mockTitle} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or
           telc exam, and the score is only a guide.
         </p>
       ) : null}
@@ -299,7 +300,7 @@ function Group({ group, firstIndex, answers, done, onChoose, audioLabel }: Group
           <article
             key={text.title ?? text.body.slice(0, 20)}
             className="p-6 sm:p-7"
-            style={{ background: t.paperRaised, borderLeft: `3px solid ${t.ink}` }}
+            style={{ background: t.paperRaised, borderLeft: `3px solid ${t.signal}`, borderRadius: "4px 16px 16px 4px" }}
             lang="de"
           >
             {text.title ? (
@@ -371,7 +372,7 @@ function GapText({
   return (
     <article
       className="p-6 sm:p-7 text-[16px] leading-[1.9] whitespace-pre-line"
-      style={{ background: t.paperRaised, borderLeft: `3px solid ${t.ink}`, color: t.ink }}
+      style={{ background: t.paperRaised, borderLeft: `3px solid ${t.signal}`, color: t.ink, borderRadius: "4px 16px 16px 4px" }}
       lang="de"
     >
       {splitGapText(text).map((piece, i) => {
@@ -415,13 +416,13 @@ function QuestionRow({ number, question, chosen, done, gap, onChoose }: Question
     const isAnswer = question.answer === oi;
     if (done && isAnswer) return { border: `1.5px solid ${t.moss}`, background: `${t.moss}1f` };
     if (done && selected) return { border: `1.5px solid ${t.signal}`, background: `${t.signal}14` };
-    if (selected) return { border: `1.5px solid ${t.ink}`, background: t.ink, color: t.prose };
+    if (selected) return { border: `1.5px solid ${t.signal}`, background: TINT };
     return { border: `1.5px solid ${t.line}`, background: "transparent" };
   };
 
   return (
     <li>
-      <fieldset className="p-4 sm:p-5" style={{ border: `1px solid ${t.line}`, background: t.paper }}>
+      <fieldset className="p-4 sm:p-5" style={{ border: `1px solid ${t.line}`, background: "#FFFFFF", borderRadius: 16 }}>
         <legend className="sr-only">Question {number}</legend>
         <div className={compact ? "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" : ""}>
           <p className={`text-[15px] flex gap-3 ${compact ? "" : "mb-3"}`} style={{ color: t.ink }}>
@@ -446,7 +447,7 @@ function QuestionRow({ number, question, chosen, done, gap, onChoose }: Question
                   onChange={() => onChoose(oi)}
                 />
                 {!compact ? (
-                  <span className="font-mono-tag text-[11px] uppercase" style={{ color: chosen === oi && !done ? t.fog : t.graphite }}>
+                  <span className="font-mono-tag text-[11px] uppercase" style={{ color: chosen === oi && !done ? t.signal : t.graphite }}>
                     {String.fromCharCode(97 + oi)}
                   </span>
                 ) : null}

@@ -27,7 +27,7 @@ export async function generateMetadata({
   const { token } = await params;
   const view = await loadResult(token);
   if (!view) {
-    return { title: "Result not found | DeutschPro", robots: { index: false, follow: false } };
+    return { title: "Result not found | WortSchicht", robots: { index: false, follow: false } };
   }
   const description = shareResultText({
     cefr: view.result.cefrEstimate,
@@ -36,10 +36,10 @@ export async function generateMetadata({
     levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
   });
   return {
-    title: "Your German test result | DeutschPro",
+    title: "Your German test result | WortSchicht",
     description,
     // Shared links get a preview card; the page itself stays out of search.
-    openGraph: { title: `German level ${view.result.cefrEstimate} | DeutschPro`, description, type: "website" },
+    openGraph: { title: `German level ${view.result.cefrEstimate} | WortSchicht`, description, type: "website" },
     robots: { index: false, follow: false },
   };
 }

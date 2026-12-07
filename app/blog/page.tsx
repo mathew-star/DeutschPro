@@ -8,7 +8,7 @@ import { t } from "@/lib/design/tokens";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Community Stories | DeutschPro Blog",
+  title: "Community Stories | WortSchicht Blog",
   description:
     "Real stories from people learning German for work in Germany — nurses, electricians, mechanics, and more.",
 };

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, GraduationCap, Layers, RotateCcw, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { PANEL, PANEL_MUTED, SECONDARY_BUTTON } from "./practice-styles";
 import {
   scoreReading,
   type KeyWord,
@@ -73,10 +74,10 @@ export function ReadingQuiz({
         {score ? (
           <div
             className="mb-8 p-5 sm:p-6 flex flex-col gap-2"
-            style={{ background: t.ink, color: t.prose }}
+            style={PANEL}
             role="status"
           >
-            <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.signal }}>
+            <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
               Your result
             </p>
             <p
@@ -85,7 +86,7 @@ export function ReadingQuiz({
             >
               {score.correct} / {score.total} correct
             </p>
-            <p className="text-[14px]" style={{ color: t.fog }}>
+            <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
               {scoreMessage(score)}
             </p>
           </div>
@@ -257,7 +258,7 @@ export function ReadingQuiz({
           <Link
             href={testHref}
             className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-            style={{ background: t.ink, color: t.prose }}
+            style={SECONDARY_BUTTON}
           >
             <GraduationCap size={15} />
             Take the {professionName} test

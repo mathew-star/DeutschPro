@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, Headphones, Layers } from "lucide-react";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { SECONDARY_BUTTON } from "./practice-styles";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import {
   PRACTICE_PATH,
@@ -116,7 +117,7 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
         <Link
           href={PRACTICE_PATH[OTHER[mode]]}
           className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+          style={SECONDARY_BUTTON}
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}
@@ -195,14 +196,14 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
         <Link
           href={`/vocabulary/${p.slug}`}
           className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+          style={SECONDARY_BUTTON}
         >
           <Layers size={15} /> {p.nameEn} vocabulary
         </Link>
         <Link
           href={practiceProfessionPath(OTHER[mode], p.slug)}
           className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+          style={SECONDARY_BUTTON}
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}

@@ -7,5 +7,5 @@ export function shareResultText(opts: {
 }): string {
   const test = opts.professionName ? `the ${opts.professionName} German test` : "the general German test";
   const level = opts.levelSuffix ? `${opts.cefr} ${opts.levelSuffix}` : opts.cefr;
-  return `I reached level ${level} (${opts.scorePercent}%) in ${test} on DeutschPro. Free, no sign-up. Test your German:`;
+  return `I reached level ${level} (${opts.scorePercent}%) in ${test} on WortSchicht. Free, no sign-up. Test your German:`;
 }

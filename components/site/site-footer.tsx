@@ -23,6 +23,14 @@ export const FOOTER_COLUMNS = [
     ],
   },
   {
+    heading: "Practice",
+    links: [
+      { label: "Reading", href: "/reading" },
+      { label: "Listening", href: "/listening" },
+      { label: "B1 mock exam", href: "/exam" },
+    ],
+  },
+  {
     heading: "Community",
     links: [
       { label: "Stories", href: "/blog" },
@@ -40,7 +48,7 @@ export function SiteFooter() {
   return (
     <footer className="w-full" style={{ background: t.ink, borderTop: `1px solid ${t.lineOnInk}` }}>
       <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8">
-        <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-10 sm:grid-cols-5">
           <div className="col-span-2 sm:col-span-1">
             <BrandMark size="sm" />
             <p className="mt-5 max-w-[220px] text-[13px] leading-relaxed" style={{ color: t.fog }}>
@@ -76,7 +84,7 @@ export function SiteFooter() {
           style={{ borderTop: `1px solid ${t.lineOnInk}` }}
         >
           <p className="text-[12px]" style={{ color: t.fog }}>
-            © {new Date().getFullYear()} DeutschPro
+            © {new Date().getFullYear()} WortSchicht
           </p>
           <p className="text-[11px] uppercase tracking-[0.08em]" style={{ ...mono, color: t.fog }}>
             Free tests · No sign-up for tests or vocabulary

@@ -18,7 +18,7 @@ export function ShareResultButton({ text, path }: ShareResultButtonProps) {
     const url = new URL(path, window.location.origin).toString();
     if (navigator.share) {
       try {
-        await navigator.share({ title: "My DeutschPro result", text, url });
+        await navigator.share({ title: "My WortSchicht result", text, url });
         return;
       } catch (error) {
         // The learner closed the share sheet: nothing more to do.

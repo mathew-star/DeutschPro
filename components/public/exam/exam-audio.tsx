@@ -98,7 +98,7 @@ export function ExamAudio({ audio, label }: { audio: ExamAudioData; label: strin
         onClick={playing ? stop : play}
         disabled={!playing && left <= 0}
         className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed"
-        style={{ background: playing ? t.ink : t.signal, color: t.prose }}
+        style={{ background: playing ? t.signalDark : t.signal, color: t.prose }}
       >
         {playing ? <Square size={14} aria-hidden /> : <Play size={15} aria-hidden />}
         {playing ? "Stop" : used === 0 ? "Play" : "Play again"}

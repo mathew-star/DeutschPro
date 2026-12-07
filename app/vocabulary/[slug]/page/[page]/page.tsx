@@ -19,7 +19,7 @@ type Props = { params: Promise<{ slug: string; page: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, page } = await params;
   const n = parsePageParam(page);
-  return n ? professionVocabMetadata(slug, n) : { title: "Vocabulary not found | DeutschPro" };
+  return n ? professionVocabMetadata(slug, n) : { title: "Vocabulary not found | WortSchicht" };
 }
 
 export default async function VocabularyPagedPage({ params }: Props) {

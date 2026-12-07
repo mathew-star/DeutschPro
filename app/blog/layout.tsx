@@ -3,7 +3,7 @@ import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { t } from "@/lib/design/tokens";
 
 export const metadata: Metadata = {
-  title: "Community Stories | DeutschPro Blog",
+  title: "Community Stories | WortSchicht Blog",
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

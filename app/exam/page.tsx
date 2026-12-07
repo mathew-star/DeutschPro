@@ -10,7 +10,7 @@ import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
 export const metadata: Metadata = {
   title: "Free German B1 mock exam online",
   description:
-    "Practise for your German B1 exam with a timed mock exam: reading, listening and grammar, marked automatically with a result for each part. Free, no sign-up.",
+    "Practise for your German B1 exam with a timed mock exam: reading, listening, grammar and writing with AI feedback, with a result for each part. Free, no sign-up.",
   alternates: { canonical: `${SITE_URL}/exam` },
 };
 
@@ -25,7 +25,7 @@ export default function ExamIndexPage() {
           accent={t.signal}
           icon={<ClipboardCheck size={24} style={{ color: t.signal }} />}
           title="Practise the real exam, part by part"
-          subtitle="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, with a result for each part."
+          subtitle="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part."
         />
 
         <section className="px-5 sm:px-8 py-14">
@@ -33,6 +33,7 @@ export default function ExamIndexPage() {
             {MOCK_EXAMS.map((m) => {
               const minutes = m.sections.reduce((n, s) => n + s.minutes, 0);
               const questions = m.sections.reduce((n, s) => n + sectionQuestions(s).length, 0);
+              const tasks = m.sections.reduce((n, s) => n + (s.writing?.length ?? 0), 0);
               return (
                 <Link
                   key={m.slug}
@@ -53,6 +54,7 @@ export default function ExamIndexPage() {
                         <ReadingChip key={s.id}>{s.titleDe}</ReadingChip>
                       ))}
                       <ReadingChip>{questions} questions</ReadingChip>
+                      {tasks > 0 ? <ReadingChip>{tasks} writing tasks</ReadingChip> : null}
                       <ReadingChip>{minutes} min</ReadingChip>
                     </div>
                   </div>
@@ -68,7 +70,7 @@ export default function ExamIndexPage() {
                 <h2 className="mb-2 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
                   Coming next
                 </h2>
-                <p>Writing with feedback from the AI tutor, speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.</p>
+                <p>Speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.</p>
               </div>
               <div>
                 <h2 className="mb-2 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>

@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { ArrowRight, BookOpen, Headphones } from "lucide-react";
-import { CATEGORY_COLOR, t } from "./constants";
+import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
 import {
   PRACTICE_PATH,
   READING_PROFESSIONS,

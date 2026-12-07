@@ -4,6 +4,7 @@ export const SITE_NAV = [
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
   { label: "Reading", href: "/reading", match: "/reading" },
   { label: "Listening", href: "/listening", match: "/listening" },
+  { label: "Mock exam", href: "/exam", match: "/exam" },
   { label: "Blog", href: "/blog", match: "/blog" },
   { label: "How it works", href: "/#how-it-works", match: null },
 ] as const;

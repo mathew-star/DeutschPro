@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Menu } from "lucide-react";
@@ -28,6 +28,15 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const { data: session } = authClient.useSession();
+  const strip = useRef<HTMLElement>(null);
+
+  // Keep the current page's link in view in the scrollable row on phones.
+  useEffect(() => {
+    const row = strip.current;
+    const active = row?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!row || !active) return;
+    row.scrollLeft = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+  }, [pathname]);
 
   return (
     <header
@@ -42,7 +51,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <BrandMark />
 
-        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
           {SITE_NAV.map((link) => {
             const active = isActivePath(pathname, link.match);
             return (
@@ -79,7 +88,7 @@ export function SiteHeader() {
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
-              className="flex h-10 w-10 items-center justify-center lg:hidden"
+              className="flex h-10 w-10 items-center justify-center xl:hidden"
               style={{ color: t.prose, border: `1px solid ${t.lineOnInk}` }}
               aria-label="Open menu"
             >
@@ -195,10 +204,11 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
-      {/* Below lg the links sit in a scrollable second row, so they stay visible on phones and tablets. */}
+      {/* Below xl the links sit in a scrollable second row, so they stay visible on phones and tablets. */}
       <nav
+        ref={strip}
         aria-label="Sections"
-        className="lg:hidden overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="xl:hidden overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ borderTop: `1px solid ${t.lineOnInk}` }}
       >
         <div className="mx-auto flex w-max min-w-full max-w-6xl items-center gap-6 px-5 sm:px-8">

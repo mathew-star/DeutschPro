@@ -50,7 +50,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 aria-current={active ? "page" : undefined}
-                className="relative py-1 text-[12px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-[#F4F1E9]"
+                className="relative whitespace-nowrap py-1 text-[12px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-[#F4F1E9]"
                 style={{ ...mono, color: active ? t.prose : t.fog }}
               >
                 {link.label}
@@ -195,6 +195,34 @@ export function SiteHeader() {
           </Sheet>
         </div>
       </div>
+      {/* Below lg the links sit in a scrollable second row, so they stay visible on phones and tablets. */}
+      <nav
+        aria-label="Sections"
+        className="lg:hidden overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ borderTop: `1px solid ${t.lineOnInk}` }}
+      >
+        <div className="mx-auto flex w-max min-w-full max-w-6xl items-center gap-6 px-5 sm:px-8">
+          {SITE_NAV.map((link) => {
+            const active = isActivePath(pathname, link.match);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                className="relative whitespace-nowrap py-3 text-[11px] font-medium uppercase tracking-[0.1em]"
+                style={{ ...mono, color: active ? t.prose : t.fog }}
+              >
+                {link.label}
+                <span
+                  aria-hidden
+                  className="absolute bottom-0 left-0 right-0 h-[2px]"
+                  style={{ background: t.signal, opacity: active ? 1 : 0 }}
+                />
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </header>
   );
 }

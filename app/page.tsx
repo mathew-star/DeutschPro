@@ -4,6 +4,7 @@ import {
   HowItWorks,
   ResultPreview,
   VocabPreview,
+  PracticePreview,
   Testimonials,
   BlogTeaser,
   FinalCTA,
@@ -74,6 +75,7 @@ export default async function LandingPage() {
         <HowItWorks />
         <ResultPreview />
         <VocabPreview items={vocabRows} />
+        <PracticePreview />
         <Testimonials />
         <BlogTeaser posts={blogTeaserPosts} />
         <FinalCTA />

@@ -6,3 +6,4 @@ export { default as VocabPreview } from "./vocab-preview";
 export { default as Testimonials } from "./testimonials";
 export { default as BlogTeaser } from "./blog-teaser";
 export { default as FinalCTA } from "./final-cta";
+export { default as PracticePreview } from "./practice-preview";

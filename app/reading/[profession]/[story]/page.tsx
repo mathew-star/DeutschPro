@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Headphones } from "lucide-react";
 import { notFound } from "next/navigation";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
 import {
   allReadingStoryParams,
   getReadingStory,
+  practiceStoryPath,
   readingProfessionPath,
   readingStoryPath,
   splitSentences,
@@ -98,6 +101,16 @@ export default async function ReadingStoryPage({ params }: Props) {
               vocabHref={`/vocabulary/${p.slug}`}
               professionName={p.nameEn}
             />
+            <p className="mt-10 text-[13px]" style={{ color: t.graphite }}>
+              Ready for more?{" "}
+              <Link
+                href={practiceStoryPath("listening", p.slug, s.slug)}
+                className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
+                style={{ color: t.ink }}
+              >
+                <Headphones size={13} aria-hidden /> Practise this story as listening, without the text
+              </Link>
+            </p>
           </div>
         </section>
       </main>

@@ -42,7 +42,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <BrandMark />
 
-        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {SITE_NAV.map((link) => {
             const active = isActivePath(pathname, link.match);
             return (
@@ -79,7 +79,7 @@ export function SiteHeader() {
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
-              className="flex h-10 w-10 items-center justify-center md:hidden"
+              className="flex h-10 w-10 items-center justify-center lg:hidden"
               style={{ color: t.prose, border: `1px solid ${t.lineOnInk}` }}
               aria-label="Open menu"
             >

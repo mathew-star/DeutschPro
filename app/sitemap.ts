@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { getActiveProfessionSlugs } from "@/lib/public/content";
 import { getPublishedBlogSlugs } from "@/lib/public/blog";
 import { SITE_URL } from "@/lib/public/site-url";
-import { READING_PROFESSIONS, readingProfessionPath, readingStoryPath } from "@/lib/public/reading";
+import { READING_PROFESSIONS, practiceProfessionPath, practiceStoryPath } from "@/lib/public/reading";
 
 // Rebuilt hourly so new professions and approved stories get listed.
 export const revalidate = 3600;
@@ -30,10 +30,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/vocabulary", 0.9, "weekly"),
     page("/vocabulary/general", 0.8, "weekly"),
     page("/blog", 0.6, "daily"),
-    page("/reading", 0.8, "weekly"),
-    ...READING_PROFESSIONS.flatMap((p) => [
-      page(readingProfessionPath(p.slug), 0.7, "monthly"),
-      ...p.stories.map((s) => page(readingStoryPath(p.slug, s.slug), 0.6, "monthly")),
+    ...(["reading", "listening"] as const).flatMap((mode) => [
+      page(`/${mode}`, 0.8, "weekly"),
+      ...READING_PROFESSIONS.flatMap((p) => [
+        page(practiceProfessionPath(mode, p.slug), 0.7, "monthly"),
+        ...p.stories.map((s) => page(practiceStoryPath(mode, p.slug, s.slug), 0.6, "monthly")),
+      ]),
     ]),
     ...professionSlugs.flatMap((slug) => [
       page(`/test/${slug}`, 0.8, "weekly"),

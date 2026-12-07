@@ -1,8 +1,12 @@
 import { describe, expect, it } from "vitest";
 import {
   READING_PROFESSIONS,
+  PRACTICE_PATH,
   allReadingStoryParams,
   getReadingStory,
+  practiceProfessionPath,
+  practiceStoryPath,
+  readingStoryPath,
   scoreReading,
   splitSentences,
 } from "@/lib/public/reading";
@@ -95,5 +99,22 @@ describe("splitSentences", () => {
 
   it("does not split before a lowercase word", () => {
     expect(splitSentences("Um 6 Uhr beginnt der Dienst. um")).toHaveLength(1);
+  });
+});
+
+describe("practice paths", () => {
+  it("builds reading and listening URLs for the same story", () => {
+    expect(practiceProfessionPath("listening", "nurse")).toBe("/listening/nurse");
+    expect(practiceStoryPath("listening", "nurse", "ein-neuer-patient")).toBe("/listening/nurse/ein-neuer-patient");
+    expect(practiceStoryPath("reading", "chef", "x")).toBe(readingStoryPath("chef", "x"));
+    expect(PRACTICE_PATH).toEqual({ reading: "/reading", listening: "/listening" });
+  });
+
+  it("splits every story into several sentences for the player", () => {
+    for (const s of READING_PROFESSIONS.flatMap((p) => p.stories)) {
+      const sentences = splitSentences(s.text);
+      expect(sentences.length).toBeGreaterThanOrEqual(4);
+      expect(sentences.join(" ").replace(/\s+/g, " ")).toBe(s.text.replace(/\s+/g, " ").trim());
+    }
   });
 });

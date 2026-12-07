@@ -15,6 +15,8 @@ import {
 interface ReadingQuizProps {
   questions: ReadingQuestion[];
   textEn: string;
+  /** The German text, revealed after checking (listening practice hides it until then). */
+  transcript?: string;
   keyWords: KeyWord[];
   next: { href: string; title: string } | null;
   listHref: string;
@@ -35,6 +37,7 @@ function scoreMessage({ correct, total }: ReadingScore): string {
 export function ReadingQuiz({
   questions,
   textEn,
+  transcript,
   keyWords,
   next,
   listHref,
@@ -189,6 +192,16 @@ export function ReadingQuiz({
       {score ? (
         <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <section>
+            {transcript ? (
+              <>
+                <h3 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+                  What you heard
+                </h3>
+                <p className="mb-8 text-[15px] leading-relaxed" style={{ color: t.ink }} lang="de">
+                  {transcript}
+                </p>
+              </>
+            ) : null}
             <h3 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
               English translation
             </h3>

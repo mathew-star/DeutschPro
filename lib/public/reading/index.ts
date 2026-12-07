@@ -4,10 +4,23 @@ import type { ReadingProfession, ReadingQuestion, ReadingStory } from "./types";
 export type { KeyWord, ReadingLevel, ReadingProfession, ReadingQuestion, ReadingStory } from "./types";
 export { READING_PROFESSIONS };
 
-export const READING_PATH = "/reading";
-export const readingProfessionPath = (profession: string) => `${READING_PATH}/${profession}`;
+/** The same stories are practised two ways: read on screen, or heard with the text hidden. */
+export type PracticeMode = "reading" | "listening";
+
+export const PRACTICE_PATH: Record<PracticeMode, string> = {
+  reading: "/reading",
+  listening: "/listening",
+};
+export const practiceProfessionPath = (mode: PracticeMode, profession: string) =>
+  `${PRACTICE_PATH[mode]}/${profession}`;
+export const practiceStoryPath = (mode: PracticeMode, profession: string, story: string) =>
+  `${PRACTICE_PATH[mode]}/${profession}/${story}`;
+
+export const READING_PATH = PRACTICE_PATH.reading;
+export const LISTENING_PATH = PRACTICE_PATH.listening;
+export const readingProfessionPath = (profession: string) => practiceProfessionPath("reading", profession);
 export const readingStoryPath = (profession: string, story: string) =>
-  `${READING_PATH}/${profession}/${story}`;
+  practiceStoryPath("reading", profession, story);
 
 export function getReadingProfession(slug: string): ReadingProfession | null {
   return READING_PROFESSIONS.find((p) => p.slug === slug) ?? null;

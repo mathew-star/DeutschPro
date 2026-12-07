@@ -101,7 +101,7 @@ export function SiteHeader() {
             >
               <div className="px-6 py-5" style={{ borderBottom: `1px solid ${t.line}` }}>
                 <SheetTitle className="text-[11px] font-normal uppercase" style={{ ...mono, color: t.graphite }}>
-                  Menu · DeutschPro
+                  Menu · WortSchicht
                 </SheetTitle>
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </div>

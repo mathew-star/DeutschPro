@@ -102,7 +102,7 @@ export function ListeningPlayer({ sentences }: { sentences: string[] }) {
           type="button"
           onClick={playing ? stop : () => speakFrom(index, true)}
           className={`${btn} px-5 py-3`}
-          style={{ background: playing ? t.ink : t.signal, color: t.prose, minWidth: 170 }}
+          style={{ background: playing ? t.signalDark : t.signal, color: t.prose, minWidth: 170 }}
           aria-pressed={playing}
         >
           {playing ? <Square size={15} aria-hidden /> : <Play size={16} aria-hidden />}
@@ -163,7 +163,7 @@ export function ListeningPlayer({ sentences }: { sentences: string[] }) {
                 className="px-3 py-1.5 font-mono-tag text-[11px] uppercase"
                 style={
                   rate === s.rate
-                    ? { background: t.ink, color: t.prose, border: `1px solid ${t.ink}` }
+                    ? { background: t.signal, color: t.prose, border: `1px solid ${t.signal}` }
                     : { background: "transparent", color: t.graphite, border: `1px solid ${t.line}` }
                 }
                 aria-pressed={rate === s.rate}

@@ -1,0 +1,16 @@
+/* Rounded, light surfaces for the reading, listening and mock exam pages.
+   Scoped to pages that render the practice hero. */
+body:has(.practice-hero) main :is(div, article, li, fieldset, details, aside, label, ol, ul)[style*="border:"],
+body:has(.practice-hero) main :is(div, article, li, fieldset, details, aside, label)[style*="border: "] {
+  border-radius: 16px;
+}
+
+body:has(.practice-hero) main :is(a, button)[style*="background"],
+body:has(.practice-hero) main :is(a, button)[style*="border:"],
+body:has(.practice-hero) main :is(a, button)[style*="border: "] {
+  border-radius: 12px;
+}
+
+body:has(.practice-hero) main textarea {
+  border-radius: 14px;
+}

@@ -1,130 +1,91 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "motion/react";
-import { ArrowRight, BookOpen, Headphones } from "lucide-react";
-import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
-import {
-  PRACTICE_PATH,
-  READING_PROFESSIONS,
-  practiceProfessionPath,
-  type PracticeMode,
-} from "@/lib/public/reading";
+import { ArrowRight, BookOpen, ClipboardCheck, Headphones, type LucideIcon } from "lucide-react";
+import { PRACTICE_PATH, READING_PROFESSIONS } from "@/lib/public/reading";
+import { EXAM_PATH } from "@/lib/public/exam";
 
 const STORY_COUNT = READING_PROFESSIONS.reduce((n, p) => n + p.stories.length, 0);
+const TRADES = READING_PROFESSIONS.map((p) => p.nameEn.toLowerCase()).join(", ");
 
-const MODES: {
-  mode: PracticeMode;
-  Icon: typeof BookOpen;
+interface Card {
   title: string;
   body: string;
+  meta: string;
   cta: string;
-}[] = [
+  href: string;
+  Icon: LucideIcon;
+}
+
+const CARDS: readonly Card[] = [
   {
-    mode: "reading",
-    Icon: BookOpen,
     title: "Reading",
-    body: "Short stories from German workplaces: a ward handover, a repair at a customer's home, a busy Saturday in the kitchen. Read, answer five questions, then check the English.",
+    body: "Short stories from German workplaces: a ward handover, a repair at a customer's home, a busy Saturday in the kitchen. Answer five questions, then check the English.",
+    meta: `${STORY_COUNT} stories · A2–B1`,
     cta: "Start reading",
+    href: PRACTICE_PATH.reading,
+    Icon: BookOpen,
   },
   {
-    mode: "listening",
-    Icon: Headphones,
     title: "Listening",
     body: "Hear the same stories with the text hidden, sentence by sentence and at slow speed if you need it. Answer the questions, then see what you heard.",
+    meta: `${STORY_COUNT} stories · A2–B1`,
     cta: "Start listening",
+    href: PRACTICE_PATH.listening,
+    Icon: Headphones,
+  },
+  {
+    title: "B1 mock exam",
+    body: "A full practice exam in the style of the real B1: reading, listening, language elements and writing, timed like the real thing. Your writing is marked by AI.",
+    meta: "4 parts · writing marked by AI",
+    cta: "Start the mock exam",
+    href: EXAM_PATH,
+    Icon: ClipboardCheck,
   },
 ];
 
-/** Landing section pointing to the reading and listening practice. */
+/** Landing section pointing to reading, listening and the mock exam. */
 export default function PracticePreview() {
   return (
-    <section
-      id="practice"
-      className="py-28 px-5 sm:px-8 relative"
-      style={{ background: t.paper, borderBottom: `1px solid ${t.line}` }}
-    >
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55 }}
-          className="mb-14 max-w-2xl"
-        >
-          <p className="font-mono-tag text-[11px] uppercase mb-4" style={{ color: t.signal }}>
-            Practice for your job · A2–B1
-          </p>
-          <h2
-            className="font-bold leading-[1.05]"
-            style={{
-              fontSize: "clamp(1.9rem, 4.2vw, 2.9rem)",
-              color: t.ink,
-              fontFamily: "var(--font-unbounded), sans-serif",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            Read it. Hear it.
-            <br />
-            <span style={{ color: t.signal }}>Understand it at work.</span>
+    <section id="practice" aria-labelledby="practice-title" className="lp-section">
+      <div className="lp-container">
+        <div className="lp-head">
+          <h2 id="practice-title" className="lp-h2">
+            Practise like it&apos;s your first week.
           </h2>
-          <p className="mt-5 text-[15px] leading-relaxed" style={{ color: t.graphite }}>
-            {STORY_COUNT} stories set in real German workplaces, free and without sign-up.
+          <p className="lp-body">
+            Stories from {TRADES} work, and a full B1 mock exam. Free, no sign-up.
           </p>
-        </motion.div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          {MODES.map(({ mode, Icon, title, body, cta }, i) => (
-            <motion.div
-              key={mode}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="flex flex-col p-6 sm:p-8"
-              style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="flex h-11 w-11 items-center justify-center"
-                  style={{ background: t.ink, color: t.signal }}
-                >
-                  <Icon size={20} aria-hidden />
-                </span>
-                <h3
-                  className="text-[22px] font-bold"
-                  style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
-                >
-                  {title}
-                </h3>
-              </div>
-              <p className="mt-5 flex-1 text-[15px] leading-relaxed" style={{ color: t.ink }}>
-                {body}
-              </p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {READING_PROFESSIONS.map((p) => (
-                  <Link
-                    key={p.slug}
-                    href={practiceProfessionPath(mode, p.slug)}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 font-mono-tag text-[11px] uppercase transition-colors hover:bg-[#EFEAE0]"
-                    style={{ border: `1px solid ${t.line}`, color: t.ink }}
-                  >
-                    <span className="h-1.5 w-1.5" style={{ background: CATEGORY_COLOR[p.category] }} />
-                    {p.nameEn}
-                  </Link>
-                ))}
-              </div>
-              <Link
-                href={PRACTICE_PATH[mode]}
-                className="mt-6 inline-flex w-fit items-center gap-2 px-5 py-2.5 text-[13px] font-semibold group"
-                style={{ background: t.signal, color: t.prose }}
-              >
-                {cta}
-                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </motion.div>
-          ))}
         </div>
+        <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
+          {CARDS.map(({ title, body, meta, cta, href, Icon }) => (
+            <li
+              key={title}
+              className="flex flex-col gap-4 p-6"
+              style={{
+                background: "var(--lp-surface)",
+                border: "1px solid var(--lp-line)",
+                borderRadius: "var(--lp-radius-lg)",
+                boxShadow: "var(--lp-shadow-sm)",
+              }}
+            >
+              <span
+                className="grid h-11 w-11 place-items-center"
+                style={{ background: "var(--lp-sign-tint)", color: "var(--lp-sign)", borderRadius: "var(--lp-radius)" }}
+                aria-hidden
+              >
+                <Icon size={20} />
+              </span>
+              <div className="flex flex-col gap-2">
+                <h3 className="lp-h3">{title}</h3>
+                <p className="lp-small">{meta}</p>
+              </div>
+              <p className="lp-body flex-1">{body}</p>
+              <Link href={href} className="lp-btn lp-btn--secondary lp-btn--sm self-start">
+                {cta}
+                <ArrowRight size={15} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

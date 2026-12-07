@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, Clock, Loader2, Play, RotateCcw, Send, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { BOTTOM_BAR, PANEL, PANEL_BUTTON, PANEL_MUTED } from "../practice-styles";
 import { PASS_RATE, mockExamPath, percent, type ExamSection, type WritingTask } from "@/lib/public/exam";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
 import {
@@ -157,11 +158,11 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
   return (
     <div className="max-w-3xl mx-auto pb-28">
       {phase === "marking" ? (
-        <div className="mb-10 p-6 flex items-center gap-4" style={{ background: t.ink, color: t.prose }} role="status">
+        <div className="mb-10 p-6 flex items-center gap-4" style={PANEL} role="status">
           <Loader2 size={22} className="animate-spin" aria-hidden />
           <div>
             <p className="font-semibold">Marking your writing…</p>
-            <p className="text-[13px]" style={{ color: t.fog }}>
+            <p className="text-[13px]" style={{ color: PANEL_MUTED }}>
               This takes about 10–20 seconds. Please keep this page open.
             </p>
           </div>
@@ -185,15 +186,15 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
       ) : null}
 
       {done ? (
-        <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={{ background: t.ink, color: t.prose }} role="status">
-          <p className="font-mono-tag text-[11px] uppercase" style={{ color: passed ? "#7FB08F" : t.signal }}>
+        <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={PANEL} role="status">
+          <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
             {passed ? "Passed" : "Not passed yet"}
             {timedOut ? " · time was up" : ""}
           </p>
           <p className="font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", ...unbounded }}>
             {totalPoints} / {maxPoints} · {percent({ correct: totalPoints, total: maxPoints })}%
           </p>
-          <p className="text-[14px]" style={{ color: t.fog }}>
+          <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
             Marked by AI against the usual B1 criteria. Read the corrections for each task below, then compare your text
             with the improved version.
           </p>
@@ -201,7 +202,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
             <Link
               href={mockExamPath(mockSlug)}
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-              style={{ background: t.signal, color: t.prose }}
+              style={{ background: t.prose, color: t.signal }}
             >
               See your full result <ArrowRight size={15} />
             </Link>
@@ -209,7 +210,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
               type="button"
               onClick={start}
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-              style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
+              style={PANEL_BUTTON}
             >
               <RotateCcw size={14} /> Write again
             </button>
@@ -231,17 +232,17 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
       </div>
 
       {phase === "writing" ? (
-        <div className="fixed bottom-0 left-0 right-0 z-40" style={{ background: "rgba(21,23,27,0.96)", borderTop: `1px solid ${t.lineOnInk}` }}>
+        <div className="fixed bottom-0 left-0 right-0 z-40" style={BOTTOM_BAR}>
           <div className="max-w-3xl mx-auto flex items-center justify-between gap-4 px-5 py-3">
             <div className="flex items-center gap-4">
               <span
                 className="inline-flex items-center gap-2 font-mono-tag text-[15px] font-semibold"
-                style={{ color: secondsLeft <= 120 ? t.signal : t.prose }}
+                style={{ color: secondsLeft <= 120 ? t.error : t.ink }}
                 aria-label={`Time left ${clock(secondsLeft)}`}
               >
                 <Clock size={16} aria-hidden /> {clock(secondsLeft)}
               </span>
-              <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
+              <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }}>
                 {texts.map((x) => countWords(x)).join(" · ")} words
               </span>
             </div>
@@ -259,7 +260,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
 
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
-          {mockTitle} is DeutschPro practice material in the style of B1 exams. It is not an official Goethe-Institut or
+          {mockTitle} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or
           telc exam. AI marking can be wrong; use it as a guide.
         </p>
       ) : null}
@@ -285,7 +286,7 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
       <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.signal }}>
         Schreiben · {task.title} · about {task.words} words · {task.minutes} min
       </p>
-      <div className="mt-3 p-6 sm:p-7" style={{ background: t.paperRaised, borderLeft: `3px solid ${t.ink}` }} lang="de">
+      <div className="mt-3 p-6 sm:p-7" style={{ background: t.paperRaised, borderLeft: `3px solid ${t.signal}`, borderRadius: "4px 16px 16px 4px" }} lang="de">
         {task.situation.split(/\n\s*\n/).map((para, i) => (
           <p key={i} className="mb-3 text-[16px] leading-[1.7]" style={{ color: t.ink }}>
             {para}

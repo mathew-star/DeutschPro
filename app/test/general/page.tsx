@@ -10,7 +10,7 @@ import { TestSetupCard } from "@/components/test/test-setup-card";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "General German Proficiency Test | DeutschPro",
+  title: "General German Proficiency Test | WortSchicht",
   description:
     "Configure and take a free general German test. Choose difficulty, number of questions and a timer, then get a CEFR estimate and AI insight.",
   alternates: { canonical: "/test/general" },

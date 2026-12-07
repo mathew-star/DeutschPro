@@ -9,7 +9,7 @@ import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Take a German Test — General & Profession | DeutschPro",
+  title: "Take a German Test — General & Profession | WortSchicht",
   description:
     "Test your German for free. Choose a general proficiency test or a profession-specific test, set your difficulty and timer, and get an AI-powered CEFR insight.",
   alternates: { canonical: "/test" },

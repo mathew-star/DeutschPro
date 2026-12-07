@@ -3,7 +3,7 @@ import { AnalyticsCharts } from "@/components/admin/analytics-charts";
 import { LevelFeedbackCard } from "@/components/admin/level-feedback-card";
 
 export const metadata: Metadata = {
-  title: "Analytics | DeutschPro Admin",
+  title: "Analytics | WortSchicht Admin",
 };
 
 export default function AdminAnalyticsPage() {

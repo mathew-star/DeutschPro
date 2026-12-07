@@ -5,7 +5,7 @@ import { t } from "@/lib/design/tokens";
 export function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
   const box = size === "sm" ? "h-8 w-8 text-[13px]" : "h-9 w-9 text-[15px]";
   return (
-    <Link href="/" className="group flex items-center gap-3" aria-label="DeutschPro home">
+    <Link href="/" className="group flex items-center gap-3" aria-label="WortSchicht home">
       <span
         className={`relative flex items-center justify-center font-semibold ${box}`}
         style={{ border: `1.5px solid ${t.signal}`, color: t.prose, fontFamily: "var(--font-plex-mono), monospace" }}

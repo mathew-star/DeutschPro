@@ -77,7 +77,7 @@ export default function ExamIndexPage() {
                   Please note
                 </h2>
                 <p>
-                  These are DeutschPro practice exams with our own texts and questions. They are not official Goethe-Institut or telc
+                  These are WortSchicht practice exams with our own texts and questions. They are not official Goethe-Institut or telc
                   exams, and the score is a guide, not a certificate.
                 </p>
               </div>

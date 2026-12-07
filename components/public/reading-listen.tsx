@@ -47,7 +47,7 @@ export function ReadingListen({ sentences }: { sentences: string[] }) {
       type="button"
       onClick={playing ? stop : play}
       className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-      style={{ background: playing ? t.ink : t.signal, color: t.prose }}
+      style={{ background: playing ? t.signalDark : t.signal, color: t.prose }}
       aria-pressed={playing}
     >
       {playing ? <Square size={14} aria-hidden /> : <Volume2 size={15} aria-hidden />}

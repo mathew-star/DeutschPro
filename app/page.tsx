@@ -5,6 +5,7 @@ import {
   ProfessionsSection,
   HowItWorks,
   VocabPreview,
+  PracticePreview,
   BlogTeaser,
   FinalCTA,
   LandingHeader,
@@ -80,6 +81,7 @@ export default async function LandingPage() {
         <ProfessionsSection items={trades} generalWordCount={generalVocabCount} />
         <HowItWorks />
         <VocabPreview items={deck} />
+        <PracticePreview />
         <BlogTeaser posts={notes} />
         <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>

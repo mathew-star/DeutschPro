@@ -6,7 +6,7 @@ const F = 1;
 const ADS = ["a", "b", "c", "d", "e", "f"];
 
 /**
- * Mock exam 1, B1. Original texts and questions written for DeutschPro in the
+ * Mock exam 1, B1. Original texts and questions written for WortSchicht in the
  * style of common B1 exams; not taken from any official exam paper.
  */
 export const B1_MOCK_1: MockExam = {

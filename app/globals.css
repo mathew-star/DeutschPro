@@ -60,7 +60,7 @@
   --font-syne: var(--font-syne), sans-serif;
   --font-inter: var(--font-inter), sans-serif;
 
-  /* ── DeutschPro landing page brand tokens ──────────────────────────────── */
+  /* ── WortSchicht landing page brand tokens ──────────────────────────────── */
   /* Scoped with --brand- prefix so they never collide with shadcn tokens     */
   --color-brand-base: #0A0A0F;
   --color-brand-surface: #1A1A2E;
@@ -69,7 +69,7 @@
   --color-brand-prose: #F5F0E8;
   --color-brand-muted: #8A8578;
 
-  /* ── DeutschPro brand tokens — "Prüfprotokoll" paper & ink system ───────── */
+  /* ── WortSchicht brand tokens — "Prüfprotokoll" paper & ink system ───────── */
   --color-brand-ink: #15171B;
   --color-brand-ink-raised: #1D2025;
   --color-brand-paper: #EFEAE0;

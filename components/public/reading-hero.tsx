@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { TINT } from "./practice-styles";
+import "./practice-theme.css";
 
 interface ReadingHeroProps {
   back: { href: string; label: string };
@@ -12,45 +14,39 @@ interface ReadingHeroProps {
   children?: React.ReactNode;
 }
 
-/** Ink hero shared by the reading pages, matching the vocabulary pages. */
+/** Light hero shared by the reading, listening and mock exam pages, matching the vocabulary pages. */
 export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, children }: ReadingHeroProps) {
   return (
-    <section className="px-5 sm:px-8 pt-12 pb-14 relative" style={{ background: t.ink }}>
-      <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-50" />
-      <div className="max-w-5xl mx-auto relative z-10">
+    <section className="practice-hero px-5 sm:px-8 pt-10 pb-12" style={{ background: t.paper, borderBottom: `1px solid ${t.line}` }}>
+      <div className="max-w-5xl mx-auto">
         <Link
           href={back.href}
-          className="inline-flex items-center gap-1.5 font-mono-tag text-[11px] uppercase mb-8"
-          style={{ color: t.fog }}
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium mb-8 hover:underline"
+          style={{ color: t.graphite }}
         >
-          <ArrowLeft size={13} /> {back.label}
+          <ArrowLeft size={14} /> {back.label}
         </Link>
         <div className="flex items-start gap-5">
           {icon ? (
             <div
               className="hidden sm:flex w-14 h-14 shrink-0 items-center justify-center"
-              style={{ border: `1.5px solid ${accent}66` }}
+              style={{ background: TINT, borderRadius: 16 }}
             >
               {icon}
             </div>
           ) : null}
           <div>
-            <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: accent }}>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: accent }}>
               {eyebrow}
             </p>
             <h1
-              className="font-bold leading-[1.05]"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3rem)",
-                color: t.prose,
-                fontFamily: "var(--font-unbounded), sans-serif",
-                letterSpacing: "-0.02em",
-              }}
+              className="font-bold leading-[1.06]"
+              style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", color: t.ink, letterSpacing: "-0.035em" }}
             >
               {title}
             </h1>
             {subtitle ? (
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
+              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed" style={{ color: t.graphite }}>
                 {subtitle}
               </p>
             ) : null}
@@ -62,16 +58,12 @@ export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, chil
   );
 }
 
-/** Small mono chip used for levels and counts. */
-export function ReadingChip({ children, onInk = false }: { children: React.ReactNode; onInk?: boolean }) {
+/** Small rounded chip used for levels and counts. `onInk` is kept for older call sites. */
+export function ReadingChip({ children }: { children: React.ReactNode; onInk?: boolean }) {
   return (
     <span
-      className="inline-flex items-center gap-2 px-3 py-1.5 font-mono-tag text-[11px]"
-      style={
-        onInk
-          ? { background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }
-          : { background: t.paperRaised, color: t.ink, border: `1px solid ${t.line}` }
-      }
+      className="inline-flex items-center gap-2 px-3 py-1.5 text-[12px] font-medium"
+      style={{ background: "#FFFFFF", color: t.ink, border: `1px solid ${t.line}`, borderRadius: 999 }}
     >
       {children}
     </span>

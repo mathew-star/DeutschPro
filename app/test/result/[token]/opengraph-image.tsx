@@ -3,7 +3,7 @@ import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { levelBoundNote } from "@/lib/public/test-config";
 
-export const alt = "DeutschPro German test result";
+export const alt = "WortSchicht German test result";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -56,7 +56,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
           >
             D.
           </div>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>DeutschPro</div>
+          <div style={{ fontSize: 34, fontWeight: 700 }}>WortSchicht</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, color: t.fog }}>{test}</div>

@@ -23,12 +23,12 @@ type Props = { params: Promise<{ username: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
   const profile = await getPublicProfile(username);
-  if (!profile) return { title: "Profile not found | DeutschPro" };
+  if (!profile) return { title: "Profile not found | WortSchicht" };
 
-  const title = `${profile.name} (@${profile.username}) | DeutschPro`;
+  const title = `${profile.name} (@${profile.username}) | WortSchicht`;
   const description =
     profile.bio ||
-    `${profile.name}${profile.profession ? `, ${profile.profession.name},` : ""} shares their experience learning German for work on DeutschPro.`;
+    `${profile.name}${profile.profession ? `, ${profile.profession.name},` : ""} shares their experience learning German for work on WortSchicht.`;
   return {
     title,
     description,

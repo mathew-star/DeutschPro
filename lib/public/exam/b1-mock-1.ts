@@ -369,5 +369,58 @@ export const B1_MOCK_1: MockExam = {
         },
       ],
     },
+    {
+      id: "schreiben",
+      title: "Writing",
+      titleDe: "Schreiben",
+      minutes: 60,
+      parts: [],
+      writing: [
+        {
+          id: "b1-1-w1",
+          title: "Aufgabe 1",
+          textType: "personal email to a friend",
+          register: "informal",
+          situation:
+            "Sie haben letzte Woche mit Ihren Kolleginnen und Kollegen einen Ausflug gemacht. Ihre Freundin Maria konnte nicht mitkommen. Schreiben Sie Maria eine E-Mail.",
+          points: [
+            "Beschreiben Sie: Wohin sind Sie gefahren und was haben Sie gemacht?",
+            "Begründen Sie: Was hat Ihnen besonders gut gefallen?",
+            "Machen Sie einen Vorschlag für ein Treffen.",
+          ],
+          words: 80,
+          minutes: 20,
+        },
+        {
+          id: "b1-1-w2",
+          title: "Aufgabe 2",
+          textType: "opinion post in an online guest book",
+          register: "neutral",
+          situation:
+            "Sie haben im Radio eine Sendung zum Thema „Arbeiten im Schichtdienst“ gehört. Im Online-Gästebuch der Sendung lesen Sie diese Meinung:\n\nLukas: „Ich arbeite seit fünf Jahren im Schichtdienst. Für mich ist das perfekt: Ich habe oft unter der Woche frei und kann Termine leicht machen. Aber für Familien mit Kindern ist es schwierig.“\n\nSchreiben Sie nun Ihre Meinung.",
+          points: [
+            "Sagen Sie Ihre Meinung zum Arbeiten im Schichtdienst.",
+            "Nennen Sie Gründe oder Beispiele.",
+          ],
+          words: 80,
+          minutes: 25,
+        },
+        {
+          id: "b1-1-w3",
+          title: "Aufgabe 3",
+          textType: "formal email to a doctor's practice",
+          register: "formal",
+          situation:
+            "Sie haben morgen einen Termin bei Ihrer Hausärztin, Frau Dr. Schulze. Sie können aber nicht kommen. Schreiben Sie an die Praxis.",
+          points: [
+            "Entschuldigen Sie sich höflich.",
+            "Schreiben Sie, warum Sie nicht kommen können.",
+            "Bitten Sie um einen neuen Termin.",
+          ],
+          words: 40,
+          minutes: 15,
+        },
+      ],
+    },
   ],
 };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClipboardCheck } from "lucide-react";
 import { t } from "@/lib/design/tokens";
-import { EXAM_PATH, MOCK_EXAMS, getMockExam, mockExamPath, sectionQuestions } from "@/lib/public/exam";
+import { EXAM_PATH, MOCK_EXAMS, getMockExam, mockExamPath, sectionSummary } from "@/lib/public/exam";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
@@ -57,7 +57,7 @@ export default async function MockExamPage({ params }: Props) {
                 title: s.title,
                 titleDe: s.titleDe,
                 minutes: s.minutes,
-                questions: sectionQuestions(s).length,
+                summary: sectionSummary(s),
               }))}
             />
           </div>

@@ -1,5 +1,5 @@
-/** The three automatically marked parts of the mock exam. Writing and speaking come later. */
-export type ExamSectionId = "lesen" | "hoeren" | "sprachbausteine";
+/** Mock exam parts. Writing is marked by the AI; speaking comes later. */
+export type ExamSectionId = "lesen" | "hoeren" | "sprachbausteine" | "schreiben";
 
 export interface ExamQuestion {
   /** The question or statement, in German. For gap texts, the gap number is implied by order. */
@@ -45,12 +45,33 @@ export interface ExamPart {
   groups: ExamGroup[];
 }
 
+/** One free writing task, marked by the AI against the B1 criteria. */
+export interface WritingTask {
+  /** Stable id, unique within the mock. */
+  id: string;
+  title: string;
+  /** What kind of text and which register the learner must use. */
+  textType: string;
+  register: "informal" | "formal" | "neutral";
+  /** The situation, in German, as the exam paper states it. */
+  situation: string;
+  /** Content points the text must cover, in German. */
+  points: string[];
+  /** Target length in words (the exam says "circa"). */
+  words: number;
+  /** Suggested minutes for this task within the section time. */
+  minutes: number;
+}
+
 export interface ExamSection {
   id: ExamSectionId;
   title: string;
   titleDe: string;
   minutes: number;
+  /** Choice questions; empty for the writing section. */
   parts: ExamPart[];
+  /** Set only on the writing section. */
+  writing?: WritingTask[];
 }
 
 export interface MockExam {

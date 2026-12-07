@@ -49,3 +49,10 @@ export const percent = (s: { correct: number; total: number }) => Math.round((s.
 export function splitGapText(text: string): (string | number)[] {
   return text.split(/\[(\d+)\]/).map((piece, i) => (i % 2 === 1 ? Number(piece) : piece));
 }
+
+/** Short size line for a section: "15 questions" or "3 tasks". */
+export function sectionSummary(section: ExamSection): string {
+  if (section.writing) return `${section.writing.length} ${section.writing.length === 1 ? "task" : "tasks"}`;
+  const n = sectionQuestions(section).length;
+  return `${n} ${n === 1 ? "question" : "questions"}`;
+}

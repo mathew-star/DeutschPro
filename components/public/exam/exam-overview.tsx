@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Headphones, PenLine, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Headphones, NotebookPen, PenLine, RotateCcw } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { PASS_RATE, examSectionPath, percent, type ExamSectionId } from "@/lib/public/exam";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
@@ -11,6 +11,7 @@ const ICON: Record<ExamSectionId, typeof BookOpen> = {
   lesen: BookOpen,
   hoeren: Headphones,
   sprachbausteine: PenLine,
+  schreiben: NotebookPen,
 };
 
 export interface OverviewSection {
@@ -18,7 +19,8 @@ export interface OverviewSection {
   title: string;
   titleDe: string;
   minutes: number;
-  questions: number;
+  /** "15 questions" or "3 tasks". */
+  summary: string;
 }
 
 /** The parts of one mock exam with this browser's results, and the total once all parts are done. */
@@ -77,7 +79,7 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
                     {s.title}
                   </h3>
                   <p className="mt-1 text-[13px]" style={{ color: t.graphite }}>
-                    {s.questions} questions · {s.minutes} minutes
+                    {s.summary} · {s.minutes} minutes{s.id === "schreiben" ? " · marked by AI" : ""}
                   </p>
                 </div>
                 <div className="flex items-center gap-4">

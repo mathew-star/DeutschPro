@@ -7,14 +7,26 @@ import {
   getMockExam,
   scoreSection,
   sectionQuestions,
+  sectionSummary,
   splitGapText,
 } from "@/lib/public/exam";
 
 describe("mock exam content", () => {
   it.each(MOCK_EXAMS.map((m) => [m.slug, m] as const))("%s is well formed", (_slug, m) => {
-    expect(m.sections.map((s) => s.id)).toEqual(["lesen", "hoeren", "sprachbausteine"]);
+    expect(m.sections.map((s) => s.id)).toEqual(["lesen", "hoeren", "sprachbausteine", "schreiben"]);
     for (const section of m.sections) {
       expect(section.minutes).toBeGreaterThan(0);
+      if (section.writing) {
+        expect(section.parts).toHaveLength(0);
+        expect(section.writing.length).toBeGreaterThan(0);
+        expect(section.writing.reduce((n, w) => n + w.minutes, 0)).toBe(section.minutes);
+        for (const w of section.writing) {
+          expect(w.points.length).toBeGreaterThan(0);
+          expect(w.words).toBeGreaterThanOrEqual(30);
+          expect(w.id).toMatch(/^[a-z0-9-]+$/);
+        }
+        continue;
+      }
       expect(sectionQuestions(section).length).toBeGreaterThanOrEqual(10);
       for (const part of section.parts) {
         for (const group of part.groups) {
@@ -49,7 +61,7 @@ describe("mock exam content", () => {
 
   it("does not put every answer on the same option", () => {
     for (const m of MOCK_EXAMS) {
-      for (const s of m.sections) {
+      for (const s of m.sections.filter((x) => !x.writing)) {
         const answers = new Set(sectionQuestions(s).map((q) => q.answer));
         expect(answers.size).toBeGreaterThan(1);
       }
@@ -64,6 +76,10 @@ describe("lookups", () => {
     expect(getExamSection("b1-1", "nope")).toBeNull();
     expect(getMockExam("nope")).toBeNull();
     expect(allExamSectionParams()).toContainEqual({ mock: "b1-1", section: "lesen" });
+    expect(allExamSectionParams()).toContainEqual({ mock: "b1-1", section: "schreiben" });
+    const [lesen, , , schreiben] = MOCK_EXAMS[0].sections;
+    expect(sectionSummary(lesen)).toBe("15 questions");
+    expect(sectionSummary(schreiben)).toBe("3 tasks");
   });
 });
 

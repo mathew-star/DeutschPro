@@ -46,9 +46,9 @@ const unbounded = Unbounded({
 export const metadata: Metadata = {
     // Resolves relative canonical/OG URLs to absolute ones.
     metadataBase: new URL(SITE_URL),
-    title: "WortSchicht — German Language Tests for Skilled Workers",
+    title: "WortSchicht — German for Skilled Workers: Tests, B1 Mock Exam & Job Vocabulary",
     description:
-        "Free German proficiency tests built for nurses, electricians, mechanics, engineers and 20+ professions. Get your CEFR level + AI feedback in 5 minutes. No sign-up required.",
+        "Free German practice for nurses, electricians, chefs and 20+ professions: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. No sign-up.",
     keywords: [
         "German level test",
         "CEFR German",
@@ -57,11 +57,16 @@ export const metadata: Metadata = {
         "profession German vocabulary",
         "free German test",
         "Deutsch Test",
+        "B1 mock exam",
+        "B1 Prüfung Übung",
+        "German listening practice",
+        "German reading practice",
+        "German for chefs",
     ],
     openGraph: {
         title: "WortSchicht — Test Your German For The Job You're Moving To",
         description:
-            "German proficiency tests for skilled workers. Pick your profession, take the test, get AI feedback. Free, no sign-up.",
+            "German for skilled workers: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. Free, no sign-up.",
         type: "website",
         locale: "en_US",
     },
@@ -69,7 +74,7 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         title: "WortSchicht — German Tests for Workers",
         description:
-            "Test your German for the job you're moving to. Free, no sign-up, instant results.",
+            "Test your German, practise reading and listening for your job, and try a full B1 mock exam. Free, no sign-up.",
     },
     robots: { index: true, follow: true },
     appleWebApp: { capable: true, title: "WortSchicht", statusBarStyle: "default" },

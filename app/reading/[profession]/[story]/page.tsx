@@ -6,7 +6,7 @@ import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
 import {
   allReadingStoryParams,
   getReadingStory,
-  practiceStoryPath,
+  practiceProfessionPath,
   readingProfessionPath,
   readingStoryPath,
   splitSentences,
@@ -104,11 +104,11 @@ export default async function ReadingStoryPage({ params }: Props) {
             <p className="mt-10 text-[13px]" style={{ color: t.graphite }}>
               Ready for more?{" "}
               <Link
-                href={practiceStoryPath("listening", p.slug, s.slug)}
+                href={practiceProfessionPath("listening", p.slug)}
                 className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
                 style={{ color: t.ink }}
               >
-                <Headphones size={13} aria-hidden /> Practise this story as listening, without the text
+                <Headphones size={13} aria-hidden /> Try the {p.nameEn.toLowerCase()} listening stories, new stories with the text hidden
               </Link>
             </p>
           </div>

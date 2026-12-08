@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { BookOpen, Headphones } from "lucide-react";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
 import {
-  allReadingStoryParams,
-  getReadingStory,
+  allPracticeStoryParams,
+  getPracticeStory,
   practiceProfessionPath,
   practiceStoryPath,
   splitSentences,
@@ -19,14 +19,14 @@ import { ReadingQuiz } from "@/components/public/reading-quiz";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allReadingStoryParams();
+  return allPracticeStoryParams("listening");
 }
 
 type Props = { params: Promise<{ profession: string; story: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { profession, story } = await params;
-  const found = getReadingStory(profession, story);
+  const found = getPracticeStory("listening", profession, story);
   if (!found) return {};
   const { profession: p, story: s } = found;
   return {
@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ListeningStoryPage({ params }: Props) {
   const { profession, story } = await params;
-  const found = getReadingStory(profession, story);
+  const found = getPracticeStory("listening", profession, story);
   if (!found) notFound();
   const { profession: p, story: s, next } = found;
   const accent = CATEGORY_COLOR[p.category];
@@ -101,11 +101,11 @@ export default async function ListeningStoryPage({ params }: Props) {
             <p className="mt-10 text-[13px]" style={{ color: t.graphite }}>
               Too hard?{" "}
               <Link
-                href={practiceStoryPath("reading", p.slug, s.slug)}
+                href={practiceProfessionPath("reading", p.slug)}
                 className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
                 style={{ color: t.ink }}
               >
-                <BookOpen size={13} aria-hidden /> Read this story first
+                <BookOpen size={13} aria-hidden /> Start with the {p.nameEn.toLowerCase()} reading stories
               </Link>
             </p>
           </div>

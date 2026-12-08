@@ -1,4 +1,32 @@
-/** The one navigation set used by the site header (desktop + mobile). */
+/** Primary navigation structure shared by the site header and mobile drawer. */
+export const PRIMARY_NAV = [
+  { label: "Tests", href: "/test", match: "/test" },
+  { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
+  { label: "Blog", href: "/blog", match: "/blog" },
+] as const;
+
+export const PRACTICE_NAV = [
+  {
+    label: "Reading",
+    description: "Workplace texts & quizzes",
+    href: "/reading",
+    match: "/reading",
+  },
+  {
+    label: "Listening",
+    description: "Workplace audio dialogues",
+    href: "/listening",
+    match: "/listening",
+  },
+  {
+    label: "Mock exam",
+    description: "Full B1 exam simulation",
+    href: "/exam",
+    match: "/exam",
+  },
+] as const;
+
+/** Flat navigation list kept for legacy/secondary consumers. */
 export const SITE_NAV = [
   { label: "Tests", href: "/test", match: "/test" },
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
@@ -12,4 +40,8 @@ export const SITE_NAV = [
 export function isActivePath(pathname: string, match: string | null): boolean {
   if (!match) return false;
   return pathname === match || pathname.startsWith(`${match}/`);
+}
+
+export function isPracticePath(pathname: string): boolean {
+  return PRACTICE_NAV.some((item) => isActivePath(pathname, item.match));
 }

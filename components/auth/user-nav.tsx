@@ -6,6 +6,7 @@ import { LayoutDashboard, LogOut, PenLine, Settings, UserRound, FileText } from 
 import { authClient } from "@/lib/auth/client";
 import { isAdminRole } from "@/lib/types/roles";
 import { t } from "@/lib/design/tokens";
+import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,18 +30,27 @@ function initials(name: string): string {
 export function UserNav({ variant = "ink" }: { variant?: "ink" | "paper" }) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const isPaper = variant === "paper";
   const muted = variant === "ink" ? t.fog : t.graphite;
 
   if (isPending) {
-    return <span aria-hidden className="inline-block h-8 w-8" />;
+    return (
+      <span
+        aria-hidden
+        className={cn("inline-block shrink-0", isPaper ? "h-9 w-9 rounded-[10px] bg-[#F5F5F1]" : "h-8 w-8")}
+      />
+    );
   }
 
   if (!session) {
     return (
       <Link
         href="/login"
-        className="text-[12px] font-medium uppercase tracking-[0.1em] transition-colors hover:text-[#F4F1E9]"
-        style={{ color: muted, fontFamily: "var(--font-plex-mono), monospace" }}
+        className={cn(
+          "whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.1em] transition-colors",
+          isPaper ? "hover:text-[#191919]" : "hover:text-[#F4F1E9]"
+        )}
+        style={{ color: muted, fontFamily: isPaper ? undefined : "var(--font-plex-mono), monospace" }}
       >
         Sign in
       </Link>
@@ -58,13 +68,20 @@ export function UserNav({ variant = "ink" }: { variant?: "ink" | "paper" }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        className="flex h-8 w-8 items-center justify-center text-[12px] font-semibold outline-none focus-visible:ring-2"
+        className={cn(
+          "flex shrink-0 items-center justify-center text-[12px] font-semibold outline-none transition-opacity hover:opacity-90 focus-visible:ring-2",
+          isPaper ? "h-9 w-9 rounded-[10px]" : "h-8 w-8"
+        )}
         style={{ background: t.signal, color: t.prose }}
         aria-label={`Account menu for ${name}`}
       >
         {initials(name)}
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56 rounded-none">
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className={cn("w-56", isPaper ? "rounded-xl border-[#EAEAE5] p-1.5 shadow-lg" : "rounded-none")}
+      >
         <DropdownMenuLabel className="font-normal">
           <span className="block truncate text-[13px] font-semibold">{name}</span>
           {username ? (

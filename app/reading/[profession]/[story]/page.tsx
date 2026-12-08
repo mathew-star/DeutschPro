@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Headphones } from "lucide-react";
+import { ArrowRight, Headphones } from "lucide-react";
 import { notFound } from "next/navigation";
-import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { CATEGORY_COLOR } from "@/lib/design/tokens";
 import {
   allReadingStoryParams,
   getReadingStory,
@@ -15,8 +15,10 @@ import {
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
-import { ReadingListen } from "@/components/public/reading-listen";
+import { ReadingStoryCard } from "@/components/public/reading-listen";
 import { ReadingQuiz } from "@/components/public/reading-quiz";
+import { landingFontVariables } from "@/components/landing/fonts";
+import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -45,12 +47,15 @@ export default async function ReadingStoryPage({ params }: Props) {
   const { profession: p, story: s, next } = found;
   const accent = CATEGORY_COLOR[p.category];
   const listHref = readingProfessionPath(p.slug);
-  const paragraphs = s.text.split(/\n\s*\n/).filter(Boolean);
+  const paragraphs = s.text
+    .split(/\n\s*\n/)
+    .filter(Boolean)
+    .map((para) => splitSentences(para));
 
   return (
-    <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
+    <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
-      <main className="flex-1">
+      <main className="flex-1 bg-[#FCFCFA]">
         <ReadingHero
           back={{ href: listHref, label: `${p.nameEn} stories` }}
           eyebrow={`${p.nameDe} · Reading`}
@@ -63,34 +68,23 @@ export default async function ReadingStoryPage({ params }: Props) {
           <ReadingChip onInk>{s.questions.length} questions</ReadingChip>
         </ReadingHero>
 
-        <section className="px-5 sm:px-8 pt-12">
-          <article
-            className="max-w-3xl mx-auto p-6 sm:p-8"
-            style={{ background: t.paperRaised, borderLeft: `3px solid ${accent}` }}
-            lang="de"
-          >
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-                Read the story
-              </p>
-              <ReadingListen sentences={splitSentences(s.text)} />
-            </div>
-            {paragraphs.map((para, i) => (
-              <p key={i} className="text-[17px] leading-[1.75] mb-4 last:mb-0" style={{ color: t.ink }}>
-                {para}
-              </p>
-            ))}
-          </article>
+        <section className="px-5 sm:px-8 pt-8 sm:pt-10">
+          <div className="max-w-3xl mx-auto">
+            <ReadingStoryCard paragraphs={paragraphs} accent={accent} />
+          </div>
         </section>
 
-        <section className="px-5 sm:px-8 py-12">
+        <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
-            <h2
-              className="mb-6 text-[20px] font-bold"
-              style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
-            >
-              Questions
-            </h2>
+            <div className="mb-5 flex items-baseline justify-between gap-4">
+              <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
+                Questions
+              </h2>
+              <span className="text-[13px] text-[#686863]">
+                Answer all {s.questions.length} to check
+              </span>
+            </div>
+
             <ReadingQuiz
               questions={s.questions}
               textEn={s.textEn}
@@ -101,16 +95,30 @@ export default async function ReadingStoryPage({ params }: Props) {
               vocabHref={`/vocabulary/${p.slug}`}
               professionName={p.nameEn}
             />
-            <p className="mt-10 text-[13px]" style={{ color: t.graphite }}>
-              Ready for more?{" "}
-              <Link
-                href={practiceProfessionPath("listening", p.slug)}
-                className="inline-flex items-center gap-1 font-semibold underline underline-offset-2"
-                style={{ color: t.ink }}
-              >
-                <Headphones size={13} aria-hidden /> Try the {p.nameEn.toLowerCase()} listening stories, new stories with the text hidden
-              </Link>
-            </p>
+
+            <Link
+              href={practiceProfessionPath("listening", p.slug)}
+              className="group mt-10 flex items-center justify-between gap-4 rounded-2xl border border-[#EAEAE5] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(25,25,25,0.04)] transition-all hover:border-[#D6D6CF] hover:shadow-[0_10px_28px_-10px_rgba(25,25,25,0.12)]"
+            >
+              <div className="flex items-center gap-3.5 min-w-0">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF2FE] text-[#2546E8]">
+                  <Headphones size={18} aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p className="text-[14px] font-semibold text-[#191919]">
+                    Ready for more? Try listening
+                  </p>
+                  <p className="text-[13px] text-[#4A4A46]">
+                    New {p.nameEn.toLowerCase()} stories to hear, with the German text hidden.
+                  </p>
+                </div>
+              </div>
+              <ArrowRight
+                size={17}
+                className="shrink-0 text-[#2546E8] transition-transform group-hover:translate-x-0.5"
+                aria-hidden
+              />
+            </Link>
           </div>
         </section>
       </main>

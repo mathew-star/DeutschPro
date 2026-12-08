@@ -1,11 +1,20 @@
+import { LISTENING_PROFESSIONS } from "./listening-stories";
 import { READING_PROFESSIONS } from "./stories";
 import type { ReadingProfession, ReadingQuestion, ReadingStory } from "./types";
 
 export type { KeyWord, ReadingLevel, ReadingProfession, ReadingQuestion, ReadingStory } from "./types";
-export { READING_PROFESSIONS };
+export { LISTENING_PROFESSIONS, READING_PROFESSIONS };
 
-/** The same stories are practised two ways: read on screen, or heard with the text hidden. */
+/**
+ * Two kinds of practice: stories read on screen, and different stories heard
+ * with the text hidden. Both use the same professions and the same shape.
+ */
 export type PracticeMode = "reading" | "listening";
+
+export const PRACTICE_PROFESSIONS: Record<PracticeMode, ReadingProfession[]> = {
+  reading: READING_PROFESSIONS,
+  listening: LISTENING_PROFESSIONS,
+};
 
 export const PRACTICE_PATH: Record<PracticeMode, string> = {
   reading: "/reading",
@@ -22,8 +31,12 @@ export const readingProfessionPath = (profession: string) => practiceProfessionP
 export const readingStoryPath = (profession: string, story: string) =>
   practiceStoryPath("reading", profession, story);
 
+export function getPracticeProfession(mode: PracticeMode, slug: string): ReadingProfession | null {
+  return PRACTICE_PROFESSIONS[mode].find((p) => p.slug === slug) ?? null;
+}
+
 export function getReadingProfession(slug: string): ReadingProfession | null {
-  return READING_PROFESSIONS.find((p) => p.slug === slug) ?? null;
+  return getPracticeProfession("reading", slug);
 }
 
 export interface StoryLookup {
@@ -33,8 +46,8 @@ export interface StoryLookup {
   next: ReadingStory | null;
 }
 
-export function getReadingStory(professionSlug: string, storySlug: string): StoryLookup | null {
-  const profession = getReadingProfession(professionSlug);
+export function getPracticeStory(mode: PracticeMode, professionSlug: string, storySlug: string): StoryLookup | null {
+  const profession = getPracticeProfession(mode, professionSlug);
   if (!profession) return null;
   const index = profession.stories.findIndex((s) => s.slug === storySlug);
   if (index === -1) return null;
@@ -45,9 +58,17 @@ export function getReadingStory(professionSlug: string, storySlug: string): Stor
   };
 }
 
-/** Every profession/story pair, for static generation and the sitemap. */
+export function getReadingStory(professionSlug: string, storySlug: string): StoryLookup | null {
+  return getPracticeStory("reading", professionSlug, storySlug);
+}
+
+/** Every profession/story pair of one mode, for static generation and the sitemap. */
+export function allPracticeStoryParams(mode: PracticeMode): { profession: string; story: string }[] {
+  return PRACTICE_PROFESSIONS[mode].flatMap((p) => p.stories.map((s) => ({ profession: p.slug, story: s.slug })));
+}
+
 export function allReadingStoryParams(): { profession: string; story: string }[] {
-  return READING_PROFESSIONS.flatMap((p) => p.stories.map((s) => ({ profession: p.slug, story: s.slug })));
+  return allPracticeStoryParams("reading");
 }
 
 export function wordCount(text: string): number {

@@ -4,8 +4,8 @@ import { notFound } from "next/navigation";
 import { ArrowRight, BookOpen, Headphones } from "lucide-react";
 import { CATEGORY_COLOR } from "@/lib/design/tokens";
 import {
-  allReadingStoryParams,
-  getReadingStory,
+  allPracticeStoryParams,
+  getPracticeStory,
   practiceProfessionPath,
   practiceStoryPath,
   splitSentences,
@@ -21,14 +21,14 @@ import { cn } from "@/lib/utils";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return allReadingStoryParams();
+  return allPracticeStoryParams("listening");
 }
 
 type Props = { params: Promise<{ profession: string; story: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { profession, story } = await params;
-  const found = getReadingStory(profession, story);
+  const found = getPracticeStory("listening", profession, story);
   if (!found) return {};
   const { profession: p, story: s } = found;
   return {
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ListeningStoryPage({ params }: Props) {
   const { profession, story } = await params;
-  const found = getReadingStory(profession, story);
+  const found = getPracticeStory("listening", profession, story);
   if (!found) notFound();
   const { profession: p, story: s, next } = found;
   const accent = CATEGORY_COLOR[p.category];
@@ -108,7 +108,7 @@ export default async function ListeningStoryPage({ params }: Props) {
             />
 
             <Link
-              href={practiceStoryPath("reading", p.slug, s.slug)}
+              href={practiceProfessionPath("reading", p.slug)}
               className="group mt-10 flex items-center justify-between gap-4 rounded-2xl border border-[#EAEAE5] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(25,25,25,0.04)] transition-all hover:border-[#D6D6CF] hover:shadow-[0_10px_28px_-10px_rgba(25,25,25,0.12)]"
             >
               <div className="flex items-center gap-3.5 min-w-0">
@@ -117,10 +117,10 @@ export default async function ListeningStoryPage({ params }: Props) {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-[#191919]">
-                    Too fast? Read this story instead
+                    Too fast? Start with reading
                   </p>
                   <p className="text-[13px] text-[#4A4A46]">
-                    Follow along with highlighted sentences while listening.
+                    Read the {p.nameEn.toLowerCase()} stories, with highlighted sentences as you listen.
                   </p>
                 </div>
               </div>

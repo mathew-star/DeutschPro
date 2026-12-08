@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getReadingProfession } from "@/lib/public/reading";
+import { getPracticeProfession } from "@/lib/public/reading";
 import {
   PracticeProfessionPage,
   practiceProfessionMetadata,
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ListeningProfessionPage({ params }: Props) {
   const { profession } = await params;
-  const p = getReadingProfession(profession);
+  const p = getPracticeProfession("listening", profession);
   if (!p) notFound();
   return <PracticeProfessionPage mode="listening" profession={p} />;
 }

@@ -6,7 +6,7 @@ import { CATEGORY_COLOR } from "@/lib/design/tokens";
 import {
   allReadingStoryParams,
   getReadingStory,
-  practiceStoryPath,
+  practiceProfessionPath,
   readingProfessionPath,
   readingStoryPath,
   splitSentences,
@@ -97,7 +97,7 @@ export default async function ReadingStoryPage({ params }: Props) {
             />
 
             <Link
-              href={practiceStoryPath("listening", p.slug, s.slug)}
+              href={practiceProfessionPath("listening", p.slug)}
               className="group mt-10 flex items-center justify-between gap-4 rounded-2xl border border-[#EAEAE5] bg-white p-4 sm:p-5 shadow-[0_1px_2px_rgba(25,25,25,0.04)] transition-all hover:border-[#D6D6CF] hover:shadow-[0_10px_28px_-10px_rgba(25,25,25,0.12)]"
             >
               <div className="flex items-center gap-3.5 min-w-0">
@@ -106,10 +106,10 @@ export default async function ReadingStoryPage({ params }: Props) {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-[#191919]">
-                    Ready for more? Practise as listening
+                    Ready for more? Try listening
                   </p>
                   <p className="text-[13px] text-[#4A4A46]">
-                    Hear this same story with the German text hidden.
+                    New {p.nameEn.toLowerCase()} stories to hear, with the German text hidden.
                   </p>
                 </div>
               </div>

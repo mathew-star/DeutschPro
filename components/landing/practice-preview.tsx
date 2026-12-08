@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, BookOpen, ClipboardCheck, Headphones, type LucideIcon } from "lucide-react";
-import { PRACTICE_PATH, READING_PROFESSIONS } from "@/lib/public/reading";
+import { PRACTICE_PATH, PRACTICE_PROFESSIONS, READING_PROFESSIONS, type PracticeMode } from "@/lib/public/reading";
 import { EXAM_PATH } from "@/lib/public/exam";
 
-const STORY_COUNT = READING_PROFESSIONS.reduce((n, p) => n + p.stories.length, 0);
+const storyCount = (mode: PracticeMode) => PRACTICE_PROFESSIONS[mode].reduce((n, p) => n + p.stories.length, 0);
 const TRADES = READING_PROFESSIONS.map((p) => p.nameEn.toLowerCase()).join(", ");
 
 interface Card {
@@ -19,15 +19,15 @@ const CARDS: readonly Card[] = [
   {
     title: "Reading",
     body: "Short stories from German workplaces: a ward handover, a repair at a customer's home, a busy Saturday in the kitchen. Answer five questions, then check the English.",
-    meta: `${STORY_COUNT} stories · A2–B1`,
+    meta: `${storyCount("reading")} stories · A2–B1`,
     cta: "Start reading",
     href: PRACTICE_PATH.reading,
     Icon: BookOpen,
   },
   {
     title: "Listening",
-    body: "Hear the same stories with the text hidden, sentence by sentence and at slow speed if you need it. Answer the questions, then see what you heard.",
-    meta: `${STORY_COUNT} stories · A2–B1`,
+    body: "New stories made for the ear: a voicemail about your shift, a customer on the phone, the briefing before service. The text stays hidden; slow it down if you need to, then see what you heard.",
+    meta: `${storyCount("listening")} stories · A2–B1`,
     cta: "Start listening",
     href: PRACTICE_PATH.listening,
     Icon: Headphones,

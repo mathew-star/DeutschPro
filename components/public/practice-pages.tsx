@@ -5,8 +5,8 @@ import { CATEGORY_COLOR } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import {
   PRACTICE_PATH,
-  READING_PROFESSIONS,
-  getReadingProfession,
+  PRACTICE_PROFESSIONS,
+  getPracticeProfession,
   practiceProfessionPath,
   practiceStoryPath,
   wordCount,
@@ -19,7 +19,7 @@ import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
-/** Copy that differs between the reading and listening versions of the same stories. */
+/** Copy that differs between reading practice and listening practice (each has its own stories). */
 const COPY: Record<
   PracticeMode,
   {
@@ -57,7 +57,7 @@ const COPY: Record<
     indexMetaDescription:
       "Listen to short German stories from real workplaces in Germany, for nurses, electricians and chefs. Answer five questions, then see the transcript and the English.",
     start: "Start listening",
-    switchLabel: "Read the stories instead",
+    switchLabel: "Practise reading instead",
     Icon: Headphones,
   },
 };
@@ -77,7 +77,7 @@ export function practiceIndexMetadata(mode: PracticeMode): Metadata {
 }
 
 export function practiceProfessionMetadata(mode: PracticeMode, slug: string): Metadata {
-  const p = getReadingProfession(slug);
+  const p = getPracticeProfession(mode, slug);
   if (!p) return {};
   const job = p.nameEn.toLowerCase();
   return {
@@ -90,7 +90,8 @@ export function practiceProfessionMetadata(mode: PracticeMode, slug: string): Me
   };
 }
 
-export const practiceProfessionParams = () => READING_PROFESSIONS.map((p) => ({ profession: p.slug }));
+/** Both modes cover the same professions, so one list of slugs serves both. */
+export const practiceProfessionParams = () => PRACTICE_PROFESSIONS.reading.map((p) => ({ profession: p.slug }));
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -126,7 +127,7 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
 
       <section className="px-5 sm:px-8 py-12 sm:py-14">
         <div className="max-w-5xl mx-auto grid gap-5 md:grid-cols-3">
-          {READING_PROFESSIONS.map((p) => {
+          {PRACTICE_PROFESSIONS[mode].map((p) => {
             const Icon = CATEGORY_ICON[p.category];
             const accent = CATEGORY_COLOR[p.category];
             const levels = [...new Set(p.stories.map((s) => s.level))].join(" · ");

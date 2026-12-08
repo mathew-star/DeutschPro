@@ -42,7 +42,7 @@ export function StampSeal({ level, animate = true }: StampSealProps) {
           {level}
         </span>
         <span className="font-mono-tag text-[7.5px] mt-1" style={{ color: t.signal }}>
-          DEUTSCHPRO
+          WORTSCHICHT
         </span>
       </div>
     </>

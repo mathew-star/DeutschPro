@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { t } from "@/lib/design/tokens";
-import { TINT } from "./practice-styles";
-import "./practice-theme.css";
+import { cn } from "@/lib/utils";
 
 interface ReadingHeroProps {
   back: { href: string; label: string };
@@ -14,43 +12,48 @@ interface ReadingHeroProps {
   children?: React.ReactNode;
 }
 
-/** Light hero shared by the reading, listening and mock exam pages, matching the vocabulary pages. */
+/** Light Chalk hero shared by reading, listening, and mock exam pages. */
 export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, children }: ReadingHeroProps) {
   return (
-    <section className="practice-hero px-5 sm:px-8 pt-10 pb-12" style={{ background: t.paper, borderBottom: `1px solid ${t.line}` }}>
+    <section className="border-b border-[#EAEAE5] bg-[#FCFCFA] px-5 sm:px-8 pt-8 pb-10 sm:pt-12 sm:pb-12">
       <div className="max-w-5xl mx-auto">
         <Link
           href={back.href}
-          className="inline-flex items-center gap-1.5 text-[13px] font-medium mb-8 hover:underline"
-          style={{ color: t.graphite }}
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg text-[13px] font-medium text-[#4A4A46] transition-colors hover:text-[#2546E8] mb-6"
         >
-          <ArrowLeft size={14} /> {back.label}
+          <ArrowLeft size={14} aria-hidden /> {back.label}
         </Link>
-        <div className="flex items-start gap-5">
+
+        <div className="flex items-start gap-4 sm:gap-5">
           {icon ? (
             <div
-              className="hidden sm:flex w-14 h-14 shrink-0 items-center justify-center"
-              style={{ background: TINT, borderRadius: 16 }}
+              className="hidden sm:flex w-14 h-14 shrink-0 items-center justify-center rounded-2xl border border-[#DCE3FC] bg-[#EFF2FE]"
+              style={{ color: accent }}
             >
               {icon}
             </div>
           ) : null}
-          <div>
-            <p className="text-[12px] font-semibold uppercase tracking-[0.08em] mb-3" style={{ color: accent }}>
-              {eyebrow}
+
+          <div className="min-w-0 flex-1">
+            <p
+              className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] mb-2.5"
+              style={{ color: accent }}
+            >
+              <span className="h-2 w-2 rounded-full bg-[#FF633D]" aria-hidden />
+              <span>{eyebrow}</span>
             </p>
             <h1
-              className="font-bold leading-[1.06]"
-              style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", color: t.ink, letterSpacing: "-0.035em" }}
+              className="font-bold leading-[1.08] tracking-[-0.035em] text-[#191919] text-balance"
+              style={{ fontSize: "clamp(1.85rem, 4.2vw, 3rem)" }}
             >
               {title}
             </h1>
             {subtitle ? (
-              <p className="mt-5 max-w-2xl text-[16px] leading-relaxed" style={{ color: t.graphite }}>
+              <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-[#4A4A46]">
                 {subtitle}
               </p>
             ) : null}
-            {children ? <div className="mt-7 flex flex-wrap items-center gap-3">{children}</div> : null}
+            {children ? <div className="mt-6 flex flex-wrap items-center gap-2.5">{children}</div> : null}
           </div>
         </div>
       </div>
@@ -58,12 +61,16 @@ export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, chil
   );
 }
 
-/** Small rounded chip used for levels and counts. `onInk` is kept for older call sites. */
-export function ReadingChip({ children }: { children: React.ReactNode; onInk?: boolean }) {
+/** Pill chip used for levels, durations, and counts. */
+export function ReadingChip({ children, onInk = false }: { children: React.ReactNode; onInk?: boolean }) {
   return (
     <span
-      className="inline-flex items-center gap-2 px-3 py-1.5 text-[12px] font-medium"
-      style={{ background: "#FFFFFF", color: t.ink, border: `1px solid ${t.line}`, borderRadius: 999 }}
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold tabular-nums",
+        onInk
+          ? "border border-[#EAEAE5] bg-white text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.05)]"
+          : "border border-[#EAEAE5] bg-[#F5F5F1] text-[#4A4A46]"
+      )}
     >
       {children}
     </span>

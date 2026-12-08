@@ -16,8 +16,6 @@ type Mode = "login" | "signup";
 type FieldName = "name" | "username" | "email" | "password";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
-const mono = { fontFamily: "var(--font-onest), sans-serif" };
-
 /** Why the visitor was sent here, read from `?next=` (shown above the form). */
 function reasonFor(next: string): string | null {
   if (next.startsWith("/blog/write")) return "write your story";
@@ -77,39 +75,31 @@ function FieldRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="group">
-      <div className="mb-1 flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="flex items-baseline gap-2.5">
-          <span className="text-[11px] font-semibold" style={{ ...mono, color: error ? t.error : "#2546E8" }}>
+    <div>
+      <div className="auth-field__label-row">
+        <label htmlFor={id} className="auth-field__label">
+          <span className={error ? "auth-field__index auth-field__index--error" : "auth-field__index"}>
             {index}
           </span>
-          <span className="text-[13px] font-semibold" style={{ ...mono, color: t.ink }}>
-            {label}
-          </span>
+          <span className="auth-field__name">{label}</span>
         </label>
         {aside}
       </div>
-      <div
-        className="auth-field-control flex items-stretch transition-[border-color,box-shadow]"
-        style={{ borderColor: error ? t.error : "#D6D6CF" }}
-      >
+      <div className={error ? "auth-field-control auth-field-control--error" : "auth-field-control"}>
         {children}
       </div>
-      <div id={`${id}-msg`} className="mt-1.5 min-h-[18px] text-[12px] leading-snug" aria-live="polite">
+      <div id={`${id}-msg`} className="auth-field__msg" aria-live="polite">
         {error ? (
           <span className="inline-flex items-start gap-1.5" style={{ color: t.error }}>
-            <X size={12} className="mt-[3px] shrink-0" aria-hidden /> {error}
+            <X size={13} className="mt-[2px] shrink-0" aria-hidden /> {error}
           </span>
         ) : (
-          hint
+          hint ?? null
         )}
       </div>
     </div>
   );
 }
-
-const inputClass =
-  "w-full min-w-0 bg-transparent py-3 text-[16px] outline-none focus-visible:outline-none focus-visible:ring-0 placeholder:text-[#686863]/70";
 
 export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: boolean }) {
   const router = useRouter();
@@ -264,15 +254,21 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
   }
 
   async function handleGoogle() {
+    if (loading) return;
     setFormError("");
     setLoading(true);
-    const { error } = await authClient.signIn.social({
-      provider: "google",
-      callbackURL: next,
-      errorCallbackURL: `/${mode}?error=oauth&next=${encodeURIComponent(next)}`,
-    });
-    if (error) {
-      setFormError(placeError(error, mode).message);
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: next,
+        errorCallbackURL: `/${mode}?error=oauth&next=${encodeURIComponent(next)}`,
+      });
+      if (error) {
+        setFormError(placeError(error, mode).message);
+        setLoading(false);
+      }
+    } catch {
+      setFormError("Something went wrong. Check your connection and try again.");
       setLoading(false);
     }
   }
@@ -297,11 +293,40 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
     );
 
   const form = (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} noValidate className="auth-form" aria-busy={loading}>
+      {googleEnabled ? (
+        <>
+          <button
+            type="button"
+            onClick={handleGoogle}
+            disabled={loading}
+            className="auth-google"
+          >
+            <svg aria-hidden width="17" height="17" viewBox="0 0 48 48">
+              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" />
+              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
+              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z" />
+            </svg>
+            Continue with Google
+          </button>
+          <div className="auth-divider" aria-hidden>
+            <span className="auth-divider__line" />
+            <span className="auth-divider__label">or with email</span>
+            <span className="auth-divider__line" />
+          </div>
+        </>
+      ) : null}
+
       {mode === "signup" ? (
         <>
-          <FieldRow id="name" index="01" label="Display name" error={fieldErrors.name}
-            hint={<span style={{ color: t.graphite }}>Shown on your stories and comments</span>}>
+          <FieldRow
+            id="name"
+            index="01"
+            label="Display name"
+            error={fieldErrors.name}
+            hint={<span style={{ color: t.graphite }}>Shown on your stories and comments</span>}
+          >
             <input
               ref={nameRef}
               id="name"
@@ -310,16 +335,16 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
               onBlur={() => validateField("name")}
               placeholder="Priya Nair"
               autoComplete="name"
+              enterKeyHint="next"
               maxLength={60}
               aria-invalid={Boolean(fieldErrors.name)}
               aria-describedby="name-msg"
-              className={inputClass}
-              style={{ color: t.ink }}
+              className="auth-input"
             />
           </FieldRow>
 
           <FieldRow id="username" index="02" label="Username" error={fieldErrors.username} hint={usernameHint}>
-            <span className="flex items-center pr-1 text-[16px]" style={{ color: t.graphite }} aria-hidden>
+            <span className="auth-field__prefix" aria-hidden>
               @
             </span>
             <input
@@ -331,12 +356,13 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
               placeholder="priya_nair"
               autoComplete="username"
               autoCapitalize="none"
+              autoCorrect="off"
               spellCheck={false}
+              enterKeyHint="next"
               maxLength={30}
               aria-invalid={Boolean(fieldErrors.username)}
               aria-describedby="username-msg"
-              className={inputClass}
-              style={{ color: t.ink, ...mono }}
+              className="auth-input"
             />
           </FieldRow>
         </>
@@ -363,13 +389,13 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
           placeholder="you@example.com"
           autoComplete="email"
           autoCapitalize="none"
+          autoCorrect="off"
           spellCheck={false}
+          enterKeyHint="next"
           maxLength={254}
-          autoFocus={mode === "login"}
           aria-invalid={Boolean(fieldErrors.email)}
           aria-describedby="email-msg"
-          className={inputClass}
-          style={{ color: t.ink }}
+          className="auth-input"
         />
       </FieldRow>
 
@@ -404,93 +430,51 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
             setCapsLock(false);
             validateField("password");
           }}
+          placeholder={mode === "signup" ? "Create a password" : "Enter your password"}
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
+          enterKeyHint={mode === "login" ? "go" : "done"}
           maxLength={128}
           aria-invalid={Boolean(fieldErrors.password)}
           aria-describedby="password-msg"
-          className={inputClass}
-          style={{ color: t.ink }}
+          className="auth-input"
         />
         <button
           type="button"
           onClick={() => setShowPassword((v) => !v)}
-          className="flex items-center gap-1.5 pl-3 text-[11px] uppercase"
-          style={{ ...mono, color: t.graphite }}
+          className="auth-password-toggle"
           aria-label={showPassword ? "Hide password" : "Show password"}
           aria-pressed={showPassword}
         >
-          {showPassword ? <EyeOff size={15} aria-hidden /> : <Eye size={15} aria-hidden />}
-          {showPassword ? "Hide" : "Show"}
+          {showPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
+          <span>{showPassword ? "Hide" : "Show"}</span>
         </button>
       </FieldRow>
 
-      <div aria-live="assertive">
+      <div className="auth-form__alert" aria-live="assertive">
         {shownFormError ? (
-          <p
-            role="alert"
-            className="px-3 py-2.5 text-[13px] leading-snug"
-            style={{ background: `${t.error}12`, borderLeft: `3px solid ${t.error}`, color: t.ink }}
-          >
+          <p role="alert" className="auth-form__alert-box">
             {shownFormError}
           </p>
         ) : null}
       </div>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="auth-submit group mt-1 flex w-full items-center justify-between px-5 py-4 text-[15px] font-semibold transition-colors disabled:opacity-60"
-        style={{ background: "#2546E8", color: "#fff" }}
-      >
+      <button type="submit" disabled={loading} className="auth-submit group">
         <span>{mode === "signup" ? "Create account" : "Sign in"}</span>
         {loading ? (
-          <Loader2 size={17} className="animate-spin" aria-hidden />
+          <Loader2 size={18} className="animate-spin" aria-hidden />
         ) : (
-          <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" aria-hidden />
+          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" aria-hidden />
         )}
       </button>
 
-      {googleEnabled ? (
-        <>
-          <div className="flex items-center gap-3" aria-hidden>
-            <span className="h-px flex-1" style={{ background: t.line }} />
-            <span className="text-[10px] uppercase tracking-[0.1em]" style={{ ...mono, color: t.graphite }}>
-              or
-            </span>
-            <span className="h-px flex-1" style={{ background: t.line }} />
-          </div>
-          <button
-            type="button"
-            onClick={handleGoogle}
-            disabled={loading}
-            className="auth-google flex w-full items-center justify-center gap-2.5 py-3.5 text-[14px] font-semibold transition-colors disabled:opacity-60"
-            style={{ color: t.ink, border: "1px solid #D6D6CF" }}
-          >
-            <svg aria-hidden width="16" height="16" viewBox="0 0 48 48">
-              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" />
-              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z" />
-            </svg>
-            Continue with Google
-          </button>
-        </>
-      ) : null}
-
-      <p className="pt-1 text-[13px]" style={{ color: t.graphite }}>
+      <p className="auth-switch-copy">
         {mode === "signup" ? (
           <>
-            Already a member?{" "}
-            <Link href={`/login${query}`} className="font-semibold underline-offset-4 hover:underline" style={{ color: t.ink }}>
-              Sign in
-            </Link>
+            Already a member? <Link href={`/login${query}`}>Sign in</Link>
           </>
         ) : (
           <>
-            New to WortSchicht?{" "}
-            <Link href={`/signup${query}`} className="font-semibold underline-offset-4 hover:underline" style={{ color: t.ink }}>
-              Create an account
-            </Link>
+            New to WortSchicht? <Link href={`/signup${query}`}>Create an account</Link>
           </>
         )}
       </p>
@@ -502,43 +486,96 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
   return (
     <div className="auth-layout">
       <section className="auth-intro" aria-labelledby="auth-intro-heading">
-        <div className="auth-intro__eyebrow"><span className="auth-intro__dot" /> WortSchicht community</div>
-        <p id="auth-intro-heading" className="auth-intro__headline">Your German journey has a place here<span>.</span></p>
-        <p>Learn the language for the work you do. Share what you discover with people on the same path.</p>
-        <div className="auth-intro__visual" aria-hidden="true">
-          <div className="auth-intro__visual-top"><span>WORKING WORDS</span><span>DE → EN</span></div>
-          <div className="auth-intro__word">Zusammen<span>arbeit</span></div>
-          <div className="auth-intro__translation">/tsuˈzamənˌaʁbaɪ̯t/ &nbsp;·&nbsp; collaboration</div>
-          <div className="auth-intro__visual-bottom"><span>01 / Learn</span><span>02 / Practice</span><span>03 / Share</span></div>
+        <div className="auth-intro__eyebrow">
+          <span className="auth-intro__dot" /> WortSchicht community
         </div>
-        <p className="auth-intro__note">Tests and vocabulary are always free, with no account needed. <Link href="/test">Try a test <ArrowRight size={14} aria-hidden /></Link></p>
+        <p id="auth-intro-heading" className="auth-intro__headline">
+          Your German journey has a place here<span>.</span>
+        </p>
+        <p className="auth-intro__body">
+          Learn the language for the work you do. Share what you discover with people on the same path.
+        </p>
+        <div className="auth-intro__visual" aria-hidden="true">
+          <div className="auth-intro__visual-top">
+            <span>WORKING WORDS</span>
+            <span>DE → EN</span>
+          </div>
+          <div className="auth-intro__word">
+            Zusammen<span>arbeit</span>
+          </div>
+          <div className="auth-intro__translation">/tsuˈzamənˌaʁbaɪ̯t/ &nbsp;·&nbsp; collaboration</div>
+          <div className="auth-intro__visual-bottom">
+            <span>01 / Learn</span>
+            <span>02 / Practice</span>
+            <span>03 / Share</span>
+          </div>
+        </div>
+        <p className="auth-intro__note">
+          <span>Tests and vocabulary are always free, with no account needed.</span>{" "}
+          <Link href="/test">
+            Try a test <ArrowRight size={14} aria-hidden />
+          </Link>
+        </p>
       </section>
 
       <section className="auth-form-panel" aria-labelledby="auth-title">
-        <div className="auth-form-panel__topline"><span>{mode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK"}</span><span>WS / 01</span></div>
+        <div className="auth-form-panel__topline">
+          <span>{mode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK"}</span>
+          <span>WS / 01</span>
+        </div>
         <nav className="auth-tabs" aria-label="Account">
-          <Link href={`/login${query}`} aria-current={mode === "login" ? "page" : undefined}>Sign in</Link>
-          <Link href={`/signup${query}`} aria-current={mode === "signup" ? "page" : undefined}>Create account</Link>
+          <Link href={`/login${query}`} aria-current={mode === "login" ? "page" : undefined}>
+            Sign in
+          </Link>
+          <Link href={`/signup${query}`} aria-current={mode === "signup" ? "page" : undefined}>
+            Create account
+          </Link>
         </nav>
         <div className="auth-form-panel__content">
           <h1 id="auth-title">{mode === "signup" ? "Start your story." : "Good to see you again."}</h1>
           <p className="auth-form-panel__lede">
-            {reason
-              ? `${mode === "signup" ? "Create a free account" : "Sign in"} to ${reason}.`
-              : mode === "signup"
-                ? "Create a free account to write and join the conversation."
-                : "Sign in to continue your journey."}
+            {mode === "signup"
+              ? "Create a free account to write and join the conversation."
+              : "Sign in to continue your journey."}
           </p>
+          {reason ? (
+            <p className="auth-reason-pill">
+              {mode === "signup" ? "Create a free account" : "Sign in"} to {reason}
+            </p>
+          ) : null}
           <div className="auth-form-panel__fields">
             {signedIn ? (
               <div className="auth-signed-in">
-                <p>You&apos;re signed in as <strong>{session.user.name}</strong>{session.user.username ? ` · @${session.user.username}` : null}</p>
-                <Link href={next} className="auth-continue">Continue <ArrowRight size={16} aria-hidden /></Link>
-                <button type="button" onClick={async () => { await authClient.signOut(); router.refresh(); }}>Use another account</button>
+                <p className="auth-signed-in__summary">
+                  You&apos;re signed in as <strong>{session.user.name}</strong>
+                  {session.user.username ? ` · @${session.user.username}` : null}
+                </p>
+                <div className="auth-signed-in__actions">
+                  <Link href={next} className="auth-continue">
+                    Continue <ArrowRight size={16} aria-hidden />
+                  </Link>
+                  <button
+                    type="button"
+                    className="auth-signout-btn"
+                    onClick={async () => {
+                      await authClient.signOut();
+                      router.refresh();
+                    }}
+                  >
+                    Use another account
+                  </button>
+                </div>
               </div>
-            ) : form}
+            ) : (
+              form
+            )}
           </div>
-          {mode === "signup" && !signedIn ? <div className="auth-member-preview"><p>Your public profile preview</p><MemberPass name={name} username={username} /></div> : null}
+          {mode === "signup" && !signedIn ? (
+            <div className="auth-member-preview">
+              <p>Your public profile preview</p>
+              <MemberPass name={name} username={username} />
+            </div>
+          ) : null}
         </div>
       </section>
     </div>

@@ -1,57 +1,116 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { Square, Volume2 } from "lucide-react";
-import { t } from "@/lib/design/tokens";
-import { canSpeak, pickGermanVoice } from "@/lib/public/speech";
+import { BookOpenText } from "lucide-react";
+import { StoryAudioBar, useSentenceSpeech } from "@/components/public/story-audio";
+import { cn } from "@/lib/utils";
 
-const subscribe = () => () => {};
+interface ReadingStoryCardProps {
+  /** Story text grouped into paragraphs, each split into speakable sentences. */
+  paragraphs: string[][];
+  accent: string;
+}
 
 /**
- * Reads a whole story aloud, one sentence per utterance so browsers that cut
- * off long speech (Chrome, after about 15 seconds) still read to the end.
- * Renders nothing on the server or where speech synthesis is unavailable.
+ * Displays the German story with an integrated audio player and live
+ * sentence-by-sentence highlighting when playing.
  */
-export function ReadingListen({ sentences }: { sentences: string[] }) {
-  const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
-  const [playing, setPlaying] = useState(false);
+export function ReadingStoryCard({ paragraphs, accent }: ReadingStoryCardProps) {
+  const sentences = paragraphs.flat();
+  const speech = useSentenceSpeech(sentences);
+  const isAudioOpen = speech.supported && speech.status !== "idle";
 
-  // Stop speaking when the reader leaves the page.
-  useEffect(() => () => window.speechSynthesis?.cancel(), []);
-
-  if (!supported) return null;
-
-  const stop = () => {
-    window.speechSynthesis.cancel();
-    setPlaying(false);
-  };
-
-  const play = () => {
-    const synth = window.speechSynthesis;
-    synth.cancel();
-    const voice = pickGermanVoice(synth.getVoices());
-    sentences.forEach((sentence, i) => {
-      const u = new SpeechSynthesisUtterance(sentence);
-      u.lang = "de-DE";
-      u.rate = 0.85;
-      if (voice) u.voice = voice;
-      if (i === sentences.length - 1) u.onend = () => setPlaying(false);
-      u.onerror = () => setPlaying(false);
-      synth.speak(u);
-    });
-    setPlaying(true);
-  };
+  let cursor = 0;
 
   return (
-    <button
-      type="button"
-      onClick={playing ? stop : play}
-      className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-      style={{ background: playing ? t.signalDark : t.signal, color: t.prose }}
-      aria-pressed={playing}
+    <article
+      className="rounded-[20px] border border-[#EAEAE5] bg-white p-5 sm:p-8 shadow-[0_1px_2px_rgba(25,25,25,0.05),0_10px_28px_-10px_rgba(25,25,25,0.12)]"
+      lang="de"
     >
-      {playing ? <Square size={14} aria-hidden /> : <Volume2 size={15} aria-hidden />}
-      {playing ? "Stop" : "Listen to the story"}
-    </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#EAEAE5]">
+        <div className="flex items-center gap-2.5">
+          <span
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EFF2FE]"
+            style={{ color: accent }}
+            aria-hidden
+          >
+            <BookOpenText size={17} />
+          </span>
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">
+              Read the story
+            </p>
+            {speech.supported ? (
+              <p className="text-[12px] text-[#686863]">
+                {isAudioOpen ? "Tap any sentence below to jump" : "Tap any sentence or press listen"}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        {speech.supported && !isAudioOpen ? (
+          <StoryAudioBar speech={speech} total={sentences.length} collapsible />
+        ) : null}
+      </div>
+
+      {isAudioOpen ? (
+        <div className="mt-5">
+          <StoryAudioBar
+            speech={speech}
+            total={sentences.length}
+            currentSentence={sentences[speech.index]}
+          />
+        </div>
+      ) : null}
+
+      <div className="mt-6 space-y-4">
+        {paragraphs.map((para, pi) => (
+          <p key={pi} className="text-[17px] leading-[1.8] text-[#191919]">
+            {para.map((sentence, si) => {
+              const idx = cursor++;
+              const isCurrent = isAudioOpen && speech.index === idx;
+              if (!speech.supported) {
+                return (
+                  <span key={idx}>
+                    {sentence}
+                    {si < para.length - 1 ? " " : ""}
+                  </span>
+                );
+              }
+              return (
+                <span key={idx}>
+                  <span
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => speech.playFrom(idx, true)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        speech.playFrom(idx, true);
+                      }
+                    }}
+                    aria-label={`Listen to sentence ${idx + 1}: ${sentence}`}
+                    aria-current={isCurrent ? "true" : undefined}
+                    className={cn(
+                      "story-sentence story-sentence--interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2546E8]",
+                      isCurrent && "story-sentence--active"
+                    )}
+                  >
+                    {sentence}
+                  </span>
+                  {si < para.length - 1 ? " " : ""}
+                </span>
+              );
+            })}
+          </p>
+        ))}
+      </div>
+    </article>
   );
+}
+
+/** Backwards-compatible standalone audio button/bar wrapper. */
+export function ReadingListen({ sentences }: { sentences: string[] }) {
+  const speech = useSentenceSpeech(sentences);
+  if (!speech.supported) return null;
+  return <StoryAudioBar speech={speech} total={sentences.length} collapsible />;
 }

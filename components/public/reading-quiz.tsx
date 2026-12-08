@@ -3,8 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, GraduationCap, Layers, RotateCcw, X } from "lucide-react";
-import { t } from "@/lib/design/tokens";
-import { PANEL, PANEL_MUTED, SECONDARY_BUTTON } from "./practice-styles";
 import {
   scoreReading,
   type KeyWord,
@@ -12,6 +10,8 @@ import {
   type ReadingQuestion,
   type ReadingScore,
 } from "@/lib/public/reading";
+import { SpeakButton } from "@/components/public/speak-button";
+import { cn } from "@/lib/utils";
 
 interface ReadingQuizProps {
   questions: ReadingQuestion[];
@@ -26,7 +26,7 @@ interface ReadingQuizProps {
   professionName: string;
 }
 
-const LETTERS = ["a", "b", "c", "d"];
+const LETTERS = ["A", "B", "C", "D"];
 
 function scoreMessage({ correct, total }: ReadingScore): string {
   if (correct === total) return "Perfect. You understood the whole story.";
@@ -73,60 +73,68 @@ export function ReadingQuiz({
       <div id="reading-result" className="scroll-mt-24">
         {score ? (
           <div
-            className="mb-8 p-5 sm:p-6 flex flex-col gap-2"
-            style={PANEL}
+            className="mb-8 rounded-2xl bg-[#2546E8] p-6 sm:p-7 text-white shadow-[0_12px_32px_-16px_rgba(22,45,158,0.45)]"
             role="status"
           >
-            <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
+            <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#D5DDFC]">
               Your result
             </p>
             <p
-              className="font-bold"
-              style={{ fontSize: "clamp(1.6rem, 4vw, 2.2rem)", fontFamily: "var(--font-unbounded), sans-serif" }}
+              className="mt-1.5 font-bold tabular-nums tracking-[-0.03em]"
+              style={{ fontSize: "clamp(1.65rem, 4vw, 2.25rem)" }}
             >
               {score.correct} / {score.total} correct
             </p>
-            <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
+            <p className="mt-1.5 text-[14px] text-[#D5DDFC]">
               {scoreMessage(score)}
             </p>
           </div>
         ) : null}
       </div>
 
-      <ol id="reading-questions" className="flex flex-col gap-6 scroll-mt-24">
+      <ol id="reading-questions" className="flex flex-col gap-5 scroll-mt-24">
         {questions.map((q, qi) => {
           const result = score?.results[qi];
           return (
             <li key={qi}>
-              <fieldset className="p-5" style={{ border: `1px solid ${t.line}`, background: t.paper }}>
+              <fieldset className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
                 <legend className="sr-only">Question {qi + 1}</legend>
-                <p className="mb-4 text-[15px] font-semibold flex gap-3" style={{ color: t.ink }}>
-                  <span className="font-mono-tag text-[12px] pt-0.5" style={{ color: t.graphite }}>
-                    {qi + 1}.
+                <p className="mb-4 flex items-baseline gap-3 text-[15px] font-semibold text-[#191919]">
+                  <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#F5F5F1] px-1.5 text-[12px] font-bold tabular-nums text-[#686863]">
+                    {String(qi + 1).padStart(2, "0")}
                   </span>
                   <span>{q.prompt}</span>
                 </p>
-                <div className="flex flex-col gap-2">
+
+                <div className="flex flex-col gap-2.5">
                   {q.options.map((option, oi) => {
                     const selected = answers[qi] === oi;
                     const isAnswer = q.answer === oi;
-                    let border: string = t.line;
-                    let background: string = "transparent";
+
+                    let cardStyle = "border-[#EAEAE5] bg-[#FCFCFA] hover:border-[#D6D6CF] hover:bg-[#F5F5F1]";
+                    let badgeStyle = "bg-white border-[#EAEAE5] text-[#686863]";
+
                     if (score && isAnswer) {
-                      border = t.moss;
-                      background = `${t.moss}1f`;
+                      cardStyle = "border-[#157A45] bg-[#ECF7F0]";
+                      badgeStyle = "bg-[#157A45] border-[#157A45] text-white";
                     } else if (score && selected) {
-                      border = t.signal;
-                      background = `${t.signal}14`;
+                      cardStyle = "border-[#C42B1C] bg-[#FDEEEC]";
+                      badgeStyle = "bg-[#C42B1C] border-[#C42B1C] text-white";
                     } else if (selected) {
-                      border = t.ink;
-                      background = t.paperRaised;
+                      cardStyle = "border-[#2546E8] bg-[#EFF2FE]";
+                      badgeStyle = "bg-[#2546E8] border-[#2546E8] text-white";
+                    } else if (score) {
+                      cardStyle = "border-[#EAEAE5] bg-white opacity-75";
                     }
+
                     return (
                       <label
                         key={oi}
-                        className={`flex items-center gap-3 px-4 py-3 text-[14px] ${score ? "" : "cursor-pointer"}`}
-                        style={{ border: `1.5px solid ${border}`, background, color: t.ink, minHeight: 44 }}
+                        className={cn(
+                          "flex min-h-12 items-center gap-3 rounded-xl border-[1.5px] px-3.5 py-2.5 text-[14px] text-[#191919] transition-colors",
+                          !score && "cursor-pointer",
+                          cardStyle
+                        )}
                       >
                         <input
                           type="radio"
@@ -136,22 +144,30 @@ export function ReadingQuiz({
                           disabled={score !== null}
                           onChange={() => choose(qi, oi)}
                         />
-                        <span className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+                        <span
+                          className={cn(
+                            "flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-[11px] font-bold",
+                            badgeStyle
+                          )}
+                        >
                           {LETTERS[oi]}
                         </span>
-                        <span className="flex-1">{option}</span>
-                        {score && isAnswer ? <Check size={16} style={{ color: t.moss }} aria-label="Correct answer" /> : null}
+                        <span className="flex-1 leading-snug">{option}</span>
+                        {score && isAnswer ? (
+                          <Check size={16} className="shrink-0 text-[#157A45]" aria-label="Correct answer" />
+                        ) : null}
                         {score && selected && !isAnswer ? (
-                          <X size={16} style={{ color: t.signal }} aria-label="Your answer, not correct" />
+                          <X size={16} className="shrink-0 text-[#C42B1C]" aria-label="Your answer, not correct" />
                         ) : null}
                       </label>
                     );
                   })}
                 </div>
+
                 {score ? (
-                  <p className="mt-3 text-[13px]" style={{ color: result ? t.moss : t.signalDark }}>
+                  <p className={cn("mt-3 text-[13px] font-medium", result ? "text-[#157A45]" : "text-[#C42B1C]")}>
                     {result ? "Correct." : "Not quite."}
-                    {q.reason ? <span style={{ color: t.graphite }}> {q.reason}</span> : null}
+                    {q.reason ? <span className="font-normal text-[#4A4A46]"> {q.reason}</span> : null}
                   </p>
                 ) : null}
               </fieldset>
@@ -160,15 +176,14 @@ export function ReadingQuiz({
         })}
       </ol>
 
-      <div className="mt-8 flex flex-wrap items-center gap-4">
+      <div className="mt-7 flex flex-wrap items-center gap-4">
         {score ? (
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-            style={{ background: t.paperRaised, color: t.ink, border: `1px solid ${t.line}` }}
+            className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
           >
-            <RotateCcw size={15} />
+            <RotateCcw size={15} aria-hidden />
             Try again
           </button>
         ) : (
@@ -177,13 +192,12 @@ export function ReadingQuiz({
               type="button"
               onClick={check}
               disabled={!allAnswered}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: t.signal, color: t.prose }}
+              className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#2546E8] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2] disabled:cursor-not-allowed disabled:opacity-45"
             >
-              <Check size={15} />
+              <Check size={15} aria-hidden />
               Check answers
             </button>
-            <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }}>
+            <span className="text-[13px] font-medium tabular-nums text-[#686863]">
               {answered} / {questions.length} answered
             </span>
           </>
@@ -191,40 +205,46 @@ export function ReadingQuiz({
       </div>
 
       {score ? (
-        <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <section>
+        <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <section className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
             {transcript ? (
-              <>
-                <h3 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+              <div className="mb-6 pb-6 border-b border-[#EAEAE5]">
+                <h3 className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
                   What you heard
                 </h3>
-                <p className="mb-8 text-[15px] leading-relaxed" style={{ color: t.ink }} lang="de">
+                <p className="text-[15px] leading-relaxed text-[#191919]" lang="de">
                   {transcript}
                 </p>
-              </>
+              </div>
             ) : null}
-            <h3 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+            <h3 className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
               English translation
             </h3>
-            <p className="text-[15px] leading-relaxed" style={{ color: t.ink }}>
+            <p className="text-[15px] leading-relaxed text-[#4A4A46]">
               {textEn}
             </p>
           </section>
-          <section>
-            <h3 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+
+          <section className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
+            <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
               Key words
             </h3>
-            <ul className="flex flex-col" style={{ borderTop: `1px solid ${t.line}` }}>
+            <ul className="divide-y divide-[#EAEAE5]">
               {keyWords.map((k) => (
-                <li
-                  key={k.de}
-                  className="flex justify-between gap-4 py-2 text-[14px]"
-                  style={{ borderBottom: `1px solid ${t.line}` }}
-                >
-                  <span className="font-semibold" style={{ color: t.ink }}>
-                    {k.de}
+                <li key={k.de} className="flex items-center justify-between gap-3 py-2.5 text-[14px]">
+                  <span className="inline-flex items-center gap-1 min-w-0">
+                    <span className="font-semibold text-[#191919]" lang="de">
+                      {k.de}
+                    </span>
+                    <SpeakButton
+                      text={k.de}
+                      label={`Listen to ${k.de}`}
+                      color="#2546E8"
+                      size={14}
+                      rate={0.82}
+                    />
                   </span>
-                  <span className="text-right" style={{ color: t.graphite }}>
+                  <span className="shrink-0 text-right text-[#4A4A46]">
                     {k.en}
                   </span>
                 </li>
@@ -235,40 +255,36 @@ export function ReadingQuiz({
       ) : null}
 
       {score ? (
-        <div className="mt-12 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           {next ? (
             <Link
               href={next.href}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-              style={{ background: t.signal, color: t.prose }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
             >
               Next story: {next.title}
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden />
             </Link>
           ) : (
             <Link
               href={listHref}
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-              style={{ background: t.signal, color: t.prose }}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
             >
               All {professionName.toLowerCase()} stories
-              <ArrowRight size={15} />
+              <ArrowRight size={15} aria-hidden />
             </Link>
           )}
           <Link
             href={testHref}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-            style={SECONDARY_BUTTON}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#191919] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#242424]"
           >
-            <GraduationCap size={15} />
+            <GraduationCap size={15} aria-hidden />
             Take the {professionName} test
           </Link>
           <Link
             href={vocabHref}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
-            style={{ background: t.paperRaised, color: t.ink, border: `1px solid ${t.line}` }}
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
           >
-            <Layers size={15} />
+            <Layers size={15} aria-hidden />
             {professionName} vocabulary
           </Link>
         </div>

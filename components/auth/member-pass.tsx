@@ -25,7 +25,10 @@ export function MemberPass({ name, username }: { name: string; username: string 
           <span>@{shownHandle}</span>
         </div>
       </div>
-      <div className="auth-pass__footer"><span>/u/{shownHandle}</span><span suppressHydrationWarning>{monthYear.format(new Date())}</span></div>
+      <div className="auth-pass__footer">
+        <span className="auth-pass__handle">/u/{shownHandle}</span>
+        <span className="shrink-0" suppressHydrationWarning>{monthYear.format(new Date())}</span>
+      </div>
     </div>
   );
 }

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, GraduationCap, Headphones, Layers } from "lucide-react";
-import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
-import { SECONDARY_BUTTON } from "./practice-styles";
+import { CATEGORY_COLOR } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import {
   PRACTICE_PATH,
@@ -17,6 +16,8 @@ import {
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { landingFontVariables } from "@/components/landing/fonts";
+import { cn } from "@/lib/utils";
 
 /** Copy that differs between the reading and listening versions of the same stories. */
 const COPY: Record<
@@ -93,9 +94,9 @@ export const practiceProfessionParams = () => READING_PROFESSIONS.map((p) => ({ 
 
 function Shell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
+    <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1 bg-[#FCFCFA]">{children}</main>
       <PublicFooter />
     </div>
   );
@@ -109,22 +110,21 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
       <ReadingHero
         back={{ href: "/", label: "Home" }}
         eyebrow={copy.eyebrow}
-        accent={t.signal}
-        icon={<copy.Icon size={24} style={{ color: t.signal }} />}
+        accent="#2546E8"
+        icon={<copy.Icon size={24} />}
         title={copy.indexTitle}
         subtitle={copy.indexSubtitle}
       >
         <Link
           href={PRACTICE_PATH[OTHER[mode]]}
-          className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={SECONDARY_BUTTON}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}
         </Link>
       </ReadingHero>
 
-      <section className="px-5 sm:px-8 py-14">
+      <section className="px-5 sm:px-8 py-12 sm:py-14">
         <div className="max-w-5xl mx-auto grid gap-5 md:grid-cols-3">
           {READING_PROFESSIONS.map((p) => {
             const Icon = CATEGORY_ICON[p.category];
@@ -134,30 +134,28 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
               <Link
                 key={p.slug}
                 href={practiceProfessionPath(mode, p.slug)}
-                className="group flex flex-col p-6 transition-colors hover:bg-[#E4DCC7]"
-                style={{ border: `1px solid ${t.line}`, borderTop: `3px solid ${accent}` }}
+                className="group flex flex-col rounded-2xl border border-[#EAEAE5] bg-white p-6 shadow-[0_1px_2px_rgba(25,25,25,0.05)] transition-all hover:border-[#D6D6CF] hover:shadow-[0_10px_28px_-10px_rgba(25,25,25,0.14)]"
               >
-                <Icon size={22} style={{ color: accent }} />
-                <h2
-                  className="mt-4 text-[20px] font-bold"
-                  style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
+                <span
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFF2FE]"
+                  style={{ color: accent }}
                 >
+                  <Icon size={21} />
+                </span>
+                <h2 className="mt-4 text-[20px] font-bold tracking-[-0.02em] text-[#191919]">
                   {p.nameEn}
                 </h2>
-                <p className="font-mono-tag text-[11px] mt-1" style={{ color: t.graphite }}>
+                <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#686863]">
                   {p.nameDe}
                 </p>
-                <p className="mt-4 text-[14px] leading-relaxed flex-1" style={{ color: t.ink }}>
+                <p className="mt-3.5 text-[14px] leading-relaxed flex-1 text-[#4A4A46]">
                   {p.intro}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <ReadingChip>{p.stories.length} stories</ReadingChip>
                   <ReadingChip>{levels}</ReadingChip>
                 </div>
-                <span
-                  className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold"
-                  style={{ color: t.signal }}
-                >
+                <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2546E8]">
                   {copy.start}{" "}
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -182,54 +180,47 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
         back={{ href: PRACTICE_PATH[mode], label: `All ${mode}` }}
         eyebrow={`${copy.label} practice · ${p.nameDe}`}
         accent={accent}
-        icon={<Icon size={24} style={{ color: accent }} />}
+        icon={<Icon size={24} />}
         title={<>{p.nameEn} stories</>}
         subtitle={p.intro}
       >
         <Link
           href={`/test/${p.slug}`}
-          className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={{ background: t.signal, color: t.prose }}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
         >
           <GraduationCap size={15} /> Take the {p.nameEn} test
         </Link>
         <Link
           href={`/vocabulary/${p.slug}`}
-          className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={SECONDARY_BUTTON}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
           <Layers size={15} /> {p.nameEn} vocabulary
         </Link>
         <Link
           href={practiceProfessionPath(OTHER[mode], p.slug)}
-          className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-          style={SECONDARY_BUTTON}
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}
         </Link>
       </ReadingHero>
 
-      <section className="px-5 sm:px-8 py-14">
-        <ol className="max-w-5xl mx-auto flex flex-col gap-4">
+      <section className="px-5 sm:px-8 py-12 sm:py-14">
+        <ol className="max-w-5xl mx-auto flex flex-col gap-3.5">
           {p.stories.map((s, i) => (
             <li key={s.slug}>
               <Link
                 href={practiceStoryPath(mode, p.slug, s.slug)}
-                className="group flex items-center gap-5 p-5 sm:p-6 transition-colors hover:bg-[#E4DCC7]"
-                style={{ border: `1px solid ${t.line}` }}
+                className="group flex items-center gap-4 sm:gap-5 rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)] transition-all hover:border-[#D6D6CF] hover:shadow-[0_10px_28px_-10px_rgba(25,25,25,0.12)]"
               >
-                <span className="font-mono-tag text-[12px] w-6 shrink-0" style={{ color: t.graphite }}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F5F5F1] text-[13px] font-bold tabular-nums text-[#686863] group-hover:bg-[#EFF2FE] group-hover:text-[#2546E8] transition-colors">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <h2
-                    className="text-[17px] font-bold"
-                    style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
-                  >
+                  <h2 className="text-[18px] font-bold tracking-[-0.015em] text-[#191919] group-hover:text-[#2546E8] transition-colors">
                     {s.title}
                   </h2>
-                  <p className="mt-1 text-[13px]" style={{ color: t.graphite }}>
+                  <p className="mt-0.5 text-[14px] text-[#4A4A46]">
                     {s.titleEn}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -244,8 +235,7 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
                 </div>
                 <ArrowRight
                   size={18}
-                  className="shrink-0 transition-transform group-hover:translate-x-0.5"
-                  style={{ color: t.signal }}
+                  className="shrink-0 text-[#2546E8] transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
             </li>

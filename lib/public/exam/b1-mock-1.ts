@@ -351,7 +351,7 @@ export const B1_MOCK_1: MockExam = {
           groups: [
             {
               gapText:
-                "Liebe Frau Hoffmann,\n\nvielen Dank für Ihre E-Mail. Ich freue mich sehr, [1] Sie mich zum Vorstellungsgespräch einladen. Leider kann ich am Dienstag nicht kommen, [2] ich an diesem Tag meine Deutschprüfung habe. Wäre es möglich, das Gespräch auf Donnerstag [3] verschieben? Ich könnte am Vormittag [4] auch am Nachmittag kommen.\n\nWie Sie in [5] Lebenslauf sehen, arbeite ich seit drei Jahren als Elektriker. In meiner jetzigen Firma bin ich vor allem [6] die Installation von Solaranlagen zuständig. Ich interessiere mich sehr für Ihre Stelle, [7] ich gern mehr mit Elektromobilität arbeiten möchte.\n\nKönnten Sie mir bitte noch sagen, [8] ich zum Gespräch mitbringen soll? Meine Zeugnisse habe ich schon [9] Deutsche übersetzen lassen.\n\nIch freue mich auf Ihre Antwort.\n\nMit freundlichen [10]\nRahul Nair",
+                "Liebe Frau Hoffmann,\n\nvielen Dank für Ihre E-Mail. Ich freue mich sehr, [1] Sie mich zum Vorstellungsgespräch einladen. Leider kann ich am Dienstag nicht kommen, [2] ich an diesem Tag meine Deutschprüfung habe. Wäre es möglich, das Gespräch auf Donnerstag [3] verschieben? Ich könnte am Vormittag [4] auch am Nachmittag kommen.\n\nWie Sie in [5] Lebenslauf sehen, arbeite ich seit drei Jahren als Elektriker. In meiner jetzigen Firma bin ich vor allem [6] die Installation von Solaranlagen zuständig. Ich interessiere mich sehr für Ihre Stelle, [7] ich möchte gern mehr mit Elektromobilität arbeiten.\n\nKönnten Sie mir bitte noch sagen, [8] ich zum Gespräch mitbringen soll? Meine Zeugnisse habe ich schon [9] Deutsche übersetzen lassen.\n\nIch freue mich auf Ihre Antwort.\n\nMit freundlichen [10]\nRahul Nair",
               questions: [
                 { prompt: "[1]", options: ["dass", "ob", "wenn"], answer: 0 },
                 { prompt: "[2]", options: ["deshalb", "weil", "trotzdem"], answer: 1 },
@@ -359,7 +359,7 @@ export const B1_MOCK_1: MockExam = {
                 { prompt: "[4]", options: ["aber", "oder", "sondern"], answer: 1 },
                 { prompt: "[5]", options: ["meinen", "meiner", "meinem"], answer: 2 },
                 { prompt: "[6]", options: ["für", "an", "mit"], answer: 0 },
-                { prompt: "[7]", options: ["denn", "weil", "deshalb"], answer: 1 },
+                { prompt: "[7]", options: ["denn", "weil", "deshalb"], answer: 0 },
                 { prompt: "[8]", options: ["wer", "was", "wo"], answer: 1 },
                 { prompt: "[9]", options: ["im", "am", "ins"], answer: 2 },
                 { prompt: "[10]", options: ["Grüße", "Grüßen", "Gruß"], answer: 1 },

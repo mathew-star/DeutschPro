@@ -32,8 +32,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           { prompt: "Herr Becker hatte in der Nacht Fieber.", options: TF, answer: RICHTIG, reason: "He had 38.5 degrees." },
           {
             prompt: "Warum darf Frau Schmidt heute nichts essen?",
-            options: ["Sie hat Fieber.", "Sie wird um 10 Uhr operiert.", "Ihr Blutdruck ist zu hoch."],
-            answer: 1,
+            options: ["Sie wird um 10 Uhr operiert.", "Ihr Blutdruck ist zu hoch.", "Sie hat Fieber."],
+            answer: 0,
             reason: "Her blood pressure is normal; she is having surgery.",
           },
           {
@@ -41,7 +41,7 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
             options: ["eine Tablette geben", "den Arzt anrufen", "Anna anrufen"],
             answer: 1,
           },
-          { prompt: "Was bedeutet „die Übergabe“?", options: ["handover", "operation", "night shift"], answer: 0 },
+          { prompt: "Was bedeutet „die Übergabe“?", options: ["operation", "night shift", "handover"], answer: 2 },
         ],
         keyWords: [
           { de: "der Nachtdienst", en: "night shift" },
@@ -63,10 +63,10 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           { prompt: "Wie alt ist Herr Weber?", options: ["68", "78", "87"], answer: 1 },
           {
             prompt: "Wo hat Herr Weber Schmerzen?",
-            options: ["im linken Arm", "im rechten Bein", "im Rücken"],
-            answer: 1,
+            options: ["im rechten Bein", "im Rücken", "im linken Arm"],
+            answer: 0,
           },
-          { prompt: "Herr Weber ist im Krankenhaus gefallen.", options: TF, answer: FALSCH, reason: "He fell at home." },
+          { prompt: "Herr Weber ist zu Hause gefallen.", options: TF, answer: RICHTIG, reason: "He fell at home." },
           {
             prompt: "Was schreibt Maria in die Patientenakte?",
             options: ["seine Adresse", "seine Allergie gegen Penicillin", "seine Telefonnummer"],
@@ -74,8 +74,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "„Ich vertrage kein Penicillin“ bedeutet:",
-            options: ["I don't like penicillin.", "My body reacts badly to penicillin.", "I need penicillin."],
-            answer: 1,
+            options: ["I need penicillin.", "I don't like penicillin.", "My body reacts badly to penicillin."],
+            answer: 2,
           },
         ],
         keyWords: [
@@ -98,8 +98,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           { prompt: "Für wie viele Patienten ist Ali zuständig?", options: ["7", "9", "20"], answer: 2 },
           {
             prompt: "Warum klingelt Frau Yilmaz?",
-            options: ["Sie hat Schmerzen.", "Sie ist verwirrt und möchte nach Hause.", "Sie hat Durst."],
-            answer: 1,
+            options: ["Sie ist verwirrt und möchte nach Hause.", "Sie hat Durst.", "Sie hat Schmerzen."],
+            answer: 0,
           },
           {
             prompt: "Wie reagiert Ali bei Frau Yilmaz?",
@@ -107,15 +107,15 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
             answer: 1,
           },
           {
-            prompt: "Ali gibt Herrn Klein Sauerstoff ohne ärztliche Anordnung.",
+            prompt: "Ali gibt Herrn Klein Sauerstoff nach ärztlicher Anordnung.",
             options: TF,
-            answer: FALSCH,
+            answer: RICHTIG,
             reason: "He gives oxygen as the doctor's order says.",
           },
           {
             prompt: "Was bedeutet „der Bereitschaftsdienst“?",
-            options: ["on-call duty", "day off", "ward round"],
-            answer: 0,
+            options: ["day off", "ward round", "on-call duty"],
+            answer: 2,
           },
         ],
         keyWords: [
@@ -137,8 +137,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Wer ruft auf der Station an?",
-            options: ["die Ärztin", "die Tochter von Frau Hoffmann", "Frau Hoffmann"],
-            answer: 1,
+            options: ["die Tochter von Frau Hoffmann", "Frau Hoffmann", "die Ärztin"],
+            answer: 0,
           },
           {
             prompt: "Warum gibt Sara keine genauen Informationen?",
@@ -147,8 +147,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "Wann kann die Tochter mit der Ärztin sprechen?",
-            options: ["heute Abend", "morgen zwischen 14 und 16 Uhr", "nächste Woche"],
-            answer: 1,
+            options: ["nächste Woche", "heute Abend", "morgen zwischen 14 und 16 Uhr"],
+            answer: 2,
           },
           {
             prompt: "Die Tochter ist am Ende immer noch sehr verärgert.",
@@ -179,28 +179,28 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         textEn:
           "Mr Schulz is 85 years old and wants to go to the toilet alone at night. On the way he falls next to his bed. Nurse Lena finds him on the floor. First she asks him whether he is in pain and checks whether he is conscious. He has a small wound on his head. Lena calls a colleague, and together they carefully help him back into bed. Then Lena informs the doctor and fills in a fall report. So that this does not happen again, the team puts in a night light and places the call bell right next to his hand.",
         questions: [
-          { prompt: "Wann stürzt Herr Schulz?", options: ["morgens", "mittags", "nachts"], answer: 2 },
+          { prompt: "Wann stürzt Herr Schulz?", options: ["mittags", "nachts", "morgens"], answer: 1 },
           {
             prompt: "Was macht Lena zuerst?",
-            options: ["Sie ruft den Arzt.", "Sie fragt nach Schmerzen und prüft das Bewusstsein.", "Sie füllt das Sturzprotokoll aus."],
-            answer: 1,
+            options: ["Sie füllt das Sturzprotokoll aus.", "Sie ruft den Arzt.", "Sie fragt nach Schmerzen und prüft das Bewusstsein."],
+            answer: 2,
           },
           {
-            prompt: "Lena hilft Herrn Schulz allein ins Bett.",
+            prompt: "Lena und eine Kollegin helfen Herrn Schulz zusammen ins Bett.",
             options: TF,
-            answer: FALSCH,
+            answer: RICHTIG,
             reason: "A colleague helps her.",
           },
           {
             prompt: "Was macht das Team, damit es nicht wieder passiert?",
             options: [
-              "Es gibt ihm ein Schlafmittel.",
               "Es stellt ein Nachtlicht auf und legt die Klingel neben seine Hand.",
               "Es verlegt ihn in ein anderes Zimmer.",
+              "Es gibt ihm ein Schlafmittel.",
             ],
-            answer: 1,
+            answer: 0,
           },
-          { prompt: "Was bedeutet „stürzen“?", options: ["to fall", "to sleep", "to ring"], answer: 0 },
+          { prompt: "Was bedeutet „stürzen“?", options: ["to ring", "to fall", "to sleep"], answer: 1 },
         ],
         keyWords: [
           { de: "stürzen", en: "to fall" },
@@ -229,19 +229,19 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         textEn:
           "Ravi starts his job at the company Elektro Braun today. His boss, Mr Braun, shows him the workshop. “Here are the tools: screwdrivers, pliers and the measuring device,” he says. “You get your work clothes and safety shoes in the stockroom.” Today Ravi works together with his colleague Jonas. At 8 a.m. they drive to a customer. There they have to install new sockets in the kitchen. The job takes about three hours.",
         questions: [
-          { prompt: "Wie heißt Ravis Chef?", options: ["Jonas", "Herr Braun", "Herr Elektro"], answer: 1 },
+          { prompt: "Wie heißt Ravis Chef?", options: ["Herr Elektro", "Jonas", "Herr Braun"], answer: 2 },
           {
             prompt: "Wo bekommt Ravi die Sicherheitsschuhe?",
-            options: ["in der Werkstatt", "im Lager", "bei der Kundin"],
-            answer: 1,
+            options: ["im Lager", "bei der Kundin", "in der Werkstatt"],
+            answer: 0,
           },
-          { prompt: "Ravi arbeitet heute allein.", options: TF, answer: FALSCH, reason: "He works with Jonas." },
+          { prompt: "Ravi arbeitet heute mit Jonas zusammen.", options: TF, answer: RICHTIG, reason: "He works with Jonas." },
           {
             prompt: "Was müssen sie bei der Kundin machen?",
             options: ["Lampen reparieren", "neue Steckdosen in der Küche einbauen", "Kabel kaufen"],
             answer: 1,
           },
-          { prompt: "Was bedeutet „die Steckdose“?", options: ["socket", "switch", "cable"], answer: 0 },
+          { prompt: "Was bedeutet „die Steckdose“?", options: ["switch", "cable", "socket"], answer: 2 },
         ],
         keyWords: [
           { de: "die Werkstatt", en: "workshop" },
@@ -262,8 +262,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Wo geht das Licht nicht?",
-            options: ["in der Küche", "im Badezimmer", "im Keller"],
-            answer: 1,
+            options: ["im Badezimmer", "im Keller", "in der Küche"],
+            answer: 0,
           },
           { prompt: "Die Lampe ist kaputt.", options: TF, answer: FALSCH, reason: "The lamp is fine." },
           {
@@ -273,8 +273,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "Was ist das Problem?",
-            options: ["Der Föhn ist kaputt.", "Das Kabel ist zu alt.", "Die Lampe ist zu hell."],
-            answer: 0,
+            options: ["Das Kabel ist zu alt.", "Die Lampe ist zu hell.", "Der Föhn ist kaputt."],
+            answer: 2,
           },
           { prompt: "Was bedeutet „die Sicherung“?", options: ["fuse", "plug", "lamp"], answer: 0 },
         ],
@@ -298,8 +298,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           { prompt: "Wie viele Sicherheitsregeln gibt es?", options: ["drei", "fünf", "sieben"], answer: 1 },
           {
             prompt: "Was bedeutet „freischalten“?",
-            options: ["den Strom abschalten", "ein Warnschild aufhängen", "ein Kabel verlegen"],
-            answer: 0,
+            options: ["ein Warnschild aufhängen", "ein Kabel verlegen", "den Strom abschalten"],
+            answer: 2,
           },
           {
             prompt: "Wozu benutzt man ein Schloss und ein Warnschild?",
@@ -317,8 +317,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "Was bedeutet „die Spannung“ hier?",
-            options: ["voltage", "stress at work", "payment"],
-            answer: 0,
+            options: ["stress at work", "payment", "voltage"],
+            answer: 2,
             reason: "In everyday German, Spannung can also mean tension or suspense.",
           },
         ],
@@ -341,18 +341,18 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Was möchte Herr Neumann?",
-            options: ["eine neue Küche", "eine Ladestation für sein Elektroauto", "neue Lampen im Garten"],
-            answer: 1,
-          },
-          {
-            prompt: "Warum muss der Zählerschrank modernisiert werden?",
-            options: ["Er ist ziemlich alt.", "Er ist zu klein für das Auto.", "Herr Neumann möchte eine neue Farbe."],
+            options: ["eine Ladestation für sein Elektroauto", "neue Lampen im Garten", "eine neue Küche"],
             answer: 0,
           },
           {
-            prompt: "Bei wem muss die Wallbox angemeldet werden?",
-            options: ["bei der Polizei", "beim Netzbetreiber", "bei den Nachbarn"],
+            prompt: "Warum muss der Zählerschrank modernisiert werden?",
+            options: ["Herr Neumann möchte eine neue Farbe.", "Er ist ziemlich alt.", "Er ist zu klein für das Auto."],
             answer: 1,
+          },
+          {
+            prompt: "Bei wem muss die Wallbox angemeldet werden?",
+            options: ["bei den Nachbarn", "bei der Polizei", "beim Netzbetreiber"],
+            answer: 2,
           },
           {
             prompt: "Die ganze Sache, mit Anmeldung, dauert nur zwei Tage.",
@@ -392,22 +392,22 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "Was ist die Ursache für das Problem?",
-            options: ["Feuchtigkeit im Kabel", "ein kaputter Schalter", "zu viele Maschinen"],
-            answer: 0,
+            options: ["ein kaputter Schalter", "zu viele Maschinen", "Feuchtigkeit im Kabel"],
+            answer: 2,
           },
           {
             prompt: "Was macht Marco am Ende?",
             options: [
-              "Er kauft eine neue Maschine.",
               "Er tauscht das Kabel aus und schreibt ein Prüfprotokoll.",
               "Er schließt das Fenster.",
+              "Er kauft eine neue Maschine.",
             ],
-            answer: 1,
+            answer: 0,
           },
           {
             prompt: "„Der FI löst aus“ bedeutet:",
-            options: ["The RCD trips.", "The RCD is installed.", "The RCD is switched on."],
-            answer: 0,
+            options: ["The RCD is switched on.", "The RCD trips.", "The RCD is installed."],
+            answer: 1,
           },
         ],
         keyWords: [
@@ -441,13 +441,13 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           { prompt: "Wie viele Portionen Suppe brauchen sie?", options: ["12", "20", "30"], answer: 1 },
           {
             prompt: "Woher holt Arjun die Kartoffeln?",
-            options: ["aus dem Lager", "vom Markt", "aus dem Kühlschrank"],
-            answer: 0,
+            options: ["vom Markt", "aus dem Kühlschrank", "aus dem Lager"],
+            answer: 2,
           },
           {
-            prompt: "Petra findet die Suppe schlecht.",
+            prompt: "Petra findet die Suppe sehr gut, aber sie möchte mehr Salz.",
             options: TF,
-            answer: FALSCH,
+            answer: RICHTIG,
             reason: "Very good, just a little more salt.",
           },
           { prompt: "Was bedeutet „schälen“?", options: ["to peel", "to cut", "to cook"], answer: 0 },
@@ -471,8 +471,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Was bestellt Mira?",
-            options: ["Hähnchenbrust, Tomaten und Sahne", "Fisch und Kartoffeln", "Brot und Käse"],
-            answer: 0,
+            options: ["Brot und Käse", "Hähnchenbrust, Tomaten und Sahne", "Fisch und Kartoffeln"],
+            answer: 1,
           },
           {
             prompt: "Wann kann Herr Fischer die Hähnchenbrust liefern?",
@@ -490,7 +490,7 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
             answer: FALSCH,
             reason: "The chicken comes from another supplier.",
           },
-          { prompt: "Was bedeutet „der Lieferant“?", options: ["supplier", "customer", "waiter"], answer: 0 },
+          { prompt: "Was bedeutet „der Lieferant“?", options: ["waiter", "supplier", "customer"], answer: 1 },
         ],
         keyWords: [
           { de: "bestellen", en: "order" },
@@ -511,8 +511,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Was kontrolliert der Küchenchef jeden Morgen?",
-            options: ["die Temperaturen der Kühlschränke", "die Arbeitszeiten", "die Preise"],
-            answer: 0,
+            options: ["die Arbeitszeiten", "die Preise", "die Temperaturen der Kühlschränke"],
+            answer: 2,
           },
           {
             prompt: "Warum benutzt man verschiedene Schneidebretter?",
@@ -530,7 +530,7 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
             options: ["Ein Kühlschrank war zu warm.", "Einige Lebensmittel hatten kein Datum.", "Die Küche war schmutzig."],
             answer: 1,
           },
-          { prompt: "Was bedeutet „lagern“?", options: ["to store", "to cook", "to wash"], answer: 0 },
+          { prompt: "Was bedeutet „lagern“?", options: ["to cook", "to wash", "to store"], answer: 2 },
         ],
         keyWords: [
           { de: "die Hygieneregel", en: "hygiene rule" },
@@ -557,12 +557,12 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           { prompt: "Wie wollte der Gast sein Steak?", options: ["gut durch", "medium", "roh"], answer: 1 },
           {
-            prompt: "Der Küchenchef wird laut und schimpft mit dem Koch.",
+            prompt: "Der Küchenchef bleibt ruhig.",
             options: TF,
-            answer: FALSCH,
+            answer: RICHTIG,
             reason: "He stays calm.",
           },
-          { prompt: "Was bedeutet „reklamieren“?", options: ["to complain", "to recommend", "to order"], answer: 0 },
+          { prompt: "Was bedeutet „reklamieren“?", options: ["to recommend", "to order", "to complain"], answer: 2 },
         ],
         keyWords: [
           { de: "die Bestellung", en: "order" },
@@ -583,8 +583,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
         questions: [
           {
             prompt: "Welche Allergie hat der Gast?",
-            options: ["eine Milchallergie", "eine Nussallergie", "eine Glutenallergie"],
-            answer: 1,
+            options: ["eine Nussallergie", "eine Glutenallergie", "eine Milchallergie"],
+            answer: 0,
           },
           {
             prompt: "Warum kann der Gast den Schokoladenkuchen nicht essen?",
@@ -593,8 +593,8 @@ export const READING_PROFESSIONS: ReadingProfession[] = [
           },
           {
             prompt: "Was schlägt Fatima vor?",
-            options: ["Obstsalat mit Vanilleeis", "Käsekuchen", "Schokoladeneis"],
-            answer: 0,
+            options: ["Käsekuchen", "Schokoladeneis", "Obstsalat mit Vanilleeis"],
+            answer: 2,
           },
           {
             prompt: "Über wie viele wichtige Allergene müssen Restaurants in Deutschland informieren?",

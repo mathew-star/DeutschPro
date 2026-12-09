@@ -819,3 +819,27 @@
   .lp-filter .lp-pill { flex: none; }
   .lp-dir__de { white-space: normal; }
 }
+
+/* Daily practice link with streak count (header). */
+.lp-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--lp-line-strong);
+  border-radius: 999px;
+  background: var(--lp-surface);
+  color: var(--lp-ink-2, #4a4a46);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-streak:hover { background: var(--lp-sunk); }
+.lp-streak.is-on { color: #e8590c; border-color: #ffd8bf; background: #fff6ef; }
+.lp-streak.is-active { box-shadow: 0 0 0 2px var(--lp-sign-tint); }
+@media (max-width: 52rem) {
+  .lp-streak { min-height: 44px; }
+}

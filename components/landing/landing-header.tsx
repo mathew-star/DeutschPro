@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ClipboardCheck,
   FileText,
+  Flame,
   Headphones,
   Layers,
   LogOut,
@@ -23,6 +24,7 @@ import {
 } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { UserNav } from "@/components/auth/user-nav";
+import { DailyStreakPill } from "@/components/landing/daily-streak-pill";
 import { isActivePath, isPracticePath, PRACTICE_NAV, PRIMARY_NAV } from "@/components/site/nav-links";
 import {
   DropdownMenu,
@@ -37,6 +39,7 @@ const PRIMARY_ICON: Record<(typeof PRIMARY_NAV)[number]["href"], LucideIcon> = {
   "/test": ClipboardCheck,
   "/vocabulary": Layers,
   "/blog": Newspaper,
+  "/today": Flame,
 };
 
 const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> = {
@@ -157,6 +160,7 @@ export function LandingHeader() {
         </nav>
 
         <div className="lp-header__end">
+          <DailyStreakPill />
           {isPending ? (
             <span aria-hidden className="lp-nav__auth-skeleton lp-hide-sm" />
           ) : session ? (

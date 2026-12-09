@@ -28,6 +28,7 @@ export const FOOTER_COLUMNS = [
       { label: "Reading", href: "/reading" },
       { label: "Listening", href: "/listening" },
       { label: "Grammar", href: "/grammar" },
+      { label: "Daily practice", href: "/today" },
       { label: "B1 mock exam", href: "/exam" },
     ],
   },

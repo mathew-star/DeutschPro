@@ -3,6 +3,7 @@ export const PRIMARY_NAV = [
   { label: "Tests", href: "/test", match: "/test" },
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
   { label: "Blog", href: "/blog", match: "/blog" },
+  { label: "Today", href: "/today", match: "/today" },
 ] as const;
 
 export const PRACTICE_NAV = [
@@ -34,6 +35,7 @@ export const PRACTICE_NAV = [
 
 /** Flat navigation list kept for legacy/secondary consumers. */
 export const SITE_NAV = [
+  { label: "Today", href: "/today", match: "/today" },
   { label: "Tests", href: "/test", match: "/test" },
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
   { label: "Reading", href: "/reading", match: "/reading" },

@@ -138,6 +138,202 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     ],
   },
   {
+    slug: "word-order",
+    title: "Word order",
+    question: "Where does the verb go?",
+    level: "A1",
+    summary:
+      "In a German sentence the verb is always the second part. Learn where the verb goes in statements and questions, and why some verbs go to the end.",
+    sections: [
+      {
+        heading: "The verb is always in position 2",
+        body: [
+          "In a normal German sentence, the conjugated verb is always the **second part**. The first part can be the subject, a time or a place. If something else comes first, the subject moves to **after the verb**.",
+        ],
+        table: {
+          head: ["Position 1", "Verb", "The rest"],
+          rows: [
+            ["Ich", "**arbeite**", "heute im Krankenhaus."],
+            ["Heute", "**arbeite**", "ich im Krankenhaus."],
+            ["Im Krankenhaus", "**arbeite**", "ich heute."],
+            ["Um 6 Uhr", "**beginnt**", "die Frühschicht."],
+          ],
+        },
+        tip: "A part can be more than one word: \"Im Krankenhaus\" and \"Um 6 Uhr\" each count as one part.",
+      },
+      {
+        heading: "Two-part verbs: the second part goes to the end",
+        body: [
+          "Some verbs come in two parts. The first part stays in position 2 and the second part goes to the **very end**. This happens with modal verbs, the Perfekt and separable verbs.",
+        ],
+        examples: [
+          { de: "Ich **muss** heute länger **arbeiten**.", en: "I have to work longer today. (modal verb)" },
+          { de: "Der Patient **hat** gut **geschlafen**.", en: "The patient slept well. (Perfekt)" },
+          { de: "Die Schicht **fängt** um 6 Uhr **an**.", en: "The shift starts at 6. (anfangen)" },
+          { de: "Der Elektriker **schaltet** den Strom **aus**.", en: "The electrician switches off the power. (ausschalten)" },
+        ],
+      },
+      {
+        heading: "Questions",
+        body: [
+          "With a question word (wer, was, wann, wo, wie, warum…), the question word comes first and the verb is still second.",
+          "For a yes/no question, the **verb comes first**.",
+        ],
+        examples: [
+          { de: "Wann **beginnt** Ihre Schicht?", en: "When does your shift start?" },
+          { de: "Wo **liegt** das Werkzeug?", en: "Where is the tool?" },
+          { de: "**Haben** Sie Schmerzen?", en: "Are you in pain?" },
+          { de: "**Können** Sie mir helfen?", en: "Can you help me?" },
+        ],
+      },
+      {
+        heading: "Time, manner, place",
+        body: [
+          "When a sentence has several details, a good order is: **when**, then **how**, then **where**.",
+        ],
+        examples: [
+          { de: "Ich fahre **morgen** **mit dem Bus** **zur Arbeit**.", en: "I'm going to work by bus tomorrow." },
+          { de: "Der Lieferant kommt **morgen früh** **mit dem Lkw** **zum Restaurant**.", en: "The supplier is coming to the restaurant by lorry tomorrow morning." },
+        ],
+        tip: "Count the parts: find the verb and check it's the second part. This one rule fixes most word order mistakes.",
+      },
+    ],
+    questions: [
+      {
+        prompt: "Which sentence is correct?",
+        options: ["Heute ich arbeite bis 22 Uhr.", "Heute arbeite ich bis 22 Uhr.", "Heute arbeite bis 22 Uhr ich."],
+        answer: 1,
+        explanation: "Heute is the first part, so the verb (arbeite) comes second and ich comes after it.",
+      },
+      {
+        prompt: "Which sentence is correct?",
+        options: ["Ich muss den Verband wechseln.", "Ich muss wechseln den Verband.", "Ich wechseln muss den Verband."],
+        answer: 0,
+        explanation: "The modal verb muss is in position 2 and the second verb (wechseln) goes to the end.",
+      },
+      {
+        prompt: "Which yes/no question is correct?",
+        options: ["Schmerzen Sie haben?", "Sie Schmerzen haben?", "Haben Sie Schmerzen?"],
+        answer: 2,
+        explanation: "In a yes/no question the verb comes first: Haben Sie Schmerzen?",
+      },
+      {
+        prompt: "Die Schicht ___ um 6 Uhr ___.",
+        options: ["fängt … an", "anfängt … –", "an … fängt"],
+        answer: 0,
+        explanation: "anfangen is a separable verb: fängt stays in position 2 and an goes to the end.",
+      },
+      {
+        prompt: "Which sentence is correct?",
+        options: [
+          "Gestern der Koch hat die Suppe gekocht.",
+          "Gestern hat der Koch die Suppe gekocht.",
+          "Gestern hat gekocht der Koch die Suppe.",
+        ],
+        answer: 1,
+        explanation: "Gestern is first, hat is second, and the Partizip gekocht goes to the end.",
+      },
+    ],
+  },
+  {
+    slug: "modal-verbs",
+    title: "Modal verbs",
+    question: "How do I use können, müssen and dürfen?",
+    level: "A1",
+    summary:
+      "Modal verbs say what you can, must, may or want to do. Learn their forms, where the second verb goes, and the difference between müssen nicht and nicht dürfen.",
+    sections: [
+      {
+        heading: "What modal verbs mean",
+        body: ["Modal verbs add a meaning to another verb: ability, need, permission or wish. You hear them all day at work."],
+        table: {
+          head: ["Verb", "Meaning", "Example"],
+          rows: [
+            ["können", "can, be able to", "Ich **kann** gut Deutsch sprechen."],
+            ["müssen", "must, have to", "Ich **muss** um 6 Uhr anfangen."],
+            ["dürfen", "may, be allowed to", "Sie **dürfen** jetzt aufstehen."],
+            ["sollen", "should (someone else wants it)", "Der Arzt sagt, Sie **sollen** viel trinken."],
+            ["wollen", "want to", "Ich **will** die B1-Prüfung machen."],
+            ["möchten", "would like to (polite)", "Ich **möchte** einen Termin machen."],
+          ],
+        },
+      },
+      {
+        heading: "The forms",
+        body: [
+          "Modal verbs are irregular in the singular. **ich** and **er/sie/es** have the same form, with no -t at the end. **wir**, **sie** (they) and **Sie** (formal you) all use the infinitive.",
+        ],
+        table: {
+          head: ["Verb", "ich, er", "du", "wir, Sie"],
+          rows: [
+            ["können", "kann", "kannst", "können"],
+            ["müssen", "muss", "musst", "müssen"],
+            ["dürfen", "darf", "darfst", "dürfen"],
+            ["sollen", "soll", "sollst", "sollen"],
+            ["wollen", "will", "willst", "wollen"],
+            ["möchten", "möchte", "möchtest", "möchten"],
+          ],
+        },
+      },
+      {
+        heading: "The second verb goes to the end",
+        body: [
+          "The modal verb is in position 2. The other verb stays in the infinitive and goes to the **end** of the sentence.",
+        ],
+        examples: [
+          { de: "Sie **dürfen** heute nichts **essen**.", en: "You aren't allowed to eat anything today." },
+          { de: "Ich **kann** morgen leider nicht **kommen**.", en: "Unfortunately I can't come tomorrow." },
+          { de: "Wir **müssen** zuerst die Maschine **ausschalten**.", en: "We have to switch off the machine first." },
+          { de: "**Können** Sie mir bitte **helfen**?", en: "Can you help me, please?" },
+        ],
+      },
+      {
+        heading: "müssen nicht or nicht dürfen?",
+        body: [
+          "Be careful, this one is important for safety. **nicht müssen** means you don't have to: it's not necessary. **nicht dürfen** means you must not: it's forbidden.",
+        ],
+        examples: [
+          { de: "Sie **müssen nicht** warten.", en: "You don't have to wait." },
+          { de: "Sie **dürfen** hier **nicht** rauchen.", en: "You must not smoke here." },
+          { de: "Man **darf** die Leitung **nicht** unter Spannung berühren.", en: "You must not touch the cable while it's live." },
+        ],
+        tip: "\"Must not\" in English is \"nicht dürfen\" in German, not \"nicht müssen\".",
+      },
+    ],
+    questions: [
+      {
+        prompt: "Der Patient ___ heute nichts essen. Er hat morgen eine Operation.",
+        options: ["darf", "möchte", "kann"],
+        answer: 0,
+        explanation: "He isn't allowed to eat: nicht dürfen (here: darf nichts).",
+      },
+      {
+        prompt: "Ich ___ leider nicht kommen. Ich bin krank.",
+        options: ["darf", "kann", "soll"],
+        answer: 1,
+        explanation: "I'm not able to come because I'm ill: können.",
+      },
+      {
+        prompt: "Du ___ vor der Arbeit die Hände waschen.",
+        options: ["muss", "musst", "müssen"],
+        answer: 1,
+        explanation: "The du form of müssen is musst.",
+      },
+      {
+        prompt: "Which sentence is correct?",
+        options: ["Ich kann sprechen gut Deutsch.", "Ich sprechen kann gut Deutsch.", "Ich kann gut Deutsch sprechen."],
+        answer: 2,
+        explanation: "kann is in position 2 and the second verb sprechen goes to the end.",
+      },
+      {
+        prompt: "Sie ___ hier nicht rauchen. Das ist verboten.",
+        options: ["müssen", "dürfen", "wollen"],
+        answer: 1,
+        explanation: "It's forbidden, so use nicht dürfen. \"Sie müssen nicht rauchen\" would mean you don't have to smoke.",
+      },
+    ],
+  },
+  {
     slug: "akkusativ",
     title: "Akkusativ",
     question: "When does der become den?",
@@ -352,6 +548,107 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         options: ["die", "der", "dem", "den"],
         answer: 1,
         explanation: "nach always takes the Dativ, and die Arbeit is feminine: der Arbeit.",
+      },
+    ],
+  },
+  {
+    slug: "perfekt",
+    title: "Perfekt",
+    question: "How do I talk about the past?",
+    level: "A2",
+    summary:
+      "The Perfekt is how Germans talk about the past when they speak. Learn haben or sein plus the Partizip, how to build the Partizip, and when to use sein.",
+    sections: [
+      {
+        heading: "What is the Perfekt?",
+        body: [
+          "When Germans **speak** about the past, they mostly use the Perfekt. It has two parts: **haben** or **sein** in position 2, and the **Partizip II** at the end.",
+          "You need it every day at work, for example at a handover: what happened, what you did, what the patient or customer said.",
+        ],
+        examples: [
+          { de: "Ich **habe** den Verband **gewechselt**.", en: "I changed the dressing." },
+          { de: "Herr Weber **hat** gut **geschlafen**.", en: "Mr Weber slept well." },
+          { de: "Der Patient **ist** heute Nacht **gestürzt**.", en: "The patient fell last night." },
+        ],
+      },
+      {
+        heading: "How to build the Partizip II",
+        body: [
+          "Regular verbs take **ge- … -t**. Many common irregular verbs take **ge- … -en**, often with a vowel change, so learn them with the verb. Separable verbs put **ge** in the middle. Verbs ending in **-ieren** and verbs starting with **be-, ver-, er-** take no ge- at all.",
+        ],
+        table: {
+          head: ["Type", "Infinitive", "Partizip II"],
+          rows: [
+            ["Regular: ge- … -t", "machen, arbeiten", "**gemacht**, **gearbeitet**"],
+            ["Irregular: ge- … -en", "schlafen, nehmen, essen", "**geschlafen**, **genommen**, **gegessen**"],
+            ["Separable: ge in the middle", "anrufen, aufräumen", "**angerufen**, **aufgeräumt**"],
+            ["-ieren: no ge-", "kontrollieren, reparieren", "**kontrolliert**, **repariert**"],
+            ["be-, ver-, er-: no ge-", "bestellen, verbinden, erklären", "**bestellt**, **verbunden**, **erklärt**"],
+          ],
+        },
+      },
+      {
+        heading: "haben or sein?",
+        body: [
+          "Most verbs use **haben**. Use **sein** with verbs of **movement from one place to another** (gehen, kommen, fahren, fallen) and **change of state** (aufstehen, aufwachen, einschlafen, sterben). **sein**, **bleiben** and **passieren** also take sein.",
+        ],
+        examples: [
+          { de: "Ich **bin** mit dem Bus **gekommen**.", en: "I came by bus." },
+          { de: "Was **ist** **passiert**?", en: "What happened?" },
+          { de: "Die Bewohnerin **ist** um 3 Uhr **aufgewacht**.", en: "The resident woke up at 3 o'clock." },
+          { de: "Der Elektriker **hat** die Lampe **repariert**.", en: "The electrician repaired the lamp." },
+        ],
+        tip: "Ask: did someone or something move from A to B, or change state? Then use sein. Otherwise use haben.",
+      },
+      {
+        heading: "A handover in the Perfekt",
+        body: ["This is how a short report at the end of a shift sounds."],
+        examples: [
+          {
+            de: "Herr Weber **hat** gut **geschlafen**. Er **hat** sein Frühstück **gegessen**.",
+            en: "Mr Weber slept well. He ate his breakfast.",
+          },
+          {
+            de: "Um 10 Uhr **ist** er allein zur Toilette **gegangen**.",
+            en: "At 10 o'clock he went to the toilet on his own.",
+          },
+          {
+            de: "Ich **habe** den Blutdruck **gemessen** und die Werte **dokumentiert**.",
+            en: "I measured the blood pressure and documented the values.",
+          },
+        ],
+      },
+    ],
+    questions: [
+      {
+        prompt: "Ich ___ den Verband gewechselt.",
+        options: ["habe", "bin", "hat"],
+        answer: 0,
+        explanation: "wechseln takes haben, and the ich form is habe.",
+      },
+      {
+        prompt: "Der Patient ___ gestern gestürzt.",
+        options: ["hat", "ist", "habe"],
+        answer: 1,
+        explanation: "stürzen (to fall) is a movement, so it takes sein: ist gestürzt.",
+      },
+      {
+        prompt: "Der Elektriker hat die Lampe ___.",
+        options: ["gerepariert", "repariert", "reparieren"],
+        answer: 1,
+        explanation: "Verbs ending in -ieren take no ge-: repariert.",
+      },
+      {
+        prompt: "Ich habe den Chef ___.",
+        options: ["geanrufen", "anrufen", "angerufen"],
+        answer: 2,
+        explanation: "anrufen is separable, so ge goes in the middle: angerufen.",
+      },
+      {
+        prompt: "Wir haben heute viel ___.",
+        options: ["gearbeitet", "arbeitet", "gearbeiten"],
+        answer: 0,
+        explanation: "arbeiten is regular: ge- + arbeit + -et = gearbeitet.",
       },
     ],
   },

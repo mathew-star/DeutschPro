@@ -39,7 +39,7 @@ export function GrammarSectionCard({ section, index }: { section: GrammarSection
       </div>
 
       {section.table ? (
-        <div className="mt-5 overflow-hidden rounded-xl border border-[#EAEAE5]">
+        <div className="mt-5 overflow-x-auto rounded-xl border border-[#EAEAE5]">
           <table className="w-full border-collapse text-left text-[13.5px] sm:text-[14px]">
             <thead>
               <tr className="bg-[#F5F5F1]">
@@ -47,7 +47,7 @@ export function GrammarSectionCard({ section, index }: { section: GrammarSection
                   <th
                     key={i}
                     scope="col"
-                    className="px-3 sm:px-4 py-2.5 align-bottom text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.04em] sm:tracking-[0.06em] text-[#686863]"
+                    className="px-2.5 sm:px-4 py-2.5 align-bottom text-[11px] sm:text-[12px] font-bold uppercase tracking-[0.04em] sm:tracking-[0.06em] text-[#686863]"
                   >
                     {h}
                   </th>
@@ -60,7 +60,7 @@ export function GrammarSectionCard({ section, index }: { section: GrammarSection
                   {row.map((cell, ci) => (
                     <td
                       key={ci}
-                      className={ci === 0 ? "px-3 sm:px-4 py-3 align-top font-semibold text-[#191919]" : "px-3 sm:px-4 py-3 align-top text-[#191919]"}
+                      className={ci === 0 ? "px-2.5 sm:px-4 py-3 align-top font-semibold text-[#191919]" : "px-2.5 sm:px-4 py-3 align-top text-[#191919]"}
                     >
                       {/* Keep endings like "-ung" from breaking after the dash. */}
                       <Rich text={cell.replace(/(^|\s)-/g, "$1\u2011")} />

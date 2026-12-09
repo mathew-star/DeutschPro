@@ -16,6 +16,7 @@ import {
   Newspaper,
   PenLine,
   Settings,
+  SpellCheck,
   UserRound,
   X,
   type LucideIcon,
@@ -41,6 +42,7 @@ const PRIMARY_ICON: Record<(typeof PRIMARY_NAV)[number]["href"], LucideIcon> = {
 const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> = {
   "/reading": BookOpen,
   "/listening": Headphones,
+  "/grammar": SpellCheck,
   "/exam": FileText,
 };
 

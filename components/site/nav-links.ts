@@ -19,6 +19,12 @@ export const PRACTICE_NAV = [
     match: "/listening",
   },
   {
+    label: "Grammar",
+    description: "Rules simply explained",
+    href: "/grammar",
+    match: "/grammar",
+  },
+  {
     label: "Mock exam",
     description: "Full B1 exam simulation",
     href: "/exam",
@@ -32,6 +38,7 @@ export const SITE_NAV = [
   { label: "Vocabulary", href: "/vocabulary", match: "/vocabulary" },
   { label: "Reading", href: "/reading", match: "/reading" },
   { label: "Listening", href: "/listening", match: "/listening" },
+  { label: "Grammar", href: "/grammar", match: "/grammar" },
   { label: "Mock exam", href: "/exam", match: "/exam" },
   { label: "Blog", href: "/blog", match: "/blog" },
   { label: "How it works", href: "/#how-it-works", match: null },

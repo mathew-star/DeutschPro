@@ -10,6 +10,7 @@ import { ResultSummary } from "@/components/test/result-summary";
 import { AiInsightCard } from "@/components/test/ai-insight-card";
 import { AnswerReview } from "@/components/test/answer-review";
 import { ShareResultButton } from "@/components/test/share-result-button";
+import { DownloadResultPdf } from "@/components/test/download-result-pdf";
 import { ResultFeedback } from "@/components/test/result-feedback";
 import { shareResultText } from "@/lib/public/share-result";
 import { levelBoundNote } from "@/lib/public/test-config";
@@ -124,6 +125,7 @@ export default async function TestResultPage({
                   levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
                 })}
               />
+              <DownloadResultPdf token={token} />
               <Link
                 href={retakeHref}
                 className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold transition-transform hover:-translate-y-0.5"

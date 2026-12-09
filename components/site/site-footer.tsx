@@ -27,6 +27,7 @@ export const FOOTER_COLUMNS = [
     links: [
       { label: "Reading", href: "/reading" },
       { label: "Listening", href: "/listening" },
+      { label: "Grammar", href: "/grammar" },
       { label: "B1 mock exam", href: "/exam" },
     ],
   },

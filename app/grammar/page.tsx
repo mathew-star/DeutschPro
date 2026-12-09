@@ -11,11 +11,16 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "German grammar, simply explained",
   description:
-    "German grammar in plain English: der, die, das, the Akkusativ and the Dativ, with tables, examples from German workplaces and five check questions per topic.",
+    "German grammar in plain English: der, die, das, word order, modal verbs, Akkusativ, Dativ and Perfekt, with tables, examples from German workplaces and five check questions per topic.",
   alternates: { canonical: `${SITE_URL}/grammar` },
 };
 
-const COMING_SOON = ["Word order: the verb comes second", "Modal verbs: können, müssen, dürfen", "Perfekt: talking about the past", "weil, dass, wenn"];
+const COMING_SOON = [
+  "weil, dass, wenn",
+  "Separable verbs: anrufen, aufstehen",
+  "in, an, auf: Akkusativ or Dativ?",
+  "Adjective endings",
+];
 
 export default function GrammarIndexPage() {
   return (

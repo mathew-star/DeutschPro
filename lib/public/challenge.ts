@@ -90,6 +90,234 @@ export const CHALLENGES: readonly SayItChallenge[] = [
     sentenceEn: "Please use the hand sanitiser.",
     context: "Hygiene rules on every ward start with this word.",
   },
+  {
+    slug: "verbandswechsel",
+    word: "Verbandswechsel",
+    en: "dressing change",
+    trade: "Nursing",
+    steps: [step("Verband", "bandage, dressing"), step("Verbandswechsel", "dressing change")],
+    sentenceDe: "Der Verbandswechsel ist um zehn Uhr.",
+    sentenceEn: "The dressing change is at ten o'clock.",
+    context: "A daily task on surgical wards. The “s” joins the two words.",
+  },
+  {
+    slug: "infusionsstaender",
+    word: "Infusionsständer",
+    en: "IV pole",
+    trade: "Nursing",
+    steps: [step("Infusion", "IV drip"), step("Infusionsständer", "IV pole")],
+    sentenceDe: "Bitte bringen Sie den Infusionsständer.",
+    sentenceEn: "Please bring the IV pole.",
+    context: "You will hear this on your first day on any ward.",
+  },
+  {
+    slug: "blutzuckermessgeraet",
+    word: "Blutzuckermessgerät",
+    en: "blood glucose meter",
+    trade: "Nursing",
+    steps: [
+      step("Blut", "blood"),
+      step("Blutzucker", "blood sugar"),
+      step("Blutzuckermessgerät", "blood glucose meter"),
+    ],
+    sentenceDe: "Wo ist das Blutzuckermessgerät?",
+    sentenceEn: "Where is the blood glucose meter?",
+    context: "Diabetic patients need this before every meal.",
+  },
+  {
+    slug: "pflegefachkraft",
+    word: "Pflegefachkraft",
+    en: "registered nurse",
+    trade: "Nursing",
+    steps: [step("Pflege", "care"), step("Pflegefachkraft", "registered nurse")],
+    sentenceDe: "Ich bin Pflegefachkraft.",
+    sentenceEn: "I am a registered nurse.",
+    context: "Your job title in Germany. Say it with pride.",
+  },
+  {
+    slug: "schichtuebergabe",
+    word: "Schichtübergabe",
+    en: "shift handover",
+    trade: "Nursing",
+    steps: [step("Schicht", "shift"), step("Schichtübergabe", "shift handover")],
+    sentenceDe: "Die Schichtübergabe beginnt um sechs Uhr.",
+    sentenceEn: "The shift handover starts at six o'clock.",
+    context: "Every shift starts and ends with it.",
+  },
+  {
+    slug: "patientenverfuegung",
+    word: "Patientenverfügung",
+    en: "living will",
+    trade: "Nursing",
+    steps: [step("Patient", "patient"), step("Patientenverfügung", "living will")],
+    sentenceDe: "Hat der Patient eine Patientenverfügung?",
+    sentenceEn: "Does the patient have a living will?",
+    context: "Important before any emergency treatment.",
+  },
+  {
+    slug: "notaufnahme",
+    word: "Notaufnahme",
+    en: "emergency room",
+    trade: "Nursing",
+    steps: [step("Not", "emergency"), step("Notaufnahme", "emergency room")],
+    sentenceDe: "Bringen Sie ihn sofort in die Notaufnahme.",
+    sentenceEn: "Take him to the emergency room straight away.",
+    context: "Short word, big place. You will say it a lot.",
+  },
+  {
+    slug: "intensivstation",
+    word: "Intensivstation",
+    en: "intensive care unit (ICU)",
+    trade: "Nursing",
+    steps: [step("Intensiv", "intensive"), step("Intensivstation", "intensive care unit")],
+    sentenceDe: "Der Patient liegt auf der Intensivstation.",
+    sentenceEn: "The patient is in the intensive care unit.",
+    context: "Germans often just say „die Intensiv“.",
+  },
+  {
+    slug: "rettungswagen",
+    word: "Rettungswagen",
+    en: "ambulance",
+    trade: "Nursing",
+    steps: [step("Rettung", "rescue"), step("Rettungswagen", "ambulance")],
+    sentenceDe: "Rufen Sie bitte einen Rettungswagen!",
+    sentenceEn: "Please call an ambulance!",
+    context: "The emergency number in Germany is 112.",
+  },
+  {
+    slug: "wiederbelebung",
+    word: "Wiederbelebung",
+    en: "resuscitation (CPR)",
+    trade: "Nursing",
+    steps: [step("wieder", "again"), step("Wiederbelebung", "resuscitation")],
+    sentenceDe: "Wir beginnen sofort mit der Wiederbelebung.",
+    sentenceEn: "We start resuscitation immediately.",
+    context: "Literally “bringing back to life again”.",
+  },
+  {
+    slug: "thrombosestruempfe",
+    word: "Thrombosestrümpfe",
+    en: "compression stockings",
+    trade: "Nursing",
+    steps: [step("Thrombose", "thrombosis"), step("Thrombosestrümpfe", "compression stockings")],
+    sentenceDe: "Bitte ziehen Sie die Thrombosestrümpfe an.",
+    sentenceEn: "Please put on the compression stockings.",
+    context: "Every patient after surgery gets these.",
+  },
+  {
+    slug: "blutentnahme",
+    word: "Blutentnahme",
+    en: "blood draw",
+    trade: "Nursing",
+    steps: [step("Blut", "blood"), step("Blutentnahme", "blood draw")],
+    sentenceDe: "Die Blutentnahme ist morgen früh.",
+    sentenceEn: "The blood draw is tomorrow morning.",
+    context: "Usually the first job of the early shift.",
+  },
+  {
+    slug: "fieberthermometer",
+    word: "Fieberthermometer",
+    en: "thermometer",
+    trade: "Nursing",
+    steps: [step("Fieber", "fever"), step("Fieberthermometer", "thermometer")],
+    sentenceDe: "Wo ist das Fieberthermometer?",
+    sentenceEn: "Where is the thermometer?",
+    context: "„Fieber messen“ means to take someone's temperature.",
+  },
+  {
+    slug: "medikamentenplan",
+    word: "Medikamentenplan",
+    en: "medication plan",
+    trade: "Nursing",
+    steps: [step("Medikament", "medicine"), step("Medikamentenplan", "medication plan")],
+    sentenceDe: "Bitte prüfen Sie den Medikamentenplan.",
+    sentenceEn: "Please check the medication plan.",
+    context: "Always check it twice before giving medicine.",
+  },
+  {
+    slug: "sauerstoffsaettigung",
+    word: "Sauerstoffsättigung",
+    en: "oxygen saturation",
+    trade: "Nursing",
+    steps: [step("Sauerstoff", "oxygen"), step("Sauerstoffsättigung", "oxygen saturation")],
+    sentenceDe: "Die Sauerstoffsättigung ist zu niedrig.",
+    sentenceEn: "The oxygen saturation is too low.",
+    context: "Colleagues often shorten it to „die Sättigung“.",
+  },
+  {
+    slug: "druckgeschwuer",
+    word: "Druckgeschwür",
+    en: "pressure ulcer",
+    trade: "Nursing",
+    steps: [step("Druck", "pressure"), step("Druckgeschwür", "pressure ulcer")],
+    sentenceDe: "Wir müssen ein Druckgeschwür vermeiden.",
+    sentenceEn: "We must prevent a pressure ulcer.",
+    context: "Also called „Dekubitus“ in medical German.",
+  },
+  {
+    slug: "bettpfanne",
+    word: "Bettpfanne",
+    en: "bedpan",
+    trade: "Nursing",
+    steps: [step("Bett", "bed"), step("Bettpfanne", "bedpan")],
+    sentenceDe: "Brauchen Sie die Bettpfanne?",
+    sentenceEn: "Do you need the bedpan?",
+    context: "Literally a “bed pan”. Easy to remember!",
+  },
+  {
+    slug: "aufnahmegespraech",
+    word: "Aufnahmegespräch",
+    en: "admission interview",
+    trade: "Nursing",
+    steps: [step("Aufnahme", "admission"), step("Aufnahmegespräch", "admission interview")],
+    sentenceDe: "Das Aufnahmegespräch dauert zwanzig Minuten.",
+    sentenceEn: "The admission interview takes twenty minutes.",
+    context: "Every new patient has one with a nurse.",
+  },
+  {
+    slug: "entlassungsbrief",
+    word: "Entlassungsbrief",
+    en: "discharge letter",
+    trade: "Nursing",
+    steps: [step("Entlassung", "discharge"), step("Entlassungsbrief", "discharge letter")],
+    sentenceDe: "Der Entlassungsbrief ist fertig.",
+    sentenceEn: "The discharge letter is ready.",
+    context: "The patient takes it to their family doctor.",
+  },
+  {
+    slug: "anerkennungsverfahren",
+    word: "Anerkennungsverfahren",
+    en: "recognition process (for your degree)",
+    trade: "Moving to Germany",
+    steps: [step("Anerkennung", "recognition"), step("Anerkennungsverfahren", "recognition process")],
+    sentenceDe: "Mein Anerkennungsverfahren dauert noch drei Monate.",
+    sentenceEn: "My recognition process will take three more months.",
+    context: "Every foreign nurse goes through it before working fully in Germany.",
+  },
+  {
+    slug: "aufenthaltserlaubnis",
+    word: "Aufenthaltserlaubnis",
+    en: "residence permit",
+    trade: "Moving to Germany",
+    steps: [step("Aufenthalt", "stay"), step("Aufenthaltserlaubnis", "residence permit")],
+    sentenceDe: "Meine Aufenthaltserlaubnis ist noch zwei Jahre gültig.",
+    sentenceEn: "My residence permit is valid for two more years.",
+    context: "You will need it at the Ausländerbehörde (immigration office).",
+  },
+  {
+    slug: "sozialversicherungsnummer",
+    word: "Sozialversicherungsnummer",
+    en: "social security number",
+    trade: "Moving to Germany",
+    steps: [
+      step("sozial", "social"),
+      step("Sozialversicherung", "social insurance"),
+      step("Sozialversicherungsnummer", "social security number"),
+    ],
+    sentenceDe: "Wie ist Ihre Sozialversicherungsnummer?",
+    sentenceEn: "What is your social security number?",
+    context: "Your employer asks for it on your first day.",
+  },
 ];
 
 export function challengePath(slug: string): string {
@@ -193,10 +421,33 @@ export function stepPieces(steps: readonly ChainStep[], upTo: number): { text: s
     }
   }
   if (covered < target.length) pieces.push({ text: target.slice(covered), step: upTo });
+  // The linking “s” (Fugen-s) belongs to the piece before: Versicherungs|karte, not Versicherung|skarte.
+  // Pieces that really start with st/sp/sch are left alone.
+  for (let i = 1; i < pieces.length; i++) {
+    const text = pieces[i].text;
+    if (text.length > 1 && text[0] === "s" && !/^s(t|p|ch)/.test(text)) {
+      pieces[i - 1] = { ...pieces[i - 1], text: pieces[i - 1].text + "s" };
+      pieces[i] = { ...pieces[i], text: text.slice(1) };
+    }
+  }
   return pieces;
 }
 
 /** The full word split where its steps join, so long words wrap at a sensible place. */
 export function wordPieces(challenge: SayItChallenge): string[] {
   return stepPieces(challenge.steps, challenge.steps.length - 1).map((p) => p.text);
+}
+
+/** Whole days since 1970-01-01 for a local yyyy-mm-dd key, the same in every timezone. */
+function dayNumberOf(key: string): number {
+  return Math.floor(Date.parse(`${key}T00:00:00Z`) / 86_400_000);
+}
+
+/**
+ * The challenge for a day (local yyyy-mm-dd). Goes through every word once
+ * before repeating, and everyone gets the same word on the same date.
+ */
+export function challengeOfTheDay(key: string): SayItChallenge {
+  const n = CHALLENGES.length;
+  return CHALLENGES[((dayNumberOf(key) % n) + n) % n];
 }

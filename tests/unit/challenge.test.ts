@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CHALLENGES,
   bestAttempt,
+  challengeOfTheDay,
   findChallenge,
   normalizeSpeech,
   scoreVerdict,
@@ -66,10 +67,32 @@ describe("stepPieces", () => {
     const c = CHALLENGES[0];
     expect(stepPieces(c.steps, 2).map((p) => p.text)).toEqual(["Kranken", "versicherung"]);
     expect(stepPieces(c.steps, 1).map((p) => p.text)).toEqual(["Kranken", "haus"]);
-    expect(wordPieces(c)).toEqual(["Kranken", "versicherung", "skarte"]);
+    expect(wordPieces(c)).toEqual(["Kranken", "versicherungs", "karte"]);
+  });
+
+  it("keeps the linking s with the piece before", () => {
+    const sv = CHALLENGES.find((c) => c.slug === "sozialversicherungsnummer")!;
+    expect(wordPieces(sv)).toEqual(["Sozial", "versicherungs", "nummer"]);
+    const inf = CHALLENGES.find((c) => c.slug === "infusionsstaender")!;
+    expect(wordPieces(inf)).toEqual(["Infusions", "ständer"]);
   });
 
   it("joins back to every challenge word", () => {
     for (const c of CHALLENGES) expect(wordPieces(c).join("")).toBe(c.word);
+  });
+});
+
+describe("challengeOfTheDay", () => {
+  it("is the same all day and different the next day", () => {
+    expect(challengeOfTheDay("2026-12-13").slug).toBe(challengeOfTheDay("2026-12-13").slug);
+    expect(challengeOfTheDay("2026-12-13").slug).not.toBe(challengeOfTheDay("2026-12-14").slug);
+  });
+
+  it("goes through every word before repeating", () => {
+    const start = Date.parse("2026-12-01T00:00:00Z");
+    const seen = new Set(
+      CHALLENGES.map((_, i) => challengeOfTheDay(new Date(start + i * 86_400_000).toISOString().slice(0, 10)).slug),
+    );
+    expect(seen.size).toBe(CHALLENGES.length);
   });
 });

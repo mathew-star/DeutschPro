@@ -14,6 +14,7 @@ import {
   Layers,
   LogOut,
   Menu,
+  Mic,
   Newspaper,
   PenLine,
   Settings,
@@ -47,6 +48,7 @@ const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> =
   "/listening": Headphones,
   "/grammar": SpellCheck,
   "/exam": FileText,
+  "/challenge": Mic,
 };
 
 /** Three stacked shifts: the layers in "Schicht", the last one in Signal. */

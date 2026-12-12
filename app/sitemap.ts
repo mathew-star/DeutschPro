@@ -6,6 +6,7 @@ import { PRACTICE_PROFESSIONS, practiceProfessionPath, practiceStoryPath } from 
 import { MOCK_EXAMS, mockExamPath } from "@/lib/public/exam";
 import { GRAMMAR_PATH, GRAMMAR_TOPICS, grammarTopicPath } from "@/lib/public/grammar";
 import { DAILY_PATH } from "@/lib/public/daily";
+import { CHALLENGES, CHALLENGE_PATH, challengePath } from "@/lib/public/challenge";
 
 // Rebuilt hourly so new professions and approved stories get listed.
 export const revalidate = 3600;
@@ -37,6 +38,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...MOCK_EXAMS.map((m) => page(mockExamPath(m.slug), 0.7, "monthly")),
     page(GRAMMAR_PATH, 0.8, "weekly"),
     page(DAILY_PATH, 0.7, "daily"),
+    page(CHALLENGE_PATH, 0.7, "weekly"),
+    ...CHALLENGES.map((c) => page(challengePath(c.slug), 0.6, "monthly")),
     ...GRAMMAR_TOPICS.map((t) => page(grammarTopicPath(t.slug), 0.7, "monthly")),
     ...(["reading", "listening"] as const).flatMap((mode) => [
       page(`/${mode}`, 0.8, "weekly"),

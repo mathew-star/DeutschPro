@@ -32,6 +32,12 @@ export const PRACTICE_NAV = [
     match: "/exam",
   },
   {
+    label: "Alphabet & numbers",
+    description: "German basics for beginners",
+    href: "/basics",
+    match: "/basics",
+  },
+  {
     label: "Say-it challenge",
     description: "Pronounce long work words",
     href: "/challenge",
@@ -48,6 +54,7 @@ export const SITE_NAV = [
   { label: "Listening", href: "/listening", match: "/listening" },
   { label: "Grammar", href: "/grammar", match: "/grammar" },
   { label: "Mock exam", href: "/exam", match: "/exam" },
+  { label: "Alphabet & numbers", href: "/basics", match: "/basics" },
   { label: "Say-it challenge", href: "/challenge", match: "/challenge" },
   { label: "Blog", href: "/blog", match: "/blog" },
   { label: "How it works", href: "/#how-it-works", match: null },

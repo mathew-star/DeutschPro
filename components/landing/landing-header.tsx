@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
+  CaseSensitive,
   ChevronDown,
   ClipboardCheck,
   FileText,
@@ -48,6 +49,7 @@ const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> =
   "/listening": Headphones,
   "/grammar": SpellCheck,
   "/exam": FileText,
+  "/basics": CaseSensitive,
   "/challenge": Mic,
 };
 

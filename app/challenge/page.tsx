@@ -5,13 +5,14 @@ import { SITE_URL } from "@/lib/public/site-url";
 import { CHALLENGES, CHALLENGE_PATH, challengePath, wordPieces } from "@/lib/public/challenge";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingHero } from "@/components/public/reading-hero";
+import { TodayChallengeCard } from "@/components/public/today-challenge-card";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "German pronunciation challenge: can you say these long words?",
   description:
-    "Krankenversicherungskarte, Arbeitsunfähigkeitsbescheinigung… Build long German work words step by step, record yourself and get a pronunciation score. Free, no sign-up.",
+    "A new long German work word every day. Krankenversicherungskarte, Arbeitsunfähigkeitsbescheinigung… Build long German work words step by step, record yourself and get a pronunciation score. Free, no sign-up.",
   alternates: { canonical: `${SITE_URL}${CHALLENGE_PATH}` },
 };
 
@@ -32,6 +33,12 @@ export default function ChallengeIndexPage() {
           subtitle="Long German work words, built up one piece at a time. Listen, say it, and let your browser score your pronunciation. 99% of learners get stuck on the last step. Can you do it?"
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
+          <div className="max-w-3xl mx-auto mb-8">
+            <TodayChallengeCard />
+            <h2 className="mt-10 text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
+              All challenges ({CHALLENGES.length})
+            </h2>
+          </div>
           <ul className="max-w-3xl mx-auto grid gap-4">
             {CHALLENGES.map((c) => (
               <li key={c.slug}>

@@ -31,6 +31,12 @@ export const PRACTICE_NAV = [
     href: "/exam",
     match: "/exam",
   },
+  {
+    label: "Say-it challenge",
+    description: "Pronounce long work words",
+    href: "/challenge",
+    match: "/challenge",
+  },
 ] as const;
 
 /** Flat navigation list kept for legacy/secondary consumers. */
@@ -42,6 +48,7 @@ export const SITE_NAV = [
   { label: "Listening", href: "/listening", match: "/listening" },
   { label: "Grammar", href: "/grammar", match: "/grammar" },
   { label: "Mock exam", href: "/exam", match: "/exam" },
+  { label: "Say-it challenge", href: "/challenge", match: "/challenge" },
   { label: "Blog", href: "/blog", match: "/blog" },
   { label: "How it works", href: "/#how-it-works", match: null },
 ] as const;

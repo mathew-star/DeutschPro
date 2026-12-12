@@ -30,6 +30,7 @@ export const FOOTER_COLUMNS = [
       { label: "Grammar", href: "/grammar" },
       { label: "Daily practice", href: "/today" },
       { label: "B1 mock exam", href: "/exam" },
+      { label: "Say-it challenge", href: "/challenge" },
     ],
   },
   {

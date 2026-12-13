@@ -7,6 +7,8 @@ import { ReadingHero } from "@/components/public/reading-hero";
 import { DailyHub } from "@/components/public/daily-hub";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
+import { BASICS_PATH } from "@/lib/public/basics";
 
 export const metadata: Metadata = {
   title: "Daily German practice: word of the day and 5-question challenge",
@@ -33,6 +35,13 @@ export default function TodayPage() {
             <DailyHub />
             <p className="mt-6 text-center text-[12px] text-[#8A8A84]">
               Your streak is saved in this browser. Use the same phone and browser each day to keep it.
+            </p>
+            <p className="mt-2 text-center text-[13px] text-[#686863]">
+              New to German?{" "}
+              <Link href={BASICS_PATH} className="font-semibold text-[#2546E8] underline-offset-2 hover:underline">
+                Start with the alphabet and numbers
+              </Link>
+              .
             </p>
           </div>
         </section>

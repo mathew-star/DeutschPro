@@ -5,6 +5,7 @@ export { default as HowItWorks } from "./how-it-works";
 export { default as VocabPreview } from "./vocab-preview";
 export { default as PracticePreview } from "./practice-preview";
 export { default as BlogTeaser } from "./blog-teaser";
+export { default as FoundersTeaser } from "./founders-teaser";
 export { default as FinalCTA } from "./final-cta";
 export { LandingHeader } from "./landing-header";
 export { LandingFooter } from "./landing-footer";

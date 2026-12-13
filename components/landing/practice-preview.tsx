@@ -1,7 +1,9 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, ClipboardCheck, Headphones, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, CaseSensitive, ClipboardCheck, Headphones, Mic, type LucideIcon } from "lucide-react";
 import { PRACTICE_PATH, PRACTICE_PROFESSIONS, READING_PROFESSIONS, type PracticeMode } from "@/lib/public/reading";
 import { EXAM_PATH } from "@/lib/public/exam";
+import { BASICS_PATH } from "@/lib/public/basics";
+import { CHALLENGE_PATH } from "@/lib/public/challenge";
 
 const storyCount = (mode: PracticeMode) => PRACTICE_PROFESSIONS[mode].reduce((n, p) => n + p.stories.length, 0);
 const TRADES = READING_PROFESSIONS.map((p) => p.nameEn.toLowerCase()).join(", ");
@@ -39,6 +41,22 @@ const CARDS: readonly Card[] = [
     cta: "Start the mock exam",
     href: EXAM_PATH,
     Icon: ClipboardCheck,
+  },
+];
+
+/** Smaller links under the cards, for the newest practice pages. */
+const NEW_LINKS: readonly { label: string; note: string; href: string; Icon: LucideIcon }[] = [
+  {
+    label: "Alphabet & numbers",
+    note: "New to German? Start here: Ä Ö Ü ß and numbers with audio",
+    href: BASICS_PATH,
+    Icon: CaseSensitive,
+  },
+  {
+    label: "Say-it challenge",
+    note: "A new long German word every day. Say it and get your score",
+    href: CHALLENGE_PATH,
+    Icon: Mic,
   },
 ];
 
@@ -82,6 +100,39 @@ export default function PracticePreview() {
               <Link href={href} className="lp-btn lp-btn--secondary lp-btn--sm self-start">
                 {cta}
                 <ArrowRight size={15} aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <ul className="m-0 mt-4 grid list-none gap-3 p-0 md:grid-cols-2">
+          {NEW_LINKS.map(({ label, note, href, Icon }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="group flex items-center gap-4 p-4"
+                style={{
+                  background: "var(--lp-surface)",
+                  border: "1px solid var(--lp-line)",
+                  borderRadius: "var(--lp-radius-lg)",
+                }}
+              >
+                <span
+                  className="grid h-10 w-10 shrink-0 place-items-center"
+                  style={{ background: "var(--lp-sign-tint)", color: "var(--lp-sign)", borderRadius: "var(--lp-radius)" }}
+                  aria-hidden
+                >
+                  <Icon size={18} />
+                </span>
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="lp-h3 flex items-center gap-2 text-[17px]">
+                    {label}
+                    <span className="rounded-full bg-[#FFF1EC] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#D9482A]">
+                      New
+                    </span>
+                  </span>
+                  <span className="lp-small">{note}</span>
+                </span>
+                <ArrowRight size={16} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden />
               </Link>
             </li>
           ))}

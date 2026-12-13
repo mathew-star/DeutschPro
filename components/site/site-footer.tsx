@@ -41,6 +41,7 @@ export const FOOTER_COLUMNS = [
       { label: "Write a story", href: "/blog/write" },
       { label: "Your account", href: "/account" },
       { label: "How it works", href: "/#how-it-works" },
+      { label: "About us", href: "/about" },
     ],
   },
 ] as const;

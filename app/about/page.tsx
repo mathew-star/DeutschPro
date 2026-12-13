@@ -42,8 +42,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Most courses are expensive or too general. So we started building the practice we wanted: short daily
-                  exercises, the vocabulary of real jobs, B1-style tests and pronunciation help, free and without a
-                  sign-up.
+                  exercises, the vocabulary of real jobs, B1-style tests and pronunciation help, all free to use.
                 </p>
               </div>
             </div>

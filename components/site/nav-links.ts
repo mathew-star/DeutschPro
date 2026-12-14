@@ -75,3 +75,20 @@ export function isActivePath(pathname: string, match: string | null): boolean {
 export function isPracticePath(pathname: string): boolean {
   return PRACTICE_NAV.some((item) => isActivePath(pathname, item.match));
 }
+
+/** Destinations grouped under the phone tab bar's "More" sheet. */
+export const MORE_NAV_MATCHES = ["/blog", "/about", "/account", "/u", "/login", "/signup"] as const;
+
+export function isMorePath(pathname: string): boolean {
+  return MORE_NAV_MATCHES.some((match) => isActivePath(pathname, match));
+}
+
+/**
+ * Task screens that run in focused mode: no tab bar, so the runner's own
+ * sticky action bar owns the thumb zone and a stray tap can't leave the task.
+ */
+export function isFocusedTaskPath(pathname: string): boolean {
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments[0] === "test" && segments[1] === "session") return true;
+  return segments[0] === "exam" && segments.length >= 3;
+}

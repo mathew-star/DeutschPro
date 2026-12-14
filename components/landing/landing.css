@@ -292,30 +292,107 @@
   border-radius: var(--lp-radius-sm);
   background: var(--lp-sunk);
 }
-.lp-menu-btn {
-  display: none;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid var(--lp-line-strong);
-  border-radius: 10px;
-  background: var(--lp-surface);
-  color: var(--lp-ink);
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color var(--lp-dur-micro) var(--lp-ease);
-}
-.lp-menu-btn:hover { background: var(--lp-sunk); }
-
 @media (max-width: 52rem) {
   .lp-nav,
   .lp-header__end .lp-hide-sm {
     display: none;
   }
-  .lp-menu-btn {
-    display: grid;
+}
+@media (max-width: 40rem) {
+  :root { --lp-header-h: 56px; }
+  .lp-brand { font-size: 1.0625rem; gap: 8px; }
+  .lp-brand__mark { width: 28px; height: 28px; }
+}
+.lp-header { padding-top: env(safe-area-inset-top); }
+
+/* ── Phone tab bar: the app's primary navigation below 52rem ── */
+.lp-tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+  background: color-mix(in oklab, var(--lp-surface) 97%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-top: 1px solid var(--lp-line);
+  box-shadow: 0 -8px 24px -18px rgb(25 25 25 / 0.25);
+  font-family: var(--lp-font);
+}
+@media (max-width: 52rem) { .lp-tabbar { display: grid; } }
+.lp-tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: calc(var(--app-tabbar-h) - 4px);
+  padding: 4px 0;
+  border: 0;
+  border-radius: var(--lp-radius);
+  background: transparent;
+  color: var(--lp-ink-3);
+  font: 600 0.75rem / 1.1 var(--lp-font);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-tabbar__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 30px;
+  border-radius: var(--lp-radius-pill);
+  transition: background-color var(--lp-dur-micro) var(--lp-ease), transform var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-tabbar__item:active .lp-tabbar__icon { transform: scale(0.92); }
+.lp-tabbar__item.is-active,
+.lp-tabbar__item[data-state="open"] { color: var(--lp-sign); }
+.lp-tabbar__item.is-active .lp-tabbar__icon,
+.lp-tabbar__item[data-state="open"] .lp-tabbar__icon { background: var(--lp-sign-tint); }
+.lp-tabbar__item:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) {
+  .lp-tabbar__item:active .lp-tabbar__icon { transform: none; }
+}
+/* The on-screen keyboard pushes fixed bars up over the form; get out of its way. */
+@media (max-width: 52rem) {
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="button"], [type="submit"], [type="range"]), textarea, select, [contenteditable="true"]):focus) .lp-tabbar {
+    display: none;
   }
 }
+
+/* ── Bottom sheet (phone menus) ── */
+.lp-bottom-sheet {
+  max-height: 88dvh;
+  border-radius: var(--lp-radius-xl) var(--lp-radius-xl) 0 0;
+  overflow: hidden;
+}
+.lp-bottom-sheet .lp-sheet { height: auto; max-height: 88dvh; }
+.lp-bottom-sheet .lp-sheet__head { border-bottom: 0; padding-block: 4px 8px; }
+.lp-bottom-sheet .lp-sheet__body {
+  padding-top: 4px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  overscroll-behavior: contain;
+}
+.lp-bottom-sheet__title {
+  margin: 0;
+  color: var(--lp-ink);
+  font: 700 1.125rem / 1.2 var(--lp-font);
+  letter-spacing: -0.01em;
+}
+.lp-sheet__grip {
+  align-self: center;
+  width: 40px;
+  height: 4px;
+  margin-top: 10px;
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-line-strong);
+}
+.lp-sheet__note { padding-inline: 8px; }
 
 .lp-sheet {
   display: flex;

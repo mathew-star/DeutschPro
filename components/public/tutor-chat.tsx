@@ -355,7 +355,7 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
 
       {!open ? (
         <button ref={openerRef} type="button" onClick={() => setOpen(true)} aria-label="Open German tutor chat"
-          className="fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-50 inline-flex min-h-12 min-w-12 items-center justify-center gap-2.5 rounded-full p-3.5 text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transform-none sm:bottom-6 sm:right-6 sm:px-4 sm:py-3"
+          className="app-fab fixed right-4 z-50 inline-flex min-h-12 min-w-12 items-center justify-center gap-2.5 rounded-full p-3.5 text-sm font-semibold shadow-xl transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transform-none sm:right-6 sm:px-4 sm:py-3"
           style={{ background: t.signal, color: t.prose }}>
           <MessageCircle size={19} aria-hidden />
           <span className="hidden sm:inline">Practice German</span>

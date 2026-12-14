@@ -83,6 +83,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     themeColor: "#FCFCFA",
+    // Lets fixed bars reach the screen edge; they pad themselves with env(safe-area-inset-*).
+    viewportFit: "cover",
 };
 
 export default function RootLayout({

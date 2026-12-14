@@ -415,3 +415,19 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* ─── App shell: room for the phone tab bar (components/landing/mobile-tab-bar.tsx) ─── */
+:root {
+    --app-tabbar-h: 64px;
+    --app-fab-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@media (min-width: 40rem) {
+    :root { --app-fab-bottom: 1.5rem; }
+}
+@media (max-width: 52rem) {
+    html:has(.lp-tabbar) { --app-fab-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom) + 0.75rem); }
+    body:has(.lp-tabbar) { padding-bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom)); }
+}
+.app-fab { bottom: var(--app-fab-bottom); }
+
+/* No 300ms tap delay or double-tap zoom on controls. */
+a, button, [role="button"], label, summary, input, select, textarea { touch-action: manipulation; }

@@ -8,6 +8,12 @@ export const PRIMARY_NAV = [
 
 export const PRACTICE_NAV = [
   {
+    label: "Roadmap A1–C1",
+    description: "What to learn at each level",
+    href: "/roadmap",
+    match: "/roadmap",
+  },
+  {
     label: "Reading",
     description: "Workplace texts & quizzes",
     href: "/reading",
@@ -54,6 +60,7 @@ export const SITE_NAV = [
   { label: "Listening", href: "/listening", match: "/listening" },
   { label: "Grammar", href: "/grammar", match: "/grammar" },
   { label: "Mock exam", href: "/exam", match: "/exam" },
+  { label: "Roadmap A1–C1", href: "/roadmap", match: "/roadmap" },
   { label: "Alphabet & numbers", href: "/basics", match: "/basics" },
   { label: "Say-it challenge", href: "/challenge", match: "/challenge" },
   { label: "Blog", href: "/blog", match: "/blog" },

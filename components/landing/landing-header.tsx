@@ -17,6 +17,7 @@ import {
   Menu,
   Mic,
   Newspaper,
+  Route,
   PenLine,
   Settings,
   SpellCheck,
@@ -45,6 +46,7 @@ const PRIMARY_ICON: Record<(typeof PRIMARY_NAV)[number]["href"], LucideIcon> = {
 };
 
 const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> = {
+  "/roadmap": Route,
   "/reading": BookOpen,
   "/listening": Headphones,
   "/grammar": SpellCheck,

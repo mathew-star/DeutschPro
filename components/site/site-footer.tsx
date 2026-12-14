@@ -25,6 +25,7 @@ export const FOOTER_COLUMNS = [
   {
     heading: "Practice",
     links: [
+      { label: "Roadmap A1–C1", href: "/roadmap" },
       { label: "Alphabet & numbers", href: "/basics" },
       { label: "Reading", href: "/reading" },
       { label: "Listening", href: "/listening" },

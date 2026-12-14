@@ -5,7 +5,15 @@
  * Text fields may mark words with **double asterisks**; pages render them bold.
  */
 
-export type GrammarLevel = "A1" | "A2" | "B1";
+import { A1_TOPICS } from "@/lib/public/grammar-topics/a1";
+import { A2_TOPICS } from "@/lib/public/grammar-topics/a2";
+import { B1_TOPICS } from "@/lib/public/grammar-topics/b1";
+import { B2_TOPICS } from "@/lib/public/grammar-topics/b2";
+import { C1_TOPICS } from "@/lib/public/grammar-topics/c1";
+
+export type GrammarLevel = "A1" | "A2" | "B1" | "B2" | "C1";
+
+export const GRAMMAR_LEVELS: GrammarLevel[] = ["A1", "A2", "B1", "B2", "C1"];
 
 export interface GrammarTable {
   head: string[];
@@ -47,7 +55,7 @@ export interface GrammarTopic {
 
 export const GRAMMAR_PATH = "/grammar";
 
-export const GRAMMAR_TOPICS: GrammarTopic[] = [
+const CORE_TOPICS: GrammarTopic[] = [
   {
     slug: "der-die-das",
     title: "der, die, das",
@@ -74,9 +82,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       },
       {
         heading: "Endings that tell you the gender",
-        body: [
-          "You can't guess every gender, but many endings follow a rule. These are worth learning first.",
-        ],
+        body: ["You can't guess every gender, but many endings follow a rule. These are worth learning first."],
         table: {
           head: ["Ending", "Article", "Examples"],
           rows: [
@@ -92,16 +98,14 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       },
       {
         heading: "Compound words: the last word decides",
-        body: [
-          "German joins words together. The **last** word gives the gender of the whole word.",
-        ],
+        body: ["German joins words together. The **last** word gives the gender of the whole word."],
         examples: [
           { de: "**das** Krankenhaus (krank + **das** Haus)", en: "the hospital" },
           { de: "**der** Blutdruck (Blut + **der** Druck)", en: "the blood pressure" },
           { de: "**die** Arbeitskleidung (Arbeit + **die** Kleidung)", en: "the work clothes" },
           { de: "**das** Messgerät (messen + **das** Gerät)", en: "the measuring device" },
         ],
-        tip: "Always learn a new noun with its article, as one unit: not \"Spritze\" but \"die Spritze\".",
+        tip: 'Always learn a new noun with its article, as one unit: not "Spritze" but "die Spritze".',
       },
     ],
     questions: [
@@ -159,7 +163,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
             ["Um 6 Uhr", "**beginnt**", "die Frühschicht."],
           ],
         },
-        tip: "A part can be more than one word: \"Im Krankenhaus\" and \"Um 6 Uhr\" each count as one part.",
+        tip: 'A part can be more than one word: "Im Krankenhaus" and "Um 6 Uhr" each count as one part.',
       },
       {
         heading: "Two-part verbs: the second part goes to the end",
@@ -170,7 +174,10 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
           { de: "Ich **muss** heute länger **arbeiten**.", en: "I have to work longer today. (modal verb)" },
           { de: "Der Patient **hat** gut **geschlafen**.", en: "The patient slept well. (Perfekt)" },
           { de: "Die Schicht **fängt** um 6 Uhr **an**.", en: "The shift starts at 6. (anfangen)" },
-          { de: "Der Elektriker **schaltet** den Strom **aus**.", en: "The electrician switches off the power. (ausschalten)" },
+          {
+            de: "Der Elektriker **schaltet** den Strom **aus**.",
+            en: "The electrician switches off the power. (ausschalten)",
+          },
         ],
       },
       {
@@ -188,12 +195,13 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       },
       {
         heading: "Time, manner, place",
-        body: [
-          "When a sentence has several details, a good order is: **when**, then **how**, then **where**.",
-        ],
+        body: ["When a sentence has several details, a good order is: **when**, then **how**, then **where**."],
         examples: [
           { de: "Ich fahre **morgen** **mit dem Bus** **zur Arbeit**.", en: "I'm going to work by bus tomorrow." },
-          { de: "Der Lieferant kommt **morgen früh** **mit dem Lkw** **zum Restaurant**.", en: "The supplier is coming to the restaurant by lorry tomorrow morning." },
+          {
+            de: "Der Lieferant kommt **morgen früh** **mit dem Lkw** **zum Restaurant**.",
+            en: "The supplier is coming to the restaurant by lorry tomorrow morning.",
+          },
         ],
         tip: "Count the parts: find the verb and check it's the second part. This one rule fixes most word order mistakes.",
       },
@@ -245,7 +253,9 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     sections: [
       {
         heading: "What modal verbs mean",
-        body: ["Modal verbs add a meaning to another verb: ability, need, permission or wish. You hear them all day at work."],
+        body: [
+          "Modal verbs add a meaning to another verb: ability, need, permission or wish. You hear them all day at work.",
+        ],
         table: {
           head: ["Verb", "Meaning", "Example"],
           rows: [
@@ -295,9 +305,12 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         examples: [
           { de: "Sie **müssen nicht** warten.", en: "You don't have to wait." },
           { de: "Sie **dürfen** hier **nicht** rauchen.", en: "You must not smoke here." },
-          { de: "Man **darf** die Leitung **nicht** unter Spannung berühren.", en: "You must not touch the cable while it's live." },
+          {
+            de: "Man **darf** die Leitung **nicht** unter Spannung berühren.",
+            en: "You must not touch the cable while it's live.",
+          },
         ],
-        tip: "\"Must not\" in English is \"nicht dürfen\" in German, not \"nicht müssen\".",
+        tip: '"Must not" in English is "nicht dürfen" in German, not "nicht müssen".',
       },
     ],
     questions: [
@@ -329,7 +342,8 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         prompt: "Sie ___ hier nicht rauchen. Das ist verboten.",
         options: ["müssen", "dürfen", "wollen"],
         answer: 1,
-        explanation: "It's forbidden, so use nicht dürfen. \"Sie müssen nicht rauchen\" would mean you don't have to smoke.",
+        explanation:
+          "It's forbidden, so use nicht dürfen. \"Sie müssen nicht rauchen\" would mean you don't have to smoke.",
       },
     ],
   },
@@ -345,7 +359,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         heading: "What is the Akkusativ?",
         body: [
           "The Akkusativ marks the **direct object**: the thing or person that the action is done to. To find it, ask **Wen?** (whom?) or **Was?** (what?).",
-          "In \"Ich messe den Blutdruck\" (I measure the blood pressure), ask: What do I measure? The blood pressure. So **den Blutdruck** is in the Akkusativ.",
+          'In "Ich messe den Blutdruck" (I measure the blood pressure), ask: What do I measure? The blood pressure. So **den Blutdruck** is in the Akkusativ.',
         ],
       },
       {
@@ -405,7 +419,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
             ["Sie (formal)", "Sie", "Ich verstehe **Sie** gut."],
           ],
         },
-        tip: "Ask \"Wen oder was?\". If the answer is a masculine word, the article becomes den or einen.",
+        tip: 'Ask "Wen oder was?". If the answer is a masculine word, the article becomes den or einen.',
       },
     ],
     questions: [
@@ -453,7 +467,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         heading: "What is the Dativ?",
         body: [
           "The Dativ usually marks the **person who receives** something or who an action is for: the indirect object. To find it, ask **Wem?** (to whom?).",
-          "In \"Ich gebe dem Patienten die Tablette\" (I give the patient the tablet), ask: To whom do I give it? To the patient. So **dem Patienten** is in the Dativ, and **die Tablette** (what?) is in the Akkusativ.",
+          'In "Ich gebe dem Patienten die Tablette" (I give the patient the tablet), ask: To whom do I give it? To the patient. So **dem Patienten** is in the Dativ, and **die Tablette** (what?) is in the Akkusativ.',
         ],
       },
       {
@@ -474,7 +488,10 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
           { de: "Ich gebe **dem** Patienten die Tablette.", en: "I give the patient the tablet." },
           { de: "Die Pflegerin hilft **der** Bewohnerin.", en: "The carer helps the resident." },
           { de: "Ich zeige **dem** Azubi die Küche.", en: "I show the trainee the kitchen." },
-          { de: "Wir bringen **den** Kindern das Essen.", en: "We bring the children the food. (plural: Kinder → Kindern)" },
+          {
+            de: "Wir bringen **den** Kindern das Essen.",
+            en: "We bring the children the food. (plural: Kinder → Kindern)",
+          },
         ],
         tip: "Some masculine nouns for people add -en in the Dativ and Akkusativ: der Patient → dem Patienten, der Kollege → dem Kollegen.",
       },
@@ -496,9 +513,15 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
         ],
         examples: [
           { de: "Ich fahre mit **dem** Bus zur Arbeit.", en: "I go to work by bus." },
-          { de: "Ich arbeite seit **einem** Jahr bei **einer** Firma in München.", en: "I've worked at a company in Munich for a year." },
+          {
+            de: "Ich arbeite seit **einem** Jahr bei **einer** Firma in München.",
+            en: "I've worked at a company in Munich for a year.",
+          },
           { de: "Nach **der** Schicht gehe ich nach Hause.", en: "After the shift, I go home." },
-          { de: "Der Elektriker arbeitet mit **einem** Messgerät.", en: "The electrician works with a measuring device." },
+          {
+            de: "Der Elektriker arbeitet mit **einem** Messgerät.",
+            en: "The electrician works with a measuring device.",
+          },
         ],
       },
       {
@@ -515,7 +538,7 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
             ["Sie (formal)", "**Ihnen**", "Wie geht es **Ihnen**?"],
           ],
         },
-        tip: "Ask \"Wem?\" for the person. Ask \"Wen oder was?\" for the thing: that one is Akkusativ.",
+        tip: 'Ask "Wem?" for the person. Ask "Wen oder was?" for the thing: that one is Akkusativ.',
       },
     ],
     questions: [
@@ -654,13 +677,21 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
   },
 ];
 
+/** All lessons, ordered A1 → C1 so each lesson's "next" link stays at or just above its level. */
+export const GRAMMAR_TOPICS: GrammarTopic[] = [
+  ...CORE_TOPICS,
+  ...A1_TOPICS,
+  ...A2_TOPICS,
+  ...B1_TOPICS,
+  ...B2_TOPICS,
+  ...C1_TOPICS,
+].sort((a, b) => GRAMMAR_LEVELS.indexOf(a.level) - GRAMMAR_LEVELS.indexOf(b.level));
+
 export function grammarTopicPath(slug: string): string {
   return `${GRAMMAR_PATH}/${slug}`;
 }
 
-export function getGrammarTopic(
-  slug: string
-): { topic: GrammarTopic; next: GrammarTopic | null } | null {
+export function getGrammarTopic(slug: string): { topic: GrammarTopic; next: GrammarTopic | null } | null {
   const i = GRAMMAR_TOPICS.findIndex((t) => t.slug === slug);
   if (i === -1) return null;
   return { topic: GRAMMAR_TOPICS[i], next: GRAMMAR_TOPICS[i + 1] ?? null };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthPage } from "@/components/auth/auth-page";
 import { isGoogleEnabled } from "@/lib/auth/providers";
+import { isEmailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = {
   title: "Sign in | WortSchicht",
@@ -11,6 +12,6 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthPage mode="login" googleEnabled={isGoogleEnabled()} />
+    <AuthPage mode="login" googleEnabled={isGoogleEnabled()} emailEnabled={isEmailEnabled()} />
   );
 }

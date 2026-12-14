@@ -383,6 +383,36 @@
   line-height: 1.45;
 }
 
+.auth-form__notice-box {
+  padding: 11px 14px;
+  border-left: 3px solid var(--lp-success);
+  border-radius: var(--lp-radius-sm);
+  background: var(--lp-success-tint);
+  color: var(--lp-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Single-panel pages (forgot / reset password): one centred column. */
+.auth-single {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.auth-forgot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  color: var(--lp-sign);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.auth-forgot-link:hover { text-decoration: underline; }
+.auth-forgot-link:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; border-radius: 4px; }
+
 .auth-submit,
 .auth-google,
 .auth-continue {

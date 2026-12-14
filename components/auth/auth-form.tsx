@@ -58,7 +58,7 @@ function placeError(error: ServerError, mode: Mode): { field?: FieldName; messag
   }
 }
 
-function FieldRow({
+export function FieldRow({
   id,
   index,
   label,
@@ -102,7 +102,15 @@ function FieldRow({
   );
 }
 
-export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: boolean }) {
+export function AuthForm({
+  mode,
+  googleEnabled,
+  emailEnabled,
+}: {
+  mode: Mode;
+  googleEnabled: boolean;
+  emailEnabled: boolean;
+}) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const next = safeRedirectPath(searchParams.get("next"), "/account");
@@ -276,6 +284,7 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
 
   const query = `?next=${encodeURIComponent(next)}`;
   const oauthError = lastOAuthError(searchParams);
+  const passwordWasReset = mode === "login" && searchParams.get("reset") === "1";
   const shownFormError = formError || (oauthError ? oauthErrorMessage(oauthError) : "");
 
   const usernameHint =
@@ -405,6 +414,13 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
         index={mode === "signup" ? "04" : "02"}
         label="Password"
         error={fieldErrors.password}
+        aside={
+          mode === "login" && emailEnabled ? (
+            <Link href="/forgot-password" className="auth-forgot-link">
+              Forgot password?
+            </Link>
+          ) : undefined
+        }
         hint={
           capsLock ? (
             <span style={{ color: t.ochre }}>Caps Lock is on</span>
@@ -450,6 +466,12 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
           <span>{showPassword ? "Hide" : "Show"}</span>
         </button>
       </FieldRow>
+
+      {passwordWasReset && !shownFormError ? (
+        <p className="auth-form__notice-box" role="status">
+          Your password was changed. Sign in with the new one.
+        </p>
+      ) : null}
 
       <div className="auth-form__alert" aria-live="assertive">
         {shownFormError ? (

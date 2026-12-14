@@ -17,6 +17,19 @@ const serverEnvSchema = z.object({
   VOTER_TOKEN_SECRET: z.string().min(32, "VOTER_TOKEN_SECRET must be at least 32 characters"),
   GOOGLE_CLIENT_ID: optional,
   GOOGLE_CLIENT_SECRET: optional,
+  RESEND_API_KEY: optional,
+  /** e.g. `WortSchicht <hello@mail.example.com>`, on a domain verified in Resend. */
+  EMAIL_FROM: optional,
+}).superRefine((env, ctx) => {
+  // Resend's shared test sender only delivers to the Resend account owner, so a
+  // production deploy without a verified sender would silently drop every email.
+  if (env.NODE_ENV === "production" && env.RESEND_API_KEY && !env.EMAIL_FROM) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["EMAIL_FROM"],
+      message: "EMAIL_FROM is required in production when RESEND_API_KEY is set",
+    });
+  }
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;

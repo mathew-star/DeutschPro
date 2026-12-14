@@ -93,8 +93,18 @@ Code: `lib/csv/parse.ts` (parser), `lib/admin/import/*` (pure validators, unit-t
 5. Deploy the Neon build. Re-run `pnpm migrate:supabase` to pick up anything written in between (it's idempotent).
 6. Keep the Supabase project untouched as a rollback until you've signed off. The old SQL migrations are archived in `supabase/_archive/`.
 
+## Email (Resend)
+
+Set `RESEND_API_KEY` and `EMAIL_FROM` (an address on a domain verified in Resend, e.g. `WortSchicht <no-reply@wortschicht.com>`). Without the key, email features stay off and the app works as before.
+
+- **Password reset**: "Forgot password?" on `/login` → `/forgot-password` → emailed link (valid 1 hour, single use) → `/reset-password`. A reset signs the account out on every device. The request answers the same way whether or not the email has an account.
+- **Email verification**: a link is sent on sign-up and from `/account` (valid 24 hours). It isn't required to sign in, so accounts created before email existed keep working. A verified email also lets Google sign-in link to a password account.
+- Emails are sent after the response (`advanced.backgroundTasks` → Next `after()`), so response timing doesn't reveal which emails are registered. Rate limits: 3 reset requests and 3 verification emails per hour, 5 reset attempts per 15 minutes.
+- Code: `lib/email/templates.ts` (pure, tested), `lib/email/send.ts` (Resend client), wired in `lib/auth/index.ts`.
+- In development without `EMAIL_FROM`, mail goes from `onboarding@resend.dev`, which Resend delivers **only to the email of your Resend account**.
+
 ## Not yet implemented
 
-- Email delivery: verification, **password reset ("forgot password")**, changing email, and rejection notices. There's no email provider yet, so a user who forgets their password currently needs an admin. Better Auth supports all of these once `sendResetPassword` / `sendVerificationEmail` are wired to a provider (e.g. Resend).
+- Email: changing email address, and notices when a story is approved or rejected. (Password reset and verification are done, see "Email".)
 - File uploads for profession icons and vocab images (URLs only for now).
 - Playwright end-to-end tests.

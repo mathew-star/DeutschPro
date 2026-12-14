@@ -9,6 +9,8 @@ import { ProfileForm } from "@/components/account/profile-form";
 import { PasswordForm } from "@/components/account/password-form";
 import { SessionsList } from "@/components/account/sessions-list";
 import { DeleteAccount } from "@/components/account/delete-account";
+import { VerifyEmailButton } from "@/components/account/verify-email";
+import { isEmailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = {
   title: "Account settings | WortSchicht",
@@ -17,8 +19,8 @@ export const metadata: Metadata = {
 
 const memberSince = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
 
-export default async function AccountPage() {
-  const view = await getAccountView();
+export default async function AccountPage({ searchParams }: { searchParams: Promise<{ verified?: string }> }) {
+  const [view, { verified }] = await Promise.all([getAccountView(), searchParams]);
   if (!view) redirect("/login?next=/account");
 
   const { profile } = view;
@@ -69,6 +71,23 @@ export default async function AccountPage() {
               }}
               professions={view.professions}
             />
+          </Section>
+
+          <Section
+            id="email"
+            title="Email"
+            description={
+              profile.emailVerified
+                ? `${profile.email} is confirmed. Password reset links go here.`
+                : `Confirm ${profile.email} so you can always reset your password and get back in.`
+            }
+          >
+            {verified === "1" && profile.emailVerified ? (
+              <p role="status" className="text-[14px] font-semibold" style={{ color: t.moss }}>
+                Thanks, your email is confirmed.
+              </p>
+            ) : null}
+            {!profile.emailVerified && isEmailEnabled() ? <VerifyEmailButton email={profile.email} /> : null}
           </Section>
 
           <Section

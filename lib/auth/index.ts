@@ -1,5 +1,6 @@
 import "server-only";
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { betterAuth } from "better-auth";
 import { APIError } from "better-auth/api";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
@@ -19,6 +20,8 @@ import {
 import { isAdminRole } from "@/lib/types/roles";
 import { authRateLimitStorage } from "@/lib/auth/rate-limit-storage";
 import { OAUTH_PASSWORD_ONLY, refusesOAuth } from "@/lib/auth/oauth";
+import { isEmailEnabled, sendEmail } from "@/lib/email/send";
+import { passwordResetEmail, verifyEmailEmail, withVerifiedCallback } from "@/lib/email/templates";
 
 function badRequest(message: string, code: string): never {
   throw new APIError("BAD_REQUEST", { message, code });
@@ -51,6 +54,8 @@ function cleanName(raw: unknown, fallback: string): string {
 }
 
 const env = serverEnv();
+const emailEnabled = isEmailEnabled();
+
 const google =
   env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
     ? { clientId: env.GOOGLE_CLIENT_ID, clientSecret: env.GOOGLE_CLIENT_SECRET }
@@ -75,11 +80,33 @@ export const auth = betterAuth({
     minPasswordLength: 10,
     maxPasswordLength: 128,
     password: { hash, verify },
-    // Without an email provider there is no reset/verification mail yet, so
-    // verification can't be required; see README "Not yet implemented".
+    // Verification is offered, not required: accounts from before email
+    // existed are unverified, and locking them out would strand them.
     requireEmailVerification: false,
     autoSignIn: true,
+    ...(emailEnabled
+      ? {
+          sendResetPassword: async ({ user, url }) => {
+            await sendEmail(user.email, passwordResetEmail({ name: user.name, url }));
+          },
+          resetPasswordTokenExpiresIn: 60 * 60,
+          // Whoever reset the password may be locking out someone who stole it.
+          revokeSessionsOnPasswordReset: true,
+        }
+      : {}),
   },
+  ...(emailEnabled
+    ? {
+        emailVerification: {
+          sendVerificationEmail: async ({ user, url }) => {
+            await sendEmail(user.email, verifyEmailEmail({ name: user.name, url: withVerifiedCallback(url) }));
+          },
+          sendOnSignUp: true,
+          autoSignInAfterVerification: true,
+          expiresIn: 60 * 60 * 24,
+        },
+      }
+    : {}),
   socialProviders: google ? { google } : {},
   user: {
     // Runs before every OAuth sign-in, account link and OAuth sign-up, and
@@ -144,10 +171,17 @@ export const auth = betterAuth({
       "/sign-in/email": { window: 60, max: 5 },
       "/sign-up/email": { window: 60 * 60, max: 3 },
       "/sign-in/social": { window: 60, max: 10 },
+      // Each of these sends an email: keep them from being used to spam an inbox.
+      "/request-password-reset": { window: 60 * 60, max: 3 },
+      "/reset-password": { window: 60 * 15, max: 5 },
+      "/send-verification-email": { window: 60 * 60, max: 3 },
     },
   },
   advanced: {
     database: { generateId: "uuid" },
+    // Emails go out after the response, so a reset request answers in the
+    // same time whether or not the address has an account (no enumeration).
+    backgroundTasks: { handler: (task) => after(task) },
     useSecureCookies: env.NODE_ENV === "production",
     ipAddress: { ipAddressHeaders: ["x-forwarded-for", "x-real-ip"] },
   },

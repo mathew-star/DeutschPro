@@ -19,6 +19,7 @@ export interface AccountView {
     name: string;
     username: string;
     email: string;
+    emailVerified: boolean;
     bio: string;
     professionId: string;
     memberSince: string;
@@ -52,6 +53,7 @@ export async function getAccountView(): Promise<AccountView | null> {
       name: profile.name,
       username: profile.username ?? "",
       email: profile.email,
+      emailVerified: profile.emailVerified,
       bio: profile.bio ?? "",
       professionId: profile.professionId ?? "",
       memberSince: profile.createdAt.toISOString(),

@@ -7,6 +7,7 @@ import {
   VocabPreview,
   PracticePreview,
   BlogTeaser,
+  FoundersTeaser,
   FinalCTA,
   LandingHeader,
   LandingFooter,
@@ -83,6 +84,7 @@ export default async function LandingPage() {
         <VocabPreview items={deck} />
         <PracticePreview />
         <BlogTeaser posts={notes} />
+        <FoundersTeaser />
         <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>
       <LandingFooter />

@@ -26,6 +26,7 @@ Plus an **admin panel** (`/admin`): question bank, professions + vocabulary, blo
 - Blog posts go through **pending → approved/rejected (→ featured)**. Never publish user content without moderation.
 - **Correct answers must never reach the client before submission.** Scoring is server-side only.
 - SEO is the primary growth channel. Public pages must be fast, crawlable, statically rendered where possible, and have correct metadata.
+- **Mobile-first, app-like UI.** Most users are on phones (often installed as a PWA). Every screen is designed for a 360px phone first and must feel like a native app (see §7).
 - Design language is the **"Prüfprotokoll" Bauhaus-inspired system** (`lib/design/tokens.ts`, `components/test/protocol-visuals.tsx`). Reuse tokens and primitives, and never invent one-off styling.
 
 ---
@@ -49,7 +50,7 @@ Plus an **admin panel** (`/admin`): question bank, professions + vocabulary, blo
 | Charts | **recharts** | Admin analytics |
 | Drag & drop | **@dnd-kit** | Vocabulary reordering |
 | Markdown | **react-markdown** + **remark-gfm** | Always sanitize, never `dangerouslySetInnerHTML` user content |
-| Animation | **motion** (single library) | See §9: no new animation libraries |
+| Animation | **motion** (single library) | See §10: no new animation libraries |
 | Toasts | **sonner** | |
 | Package manager | **pnpm** | Never use npm/yarn; never commit another lockfile |
 | Deploy | **Vercel** | |
@@ -201,7 +202,49 @@ Neon
 
 ---
 
-## 7. Security (non-negotiable)
+## 7. Mobile-first, app-like UI (the default for every screen)
+
+Our users are workers on mid-range phones, often on weak connections, and many install the site as a PWA (`app/manifest.ts`). **Design every screen for a 360px-wide phone first, and make it feel like a native app.** Then enhance for tablet and desktop. Never build a desktop page and shrink it.
+
+### Layout
+- Write the base (unprefixed) Tailwind classes for the phone. Add `sm:` / `md:` / `lg:` only to enhance larger screens. Don't build desktop-first and patch it with `max-md:` overrides.
+- Check every screen at **320, 360, 390, 768 and 1280px** widths. At 320px nothing may scroll sideways, get clipped, or overlap.
+- Use one column on phones and add multi-column grids from `md:` up. On phones, wide tables become stacked cards or a horizontally scrollable container with a visible scroll hint.
+- Use `min-h-dvh` / `svh`, never `h-screen` / `100vh`, because mobile browser bars change the viewport. The viewport uses `viewport-fit=cover`. Fixed top bars, bottom bars and sheets pad with `env(safe-area-inset-*)`.
+- Body text is at least 16px (this also stops iOS from zooming into inputs). Scale headings fluidly (`clamp()`); headline sizes made for desktop must not wrap into five lines on a phone. Keep reading width at about 70ch or less on large screens.
+- Use the page's horizontal space on phones: about 16–20px side padding, without nested cards that each add their own padding.
+
+### App-like navigation and chrome
+- **Phone:** a compact sticky top bar (brand or page title, back button on deep pages) plus a **bottom tab bar** with the 4–5 primary destinations (e.g. Today, Tests, Practice, Vocabulary, More) within thumb reach. **Desktop:** the full header nav. Drive both from one source (`components/site/nav-links.ts`), and don't keep two diverging menus.
+- Primary actions sit in the thumb zone. Task flows (test runner, exam sections, flashcards, write-post, long forms) get a **sticky bottom action bar** with the main button, padded by the safe area.
+- On phones, menus, filters and pickers open as **bottom sheets** (`components/ui/sheet.tsx`, `side="bottom"`), not desktop dropdowns or centred modals.
+- **Focused mode** for tasks: the test session, exam sections and flashcards hide marketing chrome and the bottom tabs, and show only progress, the task and an exit control that asks before discarding progress.
+- No dead ends: every page offers a clear next step. Back navigation keeps scroll position. Active tab and page title always tell the user where they are.
+- The landing page may stay expressive, but on a phone its first screen must show what the product is and the main call to action without scrolling.
+
+### Touch and interaction
+- Touch targets are **at least 44×44px** with 8px between them. The hit area may be larger than the visual.
+- Nothing works only on hover. Anything a hover reveals must also work on tap and keyboard focus.
+- Every tap gets visible feedback within 100ms (`active:` state). Disable submit buttons and show progress while pending, so a double tap can't submit twice.
+- Offer swipe where it's the natural gesture (flashcards, carousels), always with a button alternative.
+- Inputs use the right `type`, `inputMode`, `autoComplete`, `enterKeyHint`, and `autoCapitalize="none"` for emails/usernames. The focused field and its submit button must stay visible above the on-screen keyboard.
+- Interactive controls use `touch-action: manipulation`. Never disable pinch-zoom (`maximum-scale=1` / `user-scalable=no` are banned).
+
+### Perceived speed and resilience
+- `loading.tsx` shows a skeleton shaped like the final layout. Don't show a full-page spinner and don't shift layout when content arrives.
+- Transitions last 150–250ms, animate transform/opacity only, and respect `prefers-reduced-motion`.
+- Images get a `sizes` attribute tuned for phones and lazy-load below the fold.
+- On a flaky network, show a plain error with a retry button. Never let a failed request lose the user's input or test progress.
+
+### Admin panel
+- Admin is desktop-first by nature, but it must be **usable at 360px**: a collapsible sidebar (sheet on phones), tables that scroll or stack, and forms in one column.
+
+### UI definition of done
+- State in your summary which widths you checked (at least 360px and 1280px), and confirm keyboard-only use and a form tested with the on-screen keyboard open. If you couldn't check in a real browser or device emulation, say so.
+
+---
+
+## 8. Security (non-negotiable)
 
 - **Authorize server-side, always.** Check role/ownership in the service/action for every protected read or write. IDOR is the #1 risk here (e.g. editing/deleting someone else's post).
 - **Never trust the client**: scores, session state, roles, post status, `userId`, all derived on the server.
@@ -215,7 +258,7 @@ Neon
 
 ---
 
-## 8. Performance (this is a core requirement, not polish)
+## 9. Performance (this is a core requirement, not polish)
 
 Targets: **LCP < 2.5s, INP < 200ms, CLS < 0.1** on mid-range mobile over 4G (our users are on phones, often with weak connections).
 
@@ -231,7 +274,7 @@ Targets: **LCP < 2.5s, INP < 200ms, CLS < 0.1** on mid-range mobile over 4G (our
 
 ---
 
-## 9. Dependency hygiene (known cleanup items)
+## 10. Dependency hygiene (known cleanup items)
 
 - Animation libs are duplicated (`animejs`, `framer-motion`, `motion`, `gsap`). **`motion` is the standard**; don't add usage of the others, and migrate away when touching those files.
 - `shadcn` is a **devDependency** only (`globals.css` imports `shadcn/tailwind.css` at build time). Add components with `pnpm dlx shadcn@latest …`.
@@ -240,7 +283,7 @@ Targets: **LCP < 2.5s, INP < 200ms, CLS < 0.1** on mid-range mobile over 4G (our
 
 ---
 
-## 10. Testing & quality gates
+## 11. Testing & quality gates
 
 - **Unit tests (Vitest)** for pure logic: scoring, CEFR estimation, sampling, slug, read-time, validators, voter token.
 - **Integration tests** for services against a throwaway Neon branch (or a local Postgres) and for route handlers (auth, validation, rate-limit, error codes).
@@ -259,7 +302,7 @@ If you can't run something, say so explicitly. **Never claim a check passed that
 
 ---
 
-## 11. Commands
+## 12. Commands
 
 ```bash
 pnpm dev                          # Next dev (Turbopack)
@@ -279,14 +322,14 @@ Environment variables (validated in `lib/env.ts`): `DATABASE_URL` (pooled), `DAT
 
 ---
 
-## 12. How you work (process)
+## 13. How you work (process)
 
 1. **Understand**: read the relevant code, schema, and this file *before* proposing changes. Search for existing helpers; don't reinvent.
 2. **Plan non-trivial work** in a few bullets (files, schema impact, risks) before editing. Ask **one** focused question only if the answer genuinely changes the design; otherwise state your assumption and proceed.
 3. **Make the smallest correct change.** No drive-by refactors, no unrelated formatting, no scope creep. If you spot adjacent problems, **list them**, don't silently fix them.
 4. **Design for failure**: empty state, loading, timeout, partial failure, duplicate submit, double click, offline, and malicious input.
 5. **Keep it reversible**: migrations additive-first, feature flags for risky rollouts, backwards-compatible API changes.
-6. **Verify** with the gates in §10 and re-read your diff as a reviewer would.
+6. **Verify** with the gates in §11 and re-read your diff as a reviewer would.
 7. **Report honestly**: what changed, why, what you ran, what you did *not* verify, follow-ups. Be direct about trade-offs and uncertainty, and never pad.
 
 ### Do
@@ -307,11 +350,11 @@ Environment variables (validated in `lib/env.ts`): `DATABASE_URL` (pooled), `DAT
 
 ---
 
-## 13. Definition of done
+## 14. Definition of done
 
 - [ ] Meets the requirement and the product rules in §1
 - [ ] Types strict, inputs validated, authz enforced server-side
-- [ ] Loading, empty, and error states handled; accessible; responsive (mobile first)
+- [ ] Loading, empty, and error states handled; accessible; mobile-first and app-like per §7 (checked at 360px and desktop)
 - [ ] No N+1, indexes in place, caching/tags correct, no needless client JS
 - [ ] Tests added/updated; `lint`, `tsc`, `build` pass (and you said what you ran)
 - [ ] Migration reviewed and reversible; no legacy Supabase code extended

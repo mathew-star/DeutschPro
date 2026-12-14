@@ -15,6 +15,7 @@ DeutschPro is a German-language platform for people moving to Germany **to work*
 3. Blog posts are `pending → approved/rejected (→ featured)`. Never publish unmoderated content.
 4. Groq AI runs **once, after scoring**, with a timeout, validated output, a deterministic fallback, and a DB cache keyed by result-pattern hash. It must never block the results page.
 5. Reuse the **"Prüfprotokoll" Bauhaus design system** (`lib/design/tokens.ts`, `components/ui/*`). No one-off styling.
+6. **Mobile-first and app-like.** Most users are on phones (often as an installed PWA). Every screen is designed for a 360px phone first and must feel like a native app, then enhanced for desktop.
 
 ## Stack
 
@@ -49,6 +50,19 @@ Next.js 16 (App Router, Turbopack, `proxy.ts`) · React 19.2 · TypeScript stric
 - Every route segment: `loading.tsx`, `error.tsx`, `not-found.tsx` where relevant; handle empty/error states.
 - Accessibility is required (semantic HTML, labels, keyboard, focus, contrast, reduced motion).
 - Small functions, early returns, comments explain *why*. Match surrounding conventions. No dead code, stray `console.log`, or unowned TODOs.
+
+## Mobile-first, app-like UI
+
+- **Phone first:** base Tailwind classes target the phone; `sm:`/`md:`/`lg:` only enhance. Check 320, 360, 390, 768 and 1280px. No sideways scroll at 320px.
+- One column on phones; wide tables become stacked cards or scroll containers. Use `min-h-dvh`, never `h-screen`/`100vh`. Pad fixed bars with `env(safe-area-inset-*)` (`viewport-fit=cover`).
+- **App chrome:** on phones, a compact sticky top bar (title, back button on deep pages) plus a **bottom tab bar** for 4–5 primary destinations; on desktop, the full header nav. Both come from `components/site/nav-links.ts`.
+- Primary actions in the thumb zone: **sticky bottom action bars** for test runner, exam, flashcards and forms. Menus, filters and pickers are **bottom sheets** on phones.
+- **Focused mode** for tasks (test session, exam, flashcards): hide marketing chrome and tabs; show progress, the task and an exit that confirms before discarding progress.
+- Touch targets ≥ 44×44px; no hover-only affordances; `active:` feedback within 100ms; disable buttons while pending. Body text ≥ 16px. Never disable pinch-zoom.
+- Inputs use the right `type`, `inputMode`, `autoComplete`, `enterKeyHint`; the focused field stays visible above the on-screen keyboard.
+- Skeleton `loading.tsx` shaped like the page; 150–250ms transform/opacity transitions; respect reduced motion; retry on network errors without losing input.
+- Admin may be desktop-first but must stay usable at 360px.
+- In your report, say which widths you checked (at least 360px and 1280px).
 
 ## Security
 

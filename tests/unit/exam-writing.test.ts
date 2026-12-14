@@ -70,6 +70,11 @@ describe("writing request and helpers", () => {
     ).toBe(false);
   });
 
+  it("rejects repeated task ids, which would each cost an AI call", () => {
+    const answers = Array.from({ length: 5 }, () => ({ taskId: "b1-1-w1", text: "Hallo" }));
+    expect(writingRequestSchema.safeParse({ mock: "b1-1", answers }).success).toBe(false);
+  });
+
   it("counts words and builds empty feedback", () => {
     expect(countWords("  Liebe Maria,\n wie geht's?  ")).toBe(4);
     expect(countWords("   ")).toBe(0);

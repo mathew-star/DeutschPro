@@ -63,10 +63,14 @@ export const updateBlogPost = (
   id: string,
   input: Partial<Pick<BlogPost, "title" | "bodyMarkdown" | "professionTag" | "levelTag">>
 ) => unwrap(actions.updateBlogPostAction(id, input));
-export const approveBlogPost = (id: string) => unwrap(actions.approveBlogPostAction(id));
-export const rejectBlogPost = (id: string, reason: string) =>
-  unwrap(actions.rejectBlogPostAction(id, reason));
-export const featureBlogPost = (id: string) => unwrap(actions.featureBlogPostAction(id));
+/** Moderation calls take the reviewed post, so the server can refuse a changed one. */
+type ReviewedPost = Pick<BlogPost, "id" | "updatedAt">;
+export const approveBlogPost = (post: ReviewedPost) =>
+  unwrap(actions.approveBlogPostAction(post.id, post.updatedAt));
+export const rejectBlogPost = (post: ReviewedPost, reason: string) =>
+  unwrap(actions.rejectBlogPostAction(post.id, post.updatedAt, reason));
+export const featureBlogPost = (post: ReviewedPost) =>
+  unwrap(actions.featureBlogPostAction(post.id, post.updatedAt));
 
 export const getDashboardMetrics = () => unwrap(actions.getDashboardMetricsAction());
 export const getAnalytics = () => unwrap(actions.getAnalyticsAction());

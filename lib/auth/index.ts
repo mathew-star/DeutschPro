@@ -17,6 +17,7 @@ import {
   withSuffix,
 } from "@/lib/auth/username";
 import { isAdminRole } from "@/lib/types/roles";
+import { authRateLimitStorage } from "@/lib/auth/rate-limit-storage";
 
 function badRequest(message: string, code: string): never {
   throw new APIError("BAD_REQUEST", { message, code });
@@ -113,9 +114,18 @@ export const auth = betterAuth({
     // session lookup per authenticated request is cheap at our scale.
     cookieCache: { enabled: false },
   },
+  account: {
+    accountLinking: {
+      // Pinned (Better Auth's current default): never attach Google to an
+      // account whose email nobody proved, or a pre-registered password
+      // account would capture the real owner's Google sign-in.
+      requireLocalEmailVerified: true,
+    },
+  },
   rateLimit: {
     enabled: true,
-    storage: "database",
+    // Hashes the IP in each key before it is stored; see rate-limit-storage.ts.
+    customStorage: authRateLimitStorage,
     window: 60,
     max: 60,
     customRules: {

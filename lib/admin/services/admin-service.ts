@@ -263,26 +263,38 @@ export async function updateBlogPost(
   return reload(id);
 }
 
-export async function approveBlogPost(id: string): Promise<BlogPost> {
-  const updated = await q.updateBlogPostRow(id, {
+/**
+ * Moderation applies only to the version the admin reviewed: an author can
+ * still edit a pending post, so a stale approve must not publish unseen text.
+ */
+async function assertModerated(updated: boolean, id: string): Promise<void> {
+  if (updated) return;
+  await reload(id);
+  throw new AdminServiceError("This post changed after you opened it. Reload and review it again.");
+}
+
+export async function approveBlogPost(id: string, seenUpdatedAt: Date): Promise<BlogPost> {
+  const updated = await q.moderateBlogPostRow(id, seenUpdatedAt, {
     status: "approved",
     rejectionReason: null,
     publishedAt: new Date(),
   });
-  assertUpdated(updated, "Blog post");
+  await assertModerated(updated, id);
   return reload(id);
 }
 
-export async function rejectBlogPost(id: string, rejectionReason: string): Promise<BlogPost> {
-  assertUpdated(
-    await q.updateBlogPostRow(id, { status: "rejected", rejectionReason }),
-    "Blog post"
-  );
+export async function rejectBlogPost(
+  id: string,
+  seenUpdatedAt: Date,
+  rejectionReason: string
+): Promise<BlogPost> {
+  const updated = await q.moderateBlogPostRow(id, seenUpdatedAt, { status: "rejected", rejectionReason });
+  await assertModerated(updated, id);
   return reload(id);
 }
 
-export async function featureBlogPost(id: string): Promise<BlogPost> {
-  assertUpdated(await q.featureBlogPostRow(id), "Blog post");
+export async function featureBlogPost(id: string, seenUpdatedAt: Date): Promise<BlogPost> {
+  await assertModerated(await q.featureBlogPostRow(id, seenUpdatedAt), id);
   return reload(id);
 }
 

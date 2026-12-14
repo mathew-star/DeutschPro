@@ -30,7 +30,11 @@ export const writingRequestSchema = z
           .strict()
       )
       .min(1)
-      .max(5),
+      .max(5)
+      // One answer per task: repeats would each cost a separate AI call.
+      .refine((answers) => new Set(answers.map((a) => a.taskId)).size === answers.length, {
+        message: "Each task may be answered once.",
+      }),
   })
   .strict();
 

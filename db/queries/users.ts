@@ -101,3 +101,13 @@ export async function countUserPosts(userId: string): Promise<number> {
   const [row] = await db.select({ n: count() }).from(blogPosts).where(eq(blogPosts.userId, userId));
   return Number(row?.n ?? 0);
 }
+
+/** Role of the account with this (lowercased) email, or null when there is none. */
+export async function findRoleByEmail(email: string): Promise<string | null> {
+  const [row] = await db
+    .select({ role: user.role })
+    .from(user)
+    .where(eq(user.email, email))
+    .limit(1);
+  return row?.role ?? null;
+}

@@ -8,6 +8,7 @@
  * Reads from .env:
  *   DATABASE_URL_UNPOOLED (or DATABASE_URL)
  *   ADMIN_SEED_EMAIL, ADMIN_SEED_PASSWORD (min 10 chars), ADMIN_SEED_USERNAME (optional)
+ *   ADMIN_SEED_PROMOTE_EXISTING=1 (optional): allow promoting an existing non-admin account
  */
 
 import { exitWithError } from "./_bootstrap";
@@ -28,11 +29,13 @@ async function main() {
     email,
     password,
     username: process.env.ADMIN_SEED_USERNAME,
+    promoteExisting: process.env.ADMIN_SEED_PROMOTE_EXISTING === "1",
   });
 
   console.log(
     `${result.created ? "Created" : "Updated"} admin ${result.email} (id: ${result.userId}, role: ${result.role})`
   );
+  if (!result.created) console.log("All existing sessions of this account were signed out.");
   console.log("Sign in at /admin/login. Change the password after first login in production.");
 }
 

@@ -3,7 +3,9 @@
  * One-way, idempotent copy of all data from the legacy Supabase Postgres into
  * Neon. IDs, timestamps and counters are preserved so foreign keys, result-page
  * tokens and blog URLs keep working. Safe to re-run (upserts on primary key),
- * which is how the cutover picks up deltas.
+ * which is how the cutover picks up deltas. Exception: `user` and `account`
+ * rows are insert-only, so a re-run never undoes a password or role change
+ * made in Neon (it still adds users who signed up in Supabase since).
  *
  * Requires in .env:
  *   SUPABASE_DB_URL        Supabase → Connect → Session pooler (read-only use)
@@ -347,8 +349,21 @@ async function readTable(src: Source, name: TableName, ctx: Context): Promise<Ro
   }
 }
 
+/**
+ * Identity rows are owned by Neon once copied: users change passwords and
+ * admins change roles there. Overwriting them on a re-run would restore old
+ * (possibly leaked) passwords and revoked roles, so they are insert-only.
+ */
+const INSERT_ONLY_TABLES: ReadonlySet<TableName> = new Set<TableName>(["user", "account"]);
+
 async function writeTable(target: Target, name: TableName, rows: Row[]) {
   if (rows.length === 0) return;
+  if (INSERT_ONLY_TABLES.has(name)) {
+    for (const batch of chunk(rows, BATCH_SIZE)) {
+      await target.insert(TARGET_TABLES[name]).values(batch as never).onConflictDoNothing();
+    }
+    return;
+  }
   if (name === "blog_upvote_tokens") {
     for (const batch of chunk(rows, BATCH_SIZE)) {
       await target.insert(s.blogUpvoteTokens).values(batch as never).onConflictDoNothing();

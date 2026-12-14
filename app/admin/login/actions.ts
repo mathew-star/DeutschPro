@@ -1,13 +1,11 @@
 "use server";
 
 import { headers } from "next/headers";
-import { eq } from "drizzle-orm";
 import { z } from "zod";
-import { db } from "@/db";
-import { user } from "@/db/schema";
+import { findRoleByEmail } from "@/db/queries/users";
 import { auth } from "@/lib/auth";
 import { hash } from "@/lib/auth/password";
-import { clientIp } from "@/lib/security/client-ip";
+import { clientIp, hashIp } from "@/lib/security/client-ip";
 import { RATE_LIMITS, rateLimit } from "@/lib/security/rate-limit";
 import { isAdminRole } from "@/lib/types/roles";
 
@@ -20,10 +18,6 @@ export type AdminSignInResult = { ok: true } | { ok: false; error: string };
 
 const INVALID = "Invalid email or password, or this account has no admin access.";
 
-// Hashed once; used to spend comparable time when the account isn't an admin,
-// so response timing doesn't reveal which emails are admin accounts.
-let decoyHash: Promise<string> | null = null;
-
 export async function adminSignIn(input: unknown): Promise<AdminSignInResult> {
   const parsed = signInSchema.safeParse(input);
   if (!parsed.success) return { ok: false, error: INVALID };
@@ -31,7 +25,7 @@ export async function adminSignIn(input: unknown): Promise<AdminSignInResult> {
   const requestHeaders = await headers();
   const email = parsed.data.email.toLowerCase();
   const limited = await rateLimit(
-    `admin-signin:${clientIp(requestHeaders)}`,
+    `admin-signin:${hashIp(clientIp(requestHeaders))}`,
     RATE_LIMITS.adminSignIn
   );
   if (!limited.ok) {
@@ -40,15 +34,12 @@ export async function adminSignIn(input: unknown): Promise<AdminSignInResult> {
 
   // Only admins may get a session from this form; decide before signing in so
   // a non-admin never receives session cookies here.
-  const [row] = await db
-    .select({ role: user.role })
-    .from(user)
-    .where(eq(user.email, email))
-    .limit(1);
+  const role = await findRoleByEmail(email);
 
-  if (!row || !isAdminRole(row.role)) {
-    decoyHash ??= hash("decoy-password-for-timing");
-    await decoyHash;
+  if (!role || !isAdminRole(role)) {
+    // Spend about the time a password check takes, on every call, so response
+    // timing doesn't reveal which emails are admin accounts.
+    await hash("decoy-password-for-timing");
     return { ok: false, error: INVALID };
   }
 

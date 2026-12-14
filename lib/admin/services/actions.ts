@@ -26,6 +26,8 @@ import { AuthorizationError, requireAdmin } from "@/lib/auth/session";
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
 const id = z.uuid();
+/** The `updatedAt` of the post version the moderator reviewed. */
+const reviewedVersion = z.iso.datetime().transform((value) => new Date(value));
 const nullableUuid = z.uuid().nullable();
 const scope = z.union([z.literal(GENERAL_PROFESSION_FILTER), z.uuid()]);
 const search = z.string().trim().max(200).default("");
@@ -282,26 +284,30 @@ export async function updateBlogPostAction(postId: unknown, input: unknown) {
   });
 }
 
-export async function approveBlogPostAction(postId: unknown) {
+export async function approveBlogPostAction(postId: unknown, seenUpdatedAt: unknown) {
   return run("approveBlogPost", async () => {
-    const post = await svc.approveBlogPost(id.parse(postId));
+    const post = await svc.approveBlogPost(id.parse(postId), reviewedVersion.parse(seenUpdatedAt));
     revalidateBlog();
     return post;
   });
 }
 
-export async function rejectBlogPostAction(postId: unknown, reason: unknown) {
+export async function rejectBlogPostAction(postId: unknown, seenUpdatedAt: unknown, reason: unknown) {
   return run("rejectBlogPost", async () => {
     const { rejectionReason } = blogRejectSchema.parse({ rejectionReason: reason });
-    const post = await svc.rejectBlogPost(id.parse(postId), rejectionReason.slice(0, 1000));
+    const post = await svc.rejectBlogPost(
+      id.parse(postId),
+      reviewedVersion.parse(seenUpdatedAt),
+      rejectionReason.slice(0, 1000)
+    );
     revalidateBlog();
     return post;
   });
 }
 
-export async function featureBlogPostAction(postId: unknown) {
+export async function featureBlogPostAction(postId: unknown, seenUpdatedAt: unknown) {
   return run("featureBlogPost", async () => {
-    const post = await svc.featureBlogPost(id.parse(postId));
+    const post = await svc.featureBlogPost(id.parse(postId), reviewedVersion.parse(seenUpdatedAt));
     revalidateBlog();
     return post;
   });

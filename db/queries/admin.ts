@@ -299,12 +299,38 @@ export async function updateBlogPostRow(
   return rows.length > 0;
 }
 
+/**
+ * Matches the row only while it is still the version the moderator reviewed.
+ * `updated_at` is compared at millisecond precision because that is what the
+ * admin client received (ISO string), while `defaultNow()` stores microseconds.
+ */
+function isReviewedVersion(id: string, seenUpdatedAt: Date) {
+  return and(
+    eq(blogPosts.id, id),
+    sql`date_trunc('milliseconds', ${blogPosts.updatedAt}) = date_trunc('milliseconds', ${seenUpdatedAt.toISOString()}::timestamptz)`
+  );
+}
+
+/** Moderation write (approve/reject); false when the post is gone or changed since review. */
+export async function moderateBlogPostRow(
+  id: string,
+  seenUpdatedAt: Date,
+  patch: Pick<Partial<typeof blogPosts.$inferInsert>, "status" | "rejectionReason" | "publishedAt">
+): Promise<boolean> {
+  const rows = await db
+    .update(blogPosts)
+    .set(patch)
+    .where(isReviewedVersion(id, seenUpdatedAt))
+    .returning({ id: blogPosts.id });
+  return rows.length > 0;
+}
+
 /** Feature a post, keeping its original publish date if it had one. */
-export async function featureBlogPostRow(id: string): Promise<boolean> {
+export async function featureBlogPostRow(id: string, seenUpdatedAt: Date): Promise<boolean> {
   const rows = await db
     .update(blogPosts)
     .set({ status: "featured", publishedAt: sql`coalesce(${blogPosts.publishedAt}, now())` })
-    .where(eq(blogPosts.id, id))
+    .where(isReviewedVersion(id, seenUpdatedAt))
     .returning({ id: blogPosts.id });
   return rows.length > 0;
 }

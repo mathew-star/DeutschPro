@@ -105,19 +105,27 @@ export function BlogModerationManager() {
       invalidate();
       toast.success("Post approved");
     },
-    onError: (error) => toast.error(error.message || "Failed to approve post"),
+    onError: (error) => {
+      // A refused stale action means the post changed: show the new version.
+      invalidate();
+      toast.error(error.message || "Failed to approve post");
+    },
   });
 
   const rejectMutation = useMutation({
-    mutationFn: ({ id, reason }: { id: string; reason: string }) =>
-      rejectBlogPost(id, reason),
+    mutationFn: ({ post, reason }: { post: BlogPost; reason: string }) =>
+      rejectBlogPost(post, reason),
     onSuccess: () => {
       invalidate();
       toast.success("Post rejected");
       setRejectPost(null);
       rejectForm.reset();
     },
-    onError: (error) => toast.error(error.message || "Failed to reject post"),
+    onError: (error) => {
+      // A refused stale action means the post changed: show the new version.
+      invalidate();
+      toast.error(error.message || "Failed to reject post");
+    },
   });
 
   const featureMutation = useMutation({
@@ -126,7 +134,11 @@ export function BlogModerationManager() {
       invalidate();
       toast.success("Post featured on homepage");
     },
-    onError: (error) => toast.error(error.message || "Failed to feature post"),
+    onError: (error) => {
+      // A refused stale action means the post changed: show the new version.
+      invalidate();
+      toast.error(error.message || "Failed to feature post");
+    },
   });
 
   const editMutation = useMutation({
@@ -247,7 +259,7 @@ export function BlogModerationManager() {
                           {post.status === "pending" ? (
                             <>
                               <DropdownMenuItem
-                                onClick={() => approveMutation.mutate(post.id)}
+                                onClick={() => approveMutation.mutate(post)}
                               >
                                 <Check className="size-4" /> Approve
                               </DropdownMenuItem>
@@ -260,7 +272,7 @@ export function BlogModerationManager() {
                           ) : null}
                           {post.status === "approved" ? (
                             <DropdownMenuItem
-                              onClick={() => featureMutation.mutate(post.id)}
+                              onClick={() => featureMutation.mutate(post)}
                             >
                               <Star className="size-4" /> Feature
                             </DropdownMenuItem>
@@ -355,7 +367,7 @@ export function BlogModerationManager() {
             onSubmit={rejectForm.handleSubmit((values) =>
               rejectPost &&
               rejectMutation.mutate({
-                id: rejectPost.id,
+                post: rejectPost,
                 reason: values.rejectionReason,
               })
             )}

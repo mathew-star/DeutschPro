@@ -8,3 +8,7 @@ packageExtensions:
   "@hookform/resolvers":
     peerDependencies:
       zod: "*"
+overrides:
+  # zod < 4.6.6: unbounded issue growth on large arrays (memory exhaustion).
+  # better-auth/better-call pin their own zod; force every copy to the fixed line.
+  zod@>=4.0.0 <4.6.6: ^4.6.6

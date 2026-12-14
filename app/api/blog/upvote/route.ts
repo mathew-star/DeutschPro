@@ -10,14 +10,14 @@ import {
 } from "@/lib/blog/voter-token";
 import { blogUpvoteSchema } from "@/lib/blog/validation";
 import { serverEnv } from "@/lib/env";
-import { clientIp } from "@/lib/security/client-ip";
+import { clientIp, hashIp } from "@/lib/security/client-ip";
 import { RATE_LIMITS, rateLimit, tooManyRequests } from "@/lib/security/rate-limit";
 import { readJsonBody } from "@/lib/security/request";
 
 const ONE_YEAR = 60 * 60 * 24 * 365;
 
 export async function POST(request: Request) {
-  const limited = await rateLimit(`blog-upvote:${clientIp(request.headers)}`, RATE_LIMITS.blogUpvote);
+  const limited = await rateLimit(`blog-upvote:${hashIp(clientIp(request.headers))}`, RATE_LIMITS.blogUpvote);
   if (!limited.ok) return tooManyRequests(limited);
 
   const body = await readJsonBody(request, 1024);

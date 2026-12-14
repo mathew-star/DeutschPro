@@ -31,7 +31,7 @@ To verify a deployment, open it on a phone, install it, revisit a public page, t
 | `pnpm db:generate` | Generate a migration from `db/schema/*` changes (review the SQL!) |
 | `pnpm db:migrate` | Apply migrations using `DATABASE_URL_UNPOOLED` |
 | `pnpm db:studio` | Inspect the database |
-| `pnpm seed:admin` | Create the admin user or reset its password |
+| `pnpm seed:admin` | Create the admin user or reset its password (signs out its existing sessions). It refuses to promote an existing non-admin account unless `ADMIN_SEED_PROMOTE_EXISTING=1` |
 | `pnpm import:general-vocab` | Import `general_vocab.json` (skips existing words) |
 | `pnpm migrate:supabase [--dry-run] [--table=name]` | One-time copy of legacy Supabase data → Neon |
 

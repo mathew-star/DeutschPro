@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CaseSensitive, ClipboardCheck, Headphones, Mic, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, CaseSensitive, ClipboardCheck, Headphones, Mic, Route, type LucideIcon } from "lucide-react";
 import { PRACTICE_PATH, PRACTICE_PROFESSIONS, READING_PROFESSIONS, type PracticeMode } from "@/lib/public/reading";
 import { EXAM_PATH } from "@/lib/public/exam";
 import { BASICS_PATH } from "@/lib/public/basics";
 import { CHALLENGE_PATH } from "@/lib/public/challenge";
+import { ROADMAP_PATH } from "@/lib/public/roadmap";
 
 const storyCount = (mode: PracticeMode) => PRACTICE_PROFESSIONS[mode].reduce((n, p) => n + p.stories.length, 0);
 const TRADES = READING_PROFESSIONS.map((p) => p.nameEn.toLowerCase()).join(", ");
@@ -46,6 +47,12 @@ const CARDS: readonly Card[] = [
 
 /** Smaller links under the cards, for the newest practice pages. */
 const NEW_LINKS: readonly { label: string; note: string; href: string; Icon: LucideIcon }[] = [
+  {
+    label: "Roadmap A1–C1",
+    note: "What to learn at each level, in order, with a checklist",
+    href: ROADMAP_PATH,
+    Icon: Route,
+  },
   {
     label: "Alphabet & numbers",
     note: "New to German? Start here: Ä Ö Ü ß and numbers with audio",

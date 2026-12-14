@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
+import { lastOAuthError, oauthErrorMessage } from "@/lib/auth/oauth";
 import { checkUsernameAction, type UsernameCheck } from "@/lib/account/actions";
 import { signUpSchema } from "@/lib/account/profile";
 import { suggestUsername } from "@/lib/auth/username";
@@ -274,8 +275,8 @@ export function AuthForm({ mode, googleEnabled }: { mode: Mode; googleEnabled: b
   }
 
   const query = `?next=${encodeURIComponent(next)}`;
-  const oauthFailed = searchParams.get("error") === "oauth";
-  const shownFormError = formError || (oauthFailed ? "Google sign-in was cancelled or failed. Try again." : "");
+  const oauthError = lastOAuthError(searchParams);
+  const shownFormError = formError || (oauthError ? oauthErrorMessage(oauthError) : "");
 
   const usernameHint =
     usernameCheck === "checking" ? (

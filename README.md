@@ -53,6 +53,9 @@ app/**             Routes, route handlers and server actions — thin; parse →
 - Sessions are checked against the database on every request (cookie cache off), so sign-out, device revocation and password changes take effect immediately.
 
 - Better Auth (email + password; Google when `GOOGLE_CLIENT_*` is set). Tables: `user`, `session`, `account`, `verification`, `rate_limit`.
+- **Google sign-in setup**: in Google Cloud Console → Credentials → your OAuth client (type "Web application"), add one **Authorized redirect URI** per environment: `<BETTER_AUTH_URL>/api/auth/callback/google` (e.g. `http://localhost:3000/api/auth/callback/google` and `https://<your-domain>/api/auth/callback/google`). Put the ID and secret in `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`; the button appears only when both are set.
+  - Google never links to an account whose email nobody verified, so someone who signed up with a password signs in with the password (the login page says so).
+  - **Admin accounts can't use Google** (`user.validateUserInfo` in `lib/auth/index.ts`): admins only get a session through `/admin/login`.
 - `user.role` (`user | moderator | editor | admin | super_admin`) can't be set through sign-up; only `pnpm seed:admin` or trusted server code changes it.
 - Postgres RLS no longer exists, so **authorization lives in server code**:
   - `proxy.ts` only redirects visitors without a session cookie (it's an optimization, not a security check).

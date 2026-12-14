@@ -8,7 +8,7 @@ import { db } from "@/db";
 import * as schema from "@/db/schema";
 import { serverEnv } from "@/lib/env";
 import { hash, verify } from "@/lib/auth/password";
-import { activeProfessionExists, usernameTaken } from "@/db/queries/users";
+import { activeProfessionExists, findRoleByEmail, usernameTaken } from "@/db/queries/users";
 import { BIO_MAX } from "@/lib/account/profile";
 import {
   displayNameSchema,
@@ -18,6 +18,7 @@ import {
 } from "@/lib/auth/username";
 import { isAdminRole } from "@/lib/types/roles";
 import { authRateLimitStorage } from "@/lib/auth/rate-limit-storage";
+import { OAUTH_PASSWORD_ONLY, refusesOAuth } from "@/lib/auth/oauth";
 
 function badRequest(message: string, code: string): never {
   throw new APIError("BAD_REQUEST", { message, code });
@@ -81,6 +82,17 @@ export const auth = betterAuth({
   },
   socialProviders: google ? { google } : {},
   user: {
+    // Runs before every OAuth sign-in, account link and OAuth sign-up, and
+    // fails closed. Admins are seeded with a verified email, so without this
+    // Google would implicitly link to an admin account and open a session
+    // through the public door instead of /admin/login.
+    validateUserInfo: async ({ user, source }) => {
+      if (source.method !== "oauth" || typeof user.email !== "string") return;
+      const role = await findRoleByEmail(user.email.toLowerCase());
+      if (refusesOAuth(role)) {
+        return { error: OAUTH_PASSWORD_ONLY, errorDescription: "Sign in with your email and password." };
+      }
+    },
     additionalFields: {
       // Validated and uniqueness-checked in databaseHooks below, for every path
       // (sign-up, Google, /update-user, the account page).

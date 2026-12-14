@@ -31,9 +31,9 @@ export default async function VocabularyIndexPage() {
       <PublicHeader />
 
       <main className="flex-1">
-        <section className="px-5 sm:px-8 pt-16 pb-12">
+        <section className="px-5 sm:px-8 pt-7 pb-6 sm:pt-16 sm:pb-12">
           <div className="max-w-6xl mx-auto">
-            <p className="font-mono-tag text-[11px] uppercase mb-4" style={{ color: t.signal }}>
+            <p className="font-mono-tag text-[12px] uppercase mb-3 sm:mb-4" style={{ color: t.signal }}>
               § Vocabulary library
             </p>
             <h1
@@ -47,14 +47,14 @@ export default async function VocabularyIndexPage() {
             >
               The German you actually <span style={{ color: t.signal }}>use at work.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-[15px] leading-relaxed" style={{ color: t.graphite }}>
+            <p className="mt-3 sm:mt-5 max-w-xl text-[16px] leading-relaxed" style={{ color: t.graphite }}>
               Start with everyday German, then dive into your trade. Every list
               includes pronunciation and example sentences. Free, no sign-up.
             </p>
           </div>
         </section>
 
-        <section className="px-5 sm:px-8 pb-24">
+        <section className="px-5 sm:px-8 pb-12 sm:pb-24">
           <div className="max-w-6xl mx-auto">
             {professions.length === 0 && generalVocabCount === 0 ? (
               <div
@@ -72,31 +72,34 @@ export default async function VocabularyIndexPage() {
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                 <Link
                   href="/vocabulary/general"
-                  className="corner-brackets group relative flex flex-col p-5"
+                  className="corner-brackets group relative flex items-center gap-3.5 p-4 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 active:scale-[0.99] transition-transform"
                   style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
                 >
                   <div className="absolute top-0 left-5 right-5 h-[2px]" style={{ background: t.signal, opacity: 0.7 }} />
-                  <div className="flex items-start justify-between mb-5">
+                  <div className="flex shrink-0 items-start justify-between sm:mb-5">
                     <div className="w-10 h-10 flex items-center justify-center" style={{ border: `1.5px solid ${t.signal}55` }}>
                       <Globe size={18} style={{ color: t.signal }} />
                     </div>
-                    <span className="font-mono-tag text-[10px]" style={{ color: t.graphite }}>
+                    <span className="hidden sm:inline font-mono-tag text-[10px]" style={{ color: t.graphite }}>
                       {generalVocabCount} {generalVocabCount === 1 ? "term" : "terms"}
                     </span>
                   </div>
+                  <span className="min-w-0 flex-1 sm:flex-none">
                   <span className="font-semibold text-[15px] mb-1 block" style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}>
                     General German
                   </span>
-                  <span className="font-mono-tag text-[11px] mb-3 block" style={{ color: t.signal }}>
+                  <span className="font-mono-tag text-[12px] sm:mb-3 block" style={{ color: t.signal }}>
                     Allgemein
                   </span>
-                  <p className="text-[13px] leading-relaxed mb-5 line-clamp-2" style={{ color: t.graphite }}>
+                  <p className="hidden sm:block text-[13px] leading-relaxed mb-5 line-clamp-2" style={{ color: t.graphite }}>
                     Everyday words and phrases for life and work in Germany — not tied to a single trade.
                   </p>
-                  <div className="mt-auto flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${t.line}` }}>
+                  </span>
+                  <ChevronRight size={18} aria-hidden className="shrink-0 sm:hidden" style={{ color: t.graphite }} />
+                  <div className="mt-auto hidden sm:flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${t.line}` }}>
                     <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
                       General
                     </span>
@@ -113,28 +116,31 @@ export default async function VocabularyIndexPage() {
                     <Link
                       key={prof.id}
                       href={`/vocabulary/${prof.slug}`}
-                      className="corner-brackets group relative flex flex-col p-5"
+                      className="corner-brackets group relative flex items-center gap-3.5 p-4 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 active:scale-[0.99] transition-transform"
                       style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
                     >
                       <div className="absolute top-0 left-5 right-5 h-[2px]" style={{ background: color, opacity: 0.7 }} />
-                      <div className="flex items-start justify-between mb-5">
+                      <div className="flex shrink-0 items-start justify-between sm:mb-5">
                         <div className="w-10 h-10 flex items-center justify-center" style={{ border: `1.5px solid ${color}55` }}>
                           <Icon size={18} style={{ color }} />
                         </div>
-                        <span className="font-mono-tag text-[10px]" style={{ color: t.graphite }}>
+                        <span className="hidden sm:inline font-mono-tag text-[10px]" style={{ color: t.graphite }}>
                           {prof.vocabCount} {prof.vocabCount === 1 ? "term" : "terms"}
                         </span>
                       </div>
+                      <span className="min-w-0 flex-1 sm:flex-none">
                       <span className="font-semibold text-[15px] mb-1 block" style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}>
                         {prof.nameEn}
                       </span>
-                      <span className="font-mono-tag text-[11px] mb-3 block" style={{ color }}>
+                      <span className="font-mono-tag text-[12px] sm:mb-3 block" style={{ color }}>
                         {prof.nameDe}
                       </span>
-                      <p className="text-[13px] leading-relaxed mb-5 line-clamp-2" style={{ color: t.graphite }}>
+                      <p className="hidden sm:block text-[13px] leading-relaxed mb-5 line-clamp-2" style={{ color: t.graphite }}>
                         {prof.description}
                       </p>
-                      <div className="mt-auto flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${t.line}` }}>
+                      </span>
+                      <ChevronRight size={18} aria-hidden className="shrink-0 sm:hidden" style={{ color: t.graphite }} />
+                      <div className="mt-auto hidden sm:flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${t.line}` }}>
                         <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
                           {CATEGORY_LABEL[prof.category]}
                         </span>

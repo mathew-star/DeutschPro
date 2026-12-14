@@ -29,10 +29,10 @@ export default async function TestHubPage() {
 
       <main className="flex-1">
         {/* Hero */}
-        <section className="px-5 sm:px-8 pt-14 pb-12 relative" style={{ background: t.ink }}>
+        <section className="px-5 sm:px-8 pt-7 pb-8 sm:pt-14 sm:pb-12 relative" style={{ background: t.ink }}>
           <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-50" />
           <div className="max-w-5xl mx-auto relative z-10">
-            <p className="font-mono-tag text-[11px] uppercase mb-4" style={{ color: t.signalOnInk }}>
+            <p className="font-mono-tag text-[12px] uppercase mb-3 sm:mb-4" style={{ color: t.signalOnInk }}>
               § Test your German
             </p>
             <h1
@@ -46,7 +46,7 @@ export default async function TestHubPage() {
             >
               Find your level. <span style={{ color: t.signalOnInk }}>Free, in minutes.</span>
             </h1>
-            <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
+            <p className="mt-3 sm:mt-5 max-w-2xl text-[16px] leading-relaxed" style={{ color: t.fog }}>
               Pick a general proficiency test or one built around your trade. Set
               the number of questions and a timer, then get a CEFR estimate and a
               personalised AI insight at the end. No sign-up.
@@ -55,15 +55,15 @@ export default async function TestHubPage() {
         </section>
 
         {/* General test */}
-        <section className="px-5 sm:px-8 py-14">
+        <section className="px-5 sm:px-8 pt-6 pb-10 sm:py-14">
           <div className="max-w-5xl mx-auto">
             <Link href="/test/general" className="block group">
               <div
-                className="corner-brackets relative flex flex-col sm:flex-row sm:items-center gap-5 p-6 sm:p-8 transition-transform group-hover:-translate-y-0.5"
+                className="corner-brackets relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 p-5 sm:p-8 transition-transform group-hover:-translate-y-0.5 group-active:scale-[0.99]"
                 style={{ background: t.ink, border: `1px solid ${t.signal}` }}
               >
                 <div
-                  className="flex h-14 w-14 shrink-0 items-center justify-center"
+                  className="hidden sm:flex h-14 w-14 shrink-0 items-center justify-center"
                   style={{ border: `1.5px solid ${t.signal}` }}
                 >
                     <Globe size={26} style={{ color: t.signalOnInk }} />
@@ -83,7 +83,7 @@ export default async function TestHubPage() {
                   </p>
                 </div>
                 <span
-                  className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold shrink-0"
+                  className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 text-[15px] sm:text-[13px] font-semibold shrink-0"
                   style={{ background: t.signal, color: t.prose }}
                 >
                   Configure test
@@ -95,7 +95,7 @@ export default async function TestHubPage() {
         </section>
 
         {/* Profession tests */}
-        <section className="px-5 sm:px-8 pb-20">
+        <section className="px-5 sm:px-8 pb-12 sm:pb-20">
           <div className="max-w-5xl mx-auto">
             <div className="flex items-center gap-2.5 mb-6">
               <GraduationCap size={18} style={{ color: t.ink }} />
@@ -135,7 +135,7 @@ export default async function TestHubPage() {
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
                 {professions.map((prof) => {
                   const color = CATEGORY_COLOR[prof.category];
                   const Icon = CATEGORY_ICON[prof.category];
@@ -146,31 +146,34 @@ export default async function TestHubPage() {
                       className="block h-full group"
                     >
                       <div
-                        className="corner-brackets relative flex flex-col p-5 h-full transition-transform group-hover:-translate-y-1"
+                        className="corner-brackets relative flex items-center gap-4 p-4 sm:flex-col sm:items-stretch sm:gap-0 sm:p-5 h-full transition-transform group-hover:-translate-y-1 group-active:scale-[0.99]"
                         style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
                       >
-                        <div className="flex items-start justify-between mb-5">
+                        <div className="flex shrink-0 items-start justify-between sm:mb-5">
                           <div
                             className="w-10 h-10 flex items-center justify-center"
                             style={{ border: `1.5px solid ${color}55` }}
                           >
                             <Icon size={18} style={{ color }} />
                           </div>
-                          <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
+                          <span className="hidden sm:inline font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
                             {CATEGORY_LABEL[prof.category]}
                           </span>
                         </div>
+                        <span className="min-w-0 flex-1 sm:flex-none">
                         <span
                           className="font-semibold text-[15px] mb-1 block"
                           style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
                         >
                           {prof.nameEn}
                         </span>
-                        <span className="font-mono-tag text-[11px] mb-4 block" style={{ color }}>
+                        <span className="font-mono-tag text-[12px] sm:mb-4 block" style={{ color }}>
                           {prof.nameDe}
                         </span>
+                        </span>
+                        <ArrowRight size={18} aria-hidden className="shrink-0 sm:hidden" style={{ color: t.graphite }} />
                         <div
-                          className="mt-auto flex items-center justify-between pt-3"
+                          className="mt-auto hidden sm:flex items-center justify-between pt-3"
                           style={{ borderTop: `1px solid ${t.line}` }}
                         >
                           <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>

@@ -14,12 +14,17 @@ interface ReadingHeroProps {
 
 /** Light Chalk hero shared by reading, listening, and mock exam pages. */
 export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, children }: ReadingHeroProps) {
+  // On phones the tab bar already leads home, so only deeper back links earn the space.
+  const backIsHome = back.href === "/";
   return (
-    <section className="border-b border-[#EAEAE5] bg-[#FCFCFA] px-5 sm:px-8 pt-8 pb-10 sm:pt-12 sm:pb-12">
+    <section className="border-b border-[#EAEAE5] bg-[#FCFCFA] px-5 sm:px-8 pt-4 pb-7 sm:pt-12 sm:pb-12">
       <div className="max-w-5xl mx-auto">
         <Link
           href={back.href}
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-lg text-[13px] font-medium text-[#4A4A46] transition-colors hover:text-[#2546E8] mb-6"
+          className={cn(
+            "-ml-2 min-h-11 items-center gap-1.5 rounded-lg px-2 text-[14px] font-medium text-[#4A4A46] transition-colors hover:text-[#2546E8] active:bg-[#F5F5F1] mb-2 sm:mb-6",
+            backIsHome ? "hidden md:inline-flex" : "inline-flex"
+          )}
         >
           <ArrowLeft size={14} aria-hidden /> {back.label}
         </Link>
@@ -36,7 +41,7 @@ export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, chil
 
           <div className="min-w-0 flex-1">
             <p
-              className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] mb-2.5"
+              className={cn("inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] mb-2.5", backIsHome && "mt-3 md:mt-0")}
               style={{ color: accent }}
             >
               <span className="h-2 w-2 rounded-full bg-[#FF633D]" aria-hidden />
@@ -53,7 +58,7 @@ export function ReadingHero({ back, eyebrow, accent, icon, title, subtitle, chil
                 {subtitle}
               </p>
             ) : null}
-            {children ? <div className="mt-6 flex flex-wrap items-center gap-2.5">{children}</div> : null}
+            {children ? <div className="mt-5 sm:mt-6 flex flex-wrap items-center gap-2.5">{children}</div> : null}
           </div>
         </div>
       </div>

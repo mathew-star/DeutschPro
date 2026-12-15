@@ -1,8 +1,8 @@
 import type { GrammarQuestion } from "@/lib/public/grammar";
 
 /**
- * German basics (/basics): the alphabet with Ä Ö Ü ß, numbers, and the
- * months and seasons, with browser audio. Aimed at A1 beginners and at people searching for
+ * German basics (/basics): the alphabet with Ä Ö Ü ß, numbers, the days
+ * of the week, and the months and seasons, with browser audio. Aimed at A1 beginners and at people searching for
  * "German alphabet pronunciation" or "German numbers 1 to 100".
  */
 
@@ -142,6 +142,48 @@ export const NUMBERS_AT_WORK: readonly { label: string; de: string; en: string }
   },
 ];
 
+export interface Weekday {
+  /** German name. All days are masculine: der Montag. */
+  de: string;
+  en: string;
+  /** Rough sound for English speakers; the stressed part in capitals. */
+  sound: string;
+  /** Two-letter short form used on timetables and shift plans. */
+  short: string;
+  weekend?: boolean;
+}
+
+export const WEEKDAYS: readonly Weekday[] = [
+  { de: "Montag", en: "Monday", sound: "MOHN-tahk", short: "Mo" },
+  { de: "Dienstag", en: "Tuesday", sound: "DEENS-tahk", short: "Di" },
+  { de: "Mittwoch", en: "Wednesday", sound: "MIT-vokh", short: "Mi" },
+  { de: "Donnerstag", en: "Thursday", sound: "DON-ers-tahk", short: "Do" },
+  { de: "Freitag", en: "Friday", sound: "FRY-tahk", short: "Fr" },
+  { de: "Samstag", en: "Saturday", sound: "ZAMS-tahk", short: "Sa", weekend: true },
+  { de: "Sonntag", en: "Sunday", sound: "ZON-tahk", short: "So", weekend: true },
+];
+
+/** How days are used in sentences, each with an example. */
+export const DAYS_IN_USE: readonly { label: string; de: string; en: string }[] = [
+  { label: "On a day: am", de: "Am Montag habe ich Frühdienst.", en: "On Monday I have the early shift." },
+  { label: "Every week: -s", de: "Ich arbeite montags und freitags.", en: "I work on Mondays and Fridays." },
+  { label: "The weekend", de: "Am Wochenende habe ich frei.", en: "I am off at the weekend." },
+  {
+    label: "Today, tomorrow",
+    de: "Heute ist Dienstag, morgen ist Mittwoch.",
+    en: "Today is Tuesday, tomorrow is Wednesday.",
+  },
+];
+
+/** Things about the days that trip learners up. */
+export const DAY_TIPS: readonly string[] = [
+  "All days are masculine: der Montag. So you say am (an dem) Montag.",
+  "Add -s and a small letter for “every”: montags = on Mondays, sonntags = on Sundays.",
+  "Mittwoch means “mid-week”. It is the only day that does not end in -tag.",
+  "In the north you may hear Sonnabend for Samstag (Saturday). Both are correct.",
+  "Shift plans use short forms: Mo, Di, Mi, Do, Fr, Sa, So.",
+];
+
 export type Season = "winter" | "spring" | "summer" | "autumn";
 
 export interface Month {
@@ -260,5 +302,17 @@ export const BASICS_QUIZ: GrammarQuestion[] = [
     options: ["October", "November", "December", "September"],
     answer: 2,
     explanation: "Dezember is December. The Z sounds like “ts”: deh-TSEM-ber.",
+  },
+  {
+    prompt: "Which word goes in the gap? „___ Freitag habe ich Nachtdienst.“",
+    options: ["Im", "Am", "Um", "In"],
+    answer: 1,
+    explanation: "Use am with days: am Freitag, am Wochenende. Use im with months: im Mai.",
+  },
+  {
+    prompt: "Your shift plan says „Mi“. Which day is it?",
+    options: ["Monday", "Wednesday", "Thursday", "Tuesday"],
+    answer: 1,
+    explanation: "Mi is Mittwoch (Wednesday). Mo = Montag, Di = Dienstag, Do = Donnerstag.",
   },
 ];

@@ -1,8 +1,8 @@
 import type { GrammarQuestion } from "@/lib/public/grammar";
 
 /**
- * German basics (/basics): the alphabet with Ä Ö Ü ß, and numbers, with
- * browser audio. Aimed at A1 beginners and at people searching for
+ * German basics (/basics): the alphabet with Ä Ö Ü ß, numbers, and the
+ * months and seasons, with browser audio. Aimed at A1 beginners and at people searching for
  * "German alphabet pronunciation" or "German numbers 1 to 100".
  */
 
@@ -142,6 +142,70 @@ export const NUMBERS_AT_WORK: readonly { label: string; de: string; en: string }
   },
 ];
 
+export type Season = "winter" | "spring" | "summer" | "autumn";
+
+export interface Month {
+  /** German name. All months are masculine: der Januar. */
+  de: string;
+  en: string;
+  /** Rough sound for English speakers; the stressed part in capitals. */
+  sound: string;
+  /** Short form used on calendars and forms. */
+  short: string;
+  season: Season;
+}
+
+export const MONTHS: readonly Month[] = [
+  { de: "Januar", en: "January", sound: "YAH-noo-ar", short: "Jan.", season: "winter" },
+  { de: "Februar", en: "February", sound: "FAY-broo-ar", short: "Feb.", season: "winter" },
+  { de: "März", en: "March", sound: "mairts", short: "März", season: "spring" },
+  { de: "April", en: "April", sound: "ah-PRIL", short: "Apr.", season: "spring" },
+  { de: "Mai", en: "May", sound: "my", short: "Mai", season: "spring" },
+  { de: "Juni", en: "June", sound: "YOO-nee", short: "Juni", season: "summer" },
+  { de: "Juli", en: "July", sound: "YOO-lee", short: "Juli", season: "summer" },
+  { de: "August", en: "August", sound: "ow-GOOST", short: "Aug.", season: "summer" },
+  { de: "September", en: "September", sound: "zep-TEM-ber", short: "Sept.", season: "autumn" },
+  { de: "Oktober", en: "October", sound: "ok-TOH-ber", short: "Okt.", season: "autumn" },
+  { de: "November", en: "November", sound: "no-VEM-ber", short: "Nov.", season: "autumn" },
+  { de: "Dezember", en: "December", sound: "deh-TSEM-ber", short: "Dez.", season: "winter" },
+];
+
+/** Background tint and text colour for each season, shared by the month tiles and the season legend. */
+export const SEASON_STYLE: Record<Season, { bg: string; ink: string; emoji: string }> = {
+  winter: { bg: "#EAF6FD", ink: "#0B6A93", emoji: "❄️" },
+  spring: { bg: "#EAF9F1", ink: "#13774A", emoji: "🌱" },
+  summer: { bg: "#FFF1EC", ink: "#B83A17", emoji: "☀️" },
+  autumn: { bg: "#FDF3E4", ink: "#8E5408", emoji: "🍂" },
+};
+
+/** The four seasons, in the order of the year as Germans list them. */
+export const SEASONS: readonly { id: Season; de: string; en: string; months: string }[] = [
+  { id: "spring", de: "der Frühling", en: "spring", months: "März – Mai" },
+  { id: "summer", de: "der Sommer", en: "summer", months: "Juni – August" },
+  { id: "autumn", de: "der Herbst", en: "autumn", months: "September – November" },
+  { id: "winter", de: "der Winter", en: "winter", months: "Dezember – Februar" },
+];
+
+/** How months are used in sentences, each with an example. */
+export const MONTHS_IN_USE: readonly { label: string; de: string; en: string }[] = [
+  { label: "In a month: im", de: "Ich fange im Oktober an.", en: "I start in October." },
+  {
+    label: "On a date: am",
+    de: "Mein Termin ist am dritten März.",
+    en: "My appointment is on the 3rd of March. Written: am 3. März.",
+  },
+  { label: "From … to …", de: "Der Kurs geht von Januar bis Juni.", en: "The course runs from January to June." },
+  { label: "Seasons: im", de: "Im Winter arbeite ich oft nachts.", en: "In winter I often work nights." },
+];
+
+/** Things about months and dates that trip learners up. */
+export const MONTH_TIPS: readonly string[] = [
+  "All months are masculine: der Januar, der Mai. That is why you say im (in dem) Mai.",
+  "Germans write the day first: 15.12.2026 is the 15th of December 2026, not a typo.",
+  "Juni and Juli sound alike. On the phone Germans often say „Juno“ and „Julei“ so nobody mixes them up.",
+  "März has an umlaut. Without one, write Maerz.",
+];
+
 export const BASICS_QUIZ: GrammarQuestion[] = [
   {
     prompt: "How do you say the letter W in German?",
@@ -178,5 +242,23 @@ export const BASICS_QUIZ: GrammarQuestion[] = [
     options: ["221", "212", "2012", "202"],
     answer: 1,
     explanation: "zweihundert (200) + zwölf (12) = 212.",
+  },
+  {
+    prompt: "Which word goes in the gap? „Ich habe ___ August Urlaub.“",
+    options: ["am", "um", "im", "an"],
+    answer: 2,
+    explanation: "Use im with months and seasons: im August, im Winter. Use am with a date: am 5. August.",
+  },
+  {
+    prompt: "What does 03.05.2027 mean on a German form?",
+    options: ["5 March 2027", "3 May 2027", "3 March 2027", "5 May 2027"],
+    answer: 1,
+    explanation: "Germans write the day first, then the month: 03.05. is the 3rd of May (am dritten Mai).",
+  },
+  {
+    prompt: "Which month is „Dezember“?",
+    options: ["October", "November", "December", "September"],
+    answer: 2,
+    explanation: "Dezember is December. The Z sounds like “ts”: deh-TSEM-ber.",
   },
 ];

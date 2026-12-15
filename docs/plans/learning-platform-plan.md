@@ -171,7 +171,7 @@ admin server actions       requireAdmin → Zod → write → revalidatePath(aff
 ```
 
 - Public pages stay **static** (ISR + `generateStaticParams` from the DB), exactly like `/vocabulary/[slug]` today. No `cookies()`/`headers()` on them.
-- **Checking answers moves to the server**: `POST /api/practice/check` with `{ exerciseIds, answers }` returns correct/incorrect and explanations. It's rate-limited and works without sign-in, and is what makes XP trustworthy (§4.4).
+- **Practice quizzes keep instant marking** (decided 2026-12-15): grammar, reading and listening quizzes mark each tap at once, which needs the answer in the browser; a server round-trip per tap would hurt on weak phone networks. These are self-checks, not tests. **XP is only awarded after the server re-checks** the finished answers (`POST /api/practice/check`, rate-limited, no sign-in needed), so XP stays trustworthy (§4.4).
 - **Mock exam**: `POST /api/exam/submit` scores a section on the server and stores an `exam_attempts` row (§4.1). The client no longer has answer keys.
 
 ### 3.3 Migration steps (each one shippable)

@@ -9,6 +9,7 @@
     "lint": "eslint",
     "seed:admin": "tsx scripts/run-seed-admin.ts",
     "import:general-vocab": "tsx scripts/import-general-vocab.ts",
+    "import:content": "tsx scripts/import-content.ts",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",

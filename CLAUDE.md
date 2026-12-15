@@ -324,6 +324,7 @@ pnpm db:migrate                   # drizzle-kit migrate: apply (uses DATABASE_UR
 pnpm db:studio                    # Inspect DB
 pnpm seed:admin                   # Seed/reset the admin user (idempotent)
 pnpm import:general-vocab         # Import general_vocab.json (idempotent)
+pnpm import:content --dry-run     # One-time import of legacy TS content into the content tables (inserts missing only; --overwrite replaces)
 pnpm migrate:supabase --dry-run   # One-time legacy Supabase → Neon copy (idempotent; see README runbook)
 ```
 

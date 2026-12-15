@@ -22,7 +22,8 @@ Plus an **admin panel** (`/admin`): question bank, professions + vocabulary, blo
 ### Product rules that must never be broken
 
 - **No sign-up/sign-in for taking tests or browsing vocabulary.** Test sessions are anonymous, identified by a UUID `session_token`.
-- Accounts exist **only** for: writing blog posts, commenting, and admin access. Upvoting needs no login (anonymous voter token).
+- Accounts exist for: writing blog posts, commenting, admin access, and **saving learning progress across devices** (streaks, progress, reviews). Accounts are always optional for learning: anonymous learners keep progress locally, and signing in imports it. Upvoting needs no login (anonymous voter token).
+- **Learning content is managed in the admin panel, not in code.** Lessons, stories, exams, challenges, roadmap and vocabulary live in the database (see `docs/plans/learning-platform-plan.md`). Don't add new content as TypeScript files. Only fixed reference data (alphabet, numbers, months) and UI copy stay in code.
 - Blog posts go through **pending → approved/rejected (→ featured)**. Never publish user content without moderation.
 - **Correct answers must never reach the client before submission.** Scoring is server-side only.
 - SEO is the primary growth channel. Public pages must be fast, crawlable, statically rendered where possible, and have correct metadata.

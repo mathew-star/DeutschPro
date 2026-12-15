@@ -10,12 +10,13 @@ DeutschPro is a German-language platform for people moving to Germany **to work*
 
 ## Hard product rules
 
-1. **No sign-in for tests or vocabulary.** Test sessions are anonymous (UUID `session_token`). Accounts exist only for blog writing/commenting and admin.
+1. **No sign-in for tests or vocabulary.** Test sessions are anonymous (UUID `session_token`). Accounts are for blog writing/commenting, admin, and optionally saving learning progress across devices.
 2. **Correct answers and explanations never reach the client before submit.** Scoring is server-side only, and CEFR is a weighted estimate, not raw percent.
 3. Blog posts are `pending → approved/rejected (→ featured)`. Never publish unmoderated content.
 4. Groq AI runs **once, after scoring**, with a timeout, validated output, a deterministic fallback, and a DB cache keyed by result-pattern hash. It must never block the results page.
 5. Reuse the **"Prüfprotokoll" Bauhaus design system** (`lib/design/tokens.ts`, `components/ui/*`). No one-off styling.
 6. **Mobile-first and app-like.** Most users are on phones (often as an installed PWA). Every screen is designed for a 360px phone first and must feel like a native app, then enhanced for desktop.
+7. **Content is managed in the admin panel.** Lessons, stories, exams, challenges and roadmap live in the database; never add learning content as TypeScript files (plan: `docs/plans/learning-platform-plan.md`).
 
 ## Stack
 

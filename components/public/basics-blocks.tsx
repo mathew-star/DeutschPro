@@ -3,7 +3,14 @@
 import { useState, useSyncExternalStore } from "react";
 import { Volume2 } from "lucide-react";
 import { SpeakButton } from "@/components/public/speak-button";
-import { MAX_NUMBER, germanNumber, type AlphabetLetter } from "@/lib/public/basics";
+import {
+  MAX_NUMBER,
+  germanNumber,
+  SEASON_STYLE,
+  type AlphabetLetter,
+  type Month,
+  type Weekday,
+} from "@/lib/public/basics";
 import { canSpeak, speakGerman } from "@/lib/public/speech";
 import { cn } from "@/lib/utils";
 
@@ -142,5 +149,101 @@ export function NumberConverter() {
         {word || <span className="text-[15px] font-normal text-[#686863]">Type a number to see it in German.</span>}
       </p>
     </div>
+  );
+}
+
+/** The 12 months as tiles, tinted by season: tap one to hear it. */
+export function MonthGrid({ months }: { months: readonly Month[] }) {
+  const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
+  const [active, setActive] = useState<string | null>(null);
+
+  return (
+    <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+      {months.map((m, i) => {
+        const style = SEASON_STYLE[m.season];
+        return (
+          <li key={m.de}>
+            <button
+              type="button"
+              onClick={() => {
+                setActive(m.de);
+                speakGerman(`der ${m.de}`, 0.8);
+              }}
+              disabled={!supported}
+              aria-label={`Listen to ${m.de}, ${m.en}`}
+              style={{ backgroundColor: style.bg }}
+              className={cn(
+                "flex h-full w-full flex-col items-start rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-default",
+                active === m.de ? "border-[#2546E8]" : "border-transparent hover:border-[#D6D6CF]",
+              )}
+            >
+              <span
+                className="flex w-full items-center justify-between text-[12px] font-bold tabular-nums"
+                style={{ color: style.ink }}
+              >
+                <span>
+                  {String(i + 1).padStart(2, "0")} · {style.emoji}
+                </span>
+                {supported ? <Volume2 size={16} className="text-[#2546E8]" aria-hidden /> : null}
+              </span>
+              <span className="mt-1 text-[22px] font-bold leading-tight tracking-[-0.02em] text-[#191919]" lang="de">
+                {m.de}
+              </span>
+              <span className="mt-0.5 text-[13px] font-semibold text-[#2546E8]">“{m.sound}”</span>
+              <span className="text-[13px] text-[#686863]">{m.en}</span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** The 7 days as tiles, weekend highlighted: tap one to hear it. */
+export function WeekdayGrid({ days }: { days: readonly Weekday[] }) {
+  const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
+  const [active, setActive] = useState<string | null>(null);
+
+  return (
+    <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+      {days.map((d) => (
+        <li key={d.de}>
+          <button
+            type="button"
+            onClick={() => {
+              setActive(d.de);
+              speakGerman(`der ${d.de}`, 0.8);
+            }}
+            disabled={!supported}
+            aria-label={`Listen to ${d.de}, ${d.en}`}
+            className={cn(
+              "flex h-full w-full flex-col items-start rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-default",
+              active === d.de
+                ? "border-[#2546E8] bg-[#EFF2FE]"
+                : d.weekend
+                  ? "border-[#FFD9CC] bg-[#FFF5F1] hover:border-[#FF633D]"
+                  : "border-[#EAEAE5] bg-white hover:border-[#D6D6CF] hover:bg-[#FCFCFA]",
+            )}
+          >
+            <span className="flex w-full items-center justify-between">
+              <span
+                className={cn(
+                  "rounded-md px-1.5 py-0.5 text-[12px] font-bold",
+                  d.weekend ? "bg-[#FF633D] text-white" : "bg-[#EFF2FE] text-[#2546E8]",
+                )}
+              >
+                {d.short}
+              </span>
+              {supported ? <Volume2 size={16} className="text-[#2546E8]" aria-hidden /> : null}
+            </span>
+            <span className="mt-1.5 text-[20px] font-bold leading-tight tracking-[-0.02em] text-[#191919]" lang="de">
+              {d.de}
+            </span>
+            <span className="mt-0.5 text-[13px] font-semibold text-[#2546E8]">“{d.sound}”</span>
+            <span className="text-[13px] text-[#686863]">{d.en}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
   );
 }

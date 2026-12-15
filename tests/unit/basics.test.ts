@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ALPHABET, BASICS_QUIZ, SPECIAL_LETTERS, germanNumber } from "@/lib/public/basics";
+import { ALPHABET, BASICS_QUIZ, MONTHS, SEASONS, SPECIAL_LETTERS, WEEKDAYS, germanNumber } from "@/lib/public/basics";
 
 describe("germanNumber", () => {
   it.each([
@@ -53,5 +53,43 @@ describe("alphabet", () => {
 describe("quiz", () => {
   it("has a valid answer for every question", () => {
     for (const q of BASICS_QUIZ) expect(q.options[q.answer]).toBeDefined();
+  });
+});
+
+describe("months", () => {
+  it("lists all 12 months in order, each in a season", () => {
+    expect(MONTHS.map((m) => m.de)).toEqual([
+      "Januar",
+      "Februar",
+      "März",
+      "April",
+      "Mai",
+      "Juni",
+      "Juli",
+      "August",
+      "September",
+      "Oktober",
+      "November",
+      "Dezember",
+    ]);
+    const seasons = new Set(SEASONS.map((s) => s.id));
+    for (const m of MONTHS) expect(seasons.has(m.season)).toBe(true);
+    for (const s of SEASONS) expect(MONTHS.filter((m) => m.season === s.id)).toHaveLength(3);
+  });
+});
+
+describe("days of the week", () => {
+  it("lists Montag to Sonntag with unique short forms, weekend last", () => {
+    expect(WEEKDAYS.map((d) => d.de)).toEqual([
+      "Montag",
+      "Dienstag",
+      "Mittwoch",
+      "Donnerstag",
+      "Freitag",
+      "Samstag",
+      "Sonntag",
+    ]);
+    expect(new Set(WEEKDAYS.map((d) => d.short)).size).toBe(7);
+    expect(WEEKDAYS.filter((d) => d.weekend).map((d) => d.de)).toEqual(["Samstag", "Sonntag"]);
   });
 });

@@ -8,23 +8,31 @@ import {
   BASICS_PATH,
   BASICS_QUIZ,
   BIG_NUMBERS,
+  DAYS_IN_USE,
+  DAY_TIPS,
+  MONTHS,
+  MONTHS_IN_USE,
+  MONTH_TIPS,
   NUMBERS_0_TO_20,
   NUMBERS_AT_WORK,
+  SEASONS,
+  SEASON_STYLE,
   SPECIAL_LETTERS,
   TENS_20_TO_100,
+  WEEKDAYS,
 } from "@/lib/public/basics";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
-import { AlphabetGrid, NumberConverter, NumberTable } from "@/components/public/basics-blocks";
+import { AlphabetGrid, MonthGrid, NumberConverter, NumberTable, WeekdayGrid } from "@/components/public/basics-blocks";
 import { GrammarQuiz } from "@/components/public/grammar-quiz";
 import { SpeakButton } from "@/components/public/speak-button";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "German alphabet and numbers 1–1000 with pronunciation",
+  title: "German alphabet, numbers, days and months with pronunciation",
   description:
-    "Learn the German alphabet with Ä, Ö, Ü and ß, and numbers from 0 to 1000 with audio. Tap to listen, type any number, and check yourself with a short quiz. Free, no sign-up.",
+    "Learn the German alphabet with Ä, Ö, Ü and ß, numbers from 0 to 1000, the days of the week, and the months and seasons with audio. Tap to listen, type any number, and check yourself with a short quiz. Free, no sign-up.",
   alternates: { canonical: `${SITE_URL}${BASICS_PATH}` },
 };
 
@@ -43,11 +51,12 @@ export default function BasicsPage() {
           eyebrow="German basics · A1"
           accent="#2546E8"
           icon={<CaseSensitive size={24} />}
-          title="The German alphabet and numbers"
+          title="German alphabet, numbers, days and months"
           subtitle="Start here if you are new to German. Tap any letter or number to hear it, then check yourself with a short quiz."
         >
           <ReadingChip onInk>30 letters</ReadingChip>
           <ReadingChip onInk>Numbers 0–999 999</ReadingChip>
+          <ReadingChip onInk>Days and months</ReadingChip>
           <ReadingChip onInk>{BASICS_QUIZ.length} questions</ReadingChip>
         </ReadingHero>
 
@@ -57,6 +66,8 @@ export default function BasicsPage() {
               {[
                 ["#alphabet", "Alphabet"],
                 ["#numbers", "Numbers"],
+                ["#days", "Days"],
+                ["#months", "Months"],
                 ["#quiz", "Quiz"],
               ].map(([href, label]) => (
                 <a
@@ -166,6 +177,94 @@ export default function BasicsPage() {
                       <SpeakButton text={x.de} label={`Listen: ${x.de}`} color="#2546E8" size={16} />
                     </div>
                     <p className="text-[14px] text-[#686863]">{x.en}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section id="days" className={cn(card, "scroll-mt-24")}>
+              <h2 className={h2}>Days of the week (die Wochentage)</h2>
+              <p className={p}>
+                Six of the seven days end in <strong>-tag</strong> (day). Tap a day to hear it. All days are{" "}
+                <strong>der</strong>: der Montag, der Sonntag.
+              </p>
+              <h3 className={h3}>Montag to Sonntag</h3>
+              <WeekdayGrid days={WEEKDAYS} />
+
+              <h3 className={h3}>Days in sentences</h3>
+              <ul className="space-y-2.5">
+                {DAYS_IN_USE.map((x) => (
+                  <li key={x.label} className="rounded-xl border border-[#EAEAE5] px-4 py-3">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">{x.label}</p>
+                    <div className="flex items-start gap-1">
+                      <p className="flex-1 text-[16px] font-semibold text-[#191919]" lang="de">
+                        {x.de}
+                      </p>
+                      <SpeakButton text={x.de} label={`Listen: ${x.de}`} color="#2546E8" size={16} />
+                    </div>
+                    <p className="text-[14px] text-[#686863]">{x.en}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className={h3}>Good to know</h3>
+              <ul className="space-y-2">
+                {DAY_TIPS.map((tip) => (
+                  <li key={tip} className="rounded-xl bg-[#FFF5EC] px-4 py-2.5 text-[15px] text-[#4A4A46]">
+                    💡 {tip}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section id="months" className={cn(card, "scroll-mt-24")}>
+              <h2 className={h2}>Months and seasons (die Monate und Jahreszeiten)</h2>
+              <p className={p}>
+                Most German months look like the English ones, but they sound different. Tap a month to hear it. All
+                months are <strong>der</strong>: der Januar, der Mai.
+              </p>
+              <h3 className={h3}>The 12 months</h3>
+              <MonthGrid months={MONTHS} />
+
+              <h3 className={h3}>The seasons</h3>
+              <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {SEASONS.map((s) => (
+                  <li key={s.id} className="rounded-xl px-3.5 py-3" style={{ backgroundColor: SEASON_STYLE[s.id].bg }}>
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-[16px] font-bold text-[#191919]" lang="de">
+                        {SEASON_STYLE[s.id].emoji} {s.de}
+                      </p>
+                      <SpeakButton text={s.de} label={`Listen: ${s.de}`} color="#2546E8" size={16} rate={0.8} />
+                    </div>
+                    <p className="text-[13px] text-[#686863]">{s.en}</p>
+                    <p className="text-[13px] font-semibold" style={{ color: SEASON_STYLE[s.id].ink }} lang="de">
+                      {s.months}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className={h3}>Months in sentences</h3>
+              <ul className="space-y-2.5">
+                {MONTHS_IN_USE.map((x) => (
+                  <li key={x.label} className="rounded-xl border border-[#EAEAE5] px-4 py-3">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">{x.label}</p>
+                    <div className="flex items-start gap-1">
+                      <p className="flex-1 text-[16px] font-semibold text-[#191919]" lang="de">
+                        {x.de}
+                      </p>
+                      <SpeakButton text={x.de} label={`Listen: ${x.de}`} color="#2546E8" size={16} />
+                    </div>
+                    <p className="text-[14px] text-[#686863]">{x.en}</p>
+                  </li>
+                ))}
+              </ul>
+
+              <h3 className={h3}>Good to know</h3>
+              <ul className="space-y-2">
+                {MONTH_TIPS.map((tip) => (
+                  <li key={tip} className="rounded-xl bg-[#FFF5EC] px-4 py-2.5 text-[15px] text-[#4A4A46]">
+                    💡 {tip}
                   </li>
                 ))}
               </ul>

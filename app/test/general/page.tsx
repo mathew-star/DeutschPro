@@ -6,11 +6,12 @@ import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 
-// Static, refreshed every minute and on admin question edits (revalidatePath).
-export const revalidate = 60;
+// Content only changes through the admin panel, whose actions revalidate these
+// pages on demand; the hourly window is just a safety net.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "General German Proficiency Test | WortSchicht",
+  title: "General German Proficiency Test",
   description:
     "Configure and take a free general German test. Choose difficulty, number of questions and a timer, then get a CEFR estimate and AI insight.",
   alternates: { canonical: "/test/general" },

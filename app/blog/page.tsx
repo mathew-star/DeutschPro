@@ -8,9 +8,10 @@ import { t } from "@/lib/design/tokens";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "Community Stories | WortSchicht Blog",
+  title: "Community Stories",
   description:
     "Real stories from people learning German for work in Germany — nurses, electricians, mechanics, and more.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogIndexPage() {

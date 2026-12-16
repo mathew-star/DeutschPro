@@ -5,8 +5,9 @@ import {
   professionVocabMetadata,
 } from "@/app/vocabulary/_lib/vocab-routes";
 
-// Static per profession; refreshed every minute and on admin edits (revalidatePath).
-export const revalidate = 60;
+// Content only changes through the admin panel, whose actions revalidate these
+// pages on demand; the hourly window is just a safety net.
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   try {

@@ -67,7 +67,7 @@ export async function findPublishedPostBySlug(slug: string) {
 
 export function listPublishedSlugs() {
   return db
-    .select({ slug: blogPosts.slug })
+    .select({ slug: blogPosts.slug, publishedAt: blogPosts.publishedAt, createdAt: blogPosts.createdAt })
     .from(blogPosts)
     .where(inArray(blogPosts.status, [...PUBLISHED_STATUSES]))
     .limit(1000);

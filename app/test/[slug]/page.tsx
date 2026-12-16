@@ -8,8 +8,9 @@ import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 
-// Static per profession, refreshed every minute and on admin edits (revalidatePath).
-export const revalidate = 60;
+// Content only changes through the admin panel, whose actions revalidate these
+// pages on demand; the hourly window is just a safety net.
+export const revalidate = 3600;
 
 export async function generateStaticParams() {
   try {
@@ -30,10 +31,10 @@ export async function generateMetadata({
   const profession = await getProfessionBySlug(slug).catch(() => null);
 
   if (!profession) {
-    return { title: "Test not found | WortSchicht" };
+    return { title: "Test not found" };
   }
 
-  const title = `${profession.nameEn} German Test — Profession-Specific | WortSchicht`;
+  const title = `${profession.nameEn} German Test — Profession-Specific`;
   const description = `Take a free German test built for ${profession.nameEn.toLowerCase()}s. Set your difficulty and timer, then get a CEFR estimate and AI insight.`;
 
   return {

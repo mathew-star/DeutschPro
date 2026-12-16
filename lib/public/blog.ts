@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import {
   findPublishedPostBySlug,
   listCommentsForPost,
@@ -91,14 +92,24 @@ export async function getFeaturedBlogPosts(limit = 3): Promise<PublicBlogPost[]>
   return [...featured, ...rest.filter((p) => !seen.has(p.id))].slice(0, limit);
 }
 
-export async function getBlogPostBySlug(slug: string): Promise<PublicBlogPost | null> {
+/** Deduped per request so `generateMetadata` and the page share one query. */
+export const getBlogPostBySlug = cache(async (slug: string): Promise<PublicBlogPost | null> => {
   const row = await findPublishedPostBySlug(slug);
   return row ? mapBlogRow(row) : null;
-}
+});
 
 export async function getPublishedBlogSlugs(): Promise<string[]> {
   const rows = await listPublishedSlugs();
   return rows.map((r) => r.slug);
+}
+
+/**
+ * Published slugs with their publish date, for the sitemap's `lastModified`.
+ * Not `updated_at`: view-count increments bump it, so it means "last viewed".
+ */
+export async function getPublishedBlogSitemapEntries(): Promise<{ slug: string; lastModified: Date }[]> {
+  const rows = await listPublishedSlugs();
+  return rows.map((r) => ({ slug: r.slug, lastModified: r.publishedAt ?? r.createdAt }));
 }
 
 export async function getBlogComments(postId: string): Promise<PublicBlogComment[]> {

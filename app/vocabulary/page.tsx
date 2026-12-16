@@ -6,10 +6,12 @@ import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 
-export const revalidate = 60;
+// Content only changes through the admin panel, whose actions revalidate these
+// pages on demand; the hourly window is just a safety net.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "German Vocabulary by Profession | WortSchicht",
+  title: "German Vocabulary by Profession",
   description:
     "Browse job-specific German vocabulary for nurses, electricians, mechanics and more. Real words used on the job, with pronunciation and example sentences.",
   alternates: { canonical: "/vocabulary" },

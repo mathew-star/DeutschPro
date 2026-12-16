@@ -153,6 +153,14 @@ Neon
 - URL shape: `/vocabulary/[slug]` (the product spec uses `…-german` slugs, so check `profession.slug`), plus `/vocabulary/general`.
 - Each page needs: unique `<title>`, meta description, canonical, JSON-LD, internal links to the matching test, and real content.
 
+### Page metadata (SEO conventions)
+
+- The root layout owns the brand: `title.template` is `%s | WortSchicht` (the blog adds `| WortSchicht Blog`, admin `| WortSchicht Admin`). Pages set a **bare** title; never append the brand by hand. Use `title: { absolute }` only for the homepage.
+- Every indexable page sets `description` and `alternates.canonical`. Thin, empty or per-user pages set `robots: { index: false }`.
+- Don't set `openGraph`/`twitter` titles unless they must differ: Next fills them from the page title. A page that sets `openGraph` replaces the parent's object, so spread `BASE_OPEN_GRAPH` and add `images: DEFAULT_OG_IMAGES` (`lib/public/seo.ts`), except in a segment with its own `opengraph-image` file (test results), where explicit images would override that file.
+- JSON-LD goes through `serializeJsonLd` (`lib/security/json-ld.ts`). Wrap any lookup used by both `generateMetadata` and the page in React `cache()` so it runs once.
+- New indexable routes go in `app/sitemap.ts`; paginated lists list every page (`allPageHrefs`).
+
 ### Blog (`app/blog/*`, `app/api/blog/*`, `lib/public/blog.ts`)
 
 - Public reads are cached/static. Writes require auth and land as `pending`.

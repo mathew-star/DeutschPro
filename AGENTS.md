@@ -76,6 +76,7 @@ Targets: LCP < 2.5s, INP < 200ms, CLS < 0.1 on mid-range mobile/4G.
 - Minimize client JS; dynamic-import charts, editor, and dnd-kit. Check bundle impact.
 - `next/image`, `next/font`, explicit dimensions, no layout shift. Animate only transform/opacity.
 - Measure before/after (Lighthouse, Web Vitals, `EXPLAIN ANALYZE`) and report it.
+- Metadata: pages set a bare `title` (the root template adds the brand), a `description` and a canonical. If a page sets `openGraph`, spread `BASE_OPEN_GRAPH` from `lib/public/seo.ts`. Details in `CLAUDE.md` ("Page metadata").
 
 ## Dependency hygiene
 

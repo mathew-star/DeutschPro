@@ -6,10 +6,12 @@ import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 
-export const revalidate = 60;
+// Content only changes through the admin panel, whose actions revalidate these
+// pages on demand; the hourly window is just a safety net.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Take a German Test — General & Profession | WortSchicht",
+  title: "Take a German Test — General & Profession",
   description:
     "Test your German for free. Choose a general proficiency test or a profession-specific test, set your difficulty and timer, and get an AI-powered CEFR insight.",
   alternates: { canonical: "/test" },

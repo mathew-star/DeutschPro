@@ -3,7 +3,7 @@ import { AuthSinglePage } from "@/components/auth/auth-page";
 import { ResetPasswordForm } from "@/components/auth/password-recovery";
 
 export const metadata: Metadata = {
-  title: "Choose a new password | WortSchicht",
+  title: "Choose a new password",
   robots: { index: false, follow: false },
 };
 

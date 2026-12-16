@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowRight, Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
+import { placeAuthError, type AuthField, type AuthMode } from "@/lib/auth/auth-errors";
 import { lastOAuthError, oauthErrorMessage } from "@/lib/auth/oauth";
 import { checkUsernameAction, type UsernameCheck } from "@/lib/account/actions";
 import { signUpSchema } from "@/lib/account/profile";
@@ -13,8 +14,8 @@ import { safeRedirectPath } from "@/lib/security/safe-redirect";
 import { t } from "@/lib/design/tokens";
 import { MemberPass } from "@/components/auth/member-pass";
 
-type Mode = "login" | "signup";
-type FieldName = "name" | "username" | "email" | "password";
+type Mode = AuthMode;
+type FieldName = AuthField;
 type FieldErrors = Partial<Record<FieldName, string>>;
 
 /** Why the visitor was sent here, read from `?next=` (shown above the form). */
@@ -24,38 +25,6 @@ function reasonFor(next: string): string | null {
   if (next.startsWith("/account")) return null;
   if (next.startsWith("/blog/")) return "join the discussion";
   return null;
-}
-
-type ServerError = { status: number; code?: string; message?: string };
-
-/** Maps an auth error to the field it belongs to, or to the form as a whole. */
-function placeError(error: ServerError, mode: Mode): { field?: FieldName; message: string } {
-  if (error.status === 429) return { message: "Too many attempts. Wait a minute, then try again." };
-  switch (error.code) {
-    case "INVALID_EMAIL_OR_PASSWORD":
-      return { message: "That email and password don't match an account." };
-    case "USER_ALREADY_EXISTS":
-    case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
-      return { field: "email", message: "This email already has an account. Sign in instead." };
-    case "USERNAME_TAKEN":
-    case "INVALID_USERNAME":
-      return { field: "username", message: error.message ?? "Choose a different username." };
-    case "INVALID_NAME":
-      return { field: "name", message: error.message ?? "Check your name." };
-    case "PASSWORD_TOO_SHORT":
-      return { field: "password", message: "Use at least 10 characters." };
-    case "PASSWORD_TOO_LONG":
-      return { field: "password", message: "Use at most 128 characters." };
-    case "INVALID_EMAIL":
-      return { field: "email", message: "Enter a valid email address." };
-    default:
-      return {
-        message:
-          mode === "login"
-            ? "We couldn't sign you in. Please try again."
-            : "We couldn't create your account. Please try again.",
-      };
-  }
 }
 
 export function FieldRow({
@@ -79,23 +48,19 @@ export function FieldRow({
     <div>
       <div className="auth-field__label-row">
         <label htmlFor={id} className="auth-field__label">
-          <span className={error ? "auth-field__index auth-field__index--error" : "auth-field__index"}>
-            {index}
-          </span>
+          <span className={error ? "auth-field__index auth-field__index--error" : "auth-field__index"}>{index}</span>
           <span className="auth-field__name">{label}</span>
         </label>
         {aside}
       </div>
-      <div className={error ? "auth-field-control auth-field-control--error" : "auth-field-control"}>
-        {children}
-      </div>
+      <div className={error ? "auth-field-control auth-field-control--error" : "auth-field-control"}>{children}</div>
       <div id={`${id}-msg`} className="auth-field__msg" aria-live="polite">
         {error ? (
           <span className="inline-flex items-start gap-1.5" style={{ color: t.error }}>
             <X size={13} className="mt-[2px] shrink-0" aria-hidden /> {error}
           </span>
         ) : (
-          hint ?? null
+          (hint ?? null)
         )}
       </div>
     </div>
@@ -244,7 +209,7 @@ export function AuthForm({
           : await authClient.signIn.email({ email: email.trim(), password });
 
       if (error) {
-        const placed = placeError(error, mode);
+        const placed = placeAuthError(error, mode);
         if (placed.field) {
           setFieldErrors({ [placed.field]: placed.message });
           focusField(placed.field);
@@ -273,7 +238,7 @@ export function AuthForm({
         errorCallbackURL: `/${mode}?error=oauth&next=${encodeURIComponent(next)}`,
       });
       if (error) {
-        setFormError(placeError(error, mode).message);
+        setFormError(placeAuthError(error, mode).message);
         setLoading(false);
       }
     } catch {
@@ -306,17 +271,24 @@ export function AuthForm({
     <form onSubmit={handleSubmit} noValidate className="auth-form" aria-busy={loading}>
       {googleEnabled ? (
         <>
-          <button
-            type="button"
-            onClick={handleGoogle}
-            disabled={loading}
-            className="auth-google"
-          >
+          <button type="button" onClick={handleGoogle} disabled={loading} className="auth-google">
             <svg aria-hidden width="17" height="17" viewBox="0 0 48 48">
-              <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" />
-              <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-              <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-              <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z" />
+              <path
+                fill="#FFC107"
+                d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z"
+              />
+              <path
+                fill="#FF3D00"
+                d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"
+              />
+              <path
+                fill="#4CAF50"
+                d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"
+              />
+              <path
+                fill="#1976D2"
+                d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"
+              />
             </svg>
             Continue with Google
           </button>
@@ -383,7 +355,9 @@ export function AuthForm({
         index={mode === "signup" ? "03" : "01"}
         label="Email"
         error={fieldErrors.email}
-        hint={mode === "signup" ? <span style={{ color: t.graphite }}>Private. Never shown on the site.</span> : undefined}
+        hint={
+          mode === "signup" ? <span style={{ color: t.graphite }}>Private. Never shown on the site.</span> : undefined
+        }
       >
         <input
           ref={emailRef}
@@ -425,7 +399,10 @@ export function AuthForm({
           capsLock ? (
             <span style={{ color: t.ochre }}>Caps Lock is on</span>
           ) : mode === "signup" ? (
-            <span className="inline-flex items-center gap-1.5" style={{ color: password.length >= 10 ? t.moss : t.graphite }}>
+            <span
+              className="inline-flex items-center gap-1.5"
+              style={{ color: password.length >= 10 ? t.moss : t.graphite }}
+            >
               {password.length >= 10 ? <Check size={12} aria-hidden /> : null}
               At least 10 characters{password ? ` · ${password.length}` : ""}
             </span>

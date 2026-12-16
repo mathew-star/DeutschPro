@@ -2,6 +2,7 @@ import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/components/site/site-footer";
 import { LandingBrand } from "./landing-header";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/public/contact";
+import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
 
 export function LandingFooter() {
   return (
@@ -41,6 +42,9 @@ export function LandingFooter() {
         <div className="lp-footer__base">
           <span>© {new Date().getFullYear()} WortSchicht</span>
           <span>Free tests. No sign-up for tests or vocabulary.</span>
+          <span>
+            <Link href={IMPRESSUM_PATH}>Impressum</Link> · <Link href={PRIVACY_PATH}>Privacy</Link>
+          </span>
         </div>
       </div>
     </footer>

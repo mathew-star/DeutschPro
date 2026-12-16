@@ -10,6 +10,7 @@ import { DAILY_PATH } from "@/lib/public/daily";
 import { BASICS_PATH } from "@/lib/public/basics";
 import { CHALLENGES, CHALLENGE_PATH, challengePath } from "@/lib/public/challenge";
 import { ABOUT_PATH } from "@/lib/public/about";
+import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
 import { ROADMAP_PATH } from "@/lib/public/roadmap";
 
 // Rebuilt hourly so new professions and approved stories get listed.
@@ -53,6 +54,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page(BASICS_PATH, 0.8, "monthly"),
     page(CHALLENGE_PATH, 0.7, "weekly"),
     page(ABOUT_PATH, 0.5, "monthly"),
+    page(IMPRESSUM_PATH, 0.1, "monthly"),
+    page(PRIVACY_PATH, 0.1, "monthly"),
     ...CHALLENGES.map((c) => page(challengePath(c.slug), 0.6, "monthly")),
     ...GRAMMAR_TOPICS.map((t) => page(grammarTopicPath(t.slug), 0.7, "monthly")),
     ...(["reading", "listening"] as const).flatMap((mode) => [

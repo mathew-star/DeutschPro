@@ -35,6 +35,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog/login", destination: "/login", permanent: true },
       { source: "/blog/signup", destination: "/signup", permanent: true },
+      // Common names for the legal pages.
+      { source: "/imprint", destination: "/impressum", permanent: true },
+      { source: "/datenschutz", destination: "/privacy", permanent: true },
     ];
   },
   async headers() {

@@ -6,6 +6,7 @@ import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { getGeneralVocabPage, getProfessionVocabPage } from "@/lib/public/content";
 import { pageHref, parsePageParam } from "@/lib/public/pagination";
 import { SITE_URL, VocabListView } from "@/components/public/vocab-list-view";
+import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES } from "@/lib/public/seo";
 
 /**
  * Shared loaders/renderers for `/vocabulary/[slug]` (+ `/page/[page]`) and
@@ -35,11 +36,11 @@ export function resolvePagedParam(raw: string, basePath: string): number {
 
 export async function professionVocabMetadata(slug: string, page: number): Promise<Metadata> {
   const data = await getProfessionVocabPage(slug, page);
-  if (!data) return { title: "Vocabulary not found | WortSchicht" };
+  if (!data) return { title: "Vocabulary not found" };
 
   const { profession, vocab } = data;
   const path = pageHref(professionPath(profession.slug), page);
-  const title = `${profession.nameEn} German Vocabulary — Words & Phrases${pageSuffix(page, vocab.pageCount)} | WortSchicht`;
+  const title = `${profession.nameEn} German Vocabulary — Words & Phrases${pageSuffix(page, vocab.pageCount)}`;
   const description = `Essential German vocabulary for ${profession.nameEn.toLowerCase()}s (${profession.nameDe}). Real on-the-job terms with pronunciation and example sentences. Free, no sign-up.`;
 
   return {
@@ -47,7 +48,7 @@ export async function professionVocabMetadata(slug: string, page: number): Promi
     description,
     // Each page canonicalises to itself: pages 2+ hold different terms.
     alternates: { canonical: path },
-    openGraph: { title, description, type: "article", url: `${SITE_URL}${path}` },
+    openGraph: { ...BASE_OPEN_GRAPH, images: DEFAULT_OG_IMAGES, title, description, url: `${SITE_URL}${path}` },
     // An empty list is thin content; keep it out of search until terms exist.
     ...(vocab.total === 0 && { robots: { index: false, follow: true } }),
   };
@@ -93,10 +94,10 @@ const GENERAL_DESCRIPTION =
 
 export async function generalVocabMetadata(page: number): Promise<Metadata> {
   const vocab = await getGeneralVocabPage(page);
-  if (!vocab) return { title: "Vocabulary not found | WortSchicht" };
+  if (!vocab) return { title: "Vocabulary not found" };
 
   const path = pageHref(GENERAL_PATH, page);
-  const title = `General German Vocabulary — Everyday Words & Phrases${pageSuffix(page, vocab.pageCount)} | WortSchicht`;
+  const title = `General German Vocabulary — Everyday Words & Phrases${pageSuffix(page, vocab.pageCount)}`;
   const description =
     "Essential everyday German vocabulary for life and work in Germany. Real terms with pronunciation and example sentences. Free, no sign-up.";
 
@@ -104,7 +105,7 @@ export async function generalVocabMetadata(page: number): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: path },
-    openGraph: { title, description, type: "article", url: `${SITE_URL}${path}` },
+    openGraph: { ...BASE_OPEN_GRAPH, images: DEFAULT_OG_IMAGES, title, description, url: `${SITE_URL}${path}` },
     ...(vocab.total === 0 && { robots: { index: false, follow: true } }),
   };
 }

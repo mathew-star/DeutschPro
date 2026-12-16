@@ -73,13 +73,16 @@ export async function getActiveProfessions(): Promise<PublicProfession[]> {
   return rows.map(mapProfession);
 }
 
-/** Active profession by slug, or null when missing/inactive. */
-export async function getProfessionBySlug(
-  slug: string
-): Promise<PublicProfession | null> {
-  const row = await findActiveProfessionWithCount(slug);
-  return row ? mapProfession(row) : null;
-}
+/**
+ * Active profession by slug, or null when missing/inactive. Deduped per request
+ * so `generateMetadata` and the page share one query.
+ */
+export const getProfessionBySlug = cache(
+  async (slug: string): Promise<PublicProfession | null> => {
+    const row = await findActiveProfessionWithCount(slug);
+    return row ? mapProfession(row) : null;
+  }
+);
 
 export interface VocabPage {
   items: PublicVocabItem[];

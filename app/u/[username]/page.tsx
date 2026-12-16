@@ -5,6 +5,7 @@ import { BookOpen, CalendarDays } from "lucide-react";
 import { getPublicProfile, safeDecode } from "@/lib/public/profiles";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
 import { serializeJsonLd } from "@/lib/security/json-ld";
+import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES } from "@/lib/public/seo";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { BlogCard } from "@/components/blog/blog-card";
 
@@ -23,9 +24,9 @@ type Props = { params: Promise<{ username: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
   const profile = await getPublicProfile(username);
-  if (!profile) return { title: "Profile not found | WortSchicht" };
+  if (!profile) return { title: "Profile not found" };
 
-  const title = `${profile.name} (@${profile.username}) | WortSchicht`;
+  const title = `${profile.name} (@${profile.username})`;
   const description =
     profile.bio ||
     `${profile.name}${profile.profession ? `, ${profile.profession.name},` : ""} shares their experience learning German for work on WortSchicht.`;
@@ -33,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: `/u/${profile.username}` },
-    openGraph: { title, description, type: "profile", url: `${SITE_URL}/u/${profile.username}` },
+    openGraph: { ...BASE_OPEN_GRAPH, images: DEFAULT_OG_IMAGES, title, description, type: "profile", url: `${SITE_URL}/u/${profile.username}` },
     // A profile with no published stories is thin content.
     ...(profile.publishedCount === 0 && { robots: { index: false, follow: true } }),
   };

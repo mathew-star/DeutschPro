@@ -3,7 +3,7 @@ import { ADMIN_ROLES, USER_ROLES } from "@/lib/types/roles";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = {
-  title: "Settings | WortSchicht Admin",
+  title: "Settings",
 };
 
 export default function AdminSettingsPage() {

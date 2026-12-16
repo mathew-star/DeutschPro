@@ -13,7 +13,7 @@ import { VerifyEmailButton } from "@/components/account/verify-email";
 import { isEmailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = {
-  title: "Account settings | WortSchicht",
+  title: "Account settings",
   robots: { index: false, follow: false },
 };
 

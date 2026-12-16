@@ -5,7 +5,7 @@ import { ForgotPasswordForm } from "@/components/auth/password-recovery";
 import { isEmailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = {
-  title: "Forgot your password? | WortSchicht",
+  title: "Forgot your password?",
   description: "Get a link to choose a new WortSchicht password.",
   alternates: { canonical: "/forgot-password" },
   robots: { index: false, follow: true },

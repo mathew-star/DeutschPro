@@ -14,11 +14,10 @@ import {
   professionCategoryHint,
 } from "@/lib/public/blog";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { SITE_URL } from "@/lib/public/site-url";
+import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES, SITE_NAME } from "@/lib/public/seo";
 
 export const revalidate = 60;
-
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://deutschpro.dev";
 
 export async function generateStaticParams() {
   try {
@@ -36,17 +35,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getBlogPostBySlug(slug);
-  if (!post) return { title: "Story not found | WortSchicht" };
+  if (!post) return { title: "Story not found" };
 
   return {
-    title: `${post.title} | WortSchicht Blog`,
+    title: post.title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
+      ...BASE_OPEN_GRAPH,
+      images: DEFAULT_OG_IMAGES,
       title: post.title,
       description: post.excerpt,
       type: "article",
       url: `${SITE_URL}/blog/${post.slug}`,
+      publishedTime: post.publishedAt ?? post.createdAt,
+      authors: post.authorUsername ? [`${SITE_URL}/u/${post.authorUsername}`] : [post.authorName],
+      ...(post.professionTag && { tags: [post.professionTag] }),
     },
   };
 }
@@ -76,6 +80,10 @@ export default async function BlogPostPage({
     },
     datePublished: post.publishedAt ?? post.createdAt,
     url: `${SITE_URL}/blog/${post.slug}`,
+    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    inLanguage: "en",
+    wordCount: post.wordCount,
+    publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icons/512` },
   };
 
   return (

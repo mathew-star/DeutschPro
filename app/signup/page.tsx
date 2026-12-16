@@ -4,7 +4,7 @@ import { isGoogleEnabled } from "@/lib/auth/providers";
 import { isEmailEnabled } from "@/lib/email/send";
 
 export const metadata: Metadata = {
-  title: "Create your account | WortSchicht",
+  title: "Create your account",
   description: "Join the WortSchicht community to share your German-for-work story and comment on others.",
   alternates: { canonical: "/signup" },
 };

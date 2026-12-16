@@ -6,7 +6,7 @@ import { getUserBlogPosts } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
 
 export const metadata = {
-  title: "My posts | WortSchicht Blog",
+  title: "My posts",
 };
 
 export default async function MyPostsPage({

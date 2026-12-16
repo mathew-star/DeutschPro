@@ -1,33 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Inter, IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/public/site-url";
+import { BASE_OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME } from "@/lib/public/seo";
 import { TutorChat } from "@/components/public/tutor-chat";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { PwaRegistration } from "@/components/public/pwa-registration";
 import { Analytics } from "@vercel/analytics/next";
 
-// next/font injects --font-syne and --font-inter as CSS variables on <html>.
-// globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
-const syne = Syne({
-    subsets: ["latin"],
-    weight: ["600", "700", "800"],
-    variable: "--font-syne",
-    display: "swap",
-});
-
-const inter = Inter({
-    subsets: ["latin"],
-    weight: ["400", "500", "600"],
-    variable: "--font-inter",
-    display: "swap",
-});
-
+// next/font injects each family as a CSS variable on <html>; globals.css maps
+// them into Tailwind's font-sans / font-mono / font-heading utilities.
+// Not preloaded: public pages render in Onest (public-theme.css), so these are
+// mostly admin and small mono labels. They still load on first use (swap), but
+// no longer compete with the LCP for bandwidth on every page.
 const ibmPlexSans = IBM_Plex_Sans({
     subsets: ["latin"],
     weight: ["400", "500", "600", "700"],
     variable: "--font-plex-sans",
     display: "swap",
+    preload: false,
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
@@ -35,6 +26,7 @@ const ibmPlexMono = IBM_Plex_Mono({
     weight: ["400", "500", "600", "700"],
     variable: "--font-plex-mono",
     display: "swap",
+    preload: false,
 });
 
 const unbounded = Unbounded({
@@ -42,43 +34,27 @@ const unbounded = Unbounded({
     weight: ["400", "500", "600", "700", "800", "900"],
     variable: "--font-unbounded",
     display: "swap",
+    preload: false,
 });
 
 export const metadata: Metadata = {
     // Resolves relative canonical/OG URLs to absolute ones.
     metadataBase: new URL(SITE_URL),
-    title: "WortSchicht — German for Skilled Workers: Tests, B1 Mock Exam & Job Vocabulary",
-    description:
-        "Free German practice for nurses, electricians, chefs and 20+ professions: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. No sign-up.",
-    keywords: [
-        "German level test",
-        "CEFR German",
-        "German for nurses",
-        "German for electricians",
-        "profession German vocabulary",
-        "free German test",
-        "Deutsch Test",
-        "B1 mock exam",
-        "B1 Prüfung Übung",
-        "German listening practice",
-        "German reading practice",
-        "German for chefs",
-    ],
-    openGraph: {
-        title: "WortSchicht — Test Your German For The Job You're Moving To",
-        description:
-            "German for skilled workers: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. Free, no sign-up.",
-        type: "website",
-        locale: "en_US",
+    title: {
+        default: SITE_NAME,
+        // Child pages set a bare title; the brand is appended once, here.
+        template: `%s | ${SITE_NAME}`,
     },
-    twitter: {
-        card: "summary_large_image",
-        title: "WortSchicht — German Tests for Workers",
-        description:
-            "Test your German, practise reading and listening for your job, and try a full B1 mock exam. Free, no sign-up.",
-    },
+    description: SITE_DESCRIPTION,
+    applicationName: SITE_NAME,
+    // No title/description here on purpose: Next fills og:/twitter: title and
+    // description from each page's own metadata only when the inherited
+    // openGraph has none. Setting them here would stamp the homepage headline
+    // onto every shared link.
+    openGraph: BASE_OPEN_GRAPH,
+    twitter: { card: "summary_large_image" },
     robots: { index: true, follow: true },
-    appleWebApp: { capable: true, title: "WortSchicht", statusBarStyle: "default" },
+    appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
     icons: { apple: "/icons/192" },
 };
 
@@ -96,7 +72,7 @@ export default function RootLayout({
     return (
         // Font CSS variables injected here — available to ALL pages (admin + user)
         // No background forced at body level — each page/layout owns its own bg
-        <html lang="en" className={`${syne.variable} ${inter.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} ${landingFontVariables}`}>
+        <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} ${landingFontVariables}`}>
             <body>
                 {children}
                 <TutorChat />

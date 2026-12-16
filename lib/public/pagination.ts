@@ -19,6 +19,11 @@ export function pageHref(basePath: string, page: number): string {
   return page <= 1 ? basePath : `${basePath}/page/${page}`;
 }
 
+/** Every page URL of a paginated list, page 1 first (for the sitemap). */
+export function allPageHrefs(basePath: string, total: number, pageSize: number): string[] {
+  return Array.from({ length: pageCountFor(total, pageSize) }, (_, i) => pageHref(basePath, i + 1));
+}
+
 export type PageItem = { type: "page"; page: number } | { type: "gap"; key: string };
 
 /**

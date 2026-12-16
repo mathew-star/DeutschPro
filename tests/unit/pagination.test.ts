@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pageCountFor, pageHref, pageItems, parsePageParam } from "@/lib/public/pagination";
+import { allPageHrefs, pageCountFor, pageHref, pageItems, parsePageParam } from "@/lib/public/pagination";
 
 const render = (items: ReturnType<typeof pageItems>) =>
   items.map((i) => (i.type === "gap" ? "…" : String(i.page))).join(" ");
@@ -31,5 +31,20 @@ describe("pagination", () => {
     expect(render(pageItems(100, 100))).toBe("1 … 99 100");
     expect(render(pageItems(2, 4))).toBe("1 2 3 4");
     expect(render(pageItems(1, 1))).toBe("1");
+  });
+});
+
+describe("allPageHrefs", () => {
+  it("lists the base URL alone for an empty or single-page list", () => {
+    expect(allPageHrefs("/vocabulary/general", 0, 50)).toEqual(["/vocabulary/general"]);
+    expect(allPageHrefs("/vocabulary/general", 50, 50)).toEqual(["/vocabulary/general"]);
+  });
+
+  it("lists every later page under /page/n", () => {
+    expect(allPageHrefs("/vocabulary/nurse-german", 101, 50)).toEqual([
+      "/vocabulary/nurse-german",
+      "/vocabulary/nurse-german/page/2",
+      "/vocabulary/nurse-german/page/3",
+    ]);
   });
 });

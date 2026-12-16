@@ -30,7 +30,7 @@ export async function generateMetadata({
   const { token } = await params;
   const session = await loadSession(token);
   return {
-    title: session ? "Your German test in progress | WortSchicht" : "Test not found | WortSchicht",
+    title: session ? "Your German test in progress" : "Test not found",
     robots: { index: false, follow: false },
   };
 }

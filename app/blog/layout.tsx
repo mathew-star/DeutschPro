@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { t } from "@/lib/design/tokens";
+import { SITE_NAME } from "@/lib/public/seo";
 
 export const metadata: Metadata = {
-  title: "Community Stories | WortSchicht Blog",
+  title: {
+    default: "Community Stories",
+    template: `%s | ${SITE_NAME} Blog`,
+  },
 };
 
 export default function BlogLayout({ children }: { children: React.ReactNode }) {

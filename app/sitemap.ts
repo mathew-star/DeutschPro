@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
-import { getActiveProfessionSlugs } from "@/lib/public/content";
-import { getPublishedBlogSlugs } from "@/lib/public/blog";
+import { getActiveProfessions, getGeneralVocabCount } from "@/lib/public/content";
+import { getPublishedBlogSitemapEntries } from "@/lib/public/blog";
+import { allPageHrefs, VOCAB_PAGE_SIZE } from "@/lib/public/pagination";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PRACTICE_PROFESSIONS, practiceProfessionPath, practiceStoryPath } from "@/lib/public/reading";
 import { MOCK_EXAMS, mockExamPath } from "@/lib/public/exam";
@@ -15,9 +16,10 @@ import { ROADMAP_PATH } from "@/lib/public/roadmap";
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [professionSlugs, blogSlugs] = await Promise.all([
-    getActiveProfessionSlugs(),
-    getPublishedBlogSlugs(),
+  const [professions, generalVocabCount, blogEntries] = await Promise.all([
+    getActiveProfessions(),
+    getGeneralVocabCount(),
+    getPublishedBlogSitemapEntries(),
   ]);
 
   const page = (
@@ -30,12 +32,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   });
 
+  // Every page of a vocabulary list is indexable (each canonicalises to itself),
+  // but pages 2+ are only linked from page 1's pager, so list them here. Empty
+  // lists are noindex, so they're left out.
+  const vocabPages = (basePath: string, total: number) =>
+    total === 0 ? [] : allPageHrefs(basePath, total, VOCAB_PAGE_SIZE).map((path) => page(path, 0.8, "weekly"));
+
   return [
     page("/", 1, "weekly"),
     page("/test", 0.9, "weekly"),
     page("/test/general", 0.9, "weekly"),
     page("/vocabulary", 0.9, "weekly"),
-    page("/vocabulary/general", 0.8, "weekly"),
+    ...vocabPages("/vocabulary/general", generalVocabCount),
     page("/blog", 0.6, "daily"),
     page("/exam", 0.8, "weekly"),
     ...MOCK_EXAMS.map((m) => page(mockExamPath(m.slug), 0.7, "monthly")),
@@ -54,10 +62,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ...p.stories.map((s) => page(practiceStoryPath(mode, p.slug, s.slug), 0.6, "monthly")),
       ]),
     ]),
-    ...professionSlugs.flatMap((slug) => [
-      page(`/test/${slug}`, 0.8, "weekly"),
-      page(`/vocabulary/${slug}`, 0.8, "weekly"),
+    ...professions.flatMap((p) => [
+      page(`/test/${p.slug}`, 0.8, "weekly"),
+      ...vocabPages(`/vocabulary/${p.slug}`, p.vocabCount),
     ]),
-    ...blogSlugs.map((slug) => page(`/blog/${slug}`, 0.5, "monthly")),
+    ...blogEntries.map(({ slug, lastModified }) => ({
+      ...page(`/blog/${slug}`, 0.5, "monthly"),
+      lastModified,
+    })),
   ];
 }

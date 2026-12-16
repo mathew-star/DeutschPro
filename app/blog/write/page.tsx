@@ -7,7 +7,7 @@ import { getUserBlogPosts } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
 
 export const metadata = {
-  title: "Write your story | WortSchicht Blog",
+  title: "Write your story",
 };
 
 export default async function BlogWritePage({

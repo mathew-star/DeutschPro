@@ -57,9 +57,6 @@
   --font-heading: var(--font-unbounded), var(--font-sans);
   --font-display: var(--font-unbounded), var(--font-sans);
 
-  --font-syne: var(--font-syne), sans-serif;
-  --font-inter: var(--font-inter), sans-serif;
-
   /* ── WortSchicht landing page brand tokens ──────────────────────────────── */
   /* Scoped with --brand- prefix so they never collide with shadcn tokens     */
   --color-brand-base: #0A0A0F;

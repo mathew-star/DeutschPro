@@ -4,7 +4,7 @@ import { AdminLoginForm } from "@/components/admin/login-form";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export const metadata: Metadata = {
-  title: "Admin Login | WortSchicht",
+  title: "Admin sign in",
 };
 
 export default function AdminLoginPage() {

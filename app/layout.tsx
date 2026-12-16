@@ -3,7 +3,7 @@ import { IBM_Plex_Sans, IBM_Plex_Mono, Unbounded } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/public/site-url";
 import { BASE_OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME } from "@/lib/public/seo";
-import { TutorChat } from "@/components/public/tutor-chat";
+import { TutorChatMount } from "@/components/public/tutor-chat-mount";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { PwaRegistration } from "@/components/public/pwa-registration";
 import { Analytics } from "@vercel/analytics/next";
@@ -75,7 +75,7 @@ export default function RootLayout({
         <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} ${landingFontVariables}`}>
             <body>
                 {children}
-                <TutorChat />
+                <TutorChatMount />
                 <PwaRegistration />
                 <Analytics />
             </body>

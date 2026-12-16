@@ -51,7 +51,7 @@ export default function Image() {
             you&apos;re moving to.
           </div>
           <div style={{ fontSize: 32, color: t.fog, marginTop: 28 }}>
-            Level tests · B1 mock exam · Vocabulary for 20+ professions
+            Level tests · B1 mock exam · Vocabulary for 15 professions
           </div>
         </div>
         <div style={{ fontSize: 28, color: t.fog }}>Free · No sign-up</div>

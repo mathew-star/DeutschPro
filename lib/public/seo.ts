@@ -3,7 +3,7 @@ export const SITE_NAME = "WortSchicht";
 
 /** Default meta description for pages that don't set their own. */
 export const SITE_DESCRIPTION =
-  "Free German practice for nurses, electricians, chefs and 20+ professions: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. No sign-up.";
+  "Free German practice for 15 professions, from nurses and electricians to chefs: a level test with AI feedback, reading and listening stories from real workplaces, and a full B1 mock exam. No sign-up.";
 
 /**
  * Site-wide Open Graph fields. A page that sets its own `openGraph` replaces the

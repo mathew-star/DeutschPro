@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { t } from "@/lib/design/tokens";
+import { OgBrand } from "@/lib/og/brand";
 import { SITE_NAME } from "@/lib/public/seo";
 
 // Keep in sync with DEFAULT_OG_IMAGE in lib/public/seo.ts.
@@ -26,23 +27,7 @@ export default function Image() {
           color: t.prose,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              border: `3px solid ${t.signal}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 700,
-            }}
-          >
-            D.
-          </div>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>{SITE_NAME}</div>
-        </div>
+        <OgBrand />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1.05, letterSpacing: -2 }}>
             German for the job

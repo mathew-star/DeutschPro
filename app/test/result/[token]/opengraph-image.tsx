@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
+import { OgBrand } from "@/lib/og/brand";
 import { levelBoundNote } from "@/lib/public/test-config";
 
 export const alt = "WortSchicht German test result";
@@ -41,23 +42,7 @@ export default async function Image({ params }: { params: Promise<{ token: strin
           color: t.prose,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              border: `3px solid ${t.signal}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 30,
-              fontWeight: 700,
-            }}
-          >
-            D.
-          </div>
-          <div style={{ fontSize: 34, fontWeight: 700 }}>WortSchicht</div>
-        </div>
+        <OgBrand />
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 34, color: t.fog }}>{test}</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 28, marginTop: 8 }}>

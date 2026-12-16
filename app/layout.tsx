@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/public/site-url";
 import { TutorChat } from "@/components/public/tutor-chat";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { PwaRegistration } from "@/components/public/pwa-registration";
+import { Analytics } from "@vercel/analytics/next";
 
 // next/font injects --font-syne and --font-inter as CSS variables on <html>.
 // globals.css @theme block maps them into Tailwind utility classes (font-syne, font-inter).
@@ -100,6 +101,7 @@ export default function RootLayout({
                 {children}
                 <TutorChat />
                 <PwaRegistration />
+                <Analytics />
             </body>
         </html>
     );

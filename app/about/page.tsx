@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import { ABOUT_PATH, FOUNDERS, OFFERS } from "@/lib/public/about";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingHero } from "@/components/public/reading-hero";
+import { PageHeader } from "@/components/public/page-header";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
@@ -22,13 +22,11 @@ export default function AboutPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="About us"
-          accent="#2546E8"
-          icon={<Users size={24} />}
           title="German for the people who came to work"
-          subtitle="WortSchicht is free German practice for people building a working life in Germany: nurses, carers, electricians, mechanics and Ausbildung learners."
+          description="WortSchicht is free German practice for people building a working life in Germany: nurses, carers, electricians, mechanics and Ausbildung learners."
         />
 
         <section className="px-5 sm:px-8 py-10 sm:py-12">

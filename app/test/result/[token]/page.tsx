@@ -6,6 +6,7 @@ import { RotateCcw, BookOpen, LayoutGrid } from "lucide-react";
 import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
+import { PageHeader } from "@/components/public/page-header";
 import { ResultSummary } from "@/components/test/result-summary";
 import { AiInsightCard } from "@/components/test/ai-insight-card";
 import { AnswerReview } from "@/components/test/answer-review";
@@ -63,45 +64,24 @@ export default async function TestResultPage({
 
   const subtitle =
     view.testType === "profession" && view.professionName
-      ? `Profession: ${view.professionName}`
-      : "General German proficiency";
+      ? `${view.professionName} German test`
+      : "General German test";
 
   return (
     <div className="landing-base flex min-h-screen flex-col antialiased">
       <PublicHeader />
 
       <main className="flex-1 relative">
-        {/* Ink hero strip */}
-        <section
-          className="px-5 sm:px-8 pt-10 pb-16 relative"
-          style={{ background: t.ink }}
-        >
-          <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
-          <div className="max-w-3xl mx-auto relative z-10">
-            <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: t.signalOnInk }}>
-              Form DP-02 · Result protocol
-            </p>
-            <h1
-              className="font-bold"
-              style={{
-                fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)",
-                color: t.prose,
-                fontFamily: "var(--font-unbounded), sans-serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Your results are in.
-            </h1>
-            <p className="mt-3 max-w-xl text-[15px]" style={{ color: t.fog }}>
-              CEFR estimate, skill breakdown, and a written coach note based on the answers you
-              gave — not generic textbook advice.
-            </p>
-          </div>
-        </section>
+        <PageHeader
+          width="narrow"
+          eyebrow={subtitle}
+          title="Your results are in."
+          description="CEFR estimate, skill breakdown, and a written coach note based on the answers you gave, not generic textbook advice."
+        />
 
         {/* Paper protocol body */}
         <section
-          className="px-5 sm:px-8 py-12 relative -mt-8"
+          className="px-5 sm:px-8 py-10 sm:py-12 relative"
           style={{ background: t.paper }}
         >
           <div className="absolute inset-0 blueprint-grid-paper pointer-events-none opacity-60" />

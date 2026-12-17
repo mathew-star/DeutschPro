@@ -15,7 +15,7 @@ import {
 } from "@/lib/public/reading";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
@@ -108,13 +108,11 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
   const copy = COPY[mode];
   return (
     <Shell>
-      <ReadingHero
+      <PageHeader
         back={{ href: "/", label: "Home" }}
         eyebrow={copy.eyebrow}
-        accent="#2546E8"
-        icon={<copy.Icon size={24} />}
         title={copy.indexTitle}
-        subtitle={copy.indexSubtitle}
+        description={copy.indexSubtitle}
       >
         <Link
           href={PRACTICE_PATH[OTHER[mode]]}
@@ -123,7 +121,7 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}
         </Link>
-      </ReadingHero>
+      </PageHeader>
 
       <section className="px-5 sm:px-8 py-12 sm:py-14">
         <div className="max-w-5xl mx-auto grid gap-5 md:grid-cols-3">
@@ -172,18 +170,14 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
 /** `/reading/[profession]` and `/listening/[profession]`: the story list. */
 export function PracticeProfessionPage({ mode, profession: p }: { mode: PracticeMode; profession: ReadingProfession }) {
   const copy = COPY[mode];
-  const Icon = CATEGORY_ICON[p.category];
-  const accent = CATEGORY_COLOR[p.category];
 
   return (
     <Shell>
-      <ReadingHero
+      <PageHeader
         back={{ href: PRACTICE_PATH[mode], label: `All ${mode}` }}
         eyebrow={`${copy.label} practice · ${p.nameDe}`}
-        accent={accent}
-        icon={<Icon size={24} />}
         title={<>{p.nameEn} stories</>}
-        subtitle={p.intro}
+        description={p.intro}
       >
         <Link
           href={`/test/${p.slug}`}
@@ -204,7 +198,7 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
           {copy.switchLabel}
         </Link>
-      </ReadingHero>
+      </PageHeader>
 
       <section className="px-5 sm:px-8 py-12 sm:py-14">
         <ol className="max-w-5xl mx-auto flex flex-col gap-3.5">

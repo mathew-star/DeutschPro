@@ -5,6 +5,7 @@ import { getActiveProfessions } from "@/lib/public/content";
 import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
+import { PageHeader } from "@/components/public/page-header";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -30,31 +31,11 @@ export default async function TestHubPage() {
       <PublicHeader />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="px-5 sm:px-8 pt-7 pb-8 sm:pt-14 sm:pb-12 relative" style={{ background: t.ink }}>
-          <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-50" />
-          <div className="max-w-5xl mx-auto relative z-10">
-            <p className="font-mono-tag text-[12px] uppercase mb-3 sm:mb-4" style={{ color: t.signalOnInk }}>
-              § Test your German
-            </p>
-            <h1
-              className="font-bold leading-[1.05] max-w-3xl"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3rem)",
-                color: t.prose,
-                fontFamily: "var(--font-unbounded), sans-serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Find your level. <span style={{ color: t.signalOnInk }}>Free, in minutes.</span>
-            </h1>
-            <p className="mt-3 sm:mt-5 max-w-2xl text-[16px] leading-relaxed" style={{ color: t.fog }}>
-              Pick a general proficiency test or one built around your trade. Set
-              the number of questions and a timer, then get a CEFR estimate and a
-              personalised AI insight at the end. No sign-up.
-            </p>
-          </div>
-        </section>
+        <PageHeader
+          eyebrow="German level tests"
+          title="Find your level. Free, in minutes."
+          description="Pick a general proficiency test or one built around your trade. Set the number of questions and a timer, then get a CEFR estimate and a personalised AI insight at the end. No sign-up."
+        />
 
         {/* General test */}
         <section className="px-5 sm:px-8 pt-6 pb-10 sm:py-14">

@@ -4,7 +4,7 @@ import { t } from "@/lib/design/tokens";
 import { allExamSectionParams, examSectionPath, getExamSection, mockExamPath, sectionSummary } from "@/lib/public/exam";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { ExamSectionRunner } from "@/components/public/exam/exam-section-runner";
 import { WritingRunner } from "@/components/public/exam/writing-runner";
 
@@ -41,16 +41,15 @@ export default async function ExamSectionPage({ params }: Props) {
     <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
       <PublicHeader />
       <main className="flex-1">
-        <ReadingHero
+        <PageHeader
           back={{ href: mockExamPath(m.slug), label: m.title }}
           eyebrow={`Mock exam ${m.level} · Part ${index + 1} of ${m.sections.length}`}
-          accent={t.signal}
           title={`${s.title} · ${s.titleDe}`}
         >
           <ReadingChip onInk>{s.minutes} minutes</ReadingChip>
           <ReadingChip onInk>{sectionSummary(s)}</ReadingChip>
           {s.writing ? <ReadingChip onInk>Marked by AI</ReadingChip> : null}
-        </ReadingHero>
+        </PageHeader>
         <section className="px-5 sm:px-8 py-12">
           {s.writing ? (
             <WritingRunner mockSlug={m.slug} mockTitle={m.title} section={s} />

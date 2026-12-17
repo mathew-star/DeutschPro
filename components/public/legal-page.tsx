@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { Scale } from "lucide-react";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingHero } from "@/components/public/reading-hero";
+import { PageHeader } from "@/components/public/page-header";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { LEGAL_UPDATED, OPERATORS } from "@/lib/public/legal";
 import { cn } from "@/lib/utils";
@@ -27,13 +26,11 @@ export function LegalPage({
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow={eyebrow}
-          accent="#2546E8"
-          icon={<Scale size={24} />}
           title={title}
-          subtitle={subtitle}
+          description={subtitle}
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto grid gap-9">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { ArrowRight, Loader2, Timer, AlertTriangle } from "lucide-react";
@@ -24,7 +24,6 @@ import type {
 interface TestSetupCardProps {
   testType: TestType;
   professionSlug: string | null;
-  professionName: string | null;
   availabilityByDifficulty: Record<string, number>;
 }
 
@@ -37,7 +36,6 @@ const TIMER_MODES: { value: TimerMode; label: string }[] = [
 export function TestSetupCard({
   testType,
   professionSlug,
-  professionName,
   availabilityByDifficulty,
 }: TestSetupCardProps) {
   const router = useRouter();
@@ -54,11 +52,6 @@ export function TestSetupCard({
   const available = availabilityByDifficulty[difficulty] ?? 0;
   const effectiveCount = Math.min(questionCount, available);
   const notEnough = available > 0 && available < questionCount;
-
-  const totalAvailable = useMemo(
-    () => Object.values(availabilityByDifficulty).reduce((max, n) => Math.max(max, n), 0),
-    [availabilityByDifficulty]
-  );
 
   async function handleStart() {
     if (available === 0) return;
@@ -119,39 +112,7 @@ export function TestSetupCard({
       className="corner-brackets relative"
       style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
     >
-      <div
-        className="px-6 py-3 flex items-center justify-between"
-        style={{ borderBottom: `1px solid ${t.lineOnInk}` }}
-      >
-        <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.fog }}>
-          Work order · Test configuration
-        </span>
-        <span className="font-mono-tag text-[10px]" style={{ color: t.fog }}>
-          {testType === "general" ? "GEN-01" : "PRO-01"}
-        </span>
-      </div>
-
       <div className="p-6 sm:p-8">
-        <p className="font-mono-tag text-[11px] uppercase mb-2" style={{ color: t.signalOnInk }}>
-          {testType === "general"
-            ? "General German proficiency"
-            : `Profession test · ${professionName ?? ""}`}
-        </p>
-        <h1
-          className="font-bold mb-1"
-          style={{
-            fontSize: "clamp(1.5rem, 3.5vw, 2.1rem)",
-            color: t.prose,
-            fontFamily: "var(--font-unbounded), sans-serif",
-            letterSpacing: "-0.02em",
-          }}
-        >
-          Configure your test
-        </h1>
-        <p className="text-[13px] mb-8" style={{ color: t.fog }}>
-          {totalAvailable} questions in the bank · no sign-up · results in ~5 min
-        </p>
-
         <Field label="Difficulty">
           <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
             {DIFFICULTY_OPTIONS.map((opt) => {

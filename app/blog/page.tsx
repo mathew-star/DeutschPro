@@ -4,6 +4,7 @@ import { PenLine, Sparkles } from "lucide-react";
 import { BlogCard } from "@/components/blog/blog-card";
 import { getPublishedBlogPosts } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
+import { PageHeader } from "@/components/public/page-header";
 
 export const revalidate = 60;
 
@@ -21,52 +22,20 @@ export default async function BlogIndexPage() {
 
   return (
     <main className="flex-1">
-      <section className="relative px-5 sm:px-8 pt-16 pb-20" style={{ background: t.ink }}>
-        <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
-        <div className="relative z-10 mx-auto max-w-6xl">
-          <p className="font-mono-tag mb-4 text-[11px] uppercase" style={{ color: t.signalOnInk }}>
-            § Community stories
-          </p>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl">
-              <h1
-                className="font-bold leading-[1.02]"
-                style={{
-                  fontSize: "clamp(2.2rem, 5vw, 3.6rem)",
-                  color: t.prose,
-                  fontFamily: "var(--font-unbounded), sans-serif",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                Stories from people who{" "}
-                  <span style={{ color: t.signalOnInk }}>actually did it.</span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
-                Not a company blog. Real experiences learning German for work in
-                Germany — written by nurses, tradespeople, engineers, and newcomers
-                like you.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/blog/write"
-                className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold"
-                style={{ background: t.signal, color: t.prose }}
-              >
-                <PenLine size={15} />
-                Write your story
-              </Link>
-              <Link
-                href="/blog/my-posts"
-                className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold"
-                style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
-              >
-                My posts
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHeader
+        width="wide"
+        eyebrow="Community stories"
+        title="Stories from people who actually did it."
+        description="Not a company blog. Real experiences learning German for work in Germany, written by nurses, tradespeople, engineers and newcomers like you."
+      >
+        <Link href="/blog/write" className="lp-btn lp-btn--primary lp-btn--sm">
+          <PenLine size={15} aria-hidden />
+          Write your story
+        </Link>
+        <Link href="/blog/my-posts" className="lp-btn lp-btn--secondary lp-btn--sm">
+          My posts
+        </Link>
+      </PageHeader>
 
       <section className="px-5 sm:px-8 py-16">
         <div className="mx-auto max-w-6xl">

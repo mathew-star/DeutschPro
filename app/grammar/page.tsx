@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, SpellCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { GRAMMAR_LEVELS, GRAMMAR_TOPICS, grammarTopicPath } from "@/lib/public/grammar";
 import { ROADMAP_PATH } from "@/lib/public/roadmap";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
@@ -21,13 +21,11 @@ export default function GrammarIndexPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="Grammar · A1–C1"
-          accent="#2546E8"
-          icon={<SpellCheck size={24} />}
           title="German grammar, simply explained"
-          subtitle={`${GRAMMAR_TOPICS.length} lessons, one rule at a time, in plain English. Each has a short explanation, tables, examples from German workplaces and five questions to check yourself.`}
+          description={`${GRAMMAR_TOPICS.length} lessons, one rule at a time, in plain English. Each has a short explanation, tables, examples from German workplaces and five questions to check yourself.`}
         />
 
         <section className="px-5 sm:px-8 py-12 sm:py-14">

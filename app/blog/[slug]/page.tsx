@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Eye } from "lucide-react";
+import { Clock, Eye } from "lucide-react";
 import { BlogViewTracker } from "@/components/blog/blog-view-tracker";
 import { CommentSection } from "@/components/blog/comment-section";
 import { MarkdownContent } from "@/components/blog/markdown-content";
@@ -11,13 +11,17 @@ import {
   getBlogComments,
   getBlogPostBySlug,
   getPublishedBlogSlugs,
-  professionCategoryHint,
 } from "@/lib/public/blog";
-import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { t } from "@/lib/design/tokens";
+import { PageHeader } from "@/components/public/page-header";
 import { SITE_URL } from "@/lib/public/site-url";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES, SITE_NAME } from "@/lib/public/seo";
 
 export const revalidate = 60;
+
+// Fixed locale and time zone so the server-rendered date never depends on the host.
+const postDateFormat = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const formatPostDate = (iso: string) => postDateFormat.format(new Date(iso));
 
 export async function generateStaticParams() {
   try {
@@ -66,7 +70,14 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const comments = await getBlogComments(post.id);
-  const accent = CATEGORY_COLOR[professionCategoryHint(post.professionTag)];
+  const publishedAt = post.publishedAt ?? post.createdAt;
+  const eyebrow = [
+    post.status === "featured" ? "Featured" : null,
+    post.professionTag || null,
+    post.levelTag ? `Level ${post.levelTag}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -95,76 +106,41 @@ export default async function BlogPostPage({
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
-      <section className="relative px-5 sm:px-8 pt-12 pb-16" style={{ background: t.ink }}>
-        <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
-        <div className="relative z-10 mx-auto max-w-3xl">
-          <Link
-            href="/blog"
-            className="mb-8 inline-flex items-center gap-1.5 font-mono-tag text-[11px] uppercase"
-            style={{ color: t.fog }}
-          >
-            <ArrowLeft size={13} /> All stories
-          </Link>
-
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            {post.professionTag ? (
-              <span
-                className="font-mono-tag px-2.5 py-1 text-[10px] uppercase"
-                style={{ background: `${accent}18`, color: accent, border: `1px solid ${accent}33` }}
-              >
-                {post.professionTag}
-              </span>
-            ) : null}
-            {post.levelTag ? (
-              <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.fog }}>
-                Level {post.levelTag}
-              </span>
-            ) : null}
-            {post.status === "featured" ? (
-                  <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalOnInk }}>
-                Featured
-              </span>
-            ) : null}
-          </div>
-
-          <h1
-            className="font-bold leading-[1.08]"
-            style={{
-              fontSize: "clamp(2rem, 4.5vw, 3rem)",
-              color: t.prose,
-              fontFamily: "var(--font-unbounded), sans-serif",
-              letterSpacing: "-0.02em",
-            }}
-          >
-            {post.title}
-          </h1>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-[13px]" style={{ color: t.fog }}>
-            {post.authorUsername ? (
-              <Link
-                href={`/u/${post.authorUsername}`}
-                rel="author"
-                className="font-semibold hover:underline"
-                style={{ color: t.prose }}
-              >
-                {post.authorName}
-              </Link>
-            ) : (
-              <span className="font-semibold" style={{ color: t.prose }}>
-                {post.authorName}
-              </span>
-            )}
-            <span className="flex items-center gap-1 font-mono-tag text-[10px] uppercase">
-              <Clock size={12} />
-              {post.readTimeMinutes} min read
+      <PageHeader
+        width="narrow"
+        back={{ href: "/blog", label: "All stories" }}
+        eyebrow={eyebrow || undefined}
+        title={post.title}
+      >
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]" style={{ color: t.graphite }}>
+          {post.authorUsername ? (
+            <Link
+              href={`/u/${post.authorUsername}`}
+              rel="author"
+              className="font-semibold underline-offset-4 hover:underline"
+              style={{ color: t.ink }}
+            >
+              {post.authorName}
+            </Link>
+          ) : (
+            <span className="font-semibold" style={{ color: t.ink }}>
+              {post.authorName}
             </span>
-            <span className="flex items-center gap-1 font-mono-tag text-[10px] uppercase">
-              <Eye size={12} />
-              {post.viewCount} views
-            </span>
-          </div>
-        </div>
-      </section>
+          )}
+          <span aria-hidden>·</span>
+          <time dateTime={publishedAt}>{formatPostDate(publishedAt)}</time>
+          <span aria-hidden>·</span>
+          <span className="inline-flex items-center gap-1">
+            <Clock size={13} aria-hidden />
+            {post.readTimeMinutes} min read
+          </span>
+          <span aria-hidden>·</span>
+          <span className="inline-flex items-center gap-1">
+            <Eye size={13} aria-hidden />
+            {post.viewCount} {post.viewCount === 1 ? "view" : "views"}
+          </span>
+        </p>
+      </PageHeader>
 
       <article className="px-5 sm:px-8 py-14">
         <div className="mx-auto max-w-3xl">

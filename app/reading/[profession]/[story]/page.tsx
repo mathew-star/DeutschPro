@@ -14,7 +14,7 @@ import {
 } from "@/lib/public/reading";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { ReadingStoryCard } from "@/components/public/reading-listen";
 import { ReadingQuiz } from "@/components/public/reading-quiz";
 import { landingFontVariables } from "@/components/landing/fonts";
@@ -56,17 +56,16 @@ export default async function ReadingStoryPage({ params }: Props) {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: listHref, label: `${p.nameEn} stories` }}
           eyebrow={`${p.nameDe} · Reading`}
-          accent={accent}
           title={s.title}
-          subtitle={s.titleEn}
+          description={s.titleEn}
         >
           <ReadingChip onInk>{s.level}</ReadingChip>
           <ReadingChip onInk>{wordCount(s.text)} words</ReadingChip>
           <ReadingChip onInk>{s.questions.length} questions</ReadingChip>
-        </ReadingHero>
+        </PageHeader>
 
         <section className="px-5 sm:px-8 pt-8 sm:pt-10">
           <div className="max-w-3xl mx-auto">

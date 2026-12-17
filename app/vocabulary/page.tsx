@@ -5,6 +5,7 @@ import { getActiveProfessions, getGeneralVocabCount } from "@/lib/public/content
 import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
+import { PageHeader } from "@/components/public/page-header";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -33,30 +34,14 @@ export default async function VocabularyIndexPage() {
       <PublicHeader />
 
       <main className="flex-1">
-        <section className="px-5 sm:px-8 pt-7 pb-6 sm:pt-16 sm:pb-12">
-          <div className="max-w-6xl mx-auto">
-            <p className="font-mono-tag text-[12px] uppercase mb-3 sm:mb-4" style={{ color: t.signal }}>
-              § Vocabulary library
-            </p>
-            <h1
-              className="font-bold leading-[1.05] max-w-3xl"
-              style={{
-                fontSize: "clamp(2rem, 5vw, 3.2rem)",
-                color: t.ink,
-                fontFamily: "var(--font-unbounded), sans-serif",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              The German you actually <span style={{ color: t.signal }}>use at work.</span>
-            </h1>
-            <p className="mt-3 sm:mt-5 max-w-xl text-[16px] leading-relaxed" style={{ color: t.graphite }}>
-              Start with everyday German, then dive into your trade. Every list
-              includes pronunciation and example sentences. Free, no sign-up.
-            </p>
-          </div>
-        </section>
+        <PageHeader
+          width="wide"
+          eyebrow="Vocabulary library"
+          title="The German you actually use at work."
+          description="Start with everyday German, then dive into your trade. Every list includes pronunciation and example sentences. Free, no sign-up."
+        />
 
-        <section className="px-5 sm:px-8 pb-12 sm:pb-24">
+        <section className="px-5 sm:px-8 pt-6 pb-12 sm:pt-10 sm:pb-24">
           <div className="max-w-6xl mx-auto">
             {professions.length === 0 && generalVocabCount === 0 ? (
               <div

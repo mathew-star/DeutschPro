@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { MOCK_EXAMS, mockExamPath, sectionQuestions } from "@/lib/public/exam";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 
 export const metadata: Metadata = {
   title: "Free German B1 mock exam online",
@@ -19,13 +19,11 @@ export default function ExamIndexPage() {
     <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
       <PublicHeader />
       <main className="flex-1">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="Mock exams · B1"
-          accent={t.signal}
-          icon={<ClipboardCheck size={24} style={{ color: t.signal }} />}
           title="Practise the real exam, part by part"
-          subtitle="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part."
+          description="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part."
         />
 
         <section className="px-5 sm:px-8 py-14">

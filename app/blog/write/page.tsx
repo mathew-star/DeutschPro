@@ -5,6 +5,7 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { getActiveProfessions } from "@/lib/public/content";
 import { getUserBlogPosts } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
+import { PageHeader } from "@/components/public/page-header";
 
 export const metadata = {
   title: "Write your story",
@@ -32,49 +33,45 @@ export default async function BlogWritePage({
   }
 
   return (
-    <main className="flex-1 px-5 sm:px-8 py-14">
-      <div className="mx-auto max-w-4xl">
-        <p className="font-mono-tag mb-3 text-[11px] uppercase" style={{ color: t.signal }}>
-          {editing ? "Edit draft" : "Submit a story"}
-        </p>
-        <h1
-          className="mb-3 text-3xl font-bold"
-          style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
-        >
-          {editing ? "Revise your story" : "Share your German journey"}
-        </h1>
-        <p className="mb-3 max-w-2xl text-[14px] leading-relaxed" style={{ color: t.graphite }}>
-          Write about what actually helped you — first week on the job, exam prep,
-          vocabulary that stuck, mistakes you made. Markdown formatting is supported.
-        </p>
-        <p className="mb-8 text-[13px]" style={{ color: t.graphite }}>
-          Publishing as <strong style={{ color: t.ink }}>{user.name}</strong>
-          {user.username ? <> (@{user.username})</> : null} ·{" "}
-          <Link href="/account" style={{ color: t.signal }}>
-            Edit profile
-          </Link>
-        </p>
+    <main className="flex-1">
+      <PageHeader
+        back={{ href: "/blog/my-posts", label: "My posts" }}
+        eyebrow={editing ? "Edit draft" : "Write a story"}
+        title={editing ? "Revise your story" : "Share your German journey"}
+        description={
+          <>
+            <p>
+              Write about what actually helped you: your first week on the job, exam prep,
+              words that stuck, mistakes you made. Markdown formatting is supported.
+            </p>
+            <p className="mt-2 text-[15px]">
+              Publishing as <strong style={{ color: t.ink }}>{user.name}</strong>
+              {user.username ? <> (@{user.username})</> : null} ·{" "}
+              <Link href="/account" className="font-medium underline underline-offset-4" style={{ color: t.signal }}>
+                Edit profile
+              </Link>
+            </p>
+          </>
+        }
+      />
 
-        <BlogEditor
-          professions={professions.map((p) => ({ nameEn: p.nameEn }))}
-          postId={editing?.id}
-          initial={
-            editing
-              ? {
-                  title: editing.title,
-                  bodyMarkdown: editing.bodyMarkdown,
-                  professionTag: editing.professionTag,
-                  levelTag: editing.levelTag,
-                }
-              : undefined
-          }
-        />
-
-        <p className="mt-8 text-[13px]" style={{ color: t.graphite }}>
-          <Link href="/blog/my-posts" style={{ color: t.signal }}>
-            ← Back to my posts
-          </Link>
-        </p>
+      <div className="px-5 py-8 sm:px-8 sm:py-12">
+        <div className="mx-auto max-w-5xl">
+          <BlogEditor
+            professions={professions.map((p) => ({ nameEn: p.nameEn }))}
+            postId={editing?.id}
+            initial={
+              editing
+                ? {
+                    title: editing.title,
+                    bodyMarkdown: editing.bodyMarkdown,
+                    professionTag: editing.professionTag,
+                    levelTag: editing.levelTag,
+                  }
+                : undefined
+            }
+          />
+        </div>
       </div>
     </main>
   );

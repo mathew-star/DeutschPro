@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mic } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import { CHALLENGES, CHALLENGE_PATH, challengePath, wordPieces } from "@/lib/public/challenge";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingHero } from "@/components/public/reading-hero";
+import { PageHeader } from "@/components/public/page-header";
 import { TodayChallengeCard } from "@/components/public/today-challenge-card";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
@@ -24,13 +24,11 @@ export default function ChallengeIndexPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="Say-it challenge · pronunciation"
-          accent="#2546E8"
-          icon={<Mic size={24} />}
           title="German is easy, right? 🇩🇪"
-          subtitle="Long German work words, built up one piece at a time. Listen, say it, and let your browser score your pronunciation. 99% of learners get stuck on the last step. Can you do it?"
+          description="Long German work words, built up one piece at a time. Listen, say it, and let your browser score your pronunciation. 99% of learners get stuck on the last step. Can you do it?"
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto mb-8">

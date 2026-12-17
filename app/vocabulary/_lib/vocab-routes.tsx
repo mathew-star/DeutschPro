@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { Globe } from "lucide-react";
 import { CATEGORY_COLOR, CATEGORY_LABEL, t } from "@/lib/design/tokens";
-import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { getGeneralVocabPage, getProfessionVocabPage } from "@/lib/public/content";
 import { pageHref, parsePageParam } from "@/lib/public/pagination";
 import { SITE_URL, VocabListView } from "@/components/public/vocab-list-view";
@@ -60,20 +58,14 @@ export async function ProfessionVocabRoute({ slug, page }: { slug: string; page:
 
   const { profession, vocab } = data;
   const color = CATEGORY_COLOR[profession.category];
-  const Icon = CATEGORY_ICON[profession.category];
 
   return (
     <VocabListView
       basePath={professionPath(profession.slug)}
       vocab={vocab}
       accent={color}
-      icon={<Icon size={26} style={{ color }} />}
       eyebrow={`${CATEGORY_LABEL[profession.category]} · ${profession.nameDe}`}
-      heading={
-        <>
-          German for <span style={{ color: t.signalOnInk }}>{profession.nameEn}s</span>
-        </>
-      }
+      heading={`German for ${profession.nameEn}s`}
       description={profession.description}
       breadcrumbName={profession.nameEn}
       termSetName={`German vocabulary for ${profession.nameEn}s`}
@@ -119,13 +111,8 @@ export async function GeneralVocabRoute({ page }: { page: number }) {
       basePath={GENERAL_PATH}
       vocab={vocab}
       accent={t.signal}
-      icon={<Globe size={26} style={{ color: CATEGORY_COLOR.other }} />}
       eyebrow="General · Allgemein"
-      heading={
-        <>
-          Everyday <span style={{ color: t.signalOnInk }}>German</span>
-        </>
-      }
+      heading="Everyday German"
       description={GENERAL_DESCRIPTION}
       breadcrumbName="General"
       termSetName="General German vocabulary"

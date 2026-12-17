@@ -16,6 +16,10 @@ export const t = {
   moss: "#26744B",
   ochre: "#A56518",
   graphite: "#686863",
+  /** Secondary text on paper: intros and descriptions (AA at 16px). */
+  inkMuted: "#4A4A46",
+  /** Opaque hairline for dividers and chip borders on paper. */
+  hairline: "#EAEAE5",
   fog: "#B8B8B3",
   prose: "#FFFFFF",
   error: "#C42B1C",

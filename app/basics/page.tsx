@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CaseSensitive } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import {
   ALPHABET,
@@ -22,7 +22,7 @@ import {
   WEEKDAYS,
 } from "@/lib/public/basics";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { AlphabetGrid, MonthGrid, NumberConverter, NumberTable, WeekdayGrid } from "@/components/public/basics-blocks";
 import { GrammarQuiz } from "@/components/public/grammar-quiz";
 import { SpeakButton } from "@/components/public/speak-button";
@@ -46,19 +46,17 @@ export default function BasicsPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="German basics · A1"
-          accent="#2546E8"
-          icon={<CaseSensitive size={24} />}
           title="German alphabet, numbers, days and months"
-          subtitle="Start here if you are new to German. Tap any letter or number to hear it, then check yourself with a short quiz."
+          description="Start here if you are new to German. Tap any letter or number to hear it, then check yourself with a short quiz."
         >
           <ReadingChip onInk>30 letters</ReadingChip>
           <ReadingChip onInk>Numbers 0–999 999</ReadingChip>
           <ReadingChip onInk>Days and months</ReadingChip>
           <ReadingChip onInk>{BASICS_QUIZ.length} questions</ReadingChip>
-        </ReadingHero>
+        </PageHeader>
 
         <div className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto flex flex-col gap-6">

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Clock, GraduationCap, Route, Target } from "lucide-react";
+import { ArrowRight, Clock, GraduationCap, Target } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import { LEVEL_FOR_GOAL, ROADMAP, ROADMAP_PATH, levelAnchor, roadmapItemIds } from "@/lib/public/roadmap";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingHero } from "@/components/public/reading-hero";
+import { PageHeader } from "@/components/public/page-header";
 import { RoadmapChecklist, RoadmapProgress } from "@/components/public/roadmap-checklist";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
@@ -23,13 +23,11 @@ export default function RoadmapPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="Learning roadmap · A1 to C1"
-          accent="#2546E8"
-          icon={<Route size={24} />}
           title="Your German roadmap, from A1 to C1"
-          subtitle="What to learn at each level, in order: grammar, words, exams and the WortSchicht tools that help. Tick things off as you go. Your progress stays in this browser, no account needed."
+          description="What to learn at each level, in order: grammar, words, exams and the WortSchicht tools that help. Tick things off as you go. Your progress stays in this browser, no account needed."
         >
           <nav aria-label="Levels" className="mt-6 flex flex-wrap gap-2">
             {ROADMAP.map((l) => (
@@ -43,7 +41,7 @@ export default function RoadmapPage() {
               </a>
             ))}
           </nav>
-        </ReadingHero>
+        </PageHeader>
 
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto grid gap-8">

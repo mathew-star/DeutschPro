@@ -3,10 +3,11 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BookOpen, CalendarDays } from "lucide-react";
 import { getPublicProfile, safeDecode } from "@/lib/public/profiles";
-import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { t } from "@/lib/design/tokens";
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES } from "@/lib/public/seo";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
+import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { BlogCard } from "@/components/blog/blog-card";
 
 // Profiles render on first visit and are cached; profile edits revalidate them.
@@ -47,7 +48,6 @@ export default async function PublicProfilePage({ params }: Props) {
   // One canonical URL per person (/u/Merin → /u/merin).
   if (safeDecode(username) !== profile.username) permanentRedirect(`/u/${profile.username}`);
 
-  const accent = profile.profession ? CATEGORY_COLOR[profile.profession.category] : t.signal;
   const initials = profile.name
     .split(/\s+/)
     .filter(Boolean)
@@ -75,56 +75,32 @@ export default async function PublicProfilePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <main className="flex-1">
-        <section className="px-5 sm:px-8 pt-12 pb-14 relative" style={{ background: t.ink }}>
-          <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
-          <div className="relative z-10 mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-center">
+        <PageHeader
+          eyebrow={`@${profile.username}`}
+          title={profile.name}
+          description={profile.bio ? <p className="whitespace-pre-line">{profile.bio}</p> : undefined}
+          media={
             <div
               aria-hidden
-              className="flex h-20 w-20 shrink-0 items-center justify-center text-2xl font-bold"
-              style={{ background: accent, color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
+              className="flex h-14 w-14 items-center justify-center rounded-full border text-lg font-bold sm:h-18 sm:w-18 sm:text-2xl"
+              style={{ background: t.paperRaised, borderColor: t.hairline, color: t.ink }}
             >
               {initials}
             </div>
-            <div className="min-w-0">
-              <h1
-                className="font-bold leading-tight"
-                style={{
-                  fontSize: "clamp(1.8rem, 4.5vw, 2.6rem)",
-                  color: t.prose,
-                  fontFamily: "var(--font-unbounded), sans-serif",
-                }}
-              >
-                {profile.name}
-              </h1>
-              <p className="mt-1 font-mono-tag text-[12px]" style={{ color: t.fog }}>
-                @{profile.username}
-              </p>
-              {profile.bio ? (
-                <p className="mt-4 max-w-2xl whitespace-pre-line text-[15px] leading-relaxed" style={{ color: t.fog }}>
-                  {profile.bio}
-                </p>
-              ) : null}
-              <div className="mt-5 flex flex-wrap items-center gap-3 text-[12px]" style={{ color: t.fog }}>
-                {profile.profession ? (
-                  <Link
-                    href={`/vocabulary/${profile.profession.slug}`}
-                    className="font-mono-tag px-2.5 py-1 text-[10px] uppercase"
-                    style={{ color: accent, border: `1px solid ${accent}55` }}
-                  >
-                    {profile.profession.name}
-                  </Link>
-                ) : null}
-                <span className="inline-flex items-center gap-1.5">
-                  <CalendarDays size={13} aria-hidden /> Member since {memberSince.format(new Date(profile.memberSince))}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <BookOpen size={13} aria-hidden /> {profile.publishedCount}{" "}
-                  {profile.publishedCount === 1 ? "story" : "stories"}
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
+          }
+        >
+          {profile.profession ? (
+            <Link href={`/vocabulary/${profile.profession.slug}`} className="lp-btn lp-btn--secondary lp-btn--sm">
+              {profile.profession.name}
+            </Link>
+          ) : null}
+          <ReadingChip>
+            <CalendarDays size={13} aria-hidden /> Member since {memberSince.format(new Date(profile.memberSince))}
+          </ReadingChip>
+          <ReadingChip>
+            <BookOpen size={13} aria-hidden /> {profile.publishedCount} {profile.publishedCount === 1 ? "story" : "stories"}
+          </ReadingChip>
+        </PageHeader>
 
         <section className="px-5 sm:px-8 py-14">
           <div className="mx-auto max-w-5xl">

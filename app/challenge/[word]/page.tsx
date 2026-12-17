@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Mic } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import { CHALLENGES, CHALLENGE_PATH, challengePath, findChallenge, wordPieces } from "@/lib/public/challenge";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { SayItChallengeRunner } from "@/components/public/say-it-challenge";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
@@ -39,11 +39,9 @@ export default async function ChallengeWordPage({ params }: Props) {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: CHALLENGE_PATH, label: "All challenges" }}
           eyebrow={`Say-it challenge · ${challenge.trade}`}
-          accent="#2546E8"
-          icon={<Mic size={24} />}
           title={
             <span lang="de">
               {wordPieces(challenge).map((piece, i) => (
@@ -54,11 +52,11 @@ export default async function ChallengeWordPage({ params }: Props) {
               ))}
             </span>
           }
-          subtitle={`= ${challenge.en}. Build it step by step, then say it yourself and get your score.`}
+          description={`= ${challenge.en}. Build it step by step, then say it yourself and get your score.`}
         >
           <ReadingChip onInk>{challenge.steps.length} steps</ReadingChip>
           <ReadingChip onInk>2 levels</ReadingChip>
-        </ReadingHero>
+        </PageHeader>
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
             <SayItChallengeRunner challenge={challenge} />

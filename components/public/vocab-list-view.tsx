@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { ArrowLeft, GraduationCap, Layers } from "lucide-react";
+import { GraduationCap, Layers } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import type { VocabPage } from "@/lib/public/content";
 import { pageHref } from "@/lib/public/pagination";
 import { serializeJsonLd } from "@/lib/security/json-ld";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
+import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { VocabFlashcards } from "@/components/public/vocab-flashcards";
 import { VocabPagination } from "@/components/public/vocab-pagination";
 import { SpeakButton } from "@/components/public/speak-button";
@@ -19,7 +20,6 @@ export interface VocabListViewProps {
   basePath: string;
   vocab: VocabPage;
   accent: string;
-  icon: React.ReactNode;
   eyebrow: string;
   heading: React.ReactNode;
   description: string;
@@ -34,7 +34,6 @@ export function VocabListView({
   basePath,
   vocab,
   accent,
-  icon,
   eyebrow,
   heading,
   description,
@@ -85,77 +84,27 @@ export function VocabListView({
       />
 
       <main className="flex-1">
-        {/* Hero */}
-        <section className="px-5 sm:px-8 pt-12 pb-14 relative" style={{ background: t.ink }}>
-          <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-50" />
-          <div className="max-w-5xl mx-auto relative z-10">
-            <Link
-              href="/vocabulary"
-              className="inline-flex items-center gap-1.5 font-mono-tag text-[11px] uppercase mb-8"
-              style={{ color: t.fog }}
-            >
-              <ArrowLeft size={13} /> All vocabulary
-            </Link>
-
-            <div className="flex items-start gap-5">
-              <div
-                className="hidden sm:flex w-14 h-14 shrink-0 items-center justify-center"
-                style={{ border: `1.5px solid ${accent}66` }}
-              >
-                {icon}
-              </div>
-              <div>
-                <p className="font-mono-tag text-[11px] uppercase mb-3" style={{ color: accent }}>
-                  {eyebrow}
-                </p>
-                <h1
-                  className="font-bold leading-[1.05]"
-                  style={{
-                    fontSize: "clamp(2rem, 5vw, 3rem)",
-                    color: t.prose,
-                    fontFamily: "var(--font-unbounded), sans-serif",
-                    letterSpacing: "-0.02em",
-                  }}
-                >
-                  {heading}
-                </h1>
-                {description ? (
-                  <p className="mt-5 max-w-2xl text-[15px] leading-relaxed" style={{ color: t.fog }}>
-                    {description}
-                  </p>
-                ) : null}
-
-                <div className="mt-7 flex flex-wrap items-center gap-3">
-                  <span
-                    className="inline-flex items-center gap-2 px-3 py-1.5 font-mono-tag text-[11px]"
-                    style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
-                  >
-                    <Layers size={13} style={{ color: accent }} />
-                    {numberFormat.format(total)} {total === 1 ? "term" : "terms"}
-                  </span>
-                  <Link
-                    href={test.href}
-                    className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-                    style={{ background: t.signal, color: t.prose }}
-                  >
-                    <GraduationCap size={15} />
-                    {test.label}
-                  </Link>
-                  {items.length > 0 ? (
-                    <a
-                      href="#flashcards"
-                      className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
-                      style={{ background: t.inkRaised, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
-                    >
-                      <Layers size={15} />
-                      Practice with flashcards
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHeader
+          back={{ href: "/vocabulary", label: "All vocabulary" }}
+          eyebrow={eyebrow}
+          title={heading}
+          description={description || undefined}
+        >
+          <ReadingChip>
+            <Layers size={13} aria-hidden />
+            {numberFormat.format(total)} {total === 1 ? "term" : "terms"}
+          </ReadingChip>
+          <Link href={test.href} className="lp-btn lp-btn--primary lp-btn--sm">
+            <GraduationCap size={15} aria-hidden />
+            {test.label}
+          </Link>
+          {items.length > 0 ? (
+            <a href="#flashcards" className="lp-btn lp-btn--secondary lp-btn--sm">
+              <Layers size={15} aria-hidden />
+              Practice with flashcards
+            </a>
+          ) : null}
+        </PageHeader>
 
         {/* Vocabulary table */}
         <section id="vocabulary-list" className="px-5 sm:px-8 py-16 scroll-mt-20">

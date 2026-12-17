@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { getAvailability } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
+import { PageHeader, ReadingChip } from "@/components/public/page-header";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -25,27 +24,33 @@ export default async function GeneralTestSetupPage() {
     byDifficulty = {};
   }
 
+  // "mixed" draws from every level, so the largest bucket is the bank size.
+  const total = Math.max(0, ...Object.values(byDifficulty));
+
   return (
-    <div className="landing-base flex min-h-screen flex-col antialiased" style={{ background: t.ink }}>
+    <div className="landing-base flex min-h-dvh flex-col antialiased" style={{ background: t.paper }}>
       <PublicHeader />
 
-      <main className="flex-1 px-5 sm:px-8 py-12 relative">
-        <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-40" />
-        <div className="max-w-xl mx-auto relative z-10">
-          <Link
-            href="/test"
-            className="inline-flex items-center gap-1.5 font-mono-tag text-[11px] uppercase mb-6"
-            style={{ color: t.fog }}
-          >
-            <ArrowLeft size={13} /> All tests
-          </Link>
+      <main className="flex-1">
+        <PageHeader
+          width="narrow"
+          back={{ href: "/test", label: "All tests" }}
+          eyebrow="General German test"
+          title="Set up your test"
+          description="Choose a difficulty, how many questions and a timer. You get a CEFR estimate and a personal note at the end."
+        >
+          {total > 0 ? <ReadingChip>{total} questions in the bank</ReadingChip> : null}
+          <ReadingChip>No sign-up</ReadingChip>
+        </PageHeader>
 
-          <TestSetupCard
-            testType="general"
-            professionSlug={null}
-            professionName={null}
-            availabilityByDifficulty={byDifficulty}
-          />
+        <div className="px-5 py-8 sm:px-8 sm:py-12">
+          <div className="mx-auto max-w-3xl">
+            <TestSetupCard
+              testType="general"
+              professionSlug={null}
+              availabilityByDifficulty={byDifficulty}
+            />
+          </div>
         </div>
       </main>
 

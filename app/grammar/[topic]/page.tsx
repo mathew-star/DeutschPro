@@ -5,7 +5,7 @@ import { ArrowRight, ClipboardCheck } from "lucide-react";
 import { allGrammarTopicParams, getGrammarTopic, grammarTopicPath, GRAMMAR_PATH } from "@/lib/public/grammar";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { GrammarSectionCard } from "@/components/public/grammar-blocks";
 import { GrammarQuiz } from "@/components/public/grammar-quiz";
 import { landingFontVariables } from "@/components/landing/fonts";
@@ -44,17 +44,16 @@ export default async function GrammarTopicPage({ params }: Props) {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: GRAMMAR_PATH, label: "All grammar topics" }}
           eyebrow={`Grammar · ${t.level}`}
-          accent="#2546E8"
           title={t.title}
-          subtitle={t.question}
+          description={t.question}
         >
           <ReadingChip onInk>{t.level}</ReadingChip>
           <ReadingChip onInk>{t.sections.length} short parts</ReadingChip>
           <ReadingChip onInk>{t.questions.length} questions</ReadingChip>
-        </ReadingHero>
+        </PageHeader>
 
         <div className="px-5 sm:px-8 pt-8 sm:pt-10">
           <div className="max-w-3xl mx-auto flex flex-col gap-5">

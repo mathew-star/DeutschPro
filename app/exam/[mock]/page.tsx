@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ClipboardCheck } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { EXAM_PATH, MOCK_EXAMS, getMockExam, mockExamPath, sectionSummary } from "@/lib/public/exam";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingChip, ReadingHero } from "@/components/public/reading-hero";
+import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { ExamOverview } from "@/components/public/exam/exam-overview";
 
 export const dynamicParams = false;
@@ -37,17 +36,15 @@ export default async function MockExamPage({ params }: Props) {
     <div className="flex min-h-screen flex-col" style={{ background: t.paper }}>
       <PublicHeader />
       <main className="flex-1">
-        <ReadingHero
+        <PageHeader
           back={{ href: EXAM_PATH, label: "All mock exams" }}
           eyebrow={`Mock exam · ${m.level}`}
-          accent={t.signal}
-          icon={<ClipboardCheck size={24} style={{ color: t.signal }} />}
           title={m.title}
-          subtitle="Do the parts in order, like the real exam, or one at a time. Your results stay on this device."
+          description="Do the parts in order, like the real exam, or one at a time. Your results stay on this device."
         >
           <ReadingChip onInk>{m.sections.length} parts</ReadingChip>
           <ReadingChip onInk>{minutes} min in total</ReadingChip>
-        </ReadingHero>
+        </PageHeader>
         <section className="px-5 sm:px-8 py-14">
           <div className="max-w-3xl mx-auto">
             <ExamOverview

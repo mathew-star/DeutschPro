@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Flame } from "lucide-react";
 import { SITE_URL } from "@/lib/public/site-url";
 import { DAILY_PATH } from "@/lib/public/daily";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
-import { ReadingHero } from "@/components/public/reading-hero";
+import { PageHeader } from "@/components/public/page-header";
 import { DailyHub } from "@/components/public/daily-hub";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
@@ -22,13 +21,11 @@ export default function TodayPage() {
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
-        <ReadingHero
+        <PageHeader
           back={{ href: "/", label: "Home" }}
           eyebrow="Daily practice · 5 minutes"
-          accent="#2546E8"
-          icon={<Flame size={24} />}
           title="Your German, a little every day"
-          subtitle="A new job word, five quick questions and the words you should review today. Everyone gets the same questions each day, so you can compare scores with friends."
+          description="A new job word, five quick questions and the words you should review today. Everyone gets the same questions each day, so you can compare scores with friends."
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">

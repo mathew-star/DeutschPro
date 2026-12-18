@@ -365,7 +365,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                     {which === "word" ? "Level 1 · The word" : "Level 2 · The real sentence"}
                   </p>
                   <div className="mt-1 flex items-start gap-1">
-                    <p className="flex-1 break-words text-[20px] font-bold text-[#191919]" lang="de">
+                    <p className="min-w-0 flex-1 break-words text-[20px] font-bold text-[#191919]" lang="de">
                       {text}
                     </p>
                     <SpeakButton text={text} label={`Listen to ${text}`} color={BLUE} size={18} rate={0.85} />
@@ -392,6 +392,16 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                         {attempt ? "Try again" : "Record yourself"}
                       </button>
                     )}
+                    {attempt && !listening ? (
+                      // Next to the score, so it can be shared without scrolling past the phone tab bar.
+                      <button
+                        type="button"
+                        onClick={() => void shareStoryImage(challenge, best)}
+                        className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#EAEAE5] px-4 text-[14px] font-semibold text-[#191919] transition-colors hover:bg-[#F5F5F1]"
+                      >
+                        <Share2 size={15} /> Share score
+                      </button>
+                    ) : null}
                   </div>
 
                   {attempt && verdict ? (

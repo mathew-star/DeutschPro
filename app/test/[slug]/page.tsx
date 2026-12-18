@@ -102,7 +102,7 @@ export default async function ProfessionTestSetupPage({
         </div>
       </main>
 
-      <PublicFooter />
+      <PublicFooter reminder="test" />
     </div>
   );
 }

@@ -121,7 +121,7 @@ export default async function ReadingStoryPage({ params }: Props) {
           </div>
         </section>
       </main>
-      <PublicFooter />
+      <PublicFooter reminder="reading" />
     </div>
   );
 }

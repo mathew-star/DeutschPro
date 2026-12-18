@@ -8,8 +8,84 @@
 export const REMINDER_PATH = "/api/reminder";
 export const DEFAULT_REMINDER_TIME = "08:00";
 
-const TITLE = "🔥 WortSchicht: 5 minutes of German";
 const MINUTES = 10;
+
+export interface ReminderTarget {
+  /** Shown in the "Reminder opens" list. */
+  label: string;
+  path: string;
+  /** Calendar event title. */
+  title: string;
+  /** First line of the event's notes. */
+  detail: string;
+}
+
+/** What a reminder can open. Every learning section has one; Today is the default. */
+export const REMINDER_SECTIONS = {
+  today: {
+    label: "Today: word + 5 questions",
+    path: "/today",
+    title: "🔥 WortSchicht: 5 minutes of German",
+    detail: "Keep your streak going: today's word and 5 quick questions.",
+  },
+  vocabulary: {
+    label: "Vocabulary review",
+    path: "/vocabulary",
+    title: "📚 WortSchicht: review your words",
+    detail: "Review the words you're learning before you forget them.",
+  },
+  grammar: {
+    label: "Grammar",
+    path: "/grammar",
+    title: "✏️ WortSchicht: one grammar topic",
+    detail: "Read one short grammar topic and answer its 5 questions.",
+  },
+  test: {
+    label: "Practice tests for your job",
+    path: "/test",
+    title: "📝 WortSchicht: a practice test",
+    detail: "Take a short practice test for your job.",
+  },
+  exam: {
+    label: "B1 mock exam",
+    path: "/exam",
+    title: "🎓 WortSchicht: B1 exam practice",
+    detail: "Practise one part of the B1 mock exam.",
+  },
+  reading: {
+    label: "Reading stories",
+    path: "/reading",
+    title: "📖 WortSchicht: read a workplace story",
+    detail: "Read one short story from your workplace.",
+  },
+  listening: {
+    label: "Listening stories",
+    path: "/listening",
+    title: "🎧 WortSchicht: listen to a workplace story",
+    detail: "Listen to one short story from your workplace.",
+  },
+  challenge: {
+    label: "Say-it challenge",
+    path: "/challenge",
+    title: "🎤 WortSchicht: say-it challenge",
+    detail: "Say one long German word out loud and get your score.",
+  },
+} satisfies Record<string, ReminderTarget>;
+
+export type ReminderSection = keyof typeof REMINDER_SECTIONS;
+
+export const REMINDER_SECTION_KEYS = Object.keys(REMINDER_SECTIONS) as ReminderSection[];
+
+/** A section key from a query value, or null when it isn't one. */
+export function parseReminderSection(value: string | null | undefined): ReminderSection | null {
+  return value && Object.hasOwn(REMINDER_SECTIONS, value) ? (value as ReminderSection) : null;
+}
+
+function eventText(section: ReminderSection, siteUrl: string) {
+  const t = REMINDER_SECTIONS[section];
+  const url = `${siteUrl}${t.path}`;
+  return { title: t.title, url, description: `${t.detail}\n${url}` };
+}
 
 /** "HH:MM" (24 h) → [hour, minute], or null when it isn't a valid time. */
 export function parseReminderTime(value: string | null | undefined): [number, number] | null {
@@ -79,18 +155,26 @@ function fold(line: string): string {
 export function dailyReminderIcs({
   time,
   date,
-  url,
+  siteUrl,
+  section = "today",
   now = new Date(),
 }: {
   time: [number, number];
   /** First day, "YYYYMMDD" in the learner's time zone. */
   date: string;
-  /** The page the reminder links to. */
-  url: string;
+  /** The site's origin, e.g. https://www.wortschicht.com. */
+  siteUrl: string;
+  /** What the reminder opens. */
+  section?: ReminderSection;
   now?: Date;
 }): string {
   const [hour, minute] = time;
-  const description = `Keep your streak going: today's word and 5 quick questions.\n${url}`;
+  const { title, url, description } = eventText(section, siteUrl);
+  // The first (Today-only) reminders used daily-reminder-HHMM; keep it so they still update.
+  const uid =
+    section === "today"
+      ? `daily-reminder-${pad(hour)}${pad(minute)}`
+      : `daily-reminder-${section}-${pad(hour)}${pad(minute)}`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -98,18 +182,18 @@ export function dailyReminderIcs({
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     "BEGIN:VEVENT",
-    // One UID per time: adding the same reminder again updates it instead of doubling it.
-    `UID:daily-reminder-${pad(hour)}${pad(minute)}@wortschicht.com`,
+    // One UID per section and time: adding the same reminder again updates it instead of doubling it.
+    `UID:${uid}@wortschicht.com`,
     `DTSTAMP:${utcStamp(now)}`,
     `DTSTART:${stamp(date, hour, minute)}`,
     `DURATION:PT${MINUTES}M`,
     "RRULE:FREQ=DAILY",
-    `SUMMARY:${escapeText(TITLE)}`,
+    `SUMMARY:${escapeText(title)}`,
     `DESCRIPTION:${escapeText(description)}`,
     `URL:${url}`,
     "BEGIN:VALARM",
     "ACTION:DISPLAY",
-    `DESCRIPTION:${escapeText("Time for your German streak 🔥")}`,
+    `DESCRIPTION:${escapeText(section === "today" ? "Time for your German streak 🔥" : title)}`,
     "TRIGGER:PT0M",
     "END:VALARM",
     "END:VEVENT",
@@ -119,22 +203,35 @@ export function dailyReminderIcs({
 }
 
 /** The same daily event as a Google Calendar "add event" link. */
-export function googleCalendarUrl({ time, date, url }: { time: [number, number]; date: string; url: string }): string {
+export function googleCalendarUrl({
+  time,
+  date,
+  siteUrl,
+  section = "today",
+}: {
+  time: [number, number];
+  date: string;
+  siteUrl: string;
+  section?: ReminderSection;
+}): string {
   const [hour, minute] = time;
+  const { title, description } = eventText(section, siteUrl);
   const endMinutes = hour * 60 + minute + MINUTES;
   // Ends the same day: at 23:55 the event is shortened rather than crossing midnight.
   const end = Math.min(endMinutes, 23 * 60 + 59);
   const params = new URLSearchParams({
     action: "TEMPLATE",
-    text: TITLE,
+    text: title,
     dates: `${stamp(date, hour, minute)}/${stamp(date, Math.floor(end / 60), end % 60)}`,
-    details: `Keep your streak going: today's word and 5 quick questions.\n${url}`,
+    details: description,
     recur: "RRULE:FREQ=DAILY",
   });
   return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-/** Link to the .ics file for this time and first day. */
-export function reminderIcsPath(time: string, date: string): string {
-  return `${REMINDER_PATH}?${new URLSearchParams({ time, date }).toString()}`;
+/** Link to the .ics file for this time, first day and section. */
+export function reminderIcsPath(time: string, date: string, section: ReminderSection = "today"): string {
+  const params = new URLSearchParams({ time, date });
+  if (section !== "today") params.set("section", section);
+  return `${REMINDER_PATH}?${params.toString()}`;
 }

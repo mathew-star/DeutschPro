@@ -89,7 +89,7 @@ export default async function GrammarTopicPage({ params }: Props) {
           </div>
         </GrammarLesson>
       </main>
-      <PublicFooter />
+      <PublicFooter reminder="grammar" />
     </div>
   );
 }

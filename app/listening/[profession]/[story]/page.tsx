@@ -132,7 +132,7 @@ export default async function ListeningStoryPage({ params }: Props) {
           </div>
         </section>
       </main>
-      <PublicFooter />
+      <PublicFooter reminder="listening" />
     </div>
   );
 }

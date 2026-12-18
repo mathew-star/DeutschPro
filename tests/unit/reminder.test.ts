@@ -2,13 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   dailyReminderIcs,
   googleCalendarUrl,
+  REMINDER_SECTIONS,
+  REMINDER_SECTION_KEYS,
   localDateKey,
   parseReminderDate,
+  parseReminderSection,
   parseReminderTime,
   reminderIcsPath,
 } from "@/lib/public/reminder";
 
-const url = "https://www.wortschicht.com/today";
+const siteUrl = "https://www.wortschicht.com";
+const url = `${siteUrl}/today`;
 
 describe("parseReminderTime", () => {
   it("reads 24-hour times", () => {
@@ -40,7 +44,7 @@ describe("localDateKey", () => {
 });
 
 describe("dailyReminderIcs", () => {
-  const ics = dailyReminderIcs({ time: [8, 0], date: "20261219", url, now: new Date("2026-12-18T12:00:00Z") });
+  const ics = dailyReminderIcs({ time: [8, 0], date: "20261219", siteUrl, now: new Date("2026-12-18T12:00:00Z") });
   const unfolded = ics.replace(/\r\n /g, "");
 
   it("is a daily repeating event at the chosen local time", () => {
@@ -67,7 +71,7 @@ describe("dailyReminderIcs", () => {
 
 describe("googleCalendarUrl", () => {
   it("adds a 10-minute event that repeats daily", () => {
-    const link = new URL(googleCalendarUrl({ time: [20, 15], date: "20261219", url }));
+    const link = new URL(googleCalendarUrl({ time: [20, 15], date: "20261219", siteUrl }));
     expect(link.hostname).toBe("calendar.google.com");
     expect(link.searchParams.get("action")).toBe("TEMPLATE");
     expect(link.searchParams.get("dates")).toBe("20261219T201500/20261219T202500");
@@ -75,7 +79,7 @@ describe("googleCalendarUrl", () => {
     expect(link.searchParams.get("details")).toContain(url);
   });
   it("doesn't cross midnight", () => {
-    const link = new URL(googleCalendarUrl({ time: [23, 55], date: "20261219", url }));
+    const link = new URL(googleCalendarUrl({ time: [23, 55], date: "20261219", siteUrl }));
     expect(link.searchParams.get("dates")).toBe("20261219T235500/20261219T235900");
   });
 });
@@ -83,5 +87,47 @@ describe("googleCalendarUrl", () => {
 describe("reminderIcsPath", () => {
   it("encodes the time", () => {
     expect(reminderIcsPath("08:00", "20261219")).toBe("/api/reminder?time=08%3A00&date=20261219");
+  });
+});
+
+describe("reminder sections", () => {
+  it("only accepts known sections", () => {
+    expect(parseReminderSection("grammar")).toBe("grammar");
+    for (const bad of ["", "toString", "__proto__", "Grammar", null, undefined]) {
+      expect(parseReminderSection(bad)).toBeNull();
+    }
+  });
+
+  it("gives every section its own page, title and UID", () => {
+    const uids = new Set<string>();
+    for (const key of REMINDER_SECTION_KEYS) {
+      const ics = dailyReminderIcs({ time: [19, 30], date: "20261219", siteUrl, section: key }).replace(/\r\n /g, "");
+      expect(ics).toContain(`URL:${siteUrl}${REMINDER_SECTIONS[key].path}\r\n`);
+      expect(ics).toContain(`SUMMARY:${REMINDER_SECTIONS[key].title}`);
+      uids.add(ics.match(/UID:(.*)\r\n/)![1]);
+    }
+    expect(uids.size).toBe(REMINDER_SECTION_KEYS.length);
+    // Reminders added before sections existed keep their UID, so adding again updates them.
+    expect(uids).toContain("daily-reminder-1930@wortschicht.com");
+  });
+
+  it("keeps long lines folded for every section", () => {
+    for (const key of REMINDER_SECTION_KEYS) {
+      const ics = dailyReminderIcs({ time: [7, 0], date: "20261219", siteUrl, section: key });
+      for (const line of ics.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
+    }
+  });
+
+  it("links Google Calendar to the chosen section", () => {
+    const link = new URL(googleCalendarUrl({ time: [8, 0], date: "20261219", siteUrl, section: "exam" }));
+    expect(link.searchParams.get("text")).toBe(REMINDER_SECTIONS.exam.title);
+    expect(link.searchParams.get("details")).toContain(`${siteUrl}/exam`);
+  });
+
+  it("adds the section to the .ics link only when it isn't Today", () => {
+    expect(reminderIcsPath("08:00", "20261219", "today")).toBe("/api/reminder?time=08%3A00&date=20261219");
+    expect(reminderIcsPath("08:00", "20261219", "listening")).toBe(
+      "/api/reminder?time=08%3A00&date=20261219&section=listening",
+    );
   });
 });

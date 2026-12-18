@@ -148,7 +148,7 @@ export default async function TestResultPage({
         </section>
       </main>
 
-      <PublicFooter />
+      <PublicFooter reminder="test" />
     </div>
   );
 }

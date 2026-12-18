@@ -145,7 +145,7 @@ export default async function VocabularyIndexPage() {
         </section>
       </main>
 
-      <PublicFooter reminder="vocabulary" />
+      <PublicFooter />
     </div>
   );
 }

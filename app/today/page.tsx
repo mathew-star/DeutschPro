@@ -6,7 +6,6 @@ import { getActiveProfessions } from "@/lib/public/content";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { PageHeader } from "@/components/public/page-header";
 import { DailyHub } from "@/components/daily/daily-hub";
-import { StreakReminder } from "@/components/public/streak-reminder";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -38,7 +37,6 @@ export default async function TodayPage() {
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
             <DailyHub professions={professions} />
-            <StreakReminder />
             <p className="mt-6 text-center text-[13px] text-[#686863]">
               New to German?{" "}
               <Link href={BASICS_PATH} className="font-semibold text-[#2546E8] underline-offset-2 hover:underline">

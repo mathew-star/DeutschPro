@@ -368,6 +368,19 @@ export function speechScore(target: string, heard: string): number {
 }
 
 /** Best score across the recogniser's alternatives, with the text it heard. */
+/**
+ * Everything the recogniser might have meant, from all the results of one
+ * listening session (each result is a list of alternatives). The joined text
+ * covers speech with pauses in it; single results cover browsers that repeat
+ * the whole utterance in every result.
+ */
+export function recognitionCandidates(results: readonly (readonly string[])[]): string[] {
+  const clean = results.map((alts) => alts.map((a) => a.trim()).filter(Boolean)).filter((alts) => alts.length > 0);
+  const joined = clean.map((alts) => alts[0]).join(" ");
+  const out = [joined, ...clean.flat()];
+  return [...new Set(out.filter(Boolean))];
+}
+
 export function bestAttempt(target: string, alternatives: readonly string[]): { score: number; heard: string } {
   let best = { score: 0, heard: alternatives[0] ?? "" };
   for (const heard of alternatives) {

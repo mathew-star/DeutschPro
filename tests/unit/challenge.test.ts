@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   CHALLENGES,
   bestAttempt,
+  recognitionCandidates,
   challengeOfTheDay,
   findChallenge,
   normalizeSpeech,
@@ -34,6 +35,24 @@ describe("speechScore", () => {
     expect(close).toBeLessThan(100);
     expect(speechScore("Krankenversicherungskarte", "Hallo")).toBeLessThan(30);
     expect(speechScore("Krankenversicherungskarte", "")).toBe(0);
+  });
+});
+
+describe("recognitionCandidates", () => {
+  it("joins speech split by a pause, so the last word isn't lost", () => {
+    const heard = recognitionCandidates([["Wo tut es"], ["weh"]]);
+    expect(heard[0]).toBe("Wo tut es weh");
+    expect(bestAttempt("Wo tut es weh?", heard).score).toBeGreaterThan(bestAttempt("Wo tut es weh?", ["Wo tut es"]).score);
+  });
+
+  it("keeps single results for browsers that repeat the whole utterance", () => {
+    const heard = recognitionCandidates([["Blutdruck"], ["Blutdruckmessgerät", "Blutdruck messgerät"]]);
+    expect(heard).toContain("Blutdruckmessgerät");
+    expect(bestAttempt("Blutdruckmessgerät", heard).heard).toBe("Blutdruckmessgerät");
+  });
+
+  it("ignores empty results", () => {
+    expect(recognitionCandidates([[" "], []])).toEqual([]);
   });
 });
 

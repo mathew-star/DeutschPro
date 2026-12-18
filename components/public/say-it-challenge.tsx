@@ -6,6 +6,7 @@ import { SpeakButton } from "@/components/public/speak-button";
 import {
   bestAttempt,
   challengePath,
+  recognitionCandidates,
   scoreVerdict,
   shareChallengeText,
   stepPieces,
@@ -27,6 +28,11 @@ interface RecognitionAlternative {
 interface RecognitionEvent {
   results: ArrayLike<ArrayLike<RecognitionAlternative>>;
 }
+
+/** Stop listening this long after the last thing heard, so a short pause doesn't cut the learner off. */
+const SILENCE_MS = 2000;
+/** Never listen longer than this, in case the browser never goes quiet. */
+const MAX_LISTEN_MS = 15000;
 interface Recognition {
   lang: string;
   interimResults: boolean;
@@ -217,8 +223,21 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
   const [error, setError] = useState("");
   const [attempts, setAttempts] = useState<Partial<Record<Target, Attempt>>>({});
   const recRef = useRef<Recognition | null>(null);
+  const timers = useRef<{ silence?: ReturnType<typeof setTimeout>; max?: ReturnType<typeof setTimeout> }>({});
 
-  useEffect(() => () => recRef.current?.abort(), []);
+  const clearTimers = () => {
+    clearTimeout(timers.current.silence);
+    clearTimeout(timers.current.max);
+  };
+
+  useEffect(
+    () => () => {
+      clearTimeout(timers.current.silence);
+      clearTimeout(timers.current.max);
+      recRef.current?.abort();
+    },
+    [],
+  );
 
   const shareUrl = `${SITE_URL}${challengePath(challenge.slug)}`;
   const best = Math.max(attempts.word?.score ?? 0, attempts.sentence?.score ?? 0);
@@ -231,29 +250,42 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
   const record = (which: Target) => {
     const Ctor = recognitionCtor();
     if (!Ctor) return;
+    clearTimers();
     recRef.current?.abort();
     const rec = new Ctor();
     rec.lang = "de-DE";
-    rec.interimResults = false;
-    rec.continuous = false;
+    // Keep listening through short pauses; we stop after a moment of silence,
+    // or when the learner taps stop. Stopping at the first pause cut off the last word.
+    rec.interimResults = true;
+    rec.continuous = true;
     rec.maxAlternatives = 5;
     const text = which === "word" ? challenge.word : challenge.sentenceDe;
+    let heard: string[][] = [];
     rec.onresult = (e) => {
-      const alts = Array.from(e.results[0] ?? [], (a) => a.transcript);
-      setAttempts((prev) => ({ ...prev, [which]: bestAttempt(text, alts) }));
+      heard = Array.from(e.results, (r) => Array.from(r, (a) => a.transcript));
+      clearTimeout(timers.current.silence);
+      timers.current.silence = setTimeout(() => rec.stop(), SILENCE_MS);
     };
     rec.onerror = (e) => {
       if (e.error === "aborted") return;
+      clearTimers();
       setError(ERROR_TEXT[e.error] ?? "Something went wrong with the microphone. Please try again.");
       setMic("error");
     };
-    rec.onend = () => setMic((m) => (m === "listening" ? "idle" : m));
+    rec.onend = () => {
+      clearTimers();
+      if (recRef.current !== rec) return;
+      const candidates = recognitionCandidates(heard);
+      if (candidates.length > 0) setAttempts((prev) => ({ ...prev, [which]: bestAttempt(text, candidates) }));
+      setMic((m) => (m === "listening" ? "idle" : m));
+    };
     recRef.current = rec;
     setTarget(which);
     setError("");
     setMic("listening");
     try {
       rec.start();
+      timers.current.max = setTimeout(() => rec.stop(), MAX_LISTEN_MS);
     } catch {
       setMic("error");
       setError("The microphone could not start. Please try again.");

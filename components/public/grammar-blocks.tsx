@@ -1,6 +1,7 @@
 import { Lightbulb } from "lucide-react";
 import { splitBold, type GrammarSection } from "@/lib/public/grammar";
 import { SpeakButton } from "@/components/public/speak-button";
+import type { GrammarLang } from "@/lib/public/grammar-ml";
 
 /** Renders text with **bold** markers. */
 export function Rich({ text }: { text: string }) {
@@ -22,9 +23,20 @@ export function Rich({ text }: { text: string }) {
 const plain = (text: string) => splitBold(text).join("");
 
 /** One explanation block: paragraphs, then an optional table, examples and tip. */
-export function GrammarSectionCard({ section, index }: { section: GrammarSection; index: number }) {
+export function GrammarSectionCard({
+  section,
+  index,
+  lang = "en",
+}: {
+  section: GrammarSection;
+  index: number;
+  lang?: GrammarLang;
+}) {
   return (
-    <section className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-7 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
+    <section
+      lang={lang === "ml" ? "ml" : undefined}
+      className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-7 shadow-[0_1px_2px_rgba(25,25,25,0.04)]"
+    >
       <h2 className="flex items-baseline gap-3 text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
         <span className="text-[14px] font-bold tabular-nums text-[#FF633D]">{String(index + 1).padStart(2, "0")}</span>
         {section.heading}
@@ -81,7 +93,7 @@ export function GrammarSectionCard({ section, index }: { section: GrammarSection
               className="flex items-start justify-between gap-3 rounded-xl border-l-[3px] border-[#2546E8] bg-[#F7F8FE] px-4 py-3"
             >
               <div className="min-w-0">
-                <p className="text-[16px] font-medium text-[#191919]">
+                <p lang="de" className="text-[16px] font-medium text-[#191919]">
                   <Rich text={ex.de} />
                 </p>
                 <p className="mt-0.5 text-[13.5px] text-[#686863]">{ex.en}</p>
@@ -102,7 +114,7 @@ export function GrammarSectionCard({ section, index }: { section: GrammarSection
         <p className="mt-5 flex items-start gap-3 rounded-xl bg-[#FFF4EF] px-4 py-3 text-[14px] leading-relaxed text-[#6B2A16]">
           <Lightbulb size={17} className="mt-0.5 shrink-0 text-[#FF633D]" aria-hidden />
           <span>
-            <strong className="font-semibold">Tip: </strong>
+            <strong className="font-semibold">{lang === "ml" ? "ടിപ്പ്: " : "Tip: "}</strong>
             {section.tip}
           </span>
         </p>

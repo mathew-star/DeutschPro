@@ -3,10 +3,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Flag } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowLeft, ArrowRight, Flag, LogOut } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { useRunnerStore } from "@/lib/stores/test-runner-store";
+import { testShortcut } from "@/lib/public/test-keyboard";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import "./test-runner.css";
 import { clearProgress, saveProgress } from "@/lib/stores/test-progress";
 import type { SanitizedQuestion, TestSettings } from "@/lib/public/test-types";
 import { QuestionCard } from "@/components/test/question-card";
@@ -45,6 +47,7 @@ export function TestRunner({
 
   const lastIndex = questions.length - 1;
   const [confirming, setConfirming] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const elapsedRef = useRef<Record<string, number>>({});
   const segStartRef = useRef<number>(0);
@@ -83,11 +86,12 @@ export function TestRunner({
   }, [currentIndex, initialized, questions, flushElapsed]);
 
   const submit = useCallback(
-    async (auto: boolean) => {
+    async () => {
       const state = useRunnerStore.getState();
       if (state.status === "submitting" || state.status === "submitted") return;
 
       flushElapsed();
+      setSubmitError(null);
       setStatus("submitting");
 
       const payload = {
@@ -112,11 +116,10 @@ export function TestRunner({
         }
         setStatus("submitted");
         clearProgress(token);
-        if (auto) toast.info("Time's up — submitting your test.");
         router.push(`/test/result/${token}`);
       } catch {
         setStatus("running");
-        toast.error("Could not submit your test. Please try again.");
+        setSubmitError("Could not submit your test. Check your connection and try again. Your answers are still saved.");
       }
     },
     [token, questions, flushElapsed, setStatus, router]
@@ -135,7 +138,7 @@ export function TestRunner({
       setRemaining(left);
       if (left <= 0) {
         clearInterval(id);
-        void submit(true);
+        void submit();
       }
     }, TICK_MS);
     return () => clearInterval(id);
@@ -155,7 +158,7 @@ export function TestRunner({
       setPerQRemaining(left);
       if (left <= 0) {
         clearInterval(id);
-        if (currentIndex >= lastIndex) void submit(true);
+        if (currentIndex >= lastIndex) void submit();
         else nextAction(lastIndex);
       }
     }, TICK_MS);
@@ -188,7 +191,7 @@ export function TestRunner({
       setConfirming(true);
       return;
     }
-    void submit(false);
+    void submit();
   }, [unanswered, confirming, submit]);
 
   // Keyboard: 1–4 select, arrows navigate, Enter advances/submits.
@@ -196,23 +199,19 @@ export function TestRunner({
     if (!initialized || submitting || !question) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) {
-        return;
-      }
-      if (e.key >= "1" && e.key <= "4") {
-        const idx = Number(e.key) - 1;
-        if (idx < question.options.length) select(question.id, idx);
-        return;
-      }
-      if (e.key === "ArrowRight" || e.key === "Enter") {
-        e.preventDefault();
+      const interactive = e.target instanceof Element && Boolean(e.target.closest("button, a, input, textarea, select, [contenteditable='true'], [role='radio'], [role='dialog']"));
+      const command = testShortcut(e.key, interactive, e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.isComposing);
+      if (!command) return;
+      e.preventDefault();
+      if (command.type === "select") {
+        if (command.option < question.options.length) select(question.id, command.option);
+      } else if (command.type === "next") {
         if (isLast) handleSubmitClick();
         else {
           setConfirming(false);
           nextAction(lastIndex);
         }
-      }
-      if (e.key === "ArrowLeft" && currentIndex > 0) {
+      } else if (currentIndex > 0) {
         setConfirming(false);
         prevAction();
       }
@@ -253,7 +252,25 @@ export function TestRunner({
     <>
       <AnimatePresence>{submitting ? <AnalysingOverlay /> : null}</AnimatePresence>
 
-      <div className="mx-auto max-w-2xl min-w-0">
+      <div className="test-runner mx-auto max-w-2xl min-w-0">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h1 className="text-lg font-semibold" style={{ color: t.prose }}>German level test</h1>
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <button type="button" disabled={submitting} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm" style={{ color: t.paperRaised }}><LogOut size={16} aria-hidden /> Exit test</button>
+            </AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Leave this test?</AlertDialogTitle>
+                <AlertDialogDescription>Your answers are saved on this device. Keep this page’s link to return to your session. If you set a whole-test timer, it keeps running while you’re away.</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Keep learning</AlertDialogCancel>
+                <AlertDialogAction onClick={() => router.push("/test")}>Leave test</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+        </div>
         <div
           className="mb-4 px-4 py-3 flex items-center justify-between gap-4"
           style={{ border: `1px solid ${t.lineOnInk}`, background: t.inkRaised }}
@@ -342,7 +359,8 @@ export function TestRunner({
           </AnimatePresence>
         </div>
 
-        <div className="flex items-stretch justify-between gap-3 sm:items-center">
+        {submitError ? <p role="alert" className="mb-4 rounded-xl border p-4 text-base" style={{ color: t.prose, borderColor: t.error }}>{submitError}</p> : null}
+        <div className="test-runner__actions flex items-stretch justify-between gap-3 sm:items-center">
           <button
             type="button"
             onClick={() => {
@@ -357,7 +375,7 @@ export function TestRunner({
             Back
           </button>
 
-          {isLast ? (
+          {isLast || submitError ? (
             <motion.button
               type="button"
               onClick={handleSubmitClick}
@@ -368,7 +386,7 @@ export function TestRunner({
               style={{ background: t.signal, color: t.prose }}
             >
               <Flag size={15} />
-              {confirming ? `Submit (${unanswered} blank)` : "Finish & submit"}
+              {submitError ? "Retry submission" : confirming ? `Submit (${unanswered} blank)` : "Finish & submit"}
             </motion.button>
           ) : (
             <motion.button
@@ -390,7 +408,7 @@ export function TestRunner({
         </div>
 
         <p className="mt-6 text-center font-mono-tag text-[10px]" style={{ color: t.fog }}>
-          Keys 1–4 select · Enter next · {answeredCount} of {questions.length} answered
+          <span className="hidden sm:inline">Keys 1–4 select · Enter next · </span>{answeredCount} of {questions.length} answered
         </p>
       </div>
     </>

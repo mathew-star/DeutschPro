@@ -2,7 +2,7 @@ import { Loader2 } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 
 export const inputStyle = { background: t.paper, border: `1px solid ${t.line}`, color: t.ink };
-export const inputClass = "w-full rounded-xl px-4 py-2.5 text-[14px] outline-none focus-visible:ring-2";
+export const inputClass = "w-full rounded-xl px-4 py-2.5 text-[16px] outline-none focus-visible:ring-2";
 
 export function Section({
   id,
@@ -20,9 +20,9 @@ export function Section({
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="rounded-2xl p-6"
+      className="rounded-2xl p-5 sm:p-6"
       style={{
-        background: t.paperRaised,
+        background: t.prose,
         border: `1px solid ${tone === "danger" ? `${t.error}66` : t.line}`,
       }}
     >
@@ -34,7 +34,7 @@ export function Section({
         {title}
       </h2>
       {description ? (
-        <p className="mt-1 mb-5 text-[13px] leading-relaxed" style={{ color: t.graphite }}>
+        <p className="mt-1 mb-5 text-[16px] leading-relaxed" style={{ color: t.graphite }}>
           {description}
         </p>
       ) : (
@@ -47,7 +47,7 @@ export function Section({
 
 export function FieldLabel({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
   return (
-    <label htmlFor={htmlFor} className="font-mono-tag mb-1.5 block text-[11px] uppercase" style={{ color: t.graphite }}>
+    <label htmlFor={htmlFor} className="mb-1.5 block text-[14px] font-medium" style={{ color: t.graphite }}>
       {children}
     </label>
   );

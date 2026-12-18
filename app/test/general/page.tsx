@@ -37,7 +37,7 @@ export default async function GeneralTestSetupPage() {
           back={{ href: "/test", label: "All tests" }}
           eyebrow="General German test"
           title="Set up your test"
-          description="Choose a difficulty, how many questions and a timer. You get a CEFR estimate and a personal note at the end."
+          description="Choose a level and question count. Adjust the timer or skill focus if you need to. Get a CEFR estimate and feedback at the end."
         >
           {total > 0 ? <ReadingChip>{total} questions in the bank</ReadingChip> : null}
           <ReadingChip>No sign-up</ReadingChip>

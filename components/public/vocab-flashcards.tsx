@@ -40,7 +40,7 @@ function Flashcard({
   const days = BOX_INTERVAL_DAYS[nextBox ?? 1];
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <div className="relative">
         <button
           type="button"
@@ -48,9 +48,10 @@ function Flashcard({
           className="relative block w-full text-left cursor-pointer"
           style={{ perspective: "1000px" }}
           aria-label={`Flip card for ${item.wordDe}`}
+          aria-pressed={flipped}
         >
           <div
-            className="relative w-full transition-transform duration-500"
+            className="relative w-full transition-transform duration-200 motion-reduce:transition-none"
             style={{
               transformStyle: "preserve-3d",
               transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
@@ -58,25 +59,25 @@ function Flashcard({
           >
             {/* Front — German */}
             <div
-              className="flex min-h-[140px] flex-col justify-between p-5"
+              className="flex min-h-[220px] flex-col justify-between rounded-xl p-5"
               style={{
                 backfaceVisibility: "hidden",
                 background: t.inkRaised,
                 border: `1px solid ${accent}30`,
               }}
             >
-              <span className="font-mono-tag text-[9px] uppercase" style={{ color: t.fog }}>
+              <span className="text-[12px] font-medium" style={{ color: t.paperRaised }}>
                 tap to flip
               </span>
               <div>
                 <span
-                  className="block text-[17px] font-semibold mb-1.5"
+                  className="block break-words text-[22px] font-semibold mb-1.5"
                   style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
                 >
                   {item.wordDe}
                 </span>
                 {item.pronunciationIpa ? (
-                  <span className="font-mono-tag text-[11px]" style={{ color: t.fog }}>
+                  <span className="font-mono-tag text-[11px]" style={{ color: t.paperRaised }}>
                     /{item.pronunciationIpa}/
                   </span>
                 ) : null}
@@ -85,26 +86,26 @@ function Flashcard({
 
             {/* Back — English */}
             <div
-              className="absolute inset-0 flex flex-col justify-between p-5"
+              className="absolute inset-0 flex flex-col justify-between overflow-y-auto rounded-xl p-5"
               style={{
                 backfaceVisibility: "hidden",
                 transform: "rotateY(180deg)",
-                background: accent,
-                border: `1px solid ${accent}`,
+                background: t.paperRaised,
+                border: `1px solid ${t.line}`,
               }}
             >
-              <span className="font-mono-tag text-[9px] uppercase" style={{ color: t.ink, opacity: 0.7 }}>
+              <span className="text-[12px] font-medium" style={{ color: t.ink, opacity: 0.7 }}>
                 English
               </span>
               <div>
                 <span
-                  className="block font-bold text-[19px] mb-2"
+                  className="block break-words font-bold text-[22px] mb-2"
                   style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
                 >
                   {item.wordEn}
                 </span>
                 {item.sentenceDe ? (
-                  <span className="block text-[12px] leading-snug" style={{ color: t.ink, opacity: 0.8 }}>
+                  <span className="block text-[16px] leading-relaxed" style={{ color: t.ink, opacity: 0.8 }}>
                     {item.sentenceDe}
                   </span>
                 ) : null}
@@ -129,7 +130,7 @@ function Flashcard({
               <button
                 type="button"
                 onClick={() => onGrade(false)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-[12px] font-semibold"
+                className="flex-1 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl py-2 text-[14px] font-semibold"
                 style={{ color: t.prose, border: `1px solid ${t.lineOnInk}` }}
               >
                 <X size={13} aria-hidden /> Again
@@ -137,21 +138,21 @@ function Flashcard({
               <button
                 type="button"
                 onClick={() => onGrade(true)}
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 text-[12px] font-semibold"
+                className="flex-1 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl py-2 text-[14px] font-semibold"
                 style={{ background: t.moss, color: t.prose }}
               >
                 <Check size={13} aria-hidden /> Knew it
               </button>
             </>
           ) : (
-            <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.fog }}>
+            <span className="text-[13px]" style={{ color: t.paperRaised }}>
               Flip, then rate yourself
             </span>
           )
         ) : (
           <span
-            className="font-mono-tag text-[10px] uppercase"
-            style={{ color: result ? t.moss : t.ochre }}
+            className="text-[13px]"
+            style={{ color: t.paperRaised }}
             role="status"
           >
             {result
@@ -223,7 +224,7 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-        <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.fog }} aria-live="polite">
+        <p className="text-[14px]" style={{ color: t.paperRaised }} aria-live="polite">
           {stats
             ? `${stats.learned} learned · ${stats.due} due · ${stats.total - stats.seen} new`
             : `${cards.length} card${cards.length === 1 ? "" : "s"} · tap to flip`}
@@ -232,8 +233,8 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
           <button
             type="button"
             onClick={() => startRound(buildDeck(items, states, clock(), limit))}
-            className="flex items-center gap-1.5 text-[12px] font-semibold"
-            style={{ color: t.signal }}
+            className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[14px] font-semibold"
+            style={{ color: t.signalOnInk }}
           >
             <RotateCcw size={13} aria-hidden />
             Next set
@@ -241,8 +242,8 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
           <button
             type="button"
             onClick={() => startRound(shuffled(items).slice(0, limit))}
-            className="flex items-center gap-1.5 text-[12px] font-semibold"
-            style={{ color: t.fog }}
+            className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-[14px] font-semibold"
+            style={{ color: t.paperRaised }}
           >
             <Shuffle size={13} aria-hidden />
             Shuffle
@@ -255,7 +256,7 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
           <p className="text-[15px] font-semibold" style={{ color: t.prose }}>
             All caught up: no words are due right now.
           </p>
-          <p className="mt-2 text-[13px]" style={{ color: t.fog }}>
+          <p className="mt-2 text-[13px]" style={{ color: t.paperRaised }}>
             Come back tomorrow, or press Shuffle to practise any words.
           </p>
         </div>
@@ -288,7 +289,7 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
         </div>
       ) : null}
 
-      <p className="mt-6 font-mono-tag text-[10px]" style={{ color: t.fog }}>
+      <p className="mt-6 text-[14px]" style={{ color: t.paperRaised }}>
         Progress is saved on this device. Words you know come back after 1, 3, 7, 14 and 30 days.
       </p>
     </div>

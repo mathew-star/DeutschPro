@@ -51,3 +51,6 @@ next-env.d.ts
 
 .agents/
 skills-lock.json
+# Frontend browser-test artifacts
+/playwright-report/
+/test-results/

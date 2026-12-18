@@ -9,6 +9,7 @@ import { auth } from "@/lib/auth";
 import { AuthorizationError, requireUser } from "@/lib/auth/session";
 import { usernameSchema } from "@/lib/auth/username";
 import { profileSchema, type ProfileValues } from "@/lib/account/profile";
+import { setShowActivity } from "@/lib/daily/daily-service";
 import { clientIp, hashIp } from "@/lib/security/client-ip";
 import { RATE_LIMITS, rateLimit } from "@/lib/security/rate-limit";
 
@@ -97,4 +98,37 @@ export async function checkUsernameAction(raw: unknown, excludeOwn = false): Pro
   return (await usernameTaken(parsed.data, ownId))
     ? { status: "taken", message: "That username is already taken" }
     : { status: "available", username: parsed.data };
+}
+
+/** Sets the profession that picks the learner's daily words (/today). Null means General. */
+export async function setDailyProfessionAction(professionId: unknown): Promise<AccountResult<{ professionId: string | null }>> {
+  try {
+    const user = await requireUser();
+    const limited = await rateLimit(`profile-update:${user.id}`, RATE_LIMITS.profileUpdate);
+    if (!limited.ok) return { ok: false, error: "Too many changes. Try again in a few minutes." };
+
+    const id = z.uuid().nullable().parse(professionId);
+    // Through Better Auth so the profession hook validates the id like the profile form does.
+    await auth.api.updateUser({ headers: await headers(), body: { professionId: id ?? "" } });
+    if (user.username) revalidatePath(`/u/${user.username}`);
+    return { ok: true, data: { professionId: id } };
+  } catch (error) {
+    return failure(error, "setDailyProfession");
+  }
+}
+
+/** Shows or hides the daily-practice calendar on the learner's public profile. */
+export async function setShowActivityAction(show: unknown): Promise<AccountResult<{ show: boolean }>> {
+  try {
+    const user = await requireUser();
+    const limited = await rateLimit(`profile-update:${user.id}`, RATE_LIMITS.profileUpdate);
+    if (!limited.ok) return { ok: false, error: "Too many changes. Try again in a few minutes." };
+
+    const value = z.boolean().parse(show);
+    const username = await setShowActivity(user.id, value);
+    if (username) revalidatePath(`/u/${username}`);
+    return { ok: true, data: { show: value } };
+  } catch (error) {
+    return failure(error, "setShowActivity");
+  }
 }

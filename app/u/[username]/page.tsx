@@ -9,6 +9,7 @@ import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES } from "@/lib/public/seo";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { BlogCard } from "@/components/blog/blog-card";
+import { ProfileActivity } from "@/components/daily/profile-activity";
 
 // Profiles render on first visit and are cached; profile edits revalidate them.
 export const revalidate = 60;
@@ -101,6 +102,8 @@ export default async function PublicProfilePage({ params }: Props) {
             <BookOpen size={13} aria-hidden /> {profile.publishedCount} {profile.publishedCount === 1 ? "story" : "stories"}
           </ReadingChip>
         </PageHeader>
+
+        <ProfileActivity username={profile.username} publicActivity={profile.activity} />
 
         <section className="px-5 sm:px-8 py-14">
           <div className="mx-auto max-w-5xl">

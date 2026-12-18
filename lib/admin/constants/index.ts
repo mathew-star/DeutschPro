@@ -63,6 +63,7 @@ export const ADMIN_NAV_ITEMS = [
   { href: "/admin/questions", label: "Question Bank", icon: "HelpCircle" },
   { href: "/admin/professions", label: "Professions", icon: "Briefcase" },
   { href: "/admin/vocabulary", label: "Vocabulary", icon: "BookOpen" },
+  { href: "/admin/daily", label: "Daily Practice", icon: "CalendarDays" },
   { href: "/admin/blog", label: "Blog Moderation", icon: "FileText" },
   { href: "/admin/analytics", label: "Analytics", icon: "BarChart3" },
   { href: "/admin/settings", label: "Settings", icon: "Settings" },

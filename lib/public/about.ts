@@ -15,6 +15,12 @@ export const FOUNDERS: readonly Founder[] = [
   { name: "Mathew Joseph", initials: "MJ", role: "Co-founder", color: "#FF633D" },
 ];
 
+/** Why WortSchicht exists, in the founders' words. Shared by the About page and the homepage note. */
+export const ABOUT_WHY = [
+  "Moving to Germany for work means learning German fast, and not just textbook German. You need the words you hear on your shift: at the handover, with patients, with your boss, on the phone.",
+  "Most courses are expensive or too general. So we started building the practice we wanted: short daily exercises, the vocabulary of real jobs, B1-style tests and pronunciation help, all free to use.",
+] as const;
+
 export const OFFERS = [
   { label: "German tests", description: "General and job-specific level tests", href: "/test" },
   { label: "Work vocabulary", description: "Words for nurses, electricians and more", href: "/vocabulary" },

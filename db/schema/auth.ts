@@ -39,6 +39,10 @@ export const user = pgTable(
     professionId: uuid("profession_id").references(() => professions.id, {
       onDelete: "set null",
     }),
+    /** Show the daily-practice calendar on the public profile. Off by default (privacy by default). */
+    showActivity: boolean("show_activity").notNull().default(false),
+    /** Set when this browser's local daily streak was imported; it's only imported once. */
+    dailyImportedAt: timestamp("daily_imported_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .notNull()

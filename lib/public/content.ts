@@ -129,6 +129,13 @@ export async function getGeneralVocabCount(): Promise<number> {
   return countActiveGeneralVocab();
 }
 
+/** Active professions and every active word across them plus general vocabulary. */
+export async function getContentTotals(): Promise<{ professionCount: number; wordCount: number }> {
+  const [professions, generalCount] = await Promise.all([listActiveProfessionsWithCounts(), countActiveGeneralVocab()]);
+  const professionWords = professions.reduce((sum, p) => sum + Number(p.vocabCount), 0);
+  return { professionCount: professions.length, wordCount: professionWords + generalCount };
+}
+
 /** Slugs of active professions — for generateStaticParams. */
 export async function getActiveProfessionSlugs(): Promise<string[]> {
   const rows = await listActiveProfessionSlugs();

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { PenLine } from "lucide-react";
+import { ArrowRight, PenLine } from "lucide-react";
+import { STORY_PROMPTS, storyPromptHref } from "@/lib/blog/story-prompts";
 
 export interface FieldNote {
   slug: string;
@@ -11,10 +12,11 @@ export interface FieldNote {
   readTimeMinutes: number;
 }
 
-const STORY_PROMPTS = [
-  { title: "Your first week at work", hint: "What surprised you, and the words you didn't know." },
-  { title: "Getting your qualification recognised", hint: "The Anerkennung steps, the papers, how long it took." },
-  { title: "German they don't teach in class", hint: "Shift handovers, slang, phone calls with colleagues." },
+// Said plainly so nobody is surprised by the review step or the account ask.
+const HOW_IT_WORKS = [
+  { title: "Write it your way", body: "Pick one of the topics or start blank. A few honest paragraphs are enough." },
+  { title: "An editor reads it", body: "Every story is checked before it goes up, so the section stays useful." },
+  { title: "It helps the next person", body: "It's published under your name, linked to your profile." },
 ] as const;
 
 function initials(name: string): string {
@@ -24,18 +26,29 @@ function initials(name: string): string {
 }
 
 export default function BlogTeaser({ posts }: { posts: FieldNote[] }) {
+  const hasPosts = posts.length > 0;
+
   return (
     <section id="stories" aria-labelledby="stories-title" className="lp-section">
       <div className="lp-container">
         <div className="lp-head">
-          <h2 id="stories-title" className="lp-h2">Written by people who did it.</h2>
-          <p className="lp-body">
-            Stories from people who moved to Germany for work, checked by an editor before they go up.{" "}
-            <Link href="/blog" className="lp-link">All stories</Link>
-          </p>
+          <h2 id="stories-title" className="lp-h2">
+            {hasPosts ? "Written by people who did it." : "Tell the next person what you wish you'd known."}
+          </h2>
+          {hasPosts ? (
+            <p className="lp-body">
+              Stories from people who moved to Germany for work, checked by an editor before they go up.{" "}
+              <Link href="/blog" className="lp-link">All stories</Link>
+            </p>
+          ) : (
+            <p className="lp-body">
+              Moved to Germany for work? Your first weeks, the paperwork, the German nobody taught you. A few
+              paragraphs help more than any textbook.
+            </p>
+          )}
         </div>
 
-        {posts.length > 0 ? (
+        {hasPosts ? (
           <ul className="lp-stories">
             {posts.map((post) => (
               <li key={post.slug}>
@@ -61,22 +74,42 @@ export default function BlogTeaser({ posts }: { posts: FieldNote[] }) {
         ) : (
           <div className="lp-invite">
             <div className="lp-invite__copy">
-              <p className="lp-h3">No stories published yet. Yours could be the first.</p>
-              <p className="lp-body">Moved to Germany for work? A few honest paragraphs help the next person more than any textbook.</p>
-              <Link href="/blog/write" className="lp-btn lp-btn--primary">
-                <PenLine size={16} aria-hidden /> Write a story
-              </Link>
+              <ol className="lp-flow" aria-label="How sharing a story works">
+                {HOW_IT_WORKS.map((step, i) => (
+                  <li key={step.title} className="lp-flow__step">
+                    <span className="lp-flow__num lp-num" aria-hidden="true">{i + 1}</span>
+                    <span className="lp-flow__title">{step.title}</span>
+                    <span className="lp-flow__body">{step.body}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="lp-invite__cta">
+                <Link href="/blog/write" className="lp-btn lp-btn--primary">
+                  <PenLine size={16} aria-hidden /> Start a story
+                </Link>
+                <p className="lp-invite__note">Posting needs a free account. Reading never does.</p>
+              </div>
             </div>
-            <ul className="lp-prompts" aria-label="Ideas to write about">
-              {STORY_PROMPTS.map((prompt) => (
-                <li key={prompt.title}>
-                  <Link href="/blog/write" className="lp-prompt">
-                    <strong>{prompt.title}</strong>
-                    <span>{prompt.hint}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+
+            <div className="lp-prompts-wrap">
+              <p className="lp-prompts__label" id="story-prompts-label">Not sure where to start? Pick one.</p>
+              <ul className="lp-prompts" aria-labelledby="story-prompts-label">
+                {STORY_PROMPTS.map((prompt) => (
+                  <li key={prompt.id}>
+                    <Link href={storyPromptHref(prompt.id)} className="lp-prompt">
+                      <span className="lp-prompt__text">
+                        <strong>{prompt.title}</strong>
+                        <span>{prompt.hint}</span>
+                      </span>
+                      <span className="lp-prompt__go" aria-hidden="true">
+                        <ArrowRight size={18} />
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="lp-prompts__foot">Each one opens the editor with a short outline to fill in.</p>
+            </div>
           </div>
         )}
       </div>

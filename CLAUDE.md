@@ -66,7 +66,7 @@ The app runs on **Neon + Drizzle**. The Supabase code has been removed. All that
 
 ### Rules
 
-- **Schema lives in one place** (`db/schema/*.ts`, split by domain: `questions`, `professions`, `vocab`, `test-sessions`, `blog`, `auth`, `rate-limits`). Drizzle v1 RC has no `casing` option, so every column gets an explicit snake_case name.
+- **Schema lives in one place** (`db/schema/*.ts`, split by domain: `questions`, `professions`, `vocab`, `test-sessions`, `blog`, `auth`, `rate-limits`, `content`, `daily`). Drizzle v1 RC has no `casing` option, so every column gets an explicit snake_case name.
 - **All schema changes go through drizzle-kit migrations.** Generate with `drizzle-kit generate`, review the SQL, commit it. Never hand-edit the DB, never use `push` against production.
 - **Migrations must be safe**: additive first (add nullable column → backfill → enforce), no destructive change in the same deploy as the code that stops using the column.
 - **Connections**
@@ -170,6 +170,15 @@ Neon
 - **Views** are fire-and-forget and must never slow the page (`blog-view-tracker`).
 - Comments need auth. Rendered Markdown is sanitized.
 
+### Daily practice (`/today`, `app/api/daily/*`, `lib/daily/*`; plan: `docs/plans/daily-practice-plan.md`)
+
+- One **set** (word of the day + 5 questions) per track (General or a profession) per day, built on first request by the pure composer (`lib/daily/compose.ts`) from vocabulary, A1–B1 lesson exercises and the admin bank (`daily_questions`). Sets are **snapshots**: never rewrite a set someone has played.
+- The no-repeat rule is least-recently-used over the track's sets ±90 days (`item_keys`). Keep it in the composer and keep its tests.
+- The **day is the learner's local day, computed on the server** from a validated IANA timezone. Never accept a date from the client.
+- Every answer is checked by `POST /api/daily/answer`; snapshots with answers never go to the client. For accounts the first answer per question counts and the score is written once.
+- Anyone can play; the streak, calendar and profession set need an account. Anonymous progress stays in `localStorage` and is imported once after sign-in.
+- XP is a generated column (`user_daily_activity.xp`); the client never sends XP. The profile calendar is private unless `user.show_activity` is on.
+
 ### Admin (`app/admin/(protected)/*`, `lib/admin/*`)
 
 - Guarded by role at **three** layers: `proxy.ts` (cheap redirect), the protected `layout.tsx`, **and inside every server action / route handler** (the only real security boundary). Never rely on the UI hiding a button.
@@ -258,7 +267,7 @@ Our users are workers on mid-range phones, often on weak connections, and many i
 - **Authorize server-side, always.** Check role/ownership in the service/action for every protected read or write. IDOR is the #1 risk here (e.g. editing/deleting someone else's post).
 - **Never trust the client**: scores, session state, roles, post status, `userId`, all derived on the server.
 - **Secrets** stay server-side (`server-only`), never prefixed `NEXT_PUBLIC_` unless truly public. Never commit `.env*`. Never log secrets or tokens.
-- **Rate-limit** public mutation endpoints (`/api/test/start`, `/api/test/submit`, `/api/blog/upvote`, `/api/blog/comments`, `/api/blog/view`, login/signup) and cap Groq spend (cache + per-IP/session limits).
+- **Rate-limit** public mutation endpoints (`/api/test/start`, `/api/test/submit`, `/api/blog/upvote`, `/api/blog/comments`, `/api/blog/view`, `/api/daily/*`, login/signup) and cap Groq spend (cache + per-IP/session limits).
 - **Anonymous IP handling**: store only a salted **hash** (`ip_hash`), never raw IPs.
 - **Content**: sanitize user Markdown; disallow raw HTML; validate/size-limit uploads; set secure cookie flags (`httpOnly`, `secure`, `sameSite`).
 - **SQL**: Drizzle only; never string-concatenate SQL. When you need raw SQL, use the `sql` template with parameters.

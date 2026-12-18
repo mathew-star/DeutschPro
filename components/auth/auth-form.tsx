@@ -23,6 +23,7 @@ function reasonFor(next: string): string | null {
   if (next.startsWith("/blog/write")) return "write your story";
   if (next.startsWith("/blog/my-posts")) return "see your posts";
   if (next.startsWith("/account")) return null;
+  if (next.startsWith("/today")) return "save your daily streak";
   if (next.startsWith("/blog/")) return "join the discussion";
   return null;
 }

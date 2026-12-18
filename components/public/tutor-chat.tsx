@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Dialog } from "radix-ui";
+import "./tutor-chat.css";
 import { ArrowUp, ArrowUpRight, BookOpenText, Languages, MessageCircle, MessagesSquare, PenLine, RotateCcw, Square, Trash2, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { tutorPageContext } from "@/lib/public/tutor-context";
@@ -73,6 +75,7 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [viewport, setViewport] = useState<{ height: number; top: number } | null>(null);
   const [remaining, setRemaining] = useState<number | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -104,28 +107,15 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
   }, [input, open]);
 
   useEffect(() => {
-    if (!open) return;
-    inputRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        window.requestAnimationFrame(() => openerRef.current?.focus());
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    // Keep wheel and touch gestures inside the chat instead of scrolling the page behind it.
-    const bodyOverflow = document.body.style.overflow;
-    const htmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
+    if (!open || !window.visualViewport) return;
+    const visual = window.visualViewport;
+    const update = () => setViewport({ height: visual.height, top: visual.offsetTop });
+    update();
+    visual.addEventListener("resize", update);
+    visual.addEventListener("scroll", update);
     return () => {
-      document.body.style.overflow = bodyOverflow;
-      document.documentElement.style.overflow = htmlOverflow;
+      visual.removeEventListener("resize", update);
+      visual.removeEventListener("scroll", update);
     };
   }, [open]);
 
@@ -221,39 +211,42 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
 
   return (
     <>
-      {open ? (
+      <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/20" />
+          <Dialog.Content asChild aria-modal="true" aria-describedby="tutor-description" onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            openerRef.current?.focus();
+          }}>
         <section
-          role="dialog"
-          aria-modal="false"
-          aria-labelledby="tutor-title"
-          className="fixed inset-0 z-50 flex h-dvh flex-col overflow-hidden overscroll-none shadow-2xl sm:inset-auto sm:bottom-6 sm:right-6 sm:h-[min(680px,calc(100dvh-48px))] sm:w-[440px] sm:rounded-2xl"
-          style={{ background: t.paper, border: `1px solid ${t.line}` }}
+          className="tutor-dialog fixed inset-x-0 z-50 flex flex-col overflow-hidden overscroll-none shadow-2xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[440px] sm:rounded-2xl"
+          style={{ background: t.paper, border: `1px solid ${t.line}`, ...(viewport ? { "--tutor-height": `${viewport.height}px`, "--tutor-top": `${viewport.top}px` } : {}) }}
         >
           <header className="flex shrink-0 items-center gap-3 px-4 py-3.5 sm:px-5" style={{ background: t.prose, borderBottom: `1px solid ${t.line}` }}>
             <div className="flex size-10 shrink-0 items-center justify-center rounded-xl" style={{ background: t.ink, color: t.prose }}>
               <Languages size={20} strokeWidth={1.8} aria-hidden />
             </div>
             <div className="min-w-0 flex-1">
-              <h2 id="tutor-title" className="text-[15px] font-bold leading-tight" style={{ color: t.ink }}>German tutor</h2>
-              <p className="mt-0.5 truncate text-[11px]" style={{ color: t.graphite }}>
+              <Dialog.Title asChild><h2 className="text-[16px] font-bold leading-tight" style={{ color: t.ink }}>German tutor</h2></Dialog.Title>
+              <p id="tutor-description" className="mt-0.5 truncate text-[12px]" style={{ color: t.graphite }}>
                 {professionSlug ? `Workplace practice · ${professionSlug.replaceAll("-", " ")}` : "Your German practice partner"}
               </p>
             </div>
             <div className="flex items-center gap-0.5">
               {busy ? (
                 <button type="button" onClick={stop} aria-label="Stop tutor response" title="Stop response"
-                  className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2" style={{ color: t.ink }}>
+                  className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2" style={{ color: t.ink }}>
                   <Square size={16} aria-hidden />
                 </button>
               ) : null}
               {session.turns.length > 0 ? (
                 <button type="button" onClick={clear} disabled={busy} aria-label="Start a new conversation" title="Start a new conversation"
-                  className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40" style={{ color: t.graphite }}>
+                  className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40" style={{ color: t.graphite }}>
                   <Trash2 size={17} aria-hidden />
                 </button>
               ) : null}
               <button type="button" onClick={close} aria-label="Close tutor"
-                className="flex size-10 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2" style={{ color: t.ink }}>
+                className="flex size-11 items-center justify-center rounded-full transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2" style={{ color: t.ink }}>
                 <X size={19} aria-hidden />
               </button>
             </div>
@@ -335,23 +328,25 @@ function TutorPanel({ scope, professionSlug }: { scope: string; professionSlug: 
                     void send(input);
                   }
                 }}
-                placeholder="Ask anything about German…" aria-describedby="tutor-hint"
-                className="max-h-28 min-h-9 flex-1 resize-none overflow-y-auto border-0 bg-transparent px-1 py-2 text-[13px] leading-5 outline-none placeholder:opacity-60"
+                placeholder="Ask anything about German…" aria-describedby="tutor-hint" enterKeyHint="send"
+                className="max-h-28 min-h-9 flex-1 resize-none overflow-y-auto border-0 bg-transparent px-1 py-2 text-[16px] leading-6 outline-none placeholder:opacity-60"
                 style={{ color: t.ink }} />
               <button type="submit" disabled={busy || !input.trim()} aria-label="Send message"
-                className="flex size-9 shrink-0 items-center justify-center rounded-xl transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
+                className="flex size-11 shrink-0 items-center justify-center rounded-xl transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-40"
                 style={{ background: t.signal, color: t.prose }}>
                 <ArrowUp size={18} aria-hidden />
               </button>
             </form>
             <div id="tutor-hint" className="mt-2 flex items-start justify-between gap-2 text-[10px] leading-snug" style={{ color: t.graphite }}>
-              <span>AI can make mistakes .Saved in this tab</span>
+              <span>AI can make mistakes. Saved in this tab.</span>
               {input.length > 600 ? <span className="shrink-0">{input.length}/{MAX_INPUT}</span> : null}
             </div>
             {remaining !== null ? <p className="mt-1 text-[10px]" style={{ color: t.graphite }}>{remaining} messages available this hour</p> : null}
           </div>
         </section>
-      ) : null}
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
 
       {!open ? (
         <button ref={openerRef} type="button" onClick={() => setOpen(true)} aria-label="Open German tutor chat"

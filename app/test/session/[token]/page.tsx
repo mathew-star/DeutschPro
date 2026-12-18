@@ -7,7 +7,8 @@ import {
   TestServiceError,
   type RunnerSession,
 } from "@/lib/public/test-service";
-import { PublicHeader } from "@/components/public/site-chrome";
+import "@/components/landing/landing.css";
+import "@/components/public/public-theme.css";
 import { TestRunner } from "@/components/test/test-runner";
 
 export const dynamic = "force-dynamic";
@@ -50,9 +51,8 @@ export default async function TestSessionPage({
   }
 
   return (
-    <div className="landing-base flex min-h-screen flex-col antialiased" style={{ background: t.ink }}>
-      <PublicHeader />
-      <main className="flex-1 px-5 sm:px-8 py-10 relative">
+    <div className="lp flex min-h-dvh flex-col antialiased" style={{ background: t.ink }}>
+      <main className="flex-1 px-5 sm:px-8 py-5 sm:py-10 relative">
         <div className="absolute inset-0 blueprint-grid-ink pointer-events-none opacity-30" />
         <div className="relative z-10">
           <TestRunner

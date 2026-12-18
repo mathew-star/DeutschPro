@@ -245,7 +245,7 @@ export function StoryAudioBar({
       ) : null}
 
       {/* Clickable sentence progress track */}
-      <div className="mt-2 flex gap-1.5" role="group" aria-label="Jump to sentence">
+      <div className="mt-2 flex gap-1.5 overflow-x-auto" role="group" aria-label="Jump to sentence">
         {Array.from({ length: total }, (_, i) => {
           const passed = i < index;
           const current = i === index && (active || index > 0);
@@ -256,7 +256,7 @@ export function StoryAudioBar({
               onClick={() => playFrom(i, true)}
               aria-label={`Play from sentence ${i + 1}`}
               aria-current={current ? "step" : undefined}
-              className="group flex flex-1 items-center py-2.5 cursor-pointer bg-transparent"
+              className="group flex min-h-11 min-w-11 flex-1 items-center py-2.5 cursor-pointer bg-transparent"
             >
               <span
                 className={cn(
@@ -307,7 +307,7 @@ export function StoryAudioBar({
             type="button"
             onClick={repeat}
             aria-label="Repeat current sentence"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3 text-[13px] font-medium text-[#191919] transition-colors hover:bg-[#F5F5F1]"
+            className="inline-flex min-h-11 min-w-11 justify-center items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3 text-[13px] font-medium text-[#191919] transition-colors hover:bg-[#F5F5F1]"
           >
             <RotateCcw size={14} aria-hidden />
             <span className="hidden sm:inline">Repeat</span>
@@ -329,7 +329,7 @@ export function StoryAudioBar({
             type="button"
             onClick={stop}
             aria-label="Stop audio"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3.5 text-[13px] font-medium text-[#4A4A46] transition-colors hover:bg-[#F5F5F1] hover:text-[#191919]"
+            className="inline-flex min-h-11 min-w-11 justify-center items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3.5 text-[13px] font-medium text-[#4A4A46] transition-colors hover:bg-[#F5F5F1] hover:text-[#191919]"
           >
             <Square size={13} aria-hidden /> Stop
           </button>

@@ -1,0 +1,5 @@
+.tutor-dialog { top: var(--tutor-top, 0px); height: var(--tutor-height, 100dvh); font-family: var(--font-onest), sans-serif; }
+.tutor-dialog > header { padding-top: max(14px, env(safe-area-inset-top)); }
+@media (min-width: 40rem) { .tutor-dialog { top: auto; height: min(680px, calc(100dvh - 48px)); } }
+/* The setup screen's fixed primary action owns this space. */
+body:has(.test-setup) .app-fab { display: none; }

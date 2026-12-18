@@ -1,0 +1,6 @@
+.test-runner { padding-bottom: 96px; }
+.test-runner__actions { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; padding: 12px 20px max(12px, env(safe-area-inset-bottom)); background: var(--lp-ink); border-top: 1px solid var(--lp-ink-3); }
+@media (min-width: 40rem) { .test-runner { padding-bottom: 0; } .test-runner__actions { position: static; padding: 0; border: 0; background: transparent; } }
+.test-runner :focus-visible { outline: 2px solid var(--lp-sign-muted); outline-offset: 3px; }
+.test-runner .corner-brackets { overflow: hidden; border-radius: var(--lp-radius-lg); }
+.test-runner .corner-brackets::before, .test-runner .corner-brackets::after { display: none; }

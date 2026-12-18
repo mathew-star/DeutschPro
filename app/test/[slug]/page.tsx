@@ -74,7 +74,7 @@ export default async function ProfessionTestSetupPage({
           back={{ href: "/test", label: "All tests" }}
           eyebrow={`${profession.nameEn} German test`}
           title="Set up your test"
-          description={`Questions from real ${profession.nameEn.toLowerCase()} work situations. Choose a difficulty, how many questions and a timer, then get a CEFR estimate and a personal note.`}
+          description={`Questions from real ${profession.nameEn.toLowerCase()} work situations. Choose a level and question count, then get a CEFR estimate and feedback.`}
         >
           {total > 0 ? <ReadingChip>{total} questions in the bank</ReadingChip> : null}
           <ReadingChip>No sign-up</ReadingChip>

@@ -1,0 +1,6 @@
+.blog-editor { padding-bottom: 96px; }
+.blog-editor :is(input, select, textarea) { border-radius: var(--lp-radius); }
+.blog-editor :is(input, select, textarea):focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+.blog-editor__actions { position: fixed; inset-inline: 0; bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom)); z-index: 30; padding: var(--lp-space-sm) var(--lp-gutter); border-top: 1px solid var(--lp-line); background: var(--lp-surface); }
+@media (max-width: 52rem) { body:has(.blog-editor :is(input, select, textarea):focus) .blog-editor__actions { bottom: 0; padding-bottom: max(12px, env(safe-area-inset-bottom)); } }
+@media (min-width: 52.001rem) { .blog-editor { padding-bottom: 0; } .blog-editor__actions { position: static; border: 0; padding: 0; background: transparent; } }

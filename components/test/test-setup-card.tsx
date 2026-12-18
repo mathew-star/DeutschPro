@@ -1,25 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { motion } from "motion/react";
-import { ArrowRight, Loader2, Timer, AlertTriangle } from "lucide-react";
-import { t } from "@/lib/design/tokens";
+import { ArrowRight, ChevronDown, Loader2, SlidersHorizontal } from "lucide-react";
+import { z } from "zod";
 import {
   DEFAULT_QUESTION_COUNT,
   DIFFICULTY_OPTIONS,
-  MIN_QUESTION_COUNT,
   PER_QUESTION_TIMER_OPTIONS,
   QUESTION_COUNT_OPTIONS,
   SKILL_FOCUS_OPTIONS,
   TOTAL_TIMER_OPTIONS,
 } from "@/lib/public/test-config";
-import type {
-  SkillFocus,
-  TestDifficulty,
-  TestType,
-  TimerMode,
-} from "@/lib/public/test-types";
+import type { SkillFocus, TestDifficulty, TestType, TimerMode } from "@/lib/public/test-types";
+import "./test-setup.css";
 
 interface TestSetupCardProps {
   testType: TestType;
@@ -32,310 +26,117 @@ const TIMER_MODES: { value: TimerMode; label: string }[] = [
   { value: "total", label: "Whole test" },
   { value: "perQuestion", label: "Per question" },
 ];
+const startResponse = z.object({ token: z.uuid() });
+const errorResponse = z.object({ error: z.string(), code: z.string().optional() });
+// Put the recommended placement test first, then let learners choose a band.
+const difficulties = [...DIFFICULTY_OPTIONS].sort((a, b) => Number(b.value === "mixed") - Number(a.value === "mixed"));
 
-export function TestSetupCard({
-  testType,
-  professionSlug,
-  availabilityByDifficulty,
-}: TestSetupCardProps) {
+export function TestSetupCard({ testType, professionSlug, availabilityByDifficulty }: TestSetupCardProps) {
   const router = useRouter();
-
+  const id = useId();
+  const requestInFlight = useRef(false);
   const [difficulty, setDifficulty] = useState<TestDifficulty>("mixed");
   const [questionCount, setQuestionCount] = useState<number>(DEFAULT_QUESTION_COUNT);
   const [timerMode, setTimerMode] = useState<TimerMode>("total");
-  const [totalSeconds, setTotalSeconds] = useState<number>(900);
-  const [perQuestionSeconds, setPerQuestionSeconds] = useState<number>(45);
+  const [totalSeconds, setTotalSeconds] = useState(900);
+  const [perQuestionSeconds, setPerQuestionSeconds] = useState(45);
   const [skillFocus, setSkillFocus] = useState<SkillFocus>("all");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
   const available = availabilityByDifficulty[difficulty] ?? 0;
   const effectiveCount = Math.min(questionCount, available);
-  const notEnough = available > 0 && available < questionCount;
 
-  async function handleStart() {
-    if (available === 0) return;
+  async function handleStart(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (requestInFlight.current || available === 0) return;
+    requestInFlight.current = true;
     setSubmitting(true);
     setError(null);
-
-    const timerSeconds =
-      timerMode === "total"
-        ? totalSeconds
-        : timerMode === "perQuestion"
-          ? perQuestionSeconds
-          : null;
-
-    const countToSend = Math.max(
-      MIN_QUESTION_COUNT,
-      Math.min(questionCount, available)
-    );
-
     try {
-      const res = await fetch("/api/test/start", {
+      const response = await fetch("/api/test/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          testType,
-          professionSlug,
-          difficulty,
-          questionCount: countToSend,
-          timerMode,
-          timerSeconds,
-          skillFocus,
+          testType, professionSlug, difficulty, questionCount: effectiveCount, timerMode, skillFocus,
+          timerSeconds: timerMode === "total" ? totalSeconds : timerMode === "perQuestion" ? perQuestionSeconds : null,
         }),
       });
-
-      const data = await res.json();
-
-      if (!res.ok) {
-        setError(
-          data?.code === "NO_QUESTIONS"
-            ? "There aren't enough questions for these settings yet. Try a different difficulty."
-            : (data?.error ?? "Could not start the test. Please try again.")
-        );
-        setSubmitting(false);
-        return;
+      const data: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const failure = errorResponse.safeParse(data);
+        throw new Error(failure.success ? failure.data.error : "Could not start the test. Please try again.");
       }
-
-      router.push(`/test/session/${data.token}`);
-    } catch {
-      setError("Network error. Please check your connection and try again.");
+      const parsed = startResponse.safeParse(data);
+      if (!parsed.success) throw new Error("Could not prepare your session. Please try again.");
+      router.push(`/test/session/${parsed.data.token}`);
+    } catch (caught) {
+      setError(caught instanceof TypeError ? "Check your connection and try again. Your settings are saved here." : caught instanceof Error ? caught.message : "Could not start the test. Please try again.");
       setSubmitting(false);
+      requestInFlight.current = false;
     }
   }
 
+  function chip<T extends string | number>(name: string, value: T, selected: T, label: string, onChange: (v: T) => void) {
+    return (
+      <label key={value} className="test-setup__chip">
+        <input className="sr-only" type="radio" name={`${id}-${name}`} value={value} checked={selected === value} onChange={() => onChange(value)} />
+        <span>{label}</span>
+      </label>
+    );
+  }
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className="corner-brackets relative"
-      style={{ background: t.inkRaised, border: `1px solid ${t.lineOnInk}` }}
-    >
-      <div className="p-6 sm:p-8">
-        <Field label="Difficulty">
-          <div className="grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2">
-            {DIFFICULTY_OPTIONS.map((opt) => {
-              const count = availabilityByDifficulty[opt.value] ?? 0;
-              const active = difficulty === opt.value;
-              const disabled = count === 0;
-              return (
-                <motion.button
-                  key={opt.value}
-                  type="button"
-                  disabled={disabled}
-                  whileHover={disabled ? undefined : { y: -2 }}
-                  whileTap={disabled ? undefined : { scale: 0.98 }}
-                  onClick={() => setDifficulty(opt.value)}
-                  className="text-left p-3 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                  style={{
-                    background: active ? t.signal : t.ink,
-                    border: `1px solid ${active ? t.signal : t.lineOnInk}`,
-                  }}
-                >
-                  <span className="block text-[14px] font-semibold" style={{ color: t.prose }}>
-                    {opt.label}
-                  </span>
-                  <span
-                    className="block font-mono-tag text-[10px] mt-0.5"
-                    style={{ color: active ? "rgba(244,241,233,0.85)" : t.fog }}
-                  >
-                    {opt.description}
-                  </span>
-                  <span
-                    className="block font-mono-tag text-[10px] mt-1"
-                    style={{ color: active ? "rgba(244,241,233,0.75)" : t.graphite }}
-                  >
-                    {count} available
-                  </span>
-                </motion.button>
-              );
-            })}
+    <form className="test-setup" onSubmit={handleStart} aria-label="Test settings" aria-busy={submitting}>
+      <fieldset disabled={submitting} className="test-setup__fields">
+        <legend className="sr-only">Choose your test settings</legend>
+        <fieldset className="test-setup__field">
+          <legend>Choose your level</legend>
+          <div className="test-setup__levels">
+            {difficulties.map((option) => (
+              <label key={option.value} className="test-setup__level">
+                <input className="sr-only" type="radio" name={`${id}-difficulty`} value={option.value} checked={difficulty === option.value}
+                  disabled={(availabilityByDifficulty[option.value] ?? 0) === 0} onChange={() => setDifficulty(option.value)} />
+                <span className="test-setup__radio" aria-hidden />
+                <span><strong>{option.value === "mixed" ? "Find my level" : option.label}</strong><small>{option.description}</small></span>
+              </label>
+            ))}
           </div>
-        </Field>
-
-        <Field label="Number of questions">
-          <div className="flex flex-wrap gap-2">
-            {QUESTION_COUNT_OPTIONS.map((n) => {
-              const active = questionCount === n;
-              return (
-                <motion.button
-                  key={n}
-                  type="button"
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setQuestionCount(n)}
-                  className="px-4 py-2 text-[13px] font-semibold"
-                  style={{
-                    background: active ? t.signal : t.ink,
-                    color: t.prose,
-                    border: `1px solid ${active ? t.signal : t.lineOnInk}`,
-                  }}
-                >
-                  {n}
-                </motion.button>
-              );
-            })}
+        </fieldset>
+        <fieldset className="test-setup__field">
+          <legend>Number of questions</legend>
+          <div className="test-setup__chips">
+            {QUESTION_COUNT_OPTIONS.map((n) => chip("count", n, questionCount, String(n), setQuestionCount))}
           </div>
-          {notEnough ? (
-            <p className="mt-2 font-mono-tag text-[11px]" style={{ color: t.ochre }}>
-              Only {available} available — your test will use {available}.
-            </p>
-          ) : null}
-        </Field>
-
-        <Field label="Timer">
-          <div className="flex flex-wrap gap-2 mb-3">
-            {TIMER_MODES.map((mode) => {
-              const active = timerMode === mode.value;
-              return (
-                <button
-                  key={mode.value}
-                  type="button"
-                  onClick={() => setTimerMode(mode.value)}
-                  className="px-4 py-2 text-[13px] font-semibold inline-flex items-center gap-1.5"
-                  style={{
-                    background: active ? t.signal : t.ink,
-                    color: t.prose,
-                    border: `1px solid ${active ? t.signal : t.lineOnInk}`,
-                  }}
-                >
-                  {mode.value !== "none" ? <Timer size={13} /> : null}
-                  {mode.label}
-                </button>
-              );
-            })}
+          {available > 0 && available < questionCount ? <p className="test-setup__hint" role="status">This level has {available} questions. Your test will use all of them.</p> : null}
+        </fieldset>
+        <details className="test-setup__advanced">
+          <summary><SlidersHorizontal size={17} aria-hidden /><span>Timer & skill focus<small>{timerMode === "none" ? "No timer" : timerMode === "total" ? `${totalSeconds / 60} minutes` : `${perQuestionSeconds}s per question`} · {SKILL_FOCUS_OPTIONS.find((o) => o.value === skillFocus)?.label}</small></span><ChevronDown size={17} aria-hidden /></summary>
+          <div className="test-setup__advanced-body">
+            <fieldset className="test-setup__field">
+              <legend>Timer</legend>
+              <div className="test-setup__chips">{TIMER_MODES.map((m) => chip("timer", m.value, timerMode, m.label, setTimerMode))}</div>
+            </fieldset>
+            {timerMode !== "none" ? (
+              <fieldset className="test-setup__field">
+                <legend>{timerMode === "total" ? "Test duration" : "Time per question"}</legend>
+                <div className="test-setup__chips">{(timerMode === "total" ? TOTAL_TIMER_OPTIONS : PER_QUESTION_TIMER_OPTIONS).map((o) => o.seconds !== null ? chip("duration", o.seconds, timerMode === "total" ? totalSeconds : perQuestionSeconds, o.label, timerMode === "total" ? setTotalSeconds : setPerQuestionSeconds) : null)}</div>
+              </fieldset>
+            ) : null}
+            <fieldset className="test-setup__field">
+              <legend>Skill focus</legend>
+              <div className="test-setup__chips">{SKILL_FOCUS_OPTIONS.map((o) => chip("focus", o.value, skillFocus, o.label, setSkillFocus))}</div>
+            </fieldset>
           </div>
-          {timerMode === "total" ? (
-            <DurationPicker options={TOTAL_TIMER_OPTIONS} value={totalSeconds} onChange={setTotalSeconds} />
-          ) : null}
-          {timerMode === "perQuestion" ? (
-            <DurationPicker
-              options={PER_QUESTION_TIMER_OPTIONS}
-              value={perQuestionSeconds}
-              onChange={setPerQuestionSeconds}
-            />
-          ) : null}
-        </Field>
-
-        <Field label="Focus">
-          <div className="flex flex-wrap gap-2">
-            {SKILL_FOCUS_OPTIONS.map((opt) => {
-              const active = skillFocus === opt.value;
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => setSkillFocus(opt.value)}
-                  className="px-3.5 py-1.5 text-[12px] font-semibold"
-                  style={{
-                    background: active ? t.signal : t.ink,
-                    color: t.prose,
-                    border: `1px solid ${active ? t.signal : t.lineOnInk}`,
-                  }}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
-          </div>
-        </Field>
-
-        {available === 0 ? (
-          <AlertBox tone="warn">
-            No questions for this difficulty yet. Pick another difficulty above, or try the general
-            test.
-          </AlertBox>
-        ) : null}
-
-        {error ? <AlertBox tone="error">{error}</AlertBox> : null}
-
-        <motion.button
-          type="button"
-          onClick={handleStart}
-          disabled={submitting || available === 0}
-          whileHover={{ y: submitting ? 0 : -2 }}
-          whileTap={{ scale: 0.98 }}
-          className="w-full flex items-center justify-center gap-2 px-6 py-3.5 text-[14px] font-semibold disabled:opacity-50 disabled:cursor-not-allowed mt-2"
-          style={{ background: t.signal, color: t.prose }}
-        >
-          {submitting ? (
-            <>
-              <Loader2 size={16} className="animate-spin" />
-              Preparing your test…
-            </>
-          ) : (
-            <>
-              Start test
-              <ArrowRight size={16} />
-            </>
-          )}
-        </motion.button>
+        </details>
+      </fieldset>
+      <div className="test-setup__actions">
+        {available === 0 ? <p role="status" className="test-setup__hint">Questions are unavailable right now. Try another level or <button type="button" className="underline underline-offset-2" onClick={() => router.refresh()}>reload the page</button>.</p> : null}
+        {error ? <p role="alert" className="test-setup__error">{error}</p> : null}
+        <button type="submit" disabled={submitting || available === 0} className="lp-btn lp-btn--primary">
+          {submitting ? <><Loader2 size={18} className="animate-spin" aria-hidden /> Preparing your test…</> : <>Start test <ArrowRight size={18} aria-hidden /></>}
+        </button>
+        <p className="test-setup__hint">{available > 0 ? `${effectiveCount} questions · ${timerMode === "none" ? "Take your time" : timerMode === "total" ? `${totalSeconds / 60}-minute limit` : `${perQuestionSeconds}s per question`} · ` : "Free · "}No account needed</p>
       </div>
-    </motion.div>
-  );
-}
-
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="mb-6">
-      <p className="font-mono-tag text-[11px] uppercase mb-2.5" style={{ color: t.fog }}>
-        {label}
-      </p>
-      {children}
-    </div>
-  );
-}
-
-function DurationPicker({
-  options,
-  value,
-  onChange,
-}: {
-  options: { seconds: number | null; label: string }[];
-  value: number;
-  onChange: (s: number) => void;
-}) {
-  return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((opt) => {
-        const active = value === opt.seconds;
-        return (
-          <button
-            key={opt.label}
-            type="button"
-            onClick={() => opt.seconds != null && onChange(opt.seconds)}
-            className="px-3.5 py-1.5 text-[12px] font-semibold"
-            style={{
-              background: active ? t.cobalt : t.ink,
-              color: t.prose,
-              border: `1px solid ${active ? t.cobalt : t.lineOnInk}`,
-            }}
-          >
-            {opt.label}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-function AlertBox({
-  tone,
-  children,
-}: {
-  tone: "warn" | "error";
-  children: React.ReactNode;
-}) {
-  const color = tone === "warn" ? t.ochre : t.signal;
-  return (
-    <div
-      className="flex items-start gap-2.5 p-3 mb-5"
-      style={{ background: t.ink, border: `1px solid ${color}55` }}
-    >
-      <AlertTriangle size={16} style={{ color }} className="mt-0.5 shrink-0" />
-      <p className="text-[13px]" style={{ color: t.fog }}>
-        {children}
-      </p>
-    </div>
+    </form>
   );
 }

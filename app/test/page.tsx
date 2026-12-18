@@ -180,7 +180,7 @@ export default async function TestHubPage() {
         </section>
       </main>
 
-      <PublicFooter />
+      <PublicFooter reminder="test" />
     </div>
   );
 }

@@ -93,12 +93,12 @@ export function practiceProfessionMetadata(mode: PracticeMode, slug: string): Me
 /** Both modes cover the same professions, so one list of slugs serves both. */
 export const practiceProfessionParams = () => PRACTICE_PROFESSIONS.reading.map((p) => ({ profession: p.slug }));
 
-function Shell({ children }: { children: React.ReactNode }) {
+function Shell({ mode, children }: { mode: PracticeMode; children: React.ReactNode }) {
   return (
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">{children}</main>
-      <PublicFooter />
+      <PublicFooter reminder={mode} />
     </div>
   );
 }
@@ -107,7 +107,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
   const copy = COPY[mode];
   return (
-    <Shell>
+    <Shell mode={mode}>
       <PageHeader
         back={{ href: "/", label: "Home" }}
         eyebrow={copy.eyebrow}
@@ -172,7 +172,7 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
   const copy = COPY[mode];
 
   return (
-    <Shell>
+    <Shell mode={mode}>
       <PageHeader
         back={{ href: PRACTICE_PATH[mode], label: `All ${mode}` }}
         eyebrow={`${copy.label} practice · ${p.nameDe}`}

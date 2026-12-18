@@ -54,7 +54,7 @@ export default async function GeneralTestSetupPage() {
         </div>
       </main>
 
-      <PublicFooter />
+      <PublicFooter reminder="test" />
     </div>
   );
 }

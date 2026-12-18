@@ -86,7 +86,7 @@ export default function GrammarIndexPage() {
           })}
         </section>
       </main>
-      <PublicFooter />
+      <PublicFooter reminder="grammar" />
     </div>
   );
 }

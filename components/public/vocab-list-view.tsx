@@ -281,7 +281,7 @@ export function VocabListView({
         ) : null}
       </main>
 
-      <PublicFooter />
+      <PublicFooter reminder="vocabulary" />
     </div>
   );
 }

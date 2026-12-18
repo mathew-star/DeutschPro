@@ -509,6 +509,9 @@ export const B2_TOPICS: GrammarTopic[] = [
   },
   {
     slug: "modal-particles",
+    seoTitle: "German modal particles: doch, mal, ja, eben explained (B2)",
+    seoDescription:
+      "What are modal particles in German? See how doch, mal, ja, eben and halt change the tone of a sentence, with everyday examples and a short quiz. Free.",
     title: "Modal particles: doch, mal, ja, eben",
     question: "What do the little words doch and mal mean?",
     level: "B2",

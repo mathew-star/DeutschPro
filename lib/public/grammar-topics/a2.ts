@@ -4,6 +4,9 @@ import type { GrammarTopic } from "@/lib/public/grammar";
 export const A2_TOPICS: GrammarTopic[] = [
   {
     slug: "two-way-prepositions",
+    seoTitle: "in, an, auf: Dativ oder Akkusativ? Two-way prepositions (A2)",
+    seoDescription:
+      "in, an, auf, über, unter…: Dativ or Akkusativ? Akkusativ for movement (wohin?), Dativ for position (wo?). Simple rules, examples and a short quiz. Free.",
     title: "in, an, auf: Akkusativ or Dativ?",
     question: "Wohin or wo: which case do I use?",
     level: "A2",

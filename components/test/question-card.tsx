@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
 import { Check } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { SKILL_LABEL } from "@/lib/public/test-config";
@@ -23,6 +24,8 @@ export function QuestionCard({
   index,
   total,
 }: QuestionCardProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [question.id]);
   return (
     <div>
       <div className="flex items-center justify-between gap-3 mb-5">
@@ -44,11 +47,13 @@ export function QuestionCard({
 
       <h2
         id={`question-${question.id}`}
-        className="font-semibold mb-7 leading-snug"
+        ref={heading}
+        tabIndex={-1}
+        className="font-semibold mb-7 leading-snug outline-none"
         style={{
           fontSize: "clamp(1.15rem, 2.6vw, 1.65rem)",
           color: t.prose,
-          fontFamily: "var(--font-unbounded), sans-serif",
+          fontFamily: "var(--font-onest), sans-serif",
           letterSpacing: "-0.01em",
         }}
       >
@@ -69,6 +74,16 @@ export function QuestionCard({
               type="button"
               role="radio"
               aria-checked={active}
+              tabIndex={active || selected === null && optionIndex === 0 ? 0 : -1}
+              onKeyDown={(event) => {
+                const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 0;
+                if (!delta && event.key !== "Home" && event.key !== "End") return;
+                event.preventDefault();
+                event.stopPropagation();
+                const next = event.key === "Home" ? 0 : event.key === "End" ? question.options.length - 1 : (optionIndex + delta + question.options.length) % question.options.length;
+                onSelect(next);
+                event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role='radio']")[next]?.focus();
+              }}
               aria-label={`${OPTION_LABELS[optionIndex]}: ${option}`}
               onClick={() => onSelect(optionIndex)}
               whileHover={{ x: 4 }}
@@ -89,7 +104,7 @@ export function QuestionCard({
               >
                 {active ? <Check size={14} /> : OPTION_LABELS[optionIndex]}
               </span>
-              <span className="text-[14px] flex-1" style={{ color: t.prose }}>
+              <span className="text-[16px] flex-1" style={{ color: t.prose }}>
                 {option}
               </span>
               <span

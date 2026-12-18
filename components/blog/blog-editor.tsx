@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Eye, PenLine, Send } from "lucide-react";
 import { MarkdownContent } from "@/components/blog/markdown-content";
+import "./blog-editor.css";
 import { CEFR_SCALE, t } from "@/lib/design/tokens";
 
 type ProfessionOption = { nameEn: string };
@@ -23,6 +24,8 @@ export function BlogEditor({
   postId?: string;
 }) {
   const router = useRouter();
+  const id = useId();
+  const requestInFlight = useRef(false);
   const [title, setTitle] = useState(initial?.title ?? "");
   const [bodyMarkdown, setBodyMarkdown] = useState(initial?.bodyMarkdown ?? "");
   const [professionTag, setProfessionTag] = useState(initial?.professionTag ?? "");
@@ -33,6 +36,8 @@ export function BlogEditor({
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (requestInFlight.current) return;
+    requestInFlight.current = true;
     setLoading(true);
     setError("");
 
@@ -67,23 +72,27 @@ export function BlogEditor({
 
       router.push("/blog/my-posts?submitted=1");
       router.refresh();
+    } catch {
+      setError("Could not save your story. Check your connection and try again. Your draft is still here.");
     } finally {
+      requestInFlight.current = false;
       setLoading(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
+    <form onSubmit={handleSubmit} className="blog-editor space-y-6" aria-busy={loading}>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
-          <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+          <label htmlFor={`${id}-title`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
             Title
           </label>
           <input
+            id={`${id}-title`}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="How I learned enough German for my first week on the ward"
-            className="w-full px-4 py-3 text-[15px] outline-none"
+            className="w-full px-4 py-3 text-[16px] outline-none"
             style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             required
             minLength={8}
@@ -93,13 +102,14 @@ export function BlogEditor({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+            <label htmlFor={`${id}-profession`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
               Profession
             </label>
             <select
+              id={`${id}-profession`}
               value={professionTag}
               onChange={(e) => setProfessionTag(e.target.value)}
-              className="w-full px-4 py-3 text-[14px] outline-none"
+              className="w-full px-4 py-3 text-[16px] outline-none"
               style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             >
               <option value="">General / other</option>
@@ -111,13 +121,14 @@ export function BlogEditor({
             </select>
           </div>
           <div className="space-y-2">
-            <label className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
+            <label htmlFor={`${id}-level`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
               German level
             </label>
             <select
+              id={`${id}-level`}
               value={levelTag}
               onChange={(e) => setLevelTag(e.target.value)}
-              className="w-full px-4 py-3 text-[14px] outline-none"
+              className="w-full px-4 py-3 text-[16px] outline-none"
               style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             >
               <option value="">Not sure</option>
@@ -132,9 +143,9 @@ export function BlogEditor({
       </div>
 
       <div className="flex items-center justify-between gap-3">
-        <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-          Story (Markdown supported)
-        </p>
+        <label htmlFor={`${id}-body`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
+          Your story
+        </label>
         <button
           type="button"
           onClick={() => setPreview((p) => !p)}
@@ -161,16 +172,20 @@ export function BlogEditor({
         </div>
       ) : (
         <textarea
+          id={`${id}-body`}
+          aria-describedby={`${id}-hint`}
           value={bodyMarkdown}
           onChange={(e) => setBodyMarkdown(e.target.value)}
           rows={18}
           placeholder={"Write your story here.\n\n## What helped me\n\n- Daily practice on the job\n- Flashcards for trade vocabulary\n\nShare what actually worked for you."}
-          className="w-full resize-y px-4 py-4 font-mono text-[14px] leading-relaxed outline-none"
+          className="w-full resize-y px-4 py-4 text-[16px] leading-relaxed outline-none"
           style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
           required
           minLength={120}
         />
       )}
+
+      <p id={`${id}-hint`} className="text-sm" style={{ color: t.inkMuted }}>At least 120 characters. Markdown formatting is supported.</p>
 
       <div
         className="px-4 py-3 text-[13px]"
@@ -181,20 +196,22 @@ export function BlogEditor({
       </div>
 
       {error ? (
-        <p className="text-[13px] font-medium" style={{ color: t.signal }}>
+        <p role="alert" className="text-sm font-medium" style={{ color: t.error }}>
           {error}
         </p>
       ) : null}
 
+      <div className="blog-editor__actions">
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex items-center gap-2 px-6 py-3 text-[14px] font-semibold disabled:opacity-60"
+        className="lp-btn lp-btn--primary w-full sm:w-auto disabled:opacity-60"
         style={{ background: t.signal, color: t.prose }}
       >
         <Send size={15} />
         {loading ? "Submitting…" : postId ? "Save changes" : "Submit for review"}
       </button>
+      </div>
     </form>
   );
 }

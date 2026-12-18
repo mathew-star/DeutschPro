@@ -15,6 +15,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { NetworkStatus } from "@/components/public/network-status";
 
 /** Three stacked shifts: the layers in "Schicht", the last one in Signal. */
 function BrandMark() {
@@ -51,6 +52,7 @@ export function LandingHeader() {
 
   return (
     <>
+    <NetworkStatus />
     <header className="lp-header">
       <div className="lp-container lp-header__bar">
         <div className="lp-header__start">

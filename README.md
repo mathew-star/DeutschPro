@@ -108,3 +108,18 @@ Set `RESEND_API_KEY` and `EMAIL_FROM` (an address on a domain verified in Resend
 - Email: changing email address, and notices when a story is approved or rejected. (Password reset and verification are done, see "Email".)
 - File uploads for profession icons and vocab images (URLs only for now).
 - Playwright end-to-end tests.
+
+
+## Frontend UI regression checks
+
+With a local development server already running on port 3000:
+
+```bash
+pnpm exec playwright install chromium
+pnpm test:e2e   # responsive public screens, navigation, tutor and test setup
+pnpm test:ui    # local UI fixtures with mocked API requests
+```
+
+Checks cover 320, 360, 390, 768 and 1280px widths. Set `PLAYWRIGHT_BASE_URL` for another server or `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to reuse an installed Chromium. `test:ui` only accepts a local server; it temporarily creates `app/ui-fixtures` and removes it on completion. Do not run a build at the same time. Browser reports are written to `playwright-report/`.
+
+These checks exercise frontend rendering and interactions. The UI fixtures do not make database writes or change backend behavior.

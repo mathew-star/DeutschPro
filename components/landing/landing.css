@@ -9,6 +9,7 @@
 
 /* lp- tokens never collide with the shadcn --color-* tokens the admin reads. */
 :root {
+  --lp-font: var(--font-onest), ui-sans-serif, sans-serif;
   /* Chalk, Ink, Ultramarine, Stone, Signal: the WortSchicht palette. */
   --lp-ground: #FCFCFA;
   --lp-surface: #FFFFFF;
@@ -115,7 +116,7 @@
 .lp-btn--primary:hover { background: var(--lp-sign-hover); }
 .lp-btn--secondary { background: var(--lp-surface); color: var(--lp-ink); border-color: var(--lp-line-strong); box-shadow: var(--lp-shadow-sm); }
 .lp-btn--secondary:hover { background: var(--lp-sunk); border-color: var(--lp-ink-3); }
-.lp-btn--sm { min-height: 40px; padding: 0 var(--lp-space-md); font-size: var(--lp-text-sm); border-radius: 10px; }
+.lp-btn--sm { min-height: 44px; padding: 0 var(--lp-space-md); font-size: var(--lp-text-sm); border-radius: 10px; }
 /* On the blue sign the primary turns white, so the action still leads. */
 .lp-on-sign .lp-btn--primary { background: var(--lp-sign-ink); color: var(--lp-sign-deep); box-shadow: var(--lp-shadow-sm); }
 .lp-on-sign .lp-btn--primary:hover { background: var(--lp-sign-tint-2); }
@@ -136,7 +137,7 @@
 /* Pill tabs: a segmented control on a sunk track. */
 .lp-pills { display: inline-flex; flex-wrap: wrap; gap: var(--lp-space-2xs); padding: var(--lp-space-2xs); background: var(--lp-sunk); border: 1px solid var(--lp-line); border-radius: var(--lp-radius-pill); }
 .lp-pill {
-  min-height: 34px; padding: 0 var(--lp-space-md);
+  min-height: 44px; padding: 0 var(--lp-space-md);
   border: 1px solid transparent; border-radius: var(--lp-radius-pill);
   background: transparent; color: var(--lp-ink-2);
   font: 500 var(--lp-text-sm) / 1 var(--lp-font); cursor: pointer;

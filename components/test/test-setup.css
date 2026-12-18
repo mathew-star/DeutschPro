@@ -1,0 +1,35 @@
+/* Reuse the public theme so setup feels like part of the learning app. */
+.test-setup { border: 1px solid var(--lp-line); border-radius: var(--lp-radius-lg); background: var(--lp-surface); color: var(--lp-ink); padding: var(--lp-space-lg); padding-bottom: 144px; }
+.test-setup__fields { min-width: 0; border: 0; margin: 0; padding: 0; }
+.test-setup__field { min-width: 0; margin: 0 0 var(--lp-space-lg); padding: 0; border: 0; }
+.test-setup__field legend { margin-bottom: var(--lp-space-sm); font-weight: 600; font-size: var(--lp-text-md); }
+.test-setup__levels { display: grid; gap: var(--lp-space-xs); }
+.test-setup__level { display: flex; align-items: center; gap: var(--lp-space-sm); min-height: 64px; padding: var(--lp-space-sm); border: 1px solid var(--lp-line-strong); border-radius: var(--lp-radius); cursor: pointer; }
+.test-setup__level strong { display: block; font-size: var(--lp-text-md); font-weight: 600; }
+.test-setup__level small { display: block; margin-top: 2px; font-size: var(--lp-text-sm); color: var(--lp-ink-2); }
+.test-setup__radio { width: 20px; height: 20px; flex-shrink: 0; border: 1.5px solid var(--lp-ink-3); border-radius: 50%; }
+.test-setup__level:has(:checked) { border-color: var(--lp-sign); background: var(--lp-sign-tint); }
+.test-setup__level:has(:checked) .test-setup__radio { border: 6px solid var(--lp-sign); background: white; }
+.test-setup__level:has(:disabled) { opacity: .5; cursor: not-allowed; }
+.test-setup__level:has(:focus-visible), .test-setup__chip:has(:focus-visible) { outline: 2px solid var(--lp-focus); outline-offset: 3px; }
+.test-setup__chips { display: flex; flex-wrap: wrap; gap: var(--lp-space-xs); }
+.test-setup__chip { display: flex; flex: 1 0 auto; justify-content: center; align-items: center; min-height: 44px; padding: var(--lp-space-xs) var(--lp-space-sm); border: 1px solid var(--lp-line-strong); border-radius: var(--lp-radius); font-size: var(--lp-text-sm); cursor: pointer; }
+.test-setup__chip:has(:checked) { background: var(--lp-sign-tint); border-color: var(--lp-sign); color: var(--lp-sign); font-weight: 600; }
+.test-setup__level:active, .test-setup__chip:active { background: var(--lp-sign-tint); }
+.test-setup__advanced { border-top: 1px solid var(--lp-line); }
+.test-setup__advanced summary { display: flex; align-items: center; gap: var(--lp-space-sm); min-height: 64px; cursor: pointer; list-style: none; }
+.test-setup__advanced summary::-webkit-details-marker { display: none; }
+.test-setup__advanced summary span { flex: 1; font-size: var(--lp-text-md); font-weight: 500; }
+.test-setup__advanced summary small { display: block; color: var(--lp-ink-3); font-size: var(--lp-text-sm); font-weight: 400; }
+.test-setup__advanced[open] summary > svg:last-child { transform: rotate(180deg); }
+.test-setup__advanced-body { padding-top: var(--lp-space-md); }
+.test-setup__actions { position: fixed; bottom: calc(var(--app-tabbar-h) + env(safe-area-inset-bottom)); inset-inline: 0; z-index: 30; display: grid; gap: var(--lp-space-xs); background: var(--lp-surface); border-top: 1px solid var(--lp-line); padding: var(--lp-space-sm) var(--lp-gutter); }
+.test-setup__hint { margin: 0; color: var(--lp-ink-2); font-size: var(--lp-text-sm); line-height: 1.5; }
+.test-setup__field > .test-setup__hint { margin-top: var(--lp-space-xs); }
+.test-setup__actions > .test-setup__hint { text-align: center; }
+.test-setup__error { color: var(--lp-error); font-size: var(--lp-text-sm); margin: 0; }
+@media (min-width: 40rem) { .test-setup__levels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 52.001rem) {
+  .test-setup { padding: var(--lp-space-lg); }
+  .test-setup__actions { position: static; border: 0; padding: var(--lp-space-lg) 0 0; }
+}

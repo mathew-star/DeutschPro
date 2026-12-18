@@ -210,7 +210,9 @@ function Challenge({
   streak: number;
   onFinish: (score: number) => void;
 }) {
-  const questions = useMemo(() => dailyChallenge(today), [today]);
+  // Round 0 is the day's shared challenge; each "Practise again" brings a fresh set.
+  const [round, setRound] = useState(0);
+  const questions = useMemo(() => dailyChallenge(today, round), [today, round]);
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
   const [playing, setPlaying] = useState(savedScore === undefined);
@@ -220,7 +222,8 @@ function Challenge({
   const finished = answers.every((a) => a !== null) && index >= questions.length;
 
   const restart = () => {
-    setAnswers(questions.map(() => null));
+    setRound((r) => r + 1);
+    setAnswers(Array.from({ length: CHALLENGE_SIZE }, () => null));
     setIndex(0);
     setPlaying(true);
   };
@@ -235,16 +238,16 @@ function Challenge({
   let body: React.ReactNode;
   if (!playing && doneToday) {
     body = (
-      <ResultPanel score={savedScore} streak={streak} note="New questions tomorrow." onAgain={restart} againLabel="Practise again" />
+      <ResultPanel score={savedScore} streak={streak} note="New questions tomorrow." onAgain={restart} againLabel="Practise with new questions" />
     );
   } else if (finished) {
     body = (
       <ResultPanel
         score={doneToday ? savedScore : score}
         streak={streak}
-        note={doneToday && score !== savedScore ? `This round: ${score}/${CHALLENGE_SIZE}. Your first round of the day counts.` : "New questions tomorrow."}
+        note={doneToday && score !== savedScore ? `Practice round: ${score}/${CHALLENGE_SIZE}. Your first round of the day counts.` : "New questions tomorrow."}
         onAgain={restart}
-        againLabel="Practise again"
+        againLabel="Practise with new questions"
       />
     );
   } else {
@@ -305,8 +308,8 @@ function QuestionPanel({
         </span>
       </div>
 
-      <fieldset>
-        <legend className="w-full">
+      <fieldset className="min-w-0">
+        <legend className="w-full [overflow-wrap:anywhere]">
           <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">{kind}</span>
           <span
             className={cn(
@@ -320,7 +323,7 @@ function QuestionPanel({
           {question.hint ? <span className="mt-1 block text-[15px] text-[#686863]">{question.hint}</span> : null}
         </legend>
 
-        <div className={cn("mt-5 grid gap-2.5", question.options.length === 3 ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-2")}>
+        <div className={cn("mt-5 grid gap-2.5", question.kind === "article" ? "grid-cols-3" : "grid-cols-1 sm:grid-cols-2")}>
           {question.options.map((option, oi) => {
             const isAnswer = question.answer === oi;
             const selected = chosen === oi;
@@ -336,7 +339,7 @@ function QuestionPanel({
                 disabled={locked}
                 aria-pressed={selected}
                 className={cn(
-                  "flex min-h-12 items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold text-[#191919] transition-colors disabled:cursor-default",
+                  "flex min-h-12 min-w-0 items-center gap-3 rounded-xl border px-4 py-3 text-left text-[15px] font-semibold text-[#191919] transition-colors disabled:cursor-default",
                   question.kind === "article" && "justify-center text-[18px]",
                   style
                 )}
@@ -346,7 +349,7 @@ function QuestionPanel({
                     {LETTERS[oi]}
                   </span>
                 ) : null}
-                <span className="flex-1">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <Rich text={option} />
                 </span>
                 {locked && isAnswer ? <Check size={17} className="text-[#157A45]" aria-label="correct answer" /> : null}

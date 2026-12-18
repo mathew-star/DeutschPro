@@ -170,16 +170,75 @@ export interface DailyQuestion {
 
 export const CHALLENGE_SIZE = 5;
 
-/** Five questions: three articles, one meaning, one grammar check from the guide. */
-export function dailyChallenge(key: string): DailyQuestion[] {
-  const rand = seeded(dayNumber(key) * 7919 + 17);
-  const today = wordOfTheDay(key);
-  const pool = shuffled(
-    DAILY_WORDS.filter((x) => x !== today),
-    rand
-  );
+/** Words each challenge uses: three article questions and one meaning question. */
+const WORDS_PER_DAY = 4;
 
-  const articleQs: DailyQuestion[] = pool.slice(0, 3).map((word) => ({
+const GRAMMAR_POOL = GRAMMAR_TOPICS.flatMap((topic) => topic.questions.map((q) => ({ topic, q })));
+
+/**
+ * The words and grammar question for one round. Round 0 is the day's official
+ * challenge: everyone gets it, and it walks through a shuffled cycle of the
+ * word list, so no word comes back for about two weeks. Later rounds are
+ * practice ("Practise again"): new words and a new grammar question each
+ * time, avoiding everything the learner has already seen that day.
+ */
+function roundPicks(key: string, round: number): { words: DailyWord[]; grammar: number } {
+  const today = wordOfTheDay(key);
+  const day = dayNumber(key);
+  const n = DAILY_WORDS.length;
+  const perCycle = Math.floor(n / WORDS_PER_DAY);
+  const cycle = Math.floor(day / perCycle);
+  const order = shuffled(DAILY_WORDS, seeded(cycle * 104729 + 31));
+  const start = (((day % perCycle) + perCycle) % perCycle) * WORDS_PER_DAY;
+  const official = Array.from({ length: WORDS_PER_DAY }, (_, i) => order[(start + i) % n]);
+  // The word of the day can't be an article question (the answer is on the page),
+  // so if it's in today's slice it becomes the meaning question instead.
+  const todayAt = official.indexOf(today);
+  if (todayAt >= 0) [official[todayAt], official[WORDS_PER_DAY - 1]] = [official[WORDS_PER_DAY - 1], official[todayAt]];
+  const gCount = GRAMMAR_POOL.length;
+  const officialGrammar = ((day % gCount) + gCount) % gCount;
+  const gOrder = shuffled(
+    GRAMMAR_POOL.map((_, i) => i),
+    seeded(Math.floor(day / gCount) * 7919 + 13)
+  );
+  if (round <= 0) return { words: official, grammar: gOrder[officialGrammar] };
+
+  const seenWords = new Set<DailyWord>([today, ...official]);
+  const seenGrammar = new Set<number>([gOrder[officialGrammar]]);
+  let picks = { words: official, grammar: gOrder[officialGrammar] };
+  for (let r = 1; r <= round; r++) {
+    const rand = seeded(day * 7919 + r * 104729 + 17);
+    let fresh = DAILY_WORDS.filter((w) => !seenWords.has(w));
+    if (fresh.length < WORDS_PER_DAY) {
+      // Seen every word today: start over, still skipping the last round's words.
+      seenWords.clear();
+      seenWords.add(today);
+      fresh = DAILY_WORDS.filter((w) => w !== today && !picks.words.includes(w));
+    }
+    let freshGrammar = GRAMMAR_POOL.map((_, i) => i).filter((i) => !seenGrammar.has(i));
+    if (freshGrammar.length === 0) {
+      seenGrammar.clear();
+      freshGrammar = GRAMMAR_POOL.map((_, i) => i).filter((i) => i !== picks.grammar);
+    }
+    const words = shuffled(fresh, rand).slice(0, WORDS_PER_DAY);
+    const grammar = freshGrammar[Math.floor(rand() * freshGrammar.length)];
+    words.forEach((w) => seenWords.add(w));
+    seenGrammar.add(grammar);
+    picks = { words, grammar };
+  }
+  return picks;
+}
+
+/**
+ * Five questions: three articles, one meaning, one grammar check from the guide.
+ * Round 0 is the same for everyone on a day; higher rounds are fresh practice sets.
+ */
+export function dailyChallenge(key: string, round = 0): DailyQuestion[] {
+  const rand = seeded(dayNumber(key) * 7919 + round * 7 + 17);
+  const { words, grammar } = roundPicks(key, round);
+  const today = wordOfTheDay(key);
+
+  const articleQs: DailyQuestion[] = words.slice(0, 3).map((word) => ({
     kind: "article",
     prompt: `___ ${word.noun}`,
     hint: word.en,
@@ -189,9 +248,9 @@ export function dailyChallenge(key: string): DailyQuestion[] {
     learnMore: { label: "der, die, das guide", href: grammarTopicPath("der-die-das") },
   }));
 
-  const target = pool[3];
+  const target = words[3];
   const distractors = shuffled(
-    pool.slice(4).filter((x) => x.en !== target.en),
+    DAILY_WORDS.filter((x) => x !== today && !words.includes(x) && x.en !== target.en),
     rand
   ).slice(0, 3);
   const meaningOptions = shuffled([target, ...distractors], rand);
@@ -203,10 +262,7 @@ export function dailyChallenge(key: string): DailyQuestion[] {
     explanation: `${target.sentenceDe} (${target.sentenceEn})`,
   };
 
-  const grammarPool = GRAMMAR_TOPICS.flatMap((topic) =>
-    topic.questions.map((q) => ({ topic, q }))
-  );
-  const { topic, q } = grammarPool[Math.floor(rand() * grammarPool.length)];
+  const { topic, q } = GRAMMAR_POOL[grammar];
   const grammarQ: DailyQuestion = {
     kind: "grammar",
     prompt: q.prompt,

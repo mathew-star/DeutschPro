@@ -85,7 +85,7 @@ export default async function ChallengeWordPage({ params }: Props) {
           </div>
         </section>
       </main>
-      <PublicFooter reminder="challenge" />
+      <PublicFooter />
     </div>
   );
 }

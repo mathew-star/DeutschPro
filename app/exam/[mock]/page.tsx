@@ -60,7 +60,7 @@ export default async function MockExamPage({ params }: Props) {
           </div>
         </section>
       </main>
-      <PublicFooter reminder="exam" />
+      <PublicFooter />
     </div>
   );
 }

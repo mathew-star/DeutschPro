@@ -83,7 +83,7 @@ export default function ExamIndexPage() {
           </div>
         </section>
       </main>
-      <PublicFooter reminder="exam" />
+      <PublicFooter />
     </div>
   );
 }

@@ -286,7 +286,7 @@ export default function BasicsPage() {
           </div>
         </div>
       </main>
-      <PublicFooter reminder="today" />
+      <PublicFooter />
     </div>
   );
 }

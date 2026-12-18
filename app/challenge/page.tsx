@@ -74,7 +74,7 @@ export default function ChallengeIndexPage() {
           </ul>
         </section>
       </main>
-      <PublicFooter reminder="challenge" />
+      <PublicFooter />
     </div>
   );
 }

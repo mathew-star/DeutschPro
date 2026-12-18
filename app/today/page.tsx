@@ -4,7 +4,6 @@ import { DAILY_PATH } from "@/lib/public/daily";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { PageHeader } from "@/components/public/page-header";
 import { DailyHub } from "@/components/public/daily-hub";
-import { StreakReminder } from "@/components/public/streak-reminder";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
@@ -31,7 +30,6 @@ export default function TodayPage() {
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
             <DailyHub />
-            <StreakReminder />
             <p className="mt-6 text-center text-[12px] text-[#8A8A84]">
               Your streak is saved in this browser. Use the same phone and browser each day to keep it.
             </p>

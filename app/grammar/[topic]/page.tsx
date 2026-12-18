@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const t = found.topic;
   return {
-    title: `${t.title}: German grammar simply explained (${t.level})`,
-    description: t.summary,
+    title: t.seoTitle ?? `${t.title}: German grammar simply explained (${t.level})`,
+    description: t.seoDescription ?? t.summary,
     alternates: { canonical: `${SITE_URL}${grammarTopicPath(t.slug)}` },
   };
 }

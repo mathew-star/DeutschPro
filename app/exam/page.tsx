@@ -8,9 +8,9 @@ import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
 
 export const metadata: Metadata = {
-  title: "Free German B1 mock exam online",
+  title: "Free German B1 mock exam online: telc & Goethe style practice test",
   description:
-    "Practise for your German B1 exam with a timed mock exam: reading, listening, grammar and writing with AI feedback, with a result for each part. Free, no sign-up.",
+    "Free B1 practice test in the style of telc Deutsch B1 and Goethe-Zertifikat B1: timed reading, listening, grammar and writing with AI feedback. Not an official exam. No sign-up.",
   alternates: { canonical: `${SITE_URL}/exam` },
 };
 

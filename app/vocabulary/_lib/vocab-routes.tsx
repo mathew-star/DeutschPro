@@ -32,13 +32,18 @@ export function resolvePagedParam(raw: string, basePath: string): number {
 
 // Profession -----------------------------------------------------------------
 
+/** Search titles for professions people search for in their own words, e.g. "german for truck drivers". */
+const SEO_TITLES: Record<string, string> = {
+  "professional-truck-driver": "German for Truck Drivers (Berufskraftfahrer): Vocabulary & Phrases",
+};
+
 export async function professionVocabMetadata(slug: string, page: number): Promise<Metadata> {
   const data = await getProfessionVocabPage(slug, page);
   if (!data) return { title: "Vocabulary not found" };
 
   const { profession, vocab } = data;
   const path = pageHref(professionPath(profession.slug), page);
-  const title = `${profession.nameEn} German Vocabulary — Words & Phrases${pageSuffix(page, vocab.pageCount)}`;
+  const title = `${SEO_TITLES[profession.slug] ?? `${profession.nameEn} German Vocabulary — Words & Phrases`}${pageSuffix(page, vocab.pageCount)}`;
   const description = `Essential German vocabulary for ${profession.nameEn.toLowerCase()}s (${profession.nameDe}). Real on-the-job terms with pronunciation and example sentences. Free, no sign-up.`;
 
   return {

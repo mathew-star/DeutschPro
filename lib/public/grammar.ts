@@ -49,6 +49,10 @@ export interface GrammarTopic {
   level: GrammarLevel;
   /** One line for the topic card and the meta description. */
   summary: string;
+  /** Search result title, when people search for the topic in other words than its title. */
+  seoTitle?: string;
+  /** Search result description, used instead of the summary when set. */
+  seoDescription?: string;
   sections: GrammarSection[];
   questions: GrammarQuestion[];
 }

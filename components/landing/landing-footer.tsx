@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/components/site/site-footer";
 import { LandingBrand } from "./landing-header";
+import { FooterSectionsSync } from "./footer-sections-sync";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/public/contact";
 import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
 
+/**
+ * On phones the link columns are collapsed sections (the tab bar already
+ * covers navigation), so the footer is a few tappable rows instead of a wall
+ * of small links. From 52rem up CSS shows every section open. The links stay
+ * in the HTML either way, for crawlers and find-in-page.
+ */
 export function LandingFooter() {
   return (
     <footer className="lp-footer">
@@ -13,19 +20,21 @@ export function LandingFooter() {
             <LandingBrand />
             <p>German for your working life. Tests, job vocabulary and stories from people who made the move.</p>
           </div>
-          {FOOTER_COLUMNS.map((col) => (
-            <nav key={col.heading} aria-label={col.heading}>
-              <p className="lp-footer__title">{col.heading}</p>
-              <ul className="lp-footer__links">
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
-          <nav aria-label="Contact us" className="lp-footer__contact-col">
+          <nav aria-label="Footer" className="lp-footer__nav">
+            {FOOTER_COLUMNS.map((col) => (
+              <details key={col.heading} className="lp-footer__section">
+                <summary className="lp-footer__title">{col.heading}</summary>
+                <ul className="lp-footer__links">
+                  {col.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href}>{link.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+          <div className="lp-footer__contact-col">
             <p className="lp-footer__title">Contact us</p>
             <ul className="lp-footer__links lp-footer__contact">
               <li>
@@ -37,16 +46,19 @@ export function LandingFooter() {
                 </a>
               </li>
             </ul>
-          </nav>
+          </div>
         </div>
         <div className="lp-footer__base">
           <span>© {new Date().getFullYear()} WortSchicht</span>
           <span>Free tests. No sign-up for tests or vocabulary.</span>
-          <span>
-            <Link href={IMPRESSUM_PATH}>Impressum</Link> · <Link href={PRIVACY_PATH}>Privacy</Link>
+          <span className="lp-footer__legal">
+            <Link href={IMPRESSUM_PATH}>Impressum</Link>
+            <span aria-hidden>·</span>
+            <Link href={PRIVACY_PATH}>Privacy</Link>
           </span>
         </div>
       </div>
+      <FooterSectionsSync />
     </footer>
   );
 }

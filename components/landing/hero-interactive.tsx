@@ -92,11 +92,9 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
                 <DropdownMenu.Separator className="lp-menu__sep" />
                 <DropdownMenu.Item asChild className="lp-menu__item lp-menu__item--more">
                   <Link href="#professions">
-                    {copy && professionCount > 0
-                      ? copy.allProfessions(professionCount)
-                      : professionCount > 0
-                        ? `All ${professionCount} professions`
-                        : "All professions"}
+                    {professionCount > 0
+                      ? homeText("hero.allProfessions", siteLang, professionCount)
+                      : homeText("hero.allProfessionsNoCount", siteLang)}
                   </Link>
                 </DropdownMenu.Item>
               </DropdownMenu.Content>

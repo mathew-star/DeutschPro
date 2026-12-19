@@ -53,3 +53,31 @@ describe("homepage, tour and menu text", () => {
     expect(homeText("card.full", "tr", "Hemşire")).toBe("Hemşire testinin tamamını çöz");
   });
 });
+
+describe("profession names", () => {
+  it("translates every profession on the site into all three languages", async () => {
+    const { PROFESSION_NAMES, professionName } = await import("@/lib/public/profession-names");
+    const slugs = [
+      "automotive-technician",
+      "chef",
+      "civil-engineer",
+      "doctor",
+      "driving-test",
+      "educator",
+      "electrician",
+      "fashion-textile",
+      "hvac-technician",
+      "nurse",
+      "pharmacist",
+      "physiotherapist",
+      "plumber",
+      "professional-truck-driver",
+      "software-developer",
+    ];
+    for (const slug of slugs)
+      for (const lang of LANGS) expect(PROFESSION_NAMES[slug]?.[lang], `${slug} ${lang}`).toBeTruthy();
+    expect(professionName("nurse", "Nurse", "tr")).toBe("Hemşire");
+    expect(professionName("nurse", "Nurse", "en")).toBe("Nurse");
+    expect(professionName("new-job", "New job", "bs")).toBe("New job");
+  });
+});

@@ -15,7 +15,6 @@ export interface HeroCopy {
   facts: [string, string, string];
   todayTitle: string;
   todayText: string;
-  allProfessions: (count: number) => string;
 }
 
 export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
@@ -31,7 +30,6 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
     facts: ["സൗജന്യം", "Sign-up വേണ്ട", "ഏകദേശം 5 മിനിറ്റ്"],
     todayTitle: "ഇന്നത്തെ 5 മിനിറ്റ് ജർമ്മൻ",
     todayText: "എല്ലാ ദിവസവും പുതിയ വാക്കുകളും ചോദ്യങ്ങളും. നിങ്ങളുടെ streak നിലനിർത്തൂ.",
-    allProfessions: (n) => `എല്ലാ ${n} പ്രൊഫഷനുകളും`,
   },
   tr: {
     badge: "Gramer artık Türkçe",
@@ -45,7 +43,6 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
     facts: ["Ücretsiz", "Kayıt gerekmez", "Yaklaşık 5 dakika"],
     todayTitle: "Bugünün 5 dakikalık Almancası",
     todayText: "Her gün yeni kelimeler ve sorular. Serini devam ettir.",
-    allProfessions: (n) => `Tüm ${n} meslek`,
   },
   bs: {
     badge: "Gramatika sada na bosanskom",
@@ -59,6 +56,5 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
     facts: ["Besplatno", "Bez registracije", "Oko 5 minuta"],
     todayTitle: "Današnjih 5 minuta njemačkog",
     todayText: "Svaki dan nove riječi i pitanja. Održite svoj niz.",
-    allProfessions: (n) => `Svih ${n} zanimanja`,
   },
 };

@@ -1,7 +1,8 @@
 import { Lightbulb } from "lucide-react";
 import { splitBold, type GrammarSection } from "@/lib/public/grammar";
 import { SpeakButton } from "@/components/public/speak-button";
-import type { GrammarLang } from "@/lib/public/grammar-ml";
+import type { SiteLang } from "@/lib/public/site-langs";
+import { GRAMMAR_UI } from "@/lib/public/grammar-ui";
 
 /** Renders text with **bold** markers. */
 export function Rich({ text }: { text: string }) {
@@ -30,11 +31,11 @@ export function GrammarSectionCard({
 }: {
   section: GrammarSection;
   index: number;
-  lang?: GrammarLang;
+  lang?: SiteLang;
 }) {
   return (
     <section
-      lang={lang === "ml" ? "ml" : undefined}
+      lang={lang === "en" ? undefined : lang}
       className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-7 shadow-[0_1px_2px_rgba(25,25,25,0.04)]"
     >
       <h2 className="flex items-baseline gap-3 text-[20px] sm:text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
@@ -114,7 +115,7 @@ export function GrammarSectionCard({
         <p className="mt-5 flex items-start gap-3 rounded-xl bg-[#FFF4EF] px-4 py-3 text-[14px] leading-relaxed text-[#6B2A16]">
           <Lightbulb size={17} className="mt-0.5 shrink-0 text-[#FF633D]" aria-hidden />
           <span>
-            <strong className="font-semibold">{lang === "ml" ? "ടിപ്പ്: " : "Tip: "}</strong>
+            <strong className="font-semibold">{GRAMMAR_UI[lang].tip}</strong>
             {section.tip}
           </span>
         </p>

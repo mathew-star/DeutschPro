@@ -3,31 +3,26 @@
 import { useState } from "react";
 import { Check, RotateCcw, X } from "lucide-react";
 import type { GrammarQuestion } from "@/lib/public/grammar";
-import type { GrammarLang } from "@/lib/public/grammar-ml";
+import type { SiteLang } from "@/lib/public/site-langs";
+import { GRAMMAR_UI } from "@/lib/public/grammar-ui";
 import { cn } from "@/lib/utils";
 
 const LETTERS = ["A", "B", "C", "D"];
 
-function scoreMessage(correct: number, total: number, lang: GrammarLang): string {
-  const ml = lang === "ml";
-  if (correct === total) return ml ? "Perfect! ഈ നിയമം നിങ്ങൾക്ക് മനസ്സിലായി." : "Perfect. You've got this rule.";
-  if (correct >= total - 1)
-    return ml ? "വളരെ നല്ലത്. തെറ്റിയതിന്റെ വിശദീകരണം വായിക്കൂ." : "Very good. Read the explanation for the one you missed.";
-  if (correct >= Math.ceil(total / 2))
-    return ml
-      ? "നല്ല തുടക്കം. മുകളിലെ tables ഒന്നുകൂടി വായിച്ച് വീണ്ടും ശ്രമിക്കൂ."
-      : "Good start. Read the tables above again, then try once more.";
-  return ml
-    ? "തുടക്കത്തിൽ ഇത് പ്രയാസമാണ്. വിശദീകരണം വീണ്ടും വായിച്ച് ഒന്നുകൂടി ശ്രമിക്കൂ."
-    : "This one is hard at first. Read the explanation again and try once more.";
+function scoreMessage(correct: number, total: number, lang: SiteLang): string {
+  const [perfect, veryGood, goodStart, hard] = GRAMMAR_UI[lang].score;
+  if (correct === total) return perfect;
+  if (correct >= total - 1) return veryGood;
+  if (correct >= Math.ceil(total / 2)) return goodStart;
+  return hard;
 }
 
 /**
  * Five check questions; each answer is marked straight away with a short explanation.
- * With lang "ml" the explanations and labels are in Malayalam; answers are kept when the language changes.
+ * With another lang the explanations and labels are translated; answers are kept when the language changes.
  */
-export function GrammarQuiz({ questions, lang = "en" }: { questions: GrammarQuestion[]; lang?: GrammarLang }) {
-  const ml = lang === "ml";
+export function GrammarQuiz({ questions, lang = "en" }: { questions: GrammarQuestion[]; lang?: SiteLang }) {
+  const ui = GRAMMAR_UI[lang];
   const [answers, setAnswers] = useState<(number | null)[]>(() => questions.map(() => null));
 
   const answered = answers.filter((a) => a !== null).length;
@@ -111,13 +106,13 @@ export function GrammarQuiz({ questions, lang = "en" }: { questions: GrammarQues
                 {locked ? (
                   <p
                     role="status"
-                    lang={ml ? "ml" : undefined}
+                    lang={lang === "en" ? undefined : lang}
                     className={cn(
                       "mt-4 rounded-xl px-4 py-3 text-[14px] leading-relaxed",
                       right ? "bg-[#ECF7F0] text-[#0F5A33]" : "bg-[#FDEEEC] text-[#8E1F14]"
                     )}
                   >
-                    <strong>{right ? "Richtig! " : ml ? "ശരിയല്ല. " : "Not quite. "}</strong>
+                    <strong>{right ? "Richtig! " : ui.notQuite}</strong>
                     {q.explanation}
                   </p>
                 ) : null}
@@ -132,12 +127,12 @@ export function GrammarQuiz({ questions, lang = "en" }: { questions: GrammarQues
           className="mt-8 rounded-2xl bg-[#2546E8] p-6 sm:p-7 text-white shadow-[0_12px_32px_-16px_rgba(22,45,158,0.45)]"
           role="status"
         >
-          <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#D5DDFC]">{ml ? "നിങ്ങളുടെ result" : "Your result"}</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#D5DDFC]">{ui.yourResult}</p>
           <p
             className="mt-1.5 font-bold tabular-nums tracking-[-0.03em]"
             style={{ fontSize: "clamp(1.65rem, 4vw, 2.25rem)" }}
           >
-            {correct} / {questions.length} {ml ? "ശരി" : "correct"}
+            {correct} / {questions.length} {ui.correct}
           </p>
           <p className="mt-1.5 text-[14px] text-[#D5DDFC]">{scoreMessage(correct, questions.length, lang)}</p>
           <button
@@ -145,12 +140,12 @@ export function GrammarQuiz({ questions, lang = "en" }: { questions: GrammarQues
             onClick={reset}
             className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-[13px] font-semibold text-[#2546E8] transition-colors hover:bg-[#EFF2FE]"
           >
-            <RotateCcw size={15} aria-hidden /> {ml ? "വീണ്ടും ശ്രമിക്കൂ" : "Try again"}
+            <RotateCcw size={15} aria-hidden /> {ui.tryAgain}
           </button>
         </div>
       ) : (
         <p className="mt-5 text-[13px] text-[#686863]">
-          {ml ? `${questions.length}-ൽ ${answered} എണ്ണത്തിന് ഉത്തരം നൽകി` : `${answered} of ${questions.length} answered`}
+          {ui.answered(answered, questions.length)}
         </p>
       )}
     </div>

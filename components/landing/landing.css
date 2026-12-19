@@ -1228,3 +1228,27 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
   .lp-sticky-cta__btn { width: 100%; min-height: 48px; gap: var(--lp-space-xs); box-shadow: var(--lp-shadow-lg); }
 }
 @media (prefers-reduced-motion: reduce) { .lp-sticky-cta { transition: none; transform: none; } }
+
+/* ── Site language picker in the header ── */
+.lp-langpick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--lp-line-strong);
+  border-radius: 999px;
+  background: var(--lp-surface);
+  color: var(--lp-ink-2, #4a4a46);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-langpick:hover { background: var(--lp-sunk); }
+.lp-langpick:focus-visible { outline: 2px solid var(--lp-sign); outline-offset: 2px; }
+@media (pointer: coarse) { .lp-langpick { min-height: 44px; } }
+.lp-langpick__menu { min-width: 14rem; }
+.lp-langpick__label { padding: 6px var(--lp-space-sm) 4px; color: var(--lp-ink-3, #6b6b66); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }

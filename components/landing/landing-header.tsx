@@ -7,6 +7,7 @@ import { authClient } from "@/lib/auth/client";
 import { UserNav } from "@/components/auth/user-nav";
 import { InstallHeaderButton } from "@/components/pwa/install-app";
 import { DailyStreakPill } from "@/components/landing/daily-streak-pill";
+import { LanguagePicker } from "@/components/landing/language-picker";
 import { MobileTabBar, PRACTICE_ICON } from "@/components/landing/mobile-tab-bar";
 import { isActivePath, isPracticePath, PRACTICE_NAV, PRIMARY_NAV } from "@/components/site/nav-links";
 import {
@@ -124,6 +125,7 @@ export function LandingHeader() {
 
         <div className="lp-header__end">
           <InstallHeaderButton />
+          <LanguagePicker />
           <DailyStreakPill />
           {isPending ? (
             <span aria-hidden className="lp-nav__auth-skeleton lp-hide-sm" />

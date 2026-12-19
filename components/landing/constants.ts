@@ -71,13 +71,6 @@ export const SAMPLE_SKILLS = [
   { label: "Reading", score: 61 },
 ] as const;
 
-export const RESULT_FEATURES = [
-  "A CEFR level estimate, A1 to C2",
-  "Grammar, vocabulary and reading, scored apart",
-  "A written analysis of your specific gaps",
-  "A result link you can share",
-] as const;
-
 // ─── Word deck fallback ──────────────────────────────────────────────────────
 // Used only when the database returns no vocabulary, so the deck never renders empty.
 export interface DeckWord {

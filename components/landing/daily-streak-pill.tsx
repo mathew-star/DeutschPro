@@ -8,6 +8,8 @@ import { authClient } from "@/lib/auth/client";
 import { useDailyActivity } from "@/lib/daily/activity-store";
 import { DAILY_EVENT, DAILY_PATH, currentStreak, dayKey, loadProgress } from "@/lib/public/daily";
 import { cn } from "@/lib/utils";
+import { homeText } from "@/components/landing/home-text";
+import { useSiteLang } from "@/lib/public/site-lang";
 
 function subscribe(onChange: () => void) {
   window.addEventListener(DAILY_EVENT, onChange);
@@ -32,6 +34,7 @@ export function DailyStreakPill() {
 
   const streak = session ? (activity.data?.streak.current ?? 0) : localStreak;
   const active = pathname === DAILY_PATH;
+  const lang = useSiteLang();
 
   return (
     <Link
@@ -41,7 +44,7 @@ export function DailyStreakPill() {
       className={cn("lp-streak", streak > 0 && "is-on", active && "is-active")}
     >
       <Flame size={16} aria-hidden />
-      <span>{streak > 0 ? streak : "Today"}</span>
+      <span lang={streak > 0 || lang === "en" ? undefined : lang}>{streak > 0 ? streak : homeText("nav.today", lang)}</span>
     </Link>
   );
 }

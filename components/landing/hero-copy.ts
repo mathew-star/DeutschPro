@@ -1,6 +1,6 @@
 import type { SiteLang } from "@/lib/public/site-langs";
 
-/** The hero's own words in each site language. The sample question card stays in English, like the test. */
+/** The hero's own words in each site language. The sample question itself stays in German, like the test. */
 export interface HeroCopy {
   badge: string;
   badgeHref: string;

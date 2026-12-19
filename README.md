@@ -103,6 +103,17 @@ Set `RESEND_API_KEY` and `EMAIL_FROM` (an address on a domain verified in Resend
 - Code: `lib/email/templates.ts` (pure, tested), `lib/email/send.ts` (Resend client), wired in `lib/auth/index.ts`.
 - In development without `EMAIL_FROM`, mail goes from `onboarding@resend.dev`, which Resend delivers **only to the email of your Resend account**.
 
+## Daily reminders (push notifications)
+
+One opt-in reminder a day on `/today`, sent through Firebase Cloud Messaging (web push). Plan and reasoning: `docs/plans/push-notifications-plan.md`.
+
+- **Env**: `NEXT_PUBLIC_FCM_VAPID_KEY` (public), `FIREBASE_CLIENT_EMAIL` + `FIREBASE_PRIVATE_KEY` (service account, secret), `CRON_SECRET`. Without the service account nothing is sent and `/api/cron/push` answers 503.
+- **Scheduler**: cron-job.org calls `POST https://<site>/api/cron/push` every 15 minutes (minutes 0, 15, 30, 45) with the header `Authorization: Bearer <CRON_SECRET>`. Vercel Hobby crons only run once a day, which is why it's external. The cron-job.org API key isn't needed by the app; keep it out of `.env`.
+- **How it works**: the browser registers with FCM (`register()` / Firebase Installation ID) through the existing `public/sw.js`, which also renders the push and handles the tap. Firebase is imported only when a learner turns reminders on. A device is anonymous (FID + a secret kept in localStorage, only its hash in `push_devices`); it reports its practice status from `/today`. The dispatcher claims due rows (`next_send_at`, `FOR UPDATE SKIP LOCKED`), skips days already practised (also on the linked account), never sends outside 07:00–21:30 local time, and deletes devices FCM reports as unregistered.
+- **Back-off**: daily for 7 idle days, then weekly, then stop after 30. A visit to `/today` restarts it.
+- **Local testing**: the service worker is only registered in production builds, so use `pnpm build && pnpm start` on `localhost`. Trigger a run with `curl -X POST -H "Authorization: Bearer $CRON_SECRET" localhost:3000/api/cron/push`.
+- Code: `lib/push/schedule.ts` and `lib/push/compose.ts` (pure, tested), `lib/push/fcm.ts` (HTTP v1 sender), `lib/push/push-service.ts`, `lib/push/client.ts`, `components/push/daily-reminder.tsx`.
+
 ## Not yet implemented
 
 - Email: changing email address, and notices when a story is approved or rejected. (Password reset and verification are done, see "Email".)

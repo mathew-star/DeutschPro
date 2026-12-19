@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, GraduationCap, Globe } from "lucide-react";
 import { getActiveProfessions } from "@/lib/public/content";
-import { t, CATEGORY_COLOR, CATEGORY_LABEL } from "@/lib/design/tokens";
+import { t, CATEGORY_COLOR } from "@/lib/design/tokens";
 import { CATEGORY_ICON } from "@/lib/design/category-icons";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { PageHeader } from "@/components/public/page-header";
+import { CategoryName, ProfessionName, TT } from "@/components/test/tt";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -32,9 +33,9 @@ export default async function TestHubPage() {
 
       <main className="flex-1">
         <PageHeader
-          eyebrow="German level tests"
-          title="Find your level. Free, in minutes."
-          description="Pick a general proficiency test or one built around your trade. Set the number of questions and a timer, then get a CEFR estimate and a personalised AI insight at the end. No sign-up."
+          eyebrow={<TT k="hub.eyebrow" />}
+          title={<TT k="hub.title" />}
+          description={<TT k="hub.lead" />}
         />
 
         {/* General test */}
@@ -53,23 +54,23 @@ export default async function TestHubPage() {
                 </div>
                 <div className="flex-1">
                   <p className="font-mono-tag text-[11px] uppercase mb-1" style={{ color: t.signalOnInk }}>
-                    Recommended starting point
+                    <TT k="hub.recommended" />
                   </p>
                   <h2
                     className="font-bold text-[20px]"
                     style={{ color: t.prose, fontFamily: "var(--font-unbounded), sans-serif" }}
                   >
-                    General German proficiency test
+                    <TT k="hub.general" />
                   </h2>
                   <p className="mt-1.5 text-[14px]" style={{ color: t.fog }}>
-                    Grammar, vocabulary, reading and comprehension across all CEFR levels.
+                    <TT k="hub.generalText" />
                   </p>
                 </div>
                 <span
                   className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 px-5 py-3 text-[15px] sm:text-[13px] font-semibold shrink-0"
                   style={{ background: t.signal, color: t.prose }}
                 >
-                  Configure test
+                  <TT k="hub.configure" />
                   <ArrowRight size={15} />
                 </span>
               </div>
@@ -90,7 +91,7 @@ export default async function TestHubPage() {
                   fontFamily: "var(--font-unbounded), sans-serif",
                 }}
               >
-                Test by profession
+                <TT k="hub.byProfession" />
               </h2>
             </div>
 
@@ -103,17 +104,17 @@ export default async function TestHubPage() {
                   className="text-base font-semibold"
                   style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
                 >
-                  Profession tests are on the way
+                  <TT k="hub.emptyTitle" />
                 </p>
                 <p className="mt-2 max-w-sm text-sm" style={{ color: t.graphite }}>
-                  In the meantime, take the general German test to find your level.
+                  <TT k="hub.emptyText" />
                 </p>
                 <Link
                   href="/test/general"
                   className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-semibold"
                   style={{ background: t.signal, color: t.prose }}
                 >
-                  Start general test
+                  <TT k="hub.startGeneral" />
                   <ArrowRight size={15} />
                 </Link>
               </div>
@@ -140,7 +141,7 @@ export default async function TestHubPage() {
                             <Icon size={18} style={{ color }} />
                           </div>
                           <span className="hidden sm:inline font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
-                            {CATEGORY_LABEL[prof.category]}
+                            <CategoryName category={prof.category} />
                           </span>
                         </div>
                         <span className="min-w-0 flex-1 sm:flex-none">
@@ -148,7 +149,7 @@ export default async function TestHubPage() {
                           className="font-semibold text-[15px] mb-1 block"
                           style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
                         >
-                          {prof.nameEn}
+                          <ProfessionName slug={prof.slug} en={prof.nameEn} />
                         </span>
                         <span className="font-mono-tag text-[12px] sm:mb-4 block" style={{ color }}>
                           {prof.nameDe}
@@ -160,13 +161,13 @@ export default async function TestHubPage() {
                           style={{ borderTop: `1px solid ${t.line}` }}
                         >
                           <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
-                            Profession test
+                            <TT k="hub.profTest" />
                           </span>
                           <span
                             className="flex items-center gap-1 text-[12px] font-semibold"
                             style={{ color: t.ink }}
                           >
-                            Start
+                            <TT k="hub.start" />
                             <ArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
                           </span>
                         </div>

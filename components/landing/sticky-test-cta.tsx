@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { T } from "./t";
 
 /**
  * Phone-only "Start free test" bar. It appears once the hero's test button has
@@ -38,7 +39,7 @@ export function StickyTestCta() {
   return (
     <div className="lp-sticky-cta" data-shown={shown || undefined} aria-hidden={!shown}>
       <Link href="/test" className="lp-btn lp-btn--primary lp-sticky-cta__btn" tabIndex={shown ? undefined : -1}>
-        Start free test
+        <T k="sticky.test" />
         <ArrowRight size={18} aria-hidden />
       </Link>
     </div>

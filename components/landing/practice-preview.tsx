@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, BookOpen, CaseSensitive, ClipboardCheck, Headphones, Mic, Route, type LucideIcon } from "lucide-react";
 import { PRACTICE_PATH, PRACTICE_PROFESSIONS, READING_PROFESSIONS, type PracticeMode } from "@/lib/public/reading";
@@ -5,63 +6,64 @@ import { EXAM_PATH } from "@/lib/public/exam";
 import { BASICS_PATH } from "@/lib/public/basics";
 import { CHALLENGE_PATH } from "@/lib/public/challenge";
 import { ROADMAP_PATH } from "@/lib/public/roadmap";
+import { T } from "./t";
 
 const storyCount = (mode: PracticeMode) => PRACTICE_PROFESSIONS[mode].reduce((n, p) => n + p.stories.length, 0);
 const TRADES = READING_PROFESSIONS.map((p) => p.nameEn.toLowerCase()).join(", ");
 
 interface Card {
-  title: string;
-  body: string;
-  meta: string;
-  cta: string;
+  title: ReactNode;
+  body: ReactNode;
+  meta: ReactNode;
+  cta: ReactNode;
   href: string;
   Icon: LucideIcon;
 }
 
 const CARDS: readonly Card[] = [
   {
-    title: "Reading",
-    body: "Short stories from German workplaces: a ward handover, a repair at a customer's home, a busy Saturday in the kitchen. Answer five questions, then check the English.",
-    meta: `${storyCount("reading")} stories · A2–B1`,
-    cta: "Start reading",
+    title: <T k="practice.reading.title" />,
+    body: <T k="practice.reading.body" />,
+    meta: <T k="practice.stories" n={storyCount("reading")} />,
+    cta: <T k="practice.reading.cta" />,
     href: PRACTICE_PATH.reading,
     Icon: BookOpen,
   },
   {
-    title: "Listening",
-    body: "New stories made for the ear: a voicemail about your shift, a customer on the phone, the briefing before service. The text stays hidden; slow it down if you need to, then see what you heard.",
-    meta: `${storyCount("listening")} stories · A2–B1`,
-    cta: "Start listening",
+    title: <T k="practice.listening.title" />,
+    body: <T k="practice.listening.body" />,
+    meta: <T k="practice.stories" n={storyCount("listening")} />,
+    cta: <T k="practice.listening.cta" />,
     href: PRACTICE_PATH.listening,
     Icon: Headphones,
   },
   {
-    title: "B1 mock exam",
-    body: "A full practice exam in the style of the real B1: reading, listening, language elements and writing, timed like the real thing. Your writing is marked by AI.",
-    meta: "4 parts · writing marked by AI",
-    cta: "Start the mock exam",
+    title: <T k="practice.exam.title" />,
+    body: <T k="practice.exam.body" />,
+    meta: <T k="practice.exam.meta" />,
+    cta: <T k="practice.exam.cta" />,
     href: EXAM_PATH,
     Icon: ClipboardCheck,
   },
 ];
 
 /** Smaller links under the cards, for the newest practice pages. */
-const NEW_LINKS: readonly { label: string; note: string; href: string; Icon: LucideIcon }[] = [
+const NEW_LINKS: readonly { label: ReactNode; note: ReactNode; href: string; Icon: LucideIcon }[] = [
   {
-    label: "Roadmap A1–C1",
-    note: "What to learn at each level, in order, with a checklist",
+    label: <T k="practice.roadmap.label" />,
+    note: <T k="practice.roadmap.note" />,
     href: ROADMAP_PATH,
     Icon: Route,
   },
   {
-    label: "Alphabet & numbers",
-    note: "New to German? Start here: Ä Ö Ü ß and numbers with audio",
+    label: <T k="practice.basics.label" />,
+    note: <T k="practice.basics.note" />,
     href: BASICS_PATH,
     Icon: CaseSensitive,
   },
   {
-    label: "Say-it challenge",
-    note: "A new long German word every day. Say it and get your score",
+    label: <T k="practice.challenge.label" />,
+    note: <T k="practice.challenge.note" />,
     href: CHALLENGE_PATH,
     Icon: Mic,
   },
@@ -74,16 +76,16 @@ export default function PracticePreview() {
       <div className="lp-container">
         <div className="lp-head">
           <h2 id="practice-title" className="lp-h2">
-            Practise like it&apos;s your first week.
+            <T k="practice.title" />
           </h2>
           <p className="lp-body">
-            Stories from {TRADES} work, and a full B1 mock exam. Free, no sign-up.
+            <T k="practice.lead" n={TRADES} />
           </p>
         </div>
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-3">
           {CARDS.map(({ title, body, meta, cta, href, Icon }) => (
             <li
-              key={title}
+              key={href}
               className="flex flex-col gap-4 p-6"
               style={{
                 background: "var(--lp-surface)",
@@ -134,7 +136,7 @@ export default function PracticePreview() {
                   <span className="lp-h3 flex items-center gap-2 text-[17px]">
                     {label}
                     <span className="rounded-full bg-[#FFF1EC] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#D9482A]">
-                      New
+                      <T k="new" />
                     </span>
                   </span>
                   <span className="lp-small">{note}</span>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, PenLine } from "lucide-react";
 import { STORY_PROMPTS, storyPromptHref } from "@/lib/blog/story-prompts";
+import { T } from "./t";
 
 export interface FieldNote {
   slug: string;
@@ -33,17 +34,16 @@ export default function BlogTeaser({ posts }: { posts: FieldNote[] }) {
       <div className="lp-container">
         <div className="lp-head">
           <h2 id="stories-title" className="lp-h2">
-            {hasPosts ? "Written by people who did it." : "Tell the next person what you wish you'd known."}
+            {hasPosts ? <T k="stories.title" /> : <T k="stories.titleEmpty" />}
           </h2>
           {hasPosts ? (
             <p className="lp-body">
-              Stories from people who moved to Germany for work, checked by an editor before they go up.{" "}
-              <Link href="/blog" className="lp-link">All stories</Link>
+              <T k="stories.lead" />{" "}
+              <Link href="/blog" className="lp-link"><T k="stories.all" /></Link>
             </p>
           ) : (
             <p className="lp-body">
-              Moved to Germany for work? Your first weeks, the paperwork, the German nobody taught you. A few
-              paragraphs help more than any textbook.
+              <T k="stories.leadEmpty" />
             </p>
           )}
         </div>
@@ -65,7 +65,7 @@ export default function BlogTeaser({ posts }: { posts: FieldNote[] }) {
                         {post.authorUsername ? <Link href={`/u/${post.authorUsername}`}>{post.authorName}</Link> : post.authorName}
                       </p>
                     </div>
-                    <span className="lp-num">{post.readTimeMinutes} min read</span>
+                    <span className="lp-num"><T k="stories.minRead" n={post.readTimeMinutes} /></span>
                   </div>
                 </article>
               </li>

@@ -1,4 +1,5 @@
 import { ProductTour, type TourProfession } from "./product-tour";
+import { T } from "./t";
 
 export default function HowItWorks({ professions }: { professions: TourProfession[] }) {
   return (
@@ -6,10 +7,10 @@ export default function HowItWorks({ professions }: { professions: TourProfessio
       <div className="lp-container">
         <div className="lp-head">
           <h2 id="how-title" className="lp-h2">
-            Your CEFR level, in one sitting.
+            <T k="how.title" />
           </h2>
           <p className="lp-body">
-            Generic “improve your grammar” feedback is useless. You get what is blocking you, in the context of your trade.
+            <T k="how.lead" />
           </p>
         </div>
         <ProductTour professions={professions} />

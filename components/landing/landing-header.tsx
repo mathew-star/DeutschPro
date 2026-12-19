@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { UserNav } from "@/components/auth/user-nav";
+import { InstallHeaderButton } from "@/components/pwa/install-app";
 import { DailyStreakPill } from "@/components/landing/daily-streak-pill";
 import { MobileTabBar, PRACTICE_ICON } from "@/components/landing/mobile-tab-bar";
 import { isActivePath, isPracticePath, PRACTICE_NAV, PRIMARY_NAV } from "@/components/site/nav-links";
@@ -122,6 +123,7 @@ export function LandingHeader() {
         </nav>
 
         <div className="lp-header__end">
+          <InstallHeaderButton />
           <DailyStreakPill />
           {isPending ? (
             <span aria-hidden className="lp-nav__auth-skeleton lp-hide-sm" />

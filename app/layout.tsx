@@ -6,6 +6,8 @@ import { BASE_OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME } from "@/lib/public/seo";
 import { TutorChatMount } from "@/components/public/tutor-chat-mount";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { PwaRegistration } from "@/components/public/pwa-registration";
+import { IosInstallGuide } from "@/components/pwa/install-app";
+import { INSTALL_CAPTURE_SCRIPT } from "@/lib/pwa/install-prompt";
 import { Analytics } from "@vercel/analytics/next";
 
 // next/font injects each family as a CSS variable on <html>; globals.css maps
@@ -73,10 +75,15 @@ export default function RootLayout({
         // Font CSS variables injected here — available to ALL pages (admin + user)
         // No background forced at body level — each page/layout owns its own bg
         <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${unbounded.variable} ${landingFontVariables}`}>
+            <head>
+                {/* Static string, no user content: catches Chrome's install prompt before hydration. */}
+                <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
+            </head>
             <body>
                 {children}
                 <TutorChatMount />
                 <PwaRegistration />
+                <IosInstallGuide />
                 <Analytics />
             </body>
         </html>

@@ -1,0 +1,360 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Bell, BellOff, BellRing, Share, SquarePlus, X } from "lucide-react";
+import { toast } from "sonner";
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { card, primaryButton, secondaryButton } from "@/components/daily/ui";
+import {
+  changeReminderTime,
+  detectReminderSupport,
+  disableReminder,
+  enableReminder,
+  isReminderSnoozed,
+  loadStoredDevice,
+  ReminderError,
+  snoozeReminderOffer,
+  syncReminder,
+  type StoredDevice,
+} from "@/lib/push/client";
+import {
+  clampReminderMinute,
+  formatReminderMinute,
+  parseReminderTime,
+  REMINDER_PRESETS,
+  suggestReminderMinute,
+} from "@/lib/push/reminder-time";
+import { REMINDER_MINUTE_MAX, REMINDER_MINUTE_MIN, type DeviceStatus } from "@/lib/push/schemas";
+import { cn } from "@/lib/utils";
+
+/**
+ * The daily reminder on /today. The offer appears only after the learner
+ * finished today's practice (a moment of value), never on page load, and our
+ * own card comes before the browser's prompt, because a browser "Block" is
+ * close to permanent.
+ */
+
+type View =
+  | { kind: "loading" }
+  | { kind: "hidden" }
+  | { kind: "offer" }
+  | { kind: "needs-install" }
+  | { kind: "blocked" }
+  | { kind: "on"; device: StoredDevice };
+
+const linkButton =
+  "inline-flex min-h-11 touch-manipulation items-center px-2 text-[14px] font-semibold text-[#686863] underline-offset-2 hover:underline active:text-[#191919]";
+
+function errorMessage(error: unknown): string {
+  return error instanceof ReminderError ? error.message : "Something went wrong. Please try again.";
+}
+
+function initialView(): View {
+  const device = loadStoredDevice();
+  if (device) return { kind: "on", device };
+  const support = detectReminderSupport();
+  switch (support) {
+    case "unsupported":
+      return { kind: "hidden" };
+    case "needs-install":
+      return { kind: "needs-install" };
+    case "denied":
+      return { kind: "blocked" };
+    case "available":
+      return { kind: "offer" };
+    default: {
+      const exhaustive: never = support;
+      return exhaustive;
+    }
+  }
+}
+
+export function DailyReminder({ practisedToday, status }: { practisedToday: boolean; status: DeviceStatus }) {
+  const [view, setView] = useState<View>({ kind: "loading" });
+  const [snoozed, setSnoozed] = useState(true);
+  const [pending, setPending] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [suggested, setSuggested] = useState(19 * 60);
+
+  useEffect(() => {
+    /* eslint-disable-next-line react-hooks/set-state-in-effect -- permission, storage and the clock are only known after mount */
+    setView(initialView());
+    setSnoozed(isReminderSnoozed());
+    setSuggested(suggestReminderMinute(new Date()));
+  }, []);
+
+  // Report progress whenever it changes, so tomorrow's reminder is skipped or worded right.
+  const statusKey = JSON.stringify(status);
+  const lastSynced = useRef<string | null>(null);
+  const device = view.kind === "on" ? view.device : null;
+  useEffect(() => {
+    if (!device || lastSynced.current === statusKey) return;
+    lastSynced.current = statusKey;
+    void syncReminder(device, status).then((current) => {
+      if (current === null) setView(initialView());
+      else if (current !== device) setView({ kind: "on", device: current });
+    });
+  }, [device, status, statusKey]);
+
+  const turnOn = async (minute: number) => {
+    setPending(true);
+    try {
+      const created = await enableReminder(minute, status);
+      lastSynced.current = statusKey;
+      setView({ kind: "on", device: created });
+      setSheetOpen(false);
+      toast.success(`Reminder on. See you tomorrow at ${formatReminderMinute(minute)}.`);
+    } catch (error) {
+      if (error instanceof ReminderError && error.code === "denied") setView({ kind: "blocked" });
+      toast.error(errorMessage(error));
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const changeTime = async (current: StoredDevice, minute: number) => {
+    setPending(true);
+    try {
+      const updated = await changeReminderTime(current, minute);
+      setView({ kind: "on", device: updated });
+      setSheetOpen(false);
+      toast.success(`Reminder moved to ${formatReminderMinute(minute)}.`);
+    } catch (error) {
+      if (error instanceof ReminderError && error.code === "gone") setView(initialView());
+      toast.error(errorMessage(error));
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const turnOff = async (current: StoredDevice) => {
+    setPending(true);
+    try {
+      await disableReminder(current);
+      setSheetOpen(false);
+      setSnoozed(true);
+      setView(initialView());
+      toast.success("Reminder off. You won't get notifications from WortSchicht.");
+    } catch (error) {
+      toast.error(errorMessage(error));
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const notNow = () => {
+    snoozeReminderOffer();
+    setSnoozed(true);
+  };
+
+  if (view.kind === "loading" || view.kind === "hidden") return null;
+
+  if (view.kind === "on") {
+    const current = view.device;
+    return (
+      <section aria-label="Daily reminder" className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[#EAEAE5] bg-white px-4 py-2">
+        <Bell size={17} className="shrink-0 text-[#2546E8]" aria-hidden />
+        <p className="mr-auto text-[15px] text-[#2E2E2B]">
+          Daily reminder at <strong className="tabular-nums text-[#191919]">{formatReminderMinute(current.reminderMinute)}</strong>
+        </p>
+        <button type="button" className={linkButton} onClick={() => setSheetOpen(true)} disabled={pending}>
+          Change
+        </button>
+        <TimeSheet
+          open={sheetOpen}
+          onOpenChange={setSheetOpen}
+          title="Change your reminder"
+          selected={current.reminderMinute}
+          pending={pending}
+          onPick={(minute) => void changeTime(current, minute)}
+          onTurnOff={() => void turnOff(current)}
+        />
+      </section>
+    );
+  }
+
+  // Every other state is an offer: only after today's practice, and not after "Not now".
+  if (!practisedToday || snoozed) return null;
+
+  if (view.kind === "needs-install") {
+    return (
+      <OfferCard title="Get a daily reminder on your iPhone" onDismiss={notNow}>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-[#4A4A46]">
+          iPhones only send reminders from apps on the Home Screen. It takes ten seconds:
+        </p>
+        <ol className="mt-3 grid gap-2 text-[15px] text-[#2E2E2B]">
+          <li className="flex items-center gap-2.5">
+            <Share size={18} className="shrink-0 text-[#2546E8]" aria-hidden />
+            Tap <strong>Share</strong> at the bottom of Safari.
+          </li>
+          <li className="flex items-center gap-2.5">
+            <SquarePlus size={18} className="shrink-0 text-[#2546E8]" aria-hidden />
+            Choose <strong>Add to Home Screen</strong>.
+          </li>
+          <li className="flex items-center gap-2.5">
+            <BellRing size={18} className="shrink-0 text-[#2546E8]" aria-hidden />
+            Open WortSchicht from your Home Screen and turn the reminder on here.
+          </li>
+        </ol>
+      </OfferCard>
+    );
+  }
+
+  if (view.kind === "blocked") {
+    return (
+      <OfferCard title="Reminders are blocked" onDismiss={notNow}>
+        <p className="mt-1.5 text-[15px] leading-relaxed text-[#4A4A46]">
+          Your browser blocks notifications from WortSchicht. To get one reminder a day, allow notifications for this
+          site in your browser&apos;s site settings, then come back here.
+        </p>
+      </OfferCard>
+    );
+  }
+
+  return (
+    <OfferCard title="Same time tomorrow?" onDismiss={notNow}>
+      <p className="mt-1.5 text-[15px] leading-relaxed text-[#4A4A46]">
+        Get one reminder a day with the new word. It&apos;s skipped on days you&apos;ve already practised, and you can
+        turn it off anytime.
+      </p>
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+        <button type="button" className={primaryButton} disabled={pending} onClick={() => void turnOn(suggested)}>
+          <BellRing size={16} aria-hidden />
+          {pending ? "Turning on…" : `Remind me at ${formatReminderMinute(suggested)}`}
+        </button>
+        <button type="button" className={secondaryButton} disabled={pending} onClick={() => setSheetOpen(true)}>
+          Choose another time
+        </button>
+      </div>
+      <TimeSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        title="When should we remind you?"
+        selected={suggested}
+        pending={pending}
+        onPick={(minute) => void turnOn(minute)}
+      />
+    </OfferCard>
+  );
+}
+
+function OfferCard({ title, onDismiss, children }: { title: string; onDismiss: () => void; children: ReactNode }) {
+  return (
+    <section aria-labelledby="daily-reminder-title" className={cn(card, "relative border-[#D6DDFB] bg-[#F7F9FF]")}>
+      <button
+        type="button"
+        onClick={onDismiss}
+        aria-label="Not now"
+        className="absolute right-2 top-2 inline-flex h-11 w-11 touch-manipulation items-center justify-center rounded-full text-[#686863] hover:bg-[#EFF2FE] active:bg-[#E3E8FD]"
+      >
+        <X size={18} aria-hidden />
+      </button>
+      <h2 id="daily-reminder-title" className="pr-10 text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function TimeSheet({
+  open,
+  onOpenChange,
+  title,
+  selected,
+  pending,
+  onPick,
+  onTurnOff,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  title: string;
+  selected: number;
+  pending: boolean;
+  onPick: (minute: number) => void;
+  onTurnOff?: () => void;
+}) {
+  const [custom, setCustom] = useState(formatReminderMinute(selected));
+  const customMinute = parseReminderTime(custom);
+  const customValid = customMinute !== null && customMinute === clampReminderMinute(customMinute);
+
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent side="bottom" showCloseButton={false} className="lp lp-bottom-sheet gap-0 border-0 p-0">
+        <div className="lp-sheet mx-auto w-full max-w-lg">
+          <div className="lp-sheet__grip" aria-hidden />
+          <div className="lp-sheet__head">
+            <SheetTitle className="lp-bottom-sheet__title">{title}</SheetTitle>
+            <SheetDescription className="sr-only">
+              Pick a time between {formatReminderMinute(REMINDER_MINUTE_MIN)} and {formatReminderMinute(REMINDER_MINUTE_MAX)}.
+            </SheetDescription>
+            <SheetClose className="lp-sheet__close" aria-label="Close">
+              <X size={18} aria-hidden />
+            </SheetClose>
+          </div>
+          <div className="lp-sheet__body">
+            <div className="grid grid-cols-2 gap-2">
+              {REMINDER_PRESETS.map((preset) => (
+                <button
+                  key={preset.minute}
+                  type="button"
+                  disabled={pending}
+                  aria-pressed={preset.minute === selected}
+                  onClick={() => onPick(preset.minute)}
+                  className={cn(
+                    "flex min-h-14 touch-manipulation flex-col items-start justify-center rounded-xl border px-4 py-2 text-left active:bg-[#EDEDE8] disabled:opacity-60",
+                    preset.minute === selected ? "border-[#2546E8] bg-[#EFF2FE]" : "border-[#EAEAE5] bg-white"
+                  )}
+                >
+                  <span className="text-[17px] font-bold tabular-nums text-[#191919]">{formatReminderMinute(preset.minute)}</span>
+                  <span className="text-[13px] text-[#686863]">{preset.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <form
+              className="mt-4 flex items-end gap-2"
+              onSubmit={(event) => {
+                event.preventDefault();
+                if (customValid && customMinute !== null) onPick(customMinute);
+              }}
+            >
+              <label className="flex flex-1 flex-col gap-1 text-[14px] font-semibold text-[#2E2E2B]">
+                Another time
+                <input
+                  type="time"
+                  value={custom}
+                  min={formatReminderMinute(REMINDER_MINUTE_MIN)}
+                  max={formatReminderMinute(REMINDER_MINUTE_MAX)}
+                  step={900}
+                  enterKeyHint="done"
+                  onChange={(event) => setCustom(event.target.value)}
+                  aria-describedby="reminder-time-hint"
+                  className="min-h-11 rounded-xl border border-[#EAEAE5] bg-white px-3 text-[16px] tabular-nums text-[#191919]"
+                />
+              </label>
+              <button type="submit" className={secondaryButton} disabled={pending || !customValid}>
+                Use this time
+              </button>
+            </form>
+            <p id="reminder-time-hint" className="mt-2 text-[13px] text-[#686863]">
+              Between {formatReminderMinute(REMINDER_MINUTE_MIN)} and {formatReminderMinute(REMINDER_MINUTE_MAX)}. We never
+              send anything at night.
+            </p>
+
+            {onTurnOff ? (
+              <button
+                type="button"
+                disabled={pending}
+                onClick={onTurnOff}
+                className={cn(secondaryButton, "mt-5 w-full text-[#B42318]")}
+              >
+                <BellOff size={16} aria-hidden /> Turn off reminders
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </SheetContent>
+    </Sheet>
+  );
+}

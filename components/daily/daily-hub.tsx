@@ -35,6 +35,8 @@ import { ReviewsCard } from "@/components/daily/reviews-card";
 import { SignupCard } from "@/components/daily/signup-card";
 import { WordCard } from "@/components/daily/word-card";
 import { secondaryButton } from "@/components/daily/ui";
+import { DailyReminder } from "@/components/push/daily-reminder";
+import { addDays } from "@/lib/daily/day";
 
 interface LocalState {
   today: string;
@@ -176,6 +178,13 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
   };
 
   const started = signedIn && (me.score !== null || me.answers.some(Boolean));
+  const practisedToday = signedIn ? me.score !== null : entry?.score !== undefined;
+  const streakNow = signedIn ? me.streak.current : localStreak;
+  const reminderStatus = {
+    lastPracticeDay: practisedToday ? today.data.day : streakNow > 0 ? addDays(today.data.day, -1) : null,
+    streak: streakNow,
+    dueCount: local.due.reduce((sum, list) => sum + list.due, 0),
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -228,6 +237,8 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
         onAnswered={onAnswered}
         onFinished={(score) => markLocal({ score })}
       />
+
+      <DailyReminder practisedToday={practisedToday} status={reminderStatus} />
 
       {!signedIn ? <SignupCard localStreak={localStreak} /> : null}
 

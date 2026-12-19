@@ -28,6 +28,9 @@ export const RATE_LIMITS = {
   dailyAnswer: { limit: 60, windowSec: 60 },
   dailyStep: { limit: 20, windowSec: 60 },
   dailyImport: { limit: 3, windowSec: 60 * 60 },
+  pushRegister: { limit: 10, windowSec: 60 * 60 },
+  pushUpdate: { limit: 30, windowSec: 60 * 60 },
+  pushStatus: { limit: 30, windowSec: 10 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
 const PRUNE_PROBABILITY = 0.01;

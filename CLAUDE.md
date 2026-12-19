@@ -337,7 +337,7 @@ pnpm import:content --dry-run     # One-time import of legacy TS content into th
 pnpm migrate:supabase --dry-run   # One-time legacy Supabase → Neon copy (idempotent; see README runbook)
 ```
 
-Environment variables (validated in `lib/env.ts`): `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (migrations), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_SITE_URL`, `GROQ_API_KEY`, `IP_HASH_SALT`, `VOTER_TOKEN_SECRET`, optional `GOOGLE_CLIENT_ID/SECRET`, optional `RESEND_API_KEY` + `EMAIL_FROM` (email; `EMAIL_FROM` required in production when the key is set); scripts only: `SUPABASE_DB_URL`, `ADMIN_SEED_*`. Document any new variable in `README.md` and `.env.example`.
+Environment variables (validated in `lib/env.ts`): `DATABASE_URL` (pooled), `DATABASE_URL_UNPOOLED` (migrations), `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_SITE_URL`, `GROQ_API_KEY`, `IP_HASH_SALT`, `VOTER_TOKEN_SECRET`, optional `GOOGLE_CLIENT_ID/SECRET`, optional `RESEND_API_KEY` + `EMAIL_FROM` (email; `EMAIL_FROM` required in production when the key is set); optional `NEXT_PUBLIC_FCM_VAPID_KEY`, `FIREBASE_CLIENT_EMAIL` + `FIREBASE_PRIVATE_KEY`, `CRON_SECRET` (daily reminders, see README "Daily reminders"); scripts only: `SUPABASE_DB_URL`, `ADMIN_SEED_*`. Document any new variable in `README.md` and `.env.example`.
 
 ---
 

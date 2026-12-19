@@ -80,7 +80,30 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "5. Cookies",
+    title: "5. Daily reminders (notifications)",
+    body: (
+      <>
+        <p>
+          On the daily practice page you can turn on one reminder a day. Only then does your browser ask for permission
+          to show notifications. We store: an ID for your browser issued by Google Firebase Cloud Messaging, your
+          reminder time and timezone, the last day you practised, your streak and how many words are due for review, and
+          your account if you were signed in. We use this only to send the reminder and to skip it on days you already
+          practised.
+        </p>
+        <p>
+          Reminders are delivered through Firebase Cloud Messaging by Google Ireland Ltd / Google LLC (USA), which
+          processes the browser ID and the message on our behalf. We don&apos;t use Firebase Analytics.
+        </p>
+        <p>
+          You can turn reminders off on the daily practice page or by blocking notifications in your browser. We then
+          delete the stored data. After a month without practice we stop sending reminders. Legal basis: Art. 6(1)(a)
+          GDPR (your consent) and § 25 (1) TDDDG.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "6. Cookies",
     body: (
       <>
         <p>We only use cookies that are needed for the site to work:</p>
@@ -99,7 +122,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "6. Level tests and the B1 mock exam",
+    title: "7. Level tests and the B1 mock exam",
     body: (
       <>
         <p>
@@ -116,7 +139,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "7. AI features",
+    title: "8. AI features",
     body: (
       <>
         <p>
@@ -133,7 +156,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "8. Your account",
+    title: "9. Your account",
     body: (
       <>
         <p>
@@ -155,7 +178,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "9. Sign in with Google",
+    title: "10. Sign in with Google",
     body: (
       <p>
         If you choose &quot;Continue with Google&quot;, Google Ireland Limited (Ireland) confirms your identity and
@@ -165,7 +188,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "10. Community stories and comments",
+    title: "11. Community stories and comments",
     body: (
       <p>
         Stories and comments you publish are public, together with your name or username, and stay online until you or
@@ -174,7 +197,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "11. Database and service providers",
+    title: "12. Database and service providers",
     body: (
       <>
         <p>
@@ -189,7 +212,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "12. Your rights",
+    title: "13. Your rights",
     body: (
       <>
         <p>Under the GDPR you have the right to:</p>
@@ -208,7 +231,7 @@ const SECTIONS: readonly LegalSection[] = [
     ),
   },
   {
-    title: "13. Changes",
+    title: "14. Changes",
     body: (
       <p>We update this policy when we add features or change providers. The date below shows the latest version.</p>
     ),

@@ -20,7 +20,23 @@ const serverEnvSchema = z.object({
   RESEND_API_KEY: optional,
   /** e.g. `WortSchicht <hello@mail.example.com>`, on a domain verified in Resend. */
   EMAIL_FROM: optional,
+  /** Firebase service account that sends reminders (FCM HTTP v1). Both or neither. */
+  FIREBASE_CLIENT_EMAIL: optional,
+  FIREBASE_PRIVATE_KEY: optional,
+  /** Bearer secret the external scheduler sends to /api/cron/*. */
+  CRON_SECRET: z
+    .string()
+    .optional()
+    .transform((v) => (v && v.trim() ? v.trim() : undefined))
+    .refine((v) => v === undefined || v.length >= 32, "CRON_SECRET must be at least 32 characters"),
 }).superRefine((env, ctx) => {
+  if (Boolean(env.FIREBASE_CLIENT_EMAIL) !== Boolean(env.FIREBASE_PRIVATE_KEY)) {
+    ctx.addIssue({
+      code: "custom",
+      path: [env.FIREBASE_CLIENT_EMAIL ? "FIREBASE_PRIVATE_KEY" : "FIREBASE_CLIENT_EMAIL"],
+      message: "Set both FIREBASE_CLIENT_EMAIL and FIREBASE_PRIVATE_KEY, or neither",
+    });
+  }
   // Resend's shared test sender only delivers to the Resend account owner, so a
   // production deploy without a verified sender would silently drop every email.
   if (env.NODE_ENV === "production" && env.RESEND_API_KEY && !env.EMAIL_FROM) {

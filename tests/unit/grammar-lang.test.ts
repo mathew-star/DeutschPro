@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getGrammarTopic } from "@/lib/public/grammar";
+import { GRAMMAR_TOPICS, getGrammarTopic } from "@/lib/public/grammar";
 import { GRAMMAR_TRANSLATIONS, topicTranslations } from "@/lib/public/grammar-lang";
 import { GRAMMAR_UI } from "@/lib/public/grammar-ui";
 import { SITE_LANGS, isSiteLang } from "@/lib/public/site-langs";
@@ -9,18 +9,21 @@ const FIRST_SIX = ["der-die-das", "akkusativ", "dativ", "two-way-prepositions", 
 
 // Letters that only appear when the text is really written in that language.
 const LETTERS = {
+  ml: /[\u0D00-\u0D7F]/,
   tr: /[çğıöşüÇĞİÖŞÜ]/,
   bs: /[čćđšžČĆĐŠŽ]/,
 } as const;
 
-describe.each(["tr", "bs"] as const)("%s grammar explanations", (lang) => {
+describe.each(["ml", "tr", "bs"] as const)("%s grammar explanations", (lang) => {
   const data = GRAMMAR_TRANSLATIONS[lang];
+  const slugs = Object.keys(data);
 
-  it("covers the first six topics", () => {
-    expect(Object.keys(data).sort()).toEqual([...FIRST_SIX].sort());
+  it("covers the first six topics and only real topics", () => {
+    for (const slug of FIRST_SIX) expect(slugs).toContain(slug);
+    for (const slug of slugs) expect(getGrammarTopic(slug), slug).not.toBeNull();
   });
 
-  it.each(FIRST_SIX)("%s matches its English topic part for part", (slug) => {
+  it.each(slugs)("%s matches its English topic part for part", (slug) => {
     const en = getGrammarTopic(slug)!.topic;
     const tr = data[slug];
     expect(tr.sections).toHaveLength(en.sections.length);
@@ -33,7 +36,7 @@ describe.each(["tr", "bs"] as const)("%s grammar explanations", (lang) => {
     });
   });
 
-  it.each(FIRST_SIX)("%s is written in the language with balanced bold markers", (slug) => {
+  it.each(slugs)("%s is written in the language with balanced bold markers", (slug) => {
     const tr = data[slug];
     const texts = [
       ...tr.sections.flatMap((s) => [s.heading, ...s.body, ...(s.examples ?? []), ...(s.tip ? [s.tip] : [])]),
@@ -60,8 +63,10 @@ describe("topicTranslations", () => {
     }
   });
 
-  it("offers nothing for a topic without translations", () => {
-    expect(topicTranslations(getGrammarTopic("praeteritum-basics")!.topic)).toEqual({});
+  it("offers all three languages for every grammar topic", () => {
+    for (const t of GRAMMAR_TOPICS) {
+      expect(Object.keys(topicTranslations(t)).sort(), t.slug).toEqual(["bs", "ml", "tr"]);
+    }
   });
 });
 

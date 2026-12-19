@@ -17,6 +17,8 @@ interface RunnerStore {
 
   init: (token: string, questionIds: string[]) => void;
   select: (questionId: string, option: number) => void;
+  /** Clears the answer, so the question counts as skipped again. */
+  clear: (questionId: string) => void;
   setIndex: (index: number) => void;
   next: (max: number) => void;
   prev: () => void;
@@ -46,6 +48,11 @@ export const useRunnerStore = create<RunnerStore>((set) => ({
   select: (questionId, option) =>
     set((state) => ({
       answers: { ...state.answers, [questionId]: option },
+    })),
+
+  clear: (questionId) =>
+    set((state) => ({
+      answers: { ...state.answers, [questionId]: null },
     })),
 
   setIndex: (index) => set(() => ({ currentIndex: Math.max(0, index) })),

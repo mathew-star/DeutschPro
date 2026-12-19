@@ -121,7 +121,7 @@ export default async function LandingPage() {
         <Hero professionCount={trades.length} words={deck} />
         <Pillars />
         <ProfessionsSection items={trades} generalWordCount={generalVocabCount} />
-        <HowItWorks />
+        <HowItWorks professions={trades.map(({ slug, en, de }) => ({ slug, en, de }))} />
         <VocabPreview items={deck} />
         <PracticePreview />
         <BlogTeaser posts={notes} />

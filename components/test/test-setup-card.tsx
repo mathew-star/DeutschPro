@@ -1,12 +1,13 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, Loader2, SlidersHorizontal } from "lucide-react";
 import { z } from "zod";
 import {
   DEFAULT_QUESTION_COUNT,
   DIFFICULTY_OPTIONS,
+  difficultyForLevel,
   PER_QUESTION_TIMER_OPTIONS,
   QUESTION_COUNT_OPTIONS,
   SKILL_FOCUS_OPTIONS,
@@ -44,6 +45,15 @@ export function TestSetupCard({ testType, professionSlug, availabilityByDifficul
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const available = availabilityByDifficulty[difficulty] ?? 0;
+
+  // `?level=B1` (from the homepage card) preselects that level's preset, when it has questions.
+  useEffect(() => {
+    const preset = difficultyForLevel(new URLSearchParams(window.location.search).get("level"));
+    if (preset && (availabilityByDifficulty[preset] ?? 0) > 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- the query string is only readable after mount
+      setDifficulty(preset);
+    }
+  }, [availabilityByDifficulty]);
   const effectiveCount = Math.min(questionCount, available);
 
   async function handleStart(event: React.FormEvent<HTMLFormElement>) {

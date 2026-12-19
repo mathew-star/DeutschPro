@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { RotateCcw, BookOpen, LayoutGrid } from "lucide-react";
+import { RotateCcw, BookOpen, LayoutGrid, Home } from "lucide-react";
 import { getSessionResult } from "@/lib/public/test-service";
 import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
@@ -140,6 +140,18 @@ export default async function TestResultPage({
               >
                 <LayoutGrid size={15} />
                 All tests
+              </Link>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 px-5 py-3 text-[13px] font-semibold transition-transform hover:-translate-y-0.5"
+                style={{
+                  background: "transparent",
+                  color: t.ink,
+                  border: `1px solid ${t.line}`,
+                }}
+              >
+                <Home size={15} />
+                Home
               </Link>
             </div>
 

@@ -1,14 +1,28 @@
 "use client";
 
-import { useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { Check, ChevronDown, Clock3, Sparkles } from "lucide-react";
 import { CEFR_SCALE } from "@/lib/design/tokens";
+import type { CefrLevel } from "@/lib/admin/types";
 import { HOW_STEPS, RESULT_FEATURES, SAMPLE_SKILLS } from "./constants";
 
 const weakest = Math.min(...SAMPLE_SKILLS.map((s) => s.score));
 
-function SetupScreen() {
+export interface TourProfession {
+  slug: string;
+  en: string;
+  de: string;
+}
+
+/** The real start of a profession test: pick a trade and a level, then open that test with the level preselected. */
+function SetupScreen({ professions }: { professions: TourProfession[] }) {
+  const id = useId();
+  const [slug, setSlug] = useState(() => (professions.find((p) => p.slug === "nurse") ?? professions[0])?.slug ?? "");
+  const [level, setLevel] = useState<CefrLevel>("B1");
+  const current = professions.find((p) => p.slug === slug);
+  const href = current ? `/test/${current.slug}?level=${level}` : "/test";
+
   return (
     <div className="lp-app lp-screen">
       <div className="lp-screen__bar">
@@ -16,22 +30,41 @@ function SetupScreen() {
         <span className="lp-tag">Free</span>
       </div>
       <div className="lp-field">
-        <span className="lp-field__label">Profession</span>
-        <div className="lp-select">
-          <span>Nurse <span className="lp-small" lang="de">Krankenpfleger / Pflegefachkraft</span></span>
+        <label htmlFor={`${id}-profession`} className="lp-field__label">Profession</label>
+        <div className="lp-select lp-select--live">
+          <span>
+            {current ? current.en : "Choose a profession"}{" "}
+            {current ? <span className="lp-small" lang="de">{current.de}</span> : null}
+          </span>
           <ChevronDown size={18} aria-hidden />
+          <select id={`${id}-profession`} value={slug} onChange={(e) => setSlug(e.target.value)}>
+            {professions.map((p) => (
+              <option key={p.slug} value={p.slug}>
+                {p.en} ({p.de})
+              </option>
+            ))}
+          </select>
         </div>
       </div>
       <div className="lp-field">
-        <span className="lp-field__label">Your level</span>
-        <div className="lp-levels">
+        <span id={`${id}-level`} className="lp-field__label">Your level</span>
+        <div className="lp-levels" role="group" aria-labelledby={`${id}-level`}>
           {CEFR_SCALE.map((lvl) => (
-            <span key={lvl} className="lp-level" data-on={lvl === "B1"}>{lvl}</span>
+            <button
+              key={lvl}
+              type="button"
+              className="lp-level"
+              data-on={lvl === level}
+              aria-pressed={lvl === level}
+              onClick={() => setLevel(lvl)}
+            >
+              {lvl}
+            </button>
           ))}
         </div>
       </div>
       <div className="lp-actions">
-        <Link href="/test" className="lp-btn lp-btn--primary">Start the test</Link>
+        <Link href={href} className="lp-btn lp-btn--primary">Start the test</Link>
       </div>
     </div>
   );
@@ -100,10 +133,8 @@ function ResultScreen() {
   );
 }
 
-const SCREENS = [SetupScreen, QuestionScreen, ResultScreen] as const;
-
 /** Three steps as tabs; each panel is the real screen, built small. Arrow keys move between steps. */
-export function ProductTour() {
+export function ProductTour({ professions }: { professions: TourProfession[] }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -121,7 +152,6 @@ export function ProductTour() {
     tabs.current[next]?.focus();
   };
 
-  const Screen = SCREENS[active];
 
   return (
     <div className="lp-tour">
@@ -147,7 +177,7 @@ export function ProductTour() {
       </div>
       <div className="lp-stage">
         <div key={active} role="tabpanel" id="tour-panel" aria-labelledby={`tour-tab-${active}`} tabIndex={0}>
-          <Screen />
+          {active === 0 ? <SetupScreen professions={professions} /> : active === 1 ? <QuestionScreen /> : <ResultScreen />}
         </div>
       </div>
     </div>

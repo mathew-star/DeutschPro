@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { Sparkles } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText } from "@/lib/public/test-text";
 
 export function AiInsightCard({ summary }: { summary: string }) {
   if (!summary) return null;
@@ -11,6 +13,7 @@ export function AiInsightCard({ summary }: { summary: string }) {
 }
 
 function AnimatedInsight({ summary }: { summary: string }) {
+  const lang = useSiteLang();
   const [visible, setVisible] = useState("");
   const [done, setDone] = useState(false);
 
@@ -51,10 +54,16 @@ function AnimatedInsight({ summary }: { summary: string }) {
           className="font-mono-tag text-[11px] uppercase tracking-[0.08em]"
           style={{ color: t.signalOnInk }}
         >
-          Written analysis · AI coach
+          <span lang={lang === "en" ? undefined : lang}>{testText("ai.label", lang)}</span>
         </span>
       </div>
+      {lang !== "en" ? (
+        <p lang={lang} className="relative -mt-2 mb-3 text-[12.5px]" style={{ color: t.fog }}>
+          {testText("ai.english", lang)}
+        </p>
+      ) : null}
       <p
+        lang="en"
         className="text-[15px] leading-[1.8] relative"
         style={{ color: t.prose, fontFamily: "var(--font-plex-sans), sans-serif" }}
       >

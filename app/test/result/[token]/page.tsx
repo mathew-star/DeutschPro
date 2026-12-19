@@ -16,6 +16,7 @@ import { ResultFeedback } from "@/components/test/result-feedback";
 import { shareResultText } from "@/lib/public/share-result";
 import { levelBoundNote } from "@/lib/public/test-config";
 import { BASE_OPEN_GRAPH, SITE_NAME } from "@/lib/public/seo";
+import { TT, TTProfession } from "@/components/test/tt";
 
 export const dynamic = "force-dynamic";
 
@@ -63,9 +64,11 @@ export default async function TestResultPage({
       : "/test/general";
 
   const subtitle =
-    view.testType === "profession" && view.professionName
-      ? `${view.professionName} German test`
-      : "General German test";
+    view.testType === "profession" && view.professionName ? (
+      <TTProfession k="setup.profEyebrow" slug={view.professionSlug ?? ""} en={view.professionName} />
+    ) : (
+      <TT k="setup.generalEyebrow" />
+    );
 
   return (
     <div className="landing-base flex min-h-screen flex-col antialiased">
@@ -75,8 +78,8 @@ export default async function TestResultPage({
         <PageHeader
           width="narrow"
           eyebrow={subtitle}
-          title="Your results are in."
-          description="CEFR estimate, skill breakdown, and a written coach note based on the answers you gave, not generic textbook advice."
+          title={<TT k="res.title" />}
+          description={<TT k="res.lead" />}
         />
 
         {/* Paper protocol body */}
@@ -99,12 +102,14 @@ export default async function TestResultPage({
             <div className="flex flex-wrap gap-3">
               <ShareResultButton
                 path={`/test/result/${token}`}
-                text={shareResultText({
-                  cefr: view.result.cefrEstimate,
-                  scorePercent: view.result.scorePercent,
-                  professionName: view.testType === "profession" ? view.professionName : null,
-                  levelSuffix: levelBoundNote(view.result.cefrEstimate, view.result.levelBound)?.suffix,
-                })}
+                cefr={view.result.cefrEstimate}
+                scorePercent={view.result.scorePercent}
+                levelBound={view.result.levelBound}
+                profession={
+                  view.testType === "profession" && view.professionName
+                    ? { slug: view.professionSlug ?? "", name: view.professionName }
+                    : null
+                }
               />
               <DownloadResultPdf token={token} />
               <Link
@@ -113,7 +118,7 @@ export default async function TestResultPage({
                 style={{ background: t.signal, color: t.prose }}
               >
                 <RotateCcw size={15} />
-                Take another test
+                <TT k="act.retake" />
               </Link>
               <Link
                 href={
@@ -127,7 +132,7 @@ export default async function TestResultPage({
                 }}
               >
                 <BookOpen size={15} />
-                Study vocabulary
+                <TT k="act.vocab" />
               </Link>
               <Link
                 href="/test"
@@ -139,7 +144,7 @@ export default async function TestResultPage({
                 }}
               >
                 <LayoutGrid size={15} />
-                All tests
+                <TT k="setup.allTests" />
               </Link>
               <Link
                 href="/"
@@ -151,7 +156,7 @@ export default async function TestResultPage({
                 }}
               >
                 <Home size={15} />
-                Home
+                <TT k="act.home" />
               </Link>
             </div>
 

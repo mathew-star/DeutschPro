@@ -2,23 +2,15 @@
 
 import { motion } from "framer-motion";
 import { t } from "@/lib/design/tokens";
-import { SKILL_LABEL, levelBoundNote } from "@/lib/public/test-config";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { levelBoundText, testText, type TestKey } from "@/lib/public/test-text";
 import type { TestResult } from "@/lib/public/test-types";
 import { StampSeal, TickGauge } from "@/components/test/protocol-visuals";
-
-const CEFR_DESCRIPTION: Record<string, string> = {
-  A1: "Beginner — basic everyday phrases",
-  A2: "Elementary — simple routine exchanges",
-  B1: "Intermediate — independent at work",
-  B2: "Upper intermediate — fluent in most situations",
-  C1: "Advanced — confident and nuanced",
-  C2: "Mastery — near-native command",
-};
 
 interface ResultSummaryProps {
   result: TestResult;
   protocolNo?: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
 }
 
 export function ResultSummary({
@@ -27,7 +19,8 @@ export function ResultSummary({
   subtitle,
 }: ResultSummaryProps) {
   const ref = protocolNo ?? result.totalCount.toString().padStart(5, "0");
-  const bound = levelBoundNote(result.cefrEstimate, result.levelBound);
+  const lang = useSiteLang();
+  const bound = levelBoundText(result.cefrEstimate, result.levelBound, lang);
 
   return (
     <motion.div
@@ -35,6 +28,7 @@ export function ResultSummary({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="relative"
+      lang={lang === "en" ? undefined : lang}
     >
       <div className="protocol-sheet relative">
         <div
@@ -42,10 +36,10 @@ export function ResultSummary({
           style={{ borderBottom: `1px solid ${t.line}` }}
         >
           <span className="font-mono-tag text-[10.5px] uppercase" style={{ color: t.graphite }}>
-            Inspection protocol
+            {testText("res.protocol", lang)}
           </span>
           <span className="font-mono-tag text-[10.5px]" style={{ color: t.graphite }}>
-            No. {ref}
+            {testText("res.no", lang, { n: ref })}
           </span>
         </div>
 
@@ -53,7 +47,7 @@ export function ResultSummary({
           <div className="flex items-start justify-between gap-4 mb-8">
             <div>
               <p className="font-mono-tag text-[10.5px] uppercase mb-2" style={{ color: t.graphite }}>
-                Estimated level
+                {testText("res.estimated", lang)}
               </p>
               <div className="flex items-baseline gap-3 flex-wrap">
                 <span
@@ -73,7 +67,7 @@ export function ResultSummary({
                   </span>
                 ) : null}
                 <span className="text-[13px] font-medium" style={{ color: t.graphite }}>
-                  {CEFR_DESCRIPTION[result.cefrEstimate]?.split(" — ")[1] ?? "CEFR"}
+                  {testText(`cefr.${result.cefrEstimate}` as TestKey, lang)}
                 </span>
               </div>
               {bound ? (
@@ -99,7 +93,7 @@ export function ResultSummary({
                   {result.scorePercent}%
                 </span>
                 <span className="text-[15px] font-semibold" style={{ color: t.ink }}>
-                  {result.correctCount} of {result.totalCount} correct
+                  {testText("res.correct", lang, { n: result.correctCount, total: result.totalCount })}
                 </span>
               </p>
             </div>
@@ -111,7 +105,7 @@ export function ResultSummary({
               {result.skillBreakdown.map((skill, i) => (
                 <TickGauge
                   key={skill.skill}
-                  label={SKILL_LABEL[skill.skill]}
+                  label={testText(`skill.${skill.skill}` as TestKey, lang)}
                   score={skill.percent}
                   index={i}
                 />

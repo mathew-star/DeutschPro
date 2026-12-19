@@ -3,11 +3,15 @@
 import { useState } from "react";
 import { Download, FileDown } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText } from "@/lib/public/test-text";
 
 const MAX_NAME = 60;
 
 /** Opens a small form to add an optional name, then downloads the result PDF. */
 export function DownloadResultPdf({ token }: { token: string }) {
+  const lang = useSiteLang();
+  const textLang = lang === "en" ? undefined : lang;
   const [open, setOpen] = useState(false);
 
   if (!open) {
@@ -19,7 +23,7 @@ export function DownloadResultPdf({ token }: { token: string }) {
         style={{ background: t.paperRaised, color: t.ink, border: `1px solid ${t.line}` }}
       >
         <FileDown size={15} aria-hidden />
-        Download PDF
+        <span lang={textLang}>{testText("pdf.button", lang)}</span>
       </button>
     );
   }
@@ -28,11 +32,12 @@ export function DownloadResultPdf({ token }: { token: string }) {
     <form
       method="get"
       action={`/test/result/${token}/pdf`}
+      lang={textLang}
       className="w-full p-5 flex flex-col gap-3"
       style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
     >
       <label htmlFor="pdf-name" className="text-[13px] font-semibold" style={{ color: t.ink }}>
-        Your name on the PDF <span className="font-normal opacity-70">(optional)</span>
+        {testText("pdf.name", lang)} <span className="font-normal opacity-70">{testText("res.optional", lang)}</span>
       </label>
       <input
         id="pdf-name"
@@ -45,8 +50,8 @@ export function DownloadResultPdf({ token }: { token: string }) {
         style={{ background: t.paper, color: t.ink, border: `1px solid ${t.line}` }}
       />
       <p className="text-[12px] leading-relaxed" style={{ color: t.ink, opacity: 0.7 }}>
-        Your name is only printed on the file. It isn&apos;t saved. The PDF is a practice level estimate,
-        not an official language certificate.
+        {testText("pdf.note", lang)}
+        {lang !== "en" ? ` ${testText("pdf.english", lang)}` : null}
       </p>
       <div className="flex flex-wrap gap-2.5">
         <button
@@ -55,7 +60,7 @@ export function DownloadResultPdf({ token }: { token: string }) {
           style={{ background: t.ink, color: t.prose }}
         >
           <Download size={15} aria-hidden />
-          Download PDF
+          {testText("pdf.button", lang)}
         </button>
         <button
           type="button"
@@ -63,7 +68,7 @@ export function DownloadResultPdf({ token }: { token: string }) {
           className="px-4 py-3 text-[13px] font-semibold"
           style={{ color: t.ink }}
         >
-          Cancel
+          {testText("pdf.cancel", lang)}
         </button>
       </div>
     </form>

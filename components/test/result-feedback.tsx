@@ -3,13 +3,15 @@
 import { useEffect, useState } from "react";
 import { Check, ThumbsDown, ThumbsUp } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText, type TestKey } from "@/lib/public/test-text";
 
 type Rating = "accurate" | "too_high" | "too_low";
 
-const OPTIONS: { value: Rating; label: string; Icon: typeof ThumbsUp }[] = [
-  { value: "accurate", label: "About right", Icon: ThumbsUp },
-  { value: "too_high", label: "Too high", Icon: ThumbsDown },
-  { value: "too_low", label: "Too low", Icon: ThumbsDown },
+const OPTIONS: { value: Rating; label: TestKey; Icon: typeof ThumbsUp }[] = [
+  { value: "accurate", label: "fb.accurate", Icon: ThumbsUp },
+  { value: "too_high", label: "fb.tooHigh", Icon: ThumbsDown },
+  { value: "too_low", label: "fb.tooLow", Icon: ThumbsDown },
 ];
 
 const storageKey = (token: string) => `deutschpro:level-feedback:${token}`;
@@ -29,6 +31,8 @@ async function send(token: string, rating: Rating, comment?: string): Promise<bo
 
 /** "Was this level accurate?" — anonymous feedback stored against the session. */
 export function ResultFeedback({ token }: { token: string }) {
+  const lang = useSiteLang();
+  const tx = (key: TestKey, vars?: Record<string, string | number>) => testText(key, lang, vars);
   const [rating, setRating] = useState<Rating | null>(null);
   const [comment, setComment] = useState("");
   const [stage, setStage] = useState<"ask" | "comment" | "done">("ask");
@@ -86,19 +90,20 @@ export function ResultFeedback({ token }: { token: string }) {
       className="px-6 py-5"
       style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
       aria-labelledby="level-feedback-title"
+      lang={lang === "en" ? undefined : lang}
     >
       {stage === "done" ? (
         <p className="flex items-center gap-2 text-[14px] font-semibold" style={{ color: t.ink }} role="status">
           <Check size={16} style={{ color: t.moss }} aria-hidden />
-          Thanks! Your feedback helps us make the level estimate more accurate.
+          {tx("fb.thanks")}
         </p>
       ) : stage === "comment" ? (
         <div className="flex flex-col gap-3">
           <p id="level-feedback-title" className="text-[14px] font-semibold" style={{ color: t.ink }}>
-            Thanks! Anything to add? <span style={{ color: t.graphite, fontWeight: 400 }}>(optional)</span>
+            {tx("fb.more")} <span style={{ color: t.graphite, fontWeight: 400 }}>{tx("res.optional")}</span>
           </p>
           <label htmlFor="level-feedback-comment" className="sr-only">
-            Comment about your result
+            {tx("fb.commentLabel")}
           </label>
           <textarea
             id="level-feedback-comment"
@@ -106,7 +111,7 @@ export function ResultFeedback({ token }: { token: string }) {
             onChange={(e) => setComment(e.target.value)}
             maxLength={500}
             rows={3}
-            placeholder="e.g. I have a B1 certificate, or a question seemed wrong"
+            placeholder={tx("fb.placeholder")}
             className="w-full px-3 py-2 text-[14px]"
             style={{ background: t.paper, color: t.ink, border: `1px solid ${t.line}` }}
           />
@@ -118,19 +123,19 @@ export function ResultFeedback({ token }: { token: string }) {
               className="px-4 py-2 text-[13px] font-semibold disabled:opacity-60"
               style={{ background: t.ink, color: t.prose }}
             >
-              {comment.trim() ? "Send" : "Done"}
+              {comment.trim() ? tx("fb.send") : tx("fb.done")}
             </button>
             <span className="font-mono-tag text-[10.5px]" style={{ color: t.graphite }}>
-              {comment.length}/500 · anonymous
+              {tx("fb.counter", { n: comment.length })}
             </span>
           </div>
         </div>
       ) : (
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p id="level-feedback-title" className="text-[14px] font-semibold" style={{ color: t.ink }}>
-            Was this level accurate?
+            {tx("fb.question")}
           </p>
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Rate your level estimate">
+          <div className="flex flex-wrap gap-2" role="group" aria-label={tx("fb.rate")}>
             {OPTIONS.map(({ value, label, Icon }) => (
               <button
                 key={value}
@@ -141,7 +146,7 @@ export function ResultFeedback({ token }: { token: string }) {
                 style={{ background: t.paper, color: t.ink, border: `1px solid ${t.line}` }}
               >
                 <Icon size={14} aria-hidden />
-                {label}
+                {tx(label)}
               </button>
             ))}
           </div>
@@ -149,7 +154,7 @@ export function ResultFeedback({ token }: { token: string }) {
       )}
       {error ? (
               <p className="mt-2 text-[12.5px]" style={{ color: t.error }} role="alert">
-          Could not send your feedback. Please try again.
+          {tx("fb.error")}
         </p>
       ) : null}
     </section>

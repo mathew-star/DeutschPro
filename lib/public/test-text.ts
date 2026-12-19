@@ -1,7 +1,9 @@
+import type { CefrLevel } from "@/lib/admin/types";
 import type { SiteLang } from "@/lib/public/site-langs";
+import { CEFR_ORDER, cefrIndex, difficultyForLevel } from "@/lib/public/test-config";
 
 /**
- * Text of the test pages (hub, setup, runner) in every site language. `{name}` style placeholders
+ * Text of the test pages (hub, setup, runner, result) in every site language. `{name}` style placeholders
  * are filled by `testText`. The questions themselves stay German.
  */
 type Entry = { en: string } & Record<Exclude<SiteLang, "en">, string>;
@@ -557,6 +559,367 @@ export const TEST_TEXT = {
     tr: "CEFR seviyen ve eksiklerin belirleniyor, sana özel bir koç notu yazılıyor. Birkaç saniye sürer.",
     bs: "Određujemo vaš CEFR nivo i slabe tačke i pišemo ličnu napomenu. Ovo traje nekoliko sekundi.",
   },
+  // Result page (/test/result/[token])
+  "res.title": {
+    en: "Your results are in.",
+    ml: "നിങ്ങളുടെ റിസൾട്ട് തയ്യാർ.",
+    tr: "Sonuçların hazır.",
+    bs: "Vaši rezultati su tu.",
+  },
+  "res.lead": {
+    en: "CEFR estimate, skill breakdown, and a written coach note based on the answers you gave, not generic textbook advice.",
+    ml: "CEFR ലെവൽ, ഓരോ സ്കില്ലിലെയും സ്കോർ, നിങ്ങളുടെ ഉത്തരങ്ങൾ നോക്കി എഴുതിയ ഒരു കോച്ച് നോട്ട്. പൊതുവായ ടെക്സ്റ്റ്ബുക്ക് ഉപദേശമല്ല.",
+    tr: "CEFR seviye tahmini, beceri dağılımı ve verdiğin cevaplara göre yazılmış bir koç notu. Genel ders kitabı tavsiyesi değil.",
+    bs: "Procjena CEFR nivoa, rezultat po vještinama i napomena napisana prema vašim odgovorima, a ne opći savjeti iz udžbenika.",
+  },
+  "res.protocol": {
+    en: "Inspection protocol",
+    ml: "പരിശോധനാ റിപ്പോർട്ട്",
+    tr: "Değerlendirme raporu",
+    bs: "Izvještaj o provjeri",
+  },
+  "res.no": {
+    en: "No. {n}",
+    ml: "നമ്പർ {n}",
+    tr: "No. {n}",
+    bs: "Br. {n}",
+  },
+  "res.estimated": {
+    en: "Estimated level",
+    ml: "കണക്കാക്കിയ ലെവൽ",
+    tr: "Tahmini seviye",
+    bs: "Procijenjeni nivo",
+  },
+  "res.correct": {
+    en: "{n} of {total} correct",
+    ml: "{total}-ൽ {n} ശരി",
+    tr: "{total} sorudan {n} doğru",
+    bs: "Tačno {n} od {total}",
+  },
+  "res.ticks": {
+    en: "{n}/{total} ticks",
+    ml: "{total}-ൽ {n}",
+    tr: "{total} çizgiden {n}",
+    bs: "{n}/{total} crtica",
+  },
+  "cefr.A1": {
+    en: "basic everyday phrases",
+    ml: "ദൈനംദിന അടിസ്ഥാന വാചകങ്ങൾ",
+    tr: "günlük temel ifadeler",
+    bs: "osnovne svakodnevne fraze",
+  },
+  "cefr.A2": {
+    en: "simple routine exchanges",
+    ml: "ലളിതമായ സാധാരണ സംഭാഷണങ്ങൾ",
+    tr: "basit günlük konuşmalar",
+    bs: "jednostavni rutinski razgovori",
+  },
+  "cefr.B1": {
+    en: "independent at work",
+    ml: "ജോലിസ്ഥലത്ത് സ്വന്തമായി കൈകാര്യം ചെയ്യാം",
+    tr: "iş yerinde bağımsız",
+    bs: "samostalni na poslu",
+  },
+  "cefr.B2": {
+    en: "fluent in most situations",
+    ml: "മിക്ക സാഹചര്യങ്ങളിലും ഒഴുക്കോടെ",
+    tr: "çoğu durumda akıcı",
+    bs: "tečni u većini situacija",
+  },
+  "cefr.C1": {
+    en: "confident and nuanced",
+    ml: "ആത്മവിശ്വാസത്തോടെ, സൂക്ഷ്മമായി",
+    tr: "kendinden emin ve incelikli",
+    bs: "sigurni i precizni",
+  },
+  "cefr.C2": {
+    en: "near-native command",
+    ml: "ഏതാണ്ട് മാതൃഭാഷ പോലെ",
+    tr: "anadile yakın hâkimiyet",
+    bs: "gotovo kao izvorni govornik",
+  },
+  "bound.atLeast": {
+    en: "or higher",
+    ml: "അല്ലെങ്കിൽ അതിനു മുകളിൽ",
+    tr: "veya üstü",
+    bs: "ili više",
+  },
+  "bound.atMost": {
+    en: "or lower",
+    ml: "അല്ലെങ്കിൽ അതിനു താഴെ",
+    tr: "veya altı",
+    bs: "ili niže",
+  },
+  "bound.atLeastHint": {
+    en: "You passed the hardest questions in this test. Take the {next} test to see how far you get.",
+    ml: "ഈ ടെസ്റ്റിലെ ഏറ്റവും കടുപ്പമുള്ള ചോദ്യങ്ങളും നിങ്ങൾ ശരിയാക്കി. എത്രത്തോളം പോകാമെന്ന് അറിയാൻ {next} ടെസ്റ്റ് എഴുതൂ.",
+    tr: "Bu testin en zor sorularını geçtin. Ne kadar ilerleyebileceğini görmek için {next} testini çöz.",
+    bs: "Prošli ste najteža pitanja u ovom testu. Uradite test „{next}” da vidite koliko daleko možete.",
+  },
+  "bound.atMostHint": {
+    en: "This test started above {level}. Take the {below} test to pin down your level.",
+    ml: "ഈ ടെസ്റ്റ് {level}-ന് മുകളിൽ നിന്നാണ് തുടങ്ങിയത്. ലെവൽ കൃത്യമായി അറിയാൻ {below} ടെസ്റ്റ് എഴുതൂ.",
+    tr: "Bu test {level} seviyesinin üstünden başladı. Seviyeni netleştirmek için {below} testini çöz.",
+    bs: "Ovaj test je počeo iznad nivoa {level}. Uradite test „{below}” da tačno odredite svoj nivo.",
+  },
+  "act.retake": {
+    en: "Take another test",
+    ml: "മറ്റൊരു ടെസ്റ്റ് എഴുതൂ",
+    tr: "Başka bir test çöz",
+    bs: "Uradite još jedan test",
+  },
+  "act.vocab": {
+    en: "Study vocabulary",
+    ml: "വാക്കുകൾ പഠിക്കൂ",
+    tr: "Kelime çalış",
+    bs: "Učite riječi",
+  },
+  "act.home": {
+    en: "Home",
+    ml: "ഹോം",
+    tr: "Ana sayfa",
+    bs: "Početna",
+  },
+  "res.optional": {
+    en: "(optional)",
+    ml: "(നിർബന്ധമില്ല)",
+    tr: "(isteğe bağlı)",
+    bs: "(nije obavezno)",
+  },
+  "fb.question": {
+    en: "Was this level accurate?",
+    ml: "ഈ ലെവൽ ശരിയാണോ?",
+    tr: "Bu seviye doğru mu?",
+    bs: "Je li ovaj nivo tačan?",
+  },
+  "fb.rate": {
+    en: "Rate your level estimate",
+    ml: "ലെവൽ വിലയിരുത്തൂ",
+    tr: "Seviye tahminini değerlendir",
+    bs: "Ocijenite procjenu nivoa",
+  },
+  "fb.accurate": {
+    en: "About right",
+    ml: "ഏകദേശം ശരി",
+    tr: "Aşağı yukarı doğru",
+    bs: "Otprilike tačno",
+  },
+  "fb.tooHigh": {
+    en: "Too high",
+    ml: "കൂടുതലാണ്",
+    tr: "Çok yüksek",
+    bs: "Previsoko",
+  },
+  "fb.tooLow": {
+    en: "Too low",
+    ml: "കുറവാണ്",
+    tr: "Çok düşük",
+    bs: "Prenisko",
+  },
+  "fb.more": {
+    en: "Thanks! Anything to add?",
+    ml: "നന്ദി! കൂടുതൽ എന്തെങ്കിലും പറയാനുണ്ടോ?",
+    tr: "Teşekkürler! Eklemek istediğin bir şey var mı?",
+    bs: "Hvala! Želite li nešto dodati?",
+  },
+  "fb.commentLabel": {
+    en: "Comment about your result",
+    ml: "റിസൾട്ടിനെക്കുറിച്ചുള്ള അഭിപ്രായം",
+    tr: "Sonucun hakkında yorum",
+    bs: "Komentar o rezultatu",
+  },
+  "fb.placeholder": {
+    en: "e.g. I have a B1 certificate, or a question seemed wrong",
+    ml: "ഉദാ: എനിക്ക് B1 സർട്ടിഫിക്കറ്റ് ഉണ്ട്, അല്ലെങ്കിൽ ഒരു ചോദ്യം തെറ്റാണെന്ന് തോന്നി",
+    tr: "örn. B1 sertifikam var ya da bir soru yanlış görünüyordu",
+    bs: "npr. imam B1 certifikat ili mi se jedno pitanje činilo pogrešnim",
+  },
+  "fb.send": {
+    en: "Send",
+    ml: "അയക്കൂ",
+    tr: "Gönder",
+    bs: "Pošalji",
+  },
+  "fb.done": {
+    en: "Done",
+    ml: "കഴിഞ്ഞു",
+    tr: "Tamam",
+    bs: "Gotovo",
+  },
+  "fb.counter": {
+    en: "{n}/500 · anonymous",
+    ml: "{n}/500 · പേരില്ലാതെ",
+    tr: "{n}/500 · anonim",
+    bs: "{n}/500 · anonimno",
+  },
+  "fb.thanks": {
+    en: "Thanks! Your feedback helps us make the level estimate more accurate.",
+    ml: "നന്ദി! ലെവൽ കൂടുതൽ കൃത്യമാക്കാൻ നിങ്ങളുടെ അഭിപ്രായം സഹായിക്കും.",
+    tr: "Teşekkürler! Geri bildirimin seviye tahminini daha doğru yapmamıza yardımcı olur.",
+    bs: "Hvala! Vaše mišljenje nam pomaže da procjena nivoa bude tačnija.",
+  },
+  "fb.error": {
+    en: "Could not send your feedback. Please try again.",
+    ml: "അഭിപ്രായം അയക്കാനായില്ല. വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Geri bildirimin gönderilemedi. Lütfen tekrar dene.",
+    bs: "Mišljenje nije poslano. Pokušajte ponovo.",
+  },
+  "ai.label": {
+    en: "Written analysis · AI coach",
+    ml: "എഴുതിയ വിശകലനം · AI കോച്ച്",
+    tr: "Yazılı analiz · Yapay zekâ koçu",
+    bs: "Pisana analiza · AI trener",
+  },
+  "ai.english": {
+    en: "The coach note is written in English.",
+    ml: "കോച്ച് നോട്ട് ഇംഗ്ലീഷിലാണ്.",
+    tr: "Koç notu İngilizce yazılmıştır.",
+    bs: "Napomena trenera je napisana na engleskom.",
+  },
+  "share.button": {
+    en: "Share my result",
+    ml: "റിസൾട്ട് ഷെയർ ചെയ്യൂ",
+    tr: "Sonucumu paylaş",
+    bs: "Podijeli rezultat",
+  },
+  "share.copied": {
+    en: "Link copied",
+    ml: "ലിങ്ക് കോപ്പി ചെയ്തു",
+    tr: "Bağlantı kopyalandı",
+    bs: "Link kopiran",
+  },
+  "share.title": {
+    en: "My WortSchicht result",
+    ml: "എന്റെ WortSchicht റിസൾട്ട്",
+    tr: "WortSchicht sonucum",
+    bs: "Moj WortSchicht rezultat",
+  },
+  "share.prompt": {
+    en: "Copy this link to share your result:",
+    ml: "റിസൾട്ട് ഷെയർ ചെയ്യാൻ ഈ ലിങ്ക് കോപ്പി ചെയ്യൂ:",
+    tr: "Sonucunu paylaşmak için bu bağlantıyı kopyala:",
+    bs: "Kopirajte ovaj link da podijelite rezultat:",
+  },
+  "share.textGeneral": {
+    en: "I reached level {level} ({pct}%) in the general German test on WortSchicht. Free, no sign-up. Test your German:",
+    ml: "WortSchicht-ലെ പൊതു ജർമ്മൻ ടെസ്റ്റിൽ എനിക്ക് {level} ലെവൽ ({pct}%) കിട്ടി. സൗജന്യം, സൈൻ അപ്പ് വേണ്ട. നിങ്ങളുടെ ജർമ്മൻ ടെസ്റ്റ് ചെയ്യൂ:",
+    tr: "WortSchicht’teki genel Almanca testinde {level} seviyesine ulaştım (%{pct}). Ücretsiz, kayıt yok. Almancanı test et:",
+    bs: "Na općem testu njemačkog na WortSchichtu dostigao/la sam nivo {level} ({pct}%). Besplatno, bez registracije. Testirajte svoj njemački:",
+  },
+  "share.textProf": {
+    en: "I reached level {level} ({pct}%) in the {name} German test on WortSchicht. Free, no sign-up. Test your German:",
+    ml: "WortSchicht-ലെ {name} ജർമ്മൻ ടെസ്റ്റിൽ എനിക്ക് {level} ലെവൽ ({pct}%) കിട്ടി. സൗജന്യം, സൈൻ അപ്പ് വേണ്ട. നിങ്ങളുടെ ജർമ്മൻ ടെസ്റ്റ് ചെയ്യൂ:",
+    tr: "WortSchicht’teki {name} Almanca testinde {level} seviyesine ulaştım (%{pct}). Ücretsiz, kayıt yok. Almancanı test et:",
+    bs: "Na testu njemačkog za zanimanje {name} na WortSchichtu dostigao/la sam nivo {level} ({pct}%). Besplatno, bez registracije. Testirajte svoj njemački:",
+  },
+  "pdf.button": {
+    en: "Download PDF",
+    ml: "PDF ഡൗൺലോഡ് ചെയ്യൂ",
+    tr: "PDF indir",
+    bs: "Preuzmi PDF",
+  },
+  "pdf.name": {
+    en: "Your name on the PDF",
+    ml: "PDF-ൽ നിങ്ങളുടെ പേര്",
+    tr: "PDF’teki adın",
+    bs: "Vaše ime na PDF-u",
+  },
+  "pdf.note": {
+    en: "Your name is only printed on the file. It isn’t saved. The PDF is a practice level estimate, not an official language certificate.",
+    ml: "പേര് ഫയലിൽ പ്രിന്റ് ചെയ്യുക മാത്രമേ ചെയ്യൂ, എവിടെയും സേവ് ചെയ്യില്ല. ഈ PDF ഒരു പ്രാക്ടീസ് ലെവൽ മാത്രമാണ്, ഔദ്യോഗിക ഭാഷാ സർട്ടിഫിക്കറ്റ് അല്ല.",
+    tr: "Adın yalnızca dosyaya yazdırılır, kaydedilmez. Bu PDF bir alıştırma seviye tahminidir, resmî bir dil sertifikası değildir.",
+    bs: "Vaše ime se samo ispisuje na fajlu i ne čuva se. PDF je procjena nivoa za vježbu, a ne službeni jezički certifikat.",
+  },
+  "pdf.english": {
+    en: "The PDF itself is in English.",
+    ml: "PDF ഫയൽ ഇംഗ്ലീഷിലാണ്.",
+    tr: "PDF dosyası İngilizcedir.",
+    bs: "Sam PDF je na engleskom.",
+  },
+  "pdf.cancel": {
+    en: "Cancel",
+    ml: "റദ്ദാക്കൂ",
+    tr: "İptal",
+    bs: "Odustani",
+  },
+  "rev.eyebrow": {
+    en: "Appendix · Answer log",
+    ml: "അനുബന്ധം · ഉത്തരങ്ങൾ",
+    tr: "Ek · Cevap kaydı",
+    bs: "Prilog · Zapisnik odgovora",
+  },
+  "rev.title": {
+    en: "Review every answer",
+    ml: "എല്ലാ ഉത്തരങ്ങളും നോക്കൂ",
+    tr: "Tüm cevapları incele",
+    bs: "Pregledajte sve odgovore",
+  },
+  "rev.filter": {
+    en: "Filter answers",
+    ml: "ഉത്തരങ്ങൾ ഫിൽട്ടർ ചെയ്യൂ",
+    tr: "Cevapları filtrele",
+    bs: "Filtriraj odgovore",
+  },
+  "rev.all": {
+    en: "All ({n})",
+    ml: "എല്ലാം ({n})",
+    tr: "Tümü ({n})",
+    bs: "Svi ({n})",
+  },
+  "rev.incorrect": {
+    en: "Incorrect ({n})",
+    ml: "തെറ്റിയവ ({n})",
+    tr: "Yanlış ({n})",
+    bs: "Netačni ({n})",
+  },
+  "rev.skipped": {
+    en: "Skipped ({n})",
+    ml: "വിട്ടുപോയവ ({n})",
+    tr: "Atlanan ({n})",
+    bs: "Preskočeni ({n})",
+  },
+  "rev.noSkippedTitle": {
+    en: "No skipped questions",
+    ml: "വിട്ടുപോയ ചോദ്യങ്ങളില്ല",
+    tr: "Atlanan soru yok",
+    bs: "Nema preskočenih pitanja",
+  },
+  "rev.noSkippedText": {
+    en: "You answered every question.",
+    ml: "എല്ലാ ചോദ്യങ്ങൾക്കും നിങ്ങൾ ഉത്തരം നൽകി.",
+    tr: "Her soruyu cevapladın.",
+    bs: "Odgovorili ste na svako pitanje.",
+  },
+  "rev.perfectTitle": {
+    en: "Perfect run — nothing to review",
+    ml: "എല്ലാം ശരി — നോക്കാൻ ഒന്നുമില്ല",
+    tr: "Kusursuz — incelenecek bir şey yok",
+    bs: "Savršeno — nema šta pregledati",
+  },
+  "rev.perfectText": {
+    en: "Every answer was correct. Take a harder difficulty next time.",
+    ml: "എല്ലാ ഉത്തരങ്ങളും ശരിയായിരുന്നു. അടുത്ത തവണ കൂടുതൽ കടുപ്പമുള്ള ലെവൽ എടുക്കൂ.",
+    tr: "Tüm cevaplar doğruydu. Bir dahaki sefere daha zor bir seviye seç.",
+    bs: "Svi odgovori su bili tačni. Sljedeći put izaberite teži nivo.",
+  },
+  "rev.notAnswered": {
+    en: "· Not answered",
+    ml: "· ഉത്തരം നൽകിയില്ല",
+    tr: "· Cevaplanmadı",
+    bs: "· Bez odgovora",
+  },
+  "rev.correct": {
+    en: "Correct",
+    ml: "ശരി",
+    tr: "Doğru",
+    bs: "Tačno",
+  },
+  "rev.yours": {
+    en: "Yours",
+    ml: "നിങ്ങളുടേത്",
+    tr: "Seninki",
+    bs: "Vaš",
+  },
 } satisfies Record<string, Entry>;
 
 export type TestKey = keyof typeof TEST_TEXT;
@@ -566,4 +929,33 @@ export function testText(key: TestKey, lang: SiteLang, vars: Record<string, stri
   const entry: Entry = TEST_TEXT[key];
   const text = lang === "en" ? entry.en : entry[lang];
   return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in vars ? String(vars[name]) : match));
+}
+
+/** `levelBoundNote` in the learner's language: "or higher" / "or lower" and which test to take next. */
+export function levelBoundText(
+  level: CefrLevel,
+  bound: "exact" | "atLeast" | "atMost" | undefined,
+  lang: SiteLang,
+): { suffix: string; hint: string } | null {
+  if (bound === "atLeast") {
+    const up = CEFR_ORDER[Math.min(cefrIndex(level) + 1, CEFR_ORDER.length - 1)];
+    const next = testText(`diff.${difficultyForLevel(up)}` as TestKey, lang);
+    return { suffix: testText("bound.atLeast", lang), hint: testText("bound.atLeastHint", lang, { next }) };
+  }
+  if (bound === "atMost") {
+    const below = testText(`diff.${difficultyForLevel(level)}` as TestKey, lang);
+    return { suffix: testText("bound.atMost", lang), hint: testText("bound.atMostHint", lang, { level, below }) };
+  }
+  return null;
+}
+
+/** The text shared with a result link, in the learner's language. */
+export function shareText(
+  opts: { cefr: string; scorePercent: number; professionName: string | null; levelSuffix?: string },
+  lang: SiteLang,
+): string {
+  const level = opts.levelSuffix ? `${opts.cefr} ${opts.levelSuffix}` : opts.cefr;
+  return opts.professionName
+    ? testText("share.textProf", lang, { level, pct: opts.scorePercent, name: opts.professionName })
+    : testText("share.textGeneral", lang, { level, pct: opts.scorePercent });
 }

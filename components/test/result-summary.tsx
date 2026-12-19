@@ -86,8 +86,21 @@ export function ResultSummary({
                   {subtitle}
                 </p>
               ) : null}
-              <p className="font-mono-tag text-[10.5px] mt-2" style={{ color: t.graphite }}>
-                Score: {result.scorePercent}% · {result.correctCount}/{result.totalCount} correct
+              <p className="mt-3 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <span
+                  className="font-bold"
+                  style={{
+                    fontSize: "clamp(1.6rem, 4.5vw, 2.1rem)",
+                    color: t.signal,
+                    fontFamily: "var(--font-unbounded), sans-serif",
+                    lineHeight: 1,
+                  }}
+                >
+                  {result.scorePercent}%
+                </span>
+                <span className="text-[15px] font-semibold" style={{ color: t.ink }}>
+                  {result.correctCount} of {result.totalCount} correct
+                </span>
               </p>
             </div>
             <StampSeal level={result.cefrEstimate} />

@@ -13,6 +13,8 @@ interface QuestionCardProps {
   question: SanitizedQuestion;
   selected: number | null;
   onSelect: (option: number) => void;
+  /** Tapping the chosen answer again clears it. */
+  onClear?: () => void;
   index: number;
   total: number;
 }
@@ -21,6 +23,7 @@ export function QuestionCard({
   question,
   selected,
   onSelect,
+  onClear,
   index,
   total,
 }: QuestionCardProps) {
@@ -85,7 +88,7 @@ export function QuestionCard({
                 event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role='radio']")[next]?.focus();
               }}
               aria-label={`${OPTION_LABELS[optionIndex]}: ${option}`}
-              onClick={() => onSelect(optionIndex)}
+              onClick={() => (active && onClear ? onClear() : onSelect(optionIndex))}
               whileHover={{ x: 4 }}
               whileTap={{ scale: 0.985 }}
               className="group flex w-full items-center gap-3 rounded-xl p-3.5 text-left"
@@ -117,6 +120,11 @@ export function QuestionCard({
           );
         })}
       </div>
+      {onClear && selected !== null ? (
+        <p className="mt-3 text-[12.5px]" style={{ color: t.fog }}>
+          Changed your mind? Tap your answer again to clear it.
+        </p>
+      ) : null}
     </div>
   );
 }

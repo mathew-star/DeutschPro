@@ -90,6 +90,15 @@ const PRESET_FOR_LEVEL: Record<CefrLevel, TestDifficulty> = {
   C2: "advanced",
 };
 
+/**
+ * The difficulty preset for a CEFR level from a link such as `/test/nurse?level=B1`
+ * (the homepage's profession test card). Null for anything that isn't a level.
+ */
+export function difficultyForLevel(value: string | null | undefined): TestDifficulty | null {
+  const level = value?.toUpperCase();
+  return level && Object.hasOwn(PRESET_FOR_LEVEL, level) ? PRESET_FOR_LEVEL[level as CefrLevel] : null;
+}
+
 const PRESET_LABEL: Record<TestDifficulty, string> = {
   beginner: "Beginner",
   intermediate: "Intermediate",

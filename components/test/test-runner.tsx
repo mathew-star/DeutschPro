@@ -41,6 +41,7 @@ export function TestRunner({
   const startedAt = useRunnerStore((s) => s.startedAt);
   const init = useRunnerStore((s) => s.init);
   const select = useRunnerStore((s) => s.select);
+  const clear = useRunnerStore((s) => s.clear);
   const nextAction = useRunnerStore((s) => s.next);
   const prevAction = useRunnerStore((s) => s.prev);
   const setStatus = useRunnerStore((s) => s.setStatus);
@@ -352,6 +353,7 @@ export function TestRunner({
                 question={question}
                 selected={answers[question.id] ?? null}
                 onSelect={(option) => select(question.id, option)}
+                onClear={() => clear(question.id)}
                 index={currentIndex}
                 total={questions.length}
               />

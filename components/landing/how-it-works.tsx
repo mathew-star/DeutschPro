@@ -1,6 +1,6 @@
-import { ProductTour } from "./product-tour";
+import { ProductTour, type TourProfession } from "./product-tour";
 
-export default function HowItWorks() {
+export default function HowItWorks({ professions }: { professions: TourProfession[] }) {
   return (
     <section id="how-it-works" aria-labelledby="how-title" className="lp-section">
       <div className="lp-container">
@@ -12,7 +12,7 @@ export default function HowItWorks() {
             Generic “improve your grammar” feedback is useless. You get what is blocking you, in the context of your trade.
           </p>
         </div>
-        <ProductTour />
+        <ProductTour professions={professions} />
       </div>
     </section>
   );

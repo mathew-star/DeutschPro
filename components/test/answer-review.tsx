@@ -9,27 +9,49 @@ import type { GradedAnswer, QuestionSnapshot } from "@/lib/public/test-types";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
+type Filter = "all" | "incorrect" | "skipped";
+
+const FILTERS: { value: Filter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "incorrect", label: "Incorrect" },
+  { value: "skipped", label: "Skipped" },
+];
+
 interface AnswerReviewProps {
   questions: QuestionSnapshot[];
   answers: GradedAnswer[];
 }
 
 export function AnswerReview({ questions, answers }: AnswerReviewProps) {
-  const [filter, setFilter] = useState<"all" | "incorrect">("all");
+  const [filter, setFilter] = useState<Filter>("all");
 
   const answerById = useMemo(
     () => new Map(answers.map((a) => [a.questionId, a])),
     [answers]
   );
 
-  const visible = useMemo(() => {
-    if (filter === "all") return questions;
-    return questions.filter((q) => !answerById.get(q.id)?.isCorrect);
-  }, [filter, questions, answerById]);
+  // Each question keeps its number from the test, whichever filter is on.
+  const numbered = useMemo(
+    () =>
+      questions.map((question, index) => {
+        const answer = answerById.get(question.id);
+        const skipped = (answer?.selectedOption ?? null) == null;
+        const status: Exclude<Filter, "all"> | "correct" = skipped
+          ? "skipped"
+          : answer?.isCorrect
+            ? "correct"
+            : "incorrect";
+        return { question, number: index + 1, status };
+      }),
+    [questions, answerById]
+  );
 
-  const incorrectCount = questions.filter(
-    (q) => !answerById.get(q.id)?.isCorrect
-  ).length;
+  const visible = filter === "all" ? numbered : numbered.filter((item) => item.status === filter);
+  const counts = {
+    all: numbered.length,
+    incorrect: numbered.filter((item) => item.status === "incorrect").length,
+    skipped: numbered.filter((item) => item.status === "skipped").length,
+  };
 
   return (
     <div>
@@ -49,14 +71,15 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
             Review every answer
           </h2>
         </div>
-        <div className="flex gap-2">
-          {(["all", "incorrect"] as const).map((value) => {
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter answers">
+          {FILTERS.map(({ value, label }) => {
             const active = filter === value;
             return (
               <button
                 key={value}
                 type="button"
                 onClick={() => setFilter(value)}
+                aria-pressed={active}
                 className="px-3.5 py-1.5 text-[12px] font-semibold transition-colors"
                 style={{
                   background: active ? t.signal : t.paperRaised,
@@ -64,9 +87,7 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
                   border: `1px solid ${active ? t.signal : t.line}`,
                 }}
               >
-                {value === "all"
-                  ? `All (${questions.length})`
-                  : `Incorrect (${incorrectCount})`}
+                {label} ({counts[value]})
               </button>
             );
           })}
@@ -79,15 +100,17 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
           style={{ border: `1px dashed ${t.line}` }}
         >
           <p className="text-[14px] font-semibold" style={{ color: t.ink }}>
-            Perfect run — nothing to review
+            {filter === "skipped" ? "No skipped questions" : "Perfect run — nothing to review"}
           </p>
           <p className="text-[13px] mt-1" style={{ color: t.graphite }}>
-            Every answer was correct. Take a harder difficulty next time.
+            {filter === "skipped"
+              ? "You answered every question."
+              : "Every answer was correct. Take a harder difficulty next time."}
           </p>
         </div>
       ) : (
         <div className="flex flex-col gap-4">
-          {visible.map((question, i) => {
+          {visible.map(({ question, number }, i) => {
             const answer = answerById.get(question.id);
             const selected = answer?.selectedOption ?? null;
             const isCorrect = answer?.isCorrect ?? false;
@@ -112,9 +135,21 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
               >
                 <div className="flex items-center gap-2 mb-3">
                   <StatusBadge isCorrect={isCorrect} skipped={selected == null} />
-                  <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
-                    {question.cefrLevel} · {SKILL_LABEL[question.skillTag]}
+                  <span className="text-[12px] font-bold" style={{ color: t.ink }}>
+                    Q{number}
+                    <span className="font-normal" style={{ color: t.graphite }}>
+                      {" "}
+                      / {questions.length}
+                    </span>
                   </span>
+                  <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
+                    · {question.cefrLevel} · {SKILL_LABEL[question.skillTag]}
+                  </span>
+                  {selected == null ? (
+                    <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalDark }}>
+                      · Not answered
+                    </span>
+                  ) : null}
                 </div>
 
                 <p className="text-[15px] font-semibold mb-4" style={{ color: t.ink }}>

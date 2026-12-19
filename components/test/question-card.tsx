@@ -4,7 +4,8 @@ import { motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { Check } from "lucide-react";
 import { t } from "@/lib/design/tokens";
-import { SKILL_LABEL } from "@/lib/public/test-config";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText, type TestKey } from "@/lib/public/test-text";
 import type { SanitizedQuestion } from "@/lib/public/test-types";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
@@ -27,6 +28,7 @@ export function QuestionCard({
   index,
   total,
 }: QuestionCardProps) {
+  const lang = useSiteLang();
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [question.id]);
   return (
@@ -40,7 +42,7 @@ export function QuestionCard({
             {question.cefrLevel}
           </span>
           <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.fog }}>
-            {SKILL_LABEL[question.skillTag]}
+            {testText(`skill.${question.skillTag}` as TestKey, lang)}
           </span>
         </div>
         <span className="font-mono-tag text-[10px]" style={{ color: t.fog }}>
@@ -114,7 +116,7 @@ export function QuestionCard({
                 className="hidden sm:inline font-mono-tag text-[9px] uppercase opacity-0 group-hover:opacity-100 transition-opacity"
                 style={{ color: t.fog }}
               >
-                key {optionIndex + 1}
+                {testText("q.key", lang, { n: optionIndex + 1 })}
               </span>
             </motion.button>
           );
@@ -122,7 +124,7 @@ export function QuestionCard({
       </div>
       {onClear && selected !== null ? (
         <p className="mt-3 text-[12.5px]" style={{ color: t.fog }}>
-          Changed your mind? Tap your answer again to clear it.
+          {testText("q.clear", lang)}
         </p>
       ) : null}
     </div>

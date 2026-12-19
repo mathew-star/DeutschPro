@@ -3,6 +3,8 @@
 import { useMemo } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText } from "@/lib/public/test-text";
 
 const TICK_COUNT = 24;
 
@@ -56,6 +58,7 @@ export function TimerBar({
   variant = "total",
 }: TimerBarProps) {
   const reducedMotion = useReducedMotion();
+  const lang = useSiteLang();
   const phase = getPhase(remaining, total);
   const color = PHASE_COLOR[phase];
   const pct = total > 0 ? Math.max(0, Math.min(100, (remaining / total) * 100)) : 0;
@@ -107,7 +110,7 @@ export function TimerBar({
             {label}
           </p>
           <p className="font-mono-tag text-[10px] mt-0.5" style={{ color: t.graphite }}>
-            {formatTimerVerbose(total)} allocated
+            {testText("timer.allocated", lang, { n: formatTimerVerbose(total) })}
           </p>
         </div>
 
@@ -129,7 +132,7 @@ export function TimerBar({
               {formatTimer(remaining)}
             </motion.span>
             <span className="font-mono-tag text-[9px] uppercase" style={{ color: t.fog }}>
-              {Math.round(pct)}% left
+              {testText("timer.left", lang, { n: Math.round(pct) })}
             </span>
           </div>
         </div>

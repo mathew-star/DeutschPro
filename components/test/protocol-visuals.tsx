@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText } from "@/lib/public/test-text";
 
 interface StampSealProps {
   level: string;
@@ -118,10 +120,12 @@ export function TickGauge({ label, score, index = 0, dark = false }: TickGaugePr
 
 /** Full-screen overlay while grading + Groq insight runs server-side. */
 export function AnalysingOverlay() {
+  const lang = useSiteLang();
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      lang={lang === "en" ? undefined : lang}
       className="fixed inset-0 z-[100] flex items-center justify-center px-6"
       style={{ background: "rgba(21,23,27,0.94)", backdropFilter: "blur(8px)" }}
     >
@@ -144,7 +148,7 @@ export function AnalysingOverlay() {
           className="font-mono-tag text-[11px] uppercase mb-3 protocol-scan-line"
           style={{ color: t.signal }}
         >
-          Form DP-02 · Analysing protocol
+          {testText("overlay.form", lang)}
         </p>
         <h2
           className="font-bold mb-3"
@@ -154,11 +158,10 @@ export function AnalysingOverlay() {
             fontFamily: "var(--font-unbounded), sans-serif",
           }}
         >
-          Reading your answers…
+          {testText("overlay.title", lang)}
         </h2>
         <p className="text-[14px] leading-relaxed" style={{ color: t.fog }}>
-          Mapping your CEFR level, skill gaps, and writing a personalised coach note.
-          This takes a few seconds.
+          {testText("overlay.text", lang)}
         </p>
       </div>
     </motion.div>

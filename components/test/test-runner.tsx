@@ -14,6 +14,9 @@ import type { SanitizedQuestion, TestSettings } from "@/lib/public/test-types";
 import { QuestionCard } from "@/components/test/question-card";
 import { TimerBar } from "@/components/test/timer-bar";
 import { AnalysingOverlay } from "@/components/test/protocol-visuals";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText, type TestKey } from "@/lib/public/test-text";
+import { professionName as localProfessionName } from "@/lib/public/profession-names";
 
 interface TestRunnerProps {
   token: string;
@@ -21,6 +24,8 @@ interface TestRunnerProps {
   settings: TestSettings;
   testType: "general" | "profession";
   professionName: string | null;
+  /** For the profession name in the learner's language. */
+  professionSlug?: string | null;
 }
 
 const TICK_MS = 250;
@@ -31,8 +36,12 @@ export function TestRunner({
   settings,
   testType,
   professionName,
+  professionSlug = null,
 }: TestRunnerProps) {
   const router = useRouter();
+  const lang = useSiteLang();
+  const tx = (key: TestKey, vars?: Record<string, string | number>) => testText(key, lang, vars);
+  const textLang = lang === "en" ? undefined : lang;
 
   const initialized = useRunnerStore((s) => s.token === token);
   const currentIndex = useRunnerStore((s) => s.currentIndex);
@@ -120,10 +129,10 @@ export function TestRunner({
         router.push(`/test/result/${token}`);
       } catch {
         setStatus("running");
-        setSubmitError("Could not submit your test. Check your connection and try again. Your answers are still saved.");
+        setSubmitError(testText("run.submitError", lang));
       }
     },
-    [token, questions, flushElapsed, setStatus, router]
+    [token, questions, flushElapsed, setStatus, router, lang]
   );
 
   const [remaining, setRemaining] = useState<number | null>(null);
@@ -243,7 +252,7 @@ export function TestRunner({
           transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
         />
         <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.fog }}>
-          Loading session…
+          {tx("run.loading")}
         </p>
       </div>
     );
@@ -253,21 +262,21 @@ export function TestRunner({
     <>
       <AnimatePresence>{submitting ? <AnalysingOverlay /> : null}</AnimatePresence>
 
-      <div className="test-runner mx-auto max-w-2xl min-w-0">
+      <div className="test-runner mx-auto max-w-2xl min-w-0" lang={textLang}>
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h1 className="text-lg font-semibold" style={{ color: t.prose }}>German level test</h1>
+          <h1 className="text-lg font-semibold" style={{ color: t.prose }}>{tx("run.title")}</h1>
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <button type="button" disabled={submitting} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm" style={{ color: t.paperRaised }}><LogOut size={16} aria-hidden /> Exit test</button>
+              <button type="button" disabled={submitting} className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-sm" style={{ color: t.paperRaised }}><LogOut size={16} aria-hidden /> {tx("run.exit")}</button>
             </AlertDialogTrigger>
-            <AlertDialogContent>
+            <AlertDialogContent lang={textLang}>
               <AlertDialogHeader>
-                <AlertDialogTitle>Leave this test?</AlertDialogTitle>
-                <AlertDialogDescription>Your answers are saved on this device. Keep this page’s link to return to your session. If you set a whole-test timer, it keeps running while you’re away.</AlertDialogDescription>
+                <AlertDialogTitle>{tx("run.leaveTitle")}</AlertDialogTitle>
+                <AlertDialogDescription>{tx("run.leaveText")}</AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Keep learning</AlertDialogCancel>
-                <AlertDialogAction onClick={() => router.push("/test")}>Leave test</AlertDialogAction>
+                <AlertDialogCancel>{tx("run.keep")}</AlertDialogCancel>
+                <AlertDialogAction onClick={() => router.push("/test")}>{tx("run.leave")}</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog>
@@ -278,17 +287,17 @@ export function TestRunner({
         >
           <div>
               <p className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalOnInk }}>
-              Active examination
+              {tx("run.active")}
             </p>
             <p className="text-[13px] font-semibold mt-0.5" style={{ color: t.prose }}>
               {testType === "profession" && professionName
-                ? professionName
-                : "General German"}
+                ? localProfessionName(professionSlug ?? "", professionName, lang)
+                : tx("run.general")}
             </p>
           </div>
           <div className="text-right">
             <p className="font-mono-tag text-[9px] uppercase mb-0.5" style={{ color: t.fog }}>
-              Progress
+              {tx("run.progress")}
             </p>
             <span className="font-mono-tag text-[13px] font-bold" style={{ color: t.prose }}>
               {String(currentIndex + 1).padStart(2, "0")}
@@ -320,7 +329,7 @@ export function TestRunner({
             <TimerBar
               remaining={remaining}
               total={settings.timerSeconds ?? 0}
-              label="Time remaining"
+              label={tx("run.timeRemaining")}
               variant="total"
             />
           ) : null}
@@ -331,7 +340,7 @@ export function TestRunner({
             <TimerBar
               remaining={perQRemaining}
               total={settings.timerSeconds ?? 0}
-              label="This question"
+              label={tx("run.thisQuestion")}
               variant="perQuestion"
             />
           </div>
@@ -374,7 +383,7 @@ export function TestRunner({
             style={{ background: t.ink, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
           >
             <ArrowLeft size={15} />
-            Back
+            {tx("run.back")}
           </button>
 
           {isLast || submitError ? (
@@ -388,7 +397,7 @@ export function TestRunner({
               style={{ background: t.signal, color: t.prose }}
             >
               <Flag size={15} />
-              {submitError ? "Retry submission" : confirming ? `Submit (${unanswered} blank)` : "Finish & submit"}
+              {submitError ? tx("run.retry") : confirming ? tx("run.submitBlank", { n: unanswered }) : tx("run.finish")}
             </motion.button>
           ) : (
             <motion.button
@@ -403,14 +412,14 @@ export function TestRunner({
               className="inline-flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-[13px] font-semibold disabled:opacity-50 sm:flex-none sm:px-6"
               style={{ background: t.prose, color: t.ink }}
             >
-              Next
+              {tx("run.next")}
               <ArrowRight size={15} />
             </motion.button>
           )}
         </div>
 
         <p className="mt-6 text-center font-mono-tag text-[10px]" style={{ color: t.fog }}>
-          <span className="hidden sm:inline">Keys 1–4 select · Enter next · </span>{answeredCount} of {questions.length} answered
+          <span className="hidden sm:inline">{tx("run.keys")}</span>{tx("run.answered", { n: answeredCount, total: questions.length })}
         </p>
       </div>
     </>

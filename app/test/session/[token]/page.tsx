@@ -61,6 +61,7 @@ export default async function TestSessionPage({
             settings={session.meta.settings}
             testType={session.meta.testType}
             professionName={session.meta.professionName}
+            professionSlug={session.meta.professionSlug}
           />
         </div>
       </main>

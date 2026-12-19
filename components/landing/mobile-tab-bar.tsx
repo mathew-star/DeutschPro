@@ -23,7 +23,6 @@ import {
   Settings,
   SpellCheck,
   UserRound,
-  X,
   type LucideIcon,
 } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
@@ -34,7 +33,9 @@ import {
   isPracticePath,
   PRACTICE_NAV,
 } from "@/components/site/nav-links";
-import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetTrigger } from "@/components/ui/sheet";
+import { BottomSheet } from "@/components/landing/bottom-sheet";
+import { InstallSheetRow } from "@/components/pwa/install-app";
 import { cn } from "@/lib/utils";
 
 export const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> = {
@@ -132,24 +133,6 @@ function TabLink({ href, label, icon, active }: { href: string; label: string; i
   );
 }
 
-function BottomSheet({ title, description, children }: { title: string; description: string; children: React.ReactNode }) {
-  return (
-    <SheetContent side="bottom" showCloseButton={false} className="lp lp-bottom-sheet gap-0 border-0 p-0">
-      <div className="lp-sheet">
-        <div className="lp-sheet__grip" aria-hidden />
-        <div className="lp-sheet__head">
-          <SheetTitle className="lp-bottom-sheet__title">{title}</SheetTitle>
-          <SheetDescription className="sr-only">{description}</SheetDescription>
-          <SheetClose className="lp-sheet__close" aria-label="Close">
-            <X size={18} aria-hidden />
-          </SheetClose>
-        </div>
-        <div className="lp-sheet__body">{children}</div>
-      </div>
-    </SheetContent>
-  );
-}
-
 function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
   const router = useRouter();
   const { data: session } = authClient.useSession();
@@ -177,6 +160,8 @@ function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate:
 
   return (
     <>
+      <InstallSheetRow onNavigate={onNavigate} />
+
       <div className="lp-sheet__group">
         <p className="lp-sheet__label">Community</p>
         <div className="lp-sheet__nav">

@@ -1110,3 +1110,68 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
   .lp-about__offer, .lp-about__go { transition: none; }
   .lp-about__offer:hover, .lp-about__offer:hover .lp-about__go { transform: none; }
 }
+
+/* ── Install the app (header button, Today card, iOS guide) ── */
+.lp-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--lp-sign-tint-2);
+  border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign-tint);
+  color: var(--lp-sign);
+  font: 600 var(--lp-text-sm) / 1 var(--lp-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-install:hover { background: var(--lp-sign-tint-2); }
+.lp-install:active { background: var(--lp-sign-muted); }
+.lp-install:disabled { opacity: 0.6; cursor: progress; }
+.lp-install:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+@media (max-width: 52rem) { .lp-install { min-height: 44px; } }
+/* Very narrow phones: icon only, label kept for screen readers. */
+@media (max-width: 23rem) {
+  .lp-install { width: 44px; padding: 0; justify-content: center; }
+  .lp-install__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
+.lp-install-card {
+  display: flex;
+  gap: var(--lp-space-md);
+  padding: var(--lp-space-md);
+  border: 1px solid var(--lp-sign-tint-2);
+  border-radius: var(--lp-radius-lg);
+  background: var(--lp-sign-tint);
+}
+.lp-install-card__icon {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px;
+  border-radius: var(--lp-radius);
+  background: var(--lp-surface);
+  color: var(--lp-sign);
+}
+.lp-install-card__copy { min-width: 0; }
+.lp-install-card__title { margin: 0; font-size: var(--lp-text-md); font-weight: 700; letter-spacing: -0.01em; color: var(--lp-ink); }
+.lp-install-card__text { margin: 4px 0 0; font-size: var(--lp-text-sm); line-height: 1.5; color: var(--lp-ink-2); }
+.lp-install-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-space-xs); margin-top: var(--lp-space-sm); }
+.lp-install-card__later {
+  min-height: 44px; padding: 0 var(--lp-space-sm);
+  border: 0; border-radius: 10px; background: transparent;
+  color: var(--lp-ink-2); font: 500 var(--lp-text-sm) / 1 var(--lp-font);
+  cursor: pointer; touch-action: manipulation;
+}
+.lp-install-card__later:hover { color: var(--lp-ink); }
+.lp-install-card__later:active { background: var(--lp-sign-tint-2); }
+
+.lp-install-steps { display: grid; gap: var(--lp-space-sm); margin: 0 0 var(--lp-space-lg); padding: 0; list-style: none; }
+.lp-install-steps li { display: flex; align-items: flex-start; gap: var(--lp-space-sm); font-size: var(--lp-text-md); line-height: 1.5; color: var(--lp-ink); }
+.lp-install-steps__n {
+  display: grid; place-items: center; flex: none;
+  width: 28px; height: 28px; border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign-tint); color: var(--lp-sign);
+  font-size: var(--lp-text-sm); font-weight: 700;
+}
+.lp-install-steps__glyph { display: inline; vertical-align: -3px; color: var(--lp-sign); }

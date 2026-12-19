@@ -12,6 +12,12 @@ export const GRAMMAR_LANG_KEY = "wortschicht-grammar-lang";
 
 function readLang(): GrammarLang {
   try {
+    // A link such as /grammar/dativ?lang=ml opens in Malayalam and remembers it.
+    const fromUrl = new URLSearchParams(window.location.search).get("lang");
+    if (fromUrl === "ml" || fromUrl === "en") {
+      window.localStorage.setItem(GRAMMAR_LANG_KEY, fromUrl);
+      return fromUrl;
+    }
     return window.localStorage.getItem(GRAMMAR_LANG_KEY) === "ml" ? "ml" : "en";
   } catch {
     return "en";

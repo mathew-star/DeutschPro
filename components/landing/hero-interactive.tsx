@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { DropdownMenu } from "radix-ui";
-import { Check, ChevronDown, HeartPulse, Wrench, Zap, type LucideIcon } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Flame, HeartPulse, Wrench, Zap, type LucideIcon } from "lucide-react";
 import { SpeakButton } from "@/components/public/speak-button";
 import { TrialQuestionCard } from "./trial-question";
 import { TRIAL_QUESTIONS, type DeckWord } from "./constants";
@@ -44,6 +44,11 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
   return (
     <div className="lp-container lp-hero__grid" ref={setMenuHost}>
       <div className="lp-hero__copy">
+        <Link href="/grammar/der-die-das?lang=ml" className="lp-announce">
+          <span className="lp-announce__tag">New</span>
+          <span lang="ml">Grammar ഇനി മലയാളത്തിലും</span>
+          <ArrowRight size={14} aria-hidden />
+        </Link>
         <h1 id="hero-title" className="lp-display">
           German for your first shift as {article}{" "}
           <DropdownMenu.Root>
@@ -85,6 +90,14 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
             <li key={fact}><Check size={16} strokeWidth={2.5} aria-hidden />{fact}</li>
           ))}
         </ul>
+        <Link href="/today" className="lp-today-card">
+          <span className="lp-today-card__icon" aria-hidden="true"><Flame size={20} /></span>
+          <span className="lp-today-card__text">
+            <strong>Today&apos;s 5-minute German</strong>
+            <span>New words and questions every day. Keep your streak going.</span>
+          </span>
+          <ArrowRight size={18} className="lp-today-card__go" aria-hidden />
+        </Link>
       </div>
 
       <div className="lp-bento" role="region" aria-label={`Sample from the ${question.trade.toLowerCase()} test`}>

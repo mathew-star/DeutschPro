@@ -58,11 +58,11 @@ function Section({
   children?: React.ReactNode;
 }) {
   return (
-    <section id="activity" aria-labelledby="activity-title" className="scroll-mt-20 px-4 pt-10 sm:px-8 sm:pt-14">
+    <section id="activity" aria-labelledby="activity-title" className="scroll-mt-20 px-5 pt-8 sm:px-8 sm:pt-14">
       <div className="mx-auto max-w-5xl">
         <h2
           id="activity-title"
-          className="mb-5 flex items-center gap-2 text-xl font-bold text-[#191919]"
+          className="mb-4 flex items-center gap-2 text-[19px] font-bold text-[#191919] sm:mb-5 sm:text-xl"
           style={{ fontFamily: "var(--font-unbounded), sans-serif" }}
         >
           <Flame size={20} className="text-[#E8590C]" aria-hidden /> Practice

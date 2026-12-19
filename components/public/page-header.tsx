@@ -51,31 +51,34 @@ export function PageHeader({ back, eyebrow, title, description, media, width = "
           </Link>
         ) : null}
 
-        <div className={cn(!back || backIsHome ? "pt-3 md:pt-0" : undefined, media && "flex items-start gap-4 sm:gap-5")}>
-          {media ? <div className="shrink-0">{media}</div> : null}
-
-          <div className="min-w-0 flex-1">
-            {eyebrow ? (
-              <p className="mb-2 text-[14px] font-semibold" style={{ color: t.signal }}>
-                {eyebrow}
-              </p>
-            ) : null}
-            <h1
-              className="max-w-3xl text-balance font-bold leading-[1.1] tracking-[-0.025em]"
-              style={{ color: t.ink, fontSize: "clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)" }}
-            >
-              {title}
-            </h1>
-            {description ? (
-              <div
-                className="mt-3 max-w-[62ch] text-pretty text-[16px] leading-relaxed sm:mt-4 sm:text-[17px]"
-                style={{ color: t.inkMuted }}
+        <div className={cn(!back || backIsHome ? "pt-3 md:pt-0" : undefined)}>
+          {/* With media (an avatar), only the context and title sit beside it, so the
+              description and chips keep the full width on a phone. */}
+          <div className={cn(media && "flex items-center gap-4 sm:gap-5")}>
+            {media ? <div className="shrink-0">{media}</div> : null}
+            <div className="min-w-0 flex-1">
+              {eyebrow ? (
+                <p className={cn("text-[14px] font-semibold", media ? "mb-1 truncate" : "mb-2")} style={{ color: t.signal }}>
+                  {eyebrow}
+                </p>
+              ) : null}
+              <h1
+                className="max-w-3xl text-balance font-bold leading-[1.1] tracking-[-0.025em] [overflow-wrap:anywhere]"
+                style={{ color: t.ink, fontSize: "clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem)" }}
               >
-                {description}
-              </div>
-            ) : null}
-            {children ? <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6">{children}</div> : null}
+                {title}
+              </h1>
+            </div>
           </div>
+          {description ? (
+            <div
+              className="mt-3 max-w-[62ch] text-pretty text-[16px] leading-relaxed sm:mt-4 sm:text-[17px]"
+              style={{ color: t.inkMuted }}
+            >
+              {description}
+            </div>
+          ) : null}
+          {children ? <div className="mt-5 flex flex-wrap items-center gap-2 sm:mt-6">{children}</div> : null}
         </div>
       </div>
     </header>

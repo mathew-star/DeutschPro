@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Bell, BellOff, BellRing, Share, SquarePlus, X } from "lucide-react";
+import { Bell, BellOff, BellRing, Loader2, Share, SquarePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { card, primaryButton, secondaryButton } from "@/components/daily/ui";
@@ -42,6 +42,24 @@ type View =
   | { kind: "blocked" }
   | { kind: "on"; device: StoredDevice };
 
+/**
+ * What is in flight, and which control started it, so that control (and only
+ * it) shows progress. Turning on can take seconds: permission prompt, loading
+ * Firebase, registering with FCM.
+ */
+type Pending =
+  | { action: "on" | "change"; target: "offer" | "custom" | number }
+  | { action: "off"; target: "off" }
+  | null;
+
+type PickSource = "preset" | "custom";
+
+const PENDING_MESSAGE = {
+  on: "Turning on notifications. Allow them if your browser asks.",
+  change: "Saving your new reminder time…",
+  off: "Turning reminders off…",
+} as const;
+
 const linkButton =
   "inline-flex min-h-11 touch-manipulation items-center px-2 text-[14px] font-semibold text-[#686863] underline-offset-2 hover:underline active:text-[#191919]";
 
@@ -72,7 +90,8 @@ function initialView(): View {
 export function DailyReminder({ practisedToday, status }: { practisedToday: boolean; status: DeviceStatus }) {
   const [view, setView] = useState<View>({ kind: "loading" });
   const [snoozed, setSnoozed] = useState(true);
-  const [pending, setPending] = useState(false);
+  const [pending, setPending] = useState<Pending>(null);
+  const busy = pending !== null;
   const [sheetOpen, setSheetOpen] = useState(false);
   const [suggested, setSuggested] = useState(19 * 60);
 
@@ -96,8 +115,11 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
     });
   }, [device, status, statusKey]);
 
-  const turnOn = async (minute: number) => {
-    setPending(true);
+  const pickTarget = (minute: number, source: PickSource) => (source === "custom" ? ("custom" as const) : minute);
+
+  const turnOn = async (minute: number, target: "offer" | "custom" | number) => {
+    if (busy) return;
+    setPending({ action: "on", target });
     try {
       const created = await enableReminder(minute, status);
       lastSynced.current = statusKey;
@@ -108,12 +130,13 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
       if (error instanceof ReminderError && error.code === "denied") setView({ kind: "blocked" });
       toast.error(errorMessage(error));
     } finally {
-      setPending(false);
+      setPending(null);
     }
   };
 
-  const changeTime = async (current: StoredDevice, minute: number) => {
-    setPending(true);
+  const changeTime = async (current: StoredDevice, minute: number, target: "custom" | number) => {
+    if (busy) return;
+    setPending({ action: "change", target });
     try {
       const updated = await changeReminderTime(current, minute);
       setView({ kind: "on", device: updated });
@@ -123,12 +146,13 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
       if (error instanceof ReminderError && error.code === "gone") setView(initialView());
       toast.error(errorMessage(error));
     } finally {
-      setPending(false);
+      setPending(null);
     }
   };
 
   const turnOff = async (current: StoredDevice) => {
-    setPending(true);
+    if (busy) return;
+    setPending({ action: "off", target: "off" });
     try {
       await disableReminder(current);
       setSheetOpen(false);
@@ -138,7 +162,7 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
     } catch (error) {
       toast.error(errorMessage(error));
     } finally {
-      setPending(false);
+      setPending(null);
     }
   };
 
@@ -157,7 +181,7 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
         <p className="mr-auto text-[15px] text-[#2E2E2B]">
           Daily reminder at <strong className="tabular-nums text-[#191919]">{formatReminderMinute(current.reminderMinute)}</strong>
         </p>
-        <button type="button" className={linkButton} onClick={() => setSheetOpen(true)} disabled={pending}>
+        <button type="button" className={linkButton} onClick={() => setSheetOpen(true)} disabled={busy}>
           Change
         </button>
         <TimeSheet
@@ -166,7 +190,7 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
           title="Change your reminder"
           selected={current.reminderMinute}
           pending={pending}
-          onPick={(minute) => void changeTime(current, minute)}
+          onPick={(minute, source) => void changeTime(current, minute, pickTarget(minute, source))}
           onTurnOff={() => void turnOff(current)}
         />
       </section>
@@ -218,21 +242,37 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
         turn it off anytime.
       </p>
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
-        <button type="button" className={primaryButton} disabled={pending} onClick={() => void turnOn(suggested)}>
-          <BellRing size={16} aria-hidden />
-          {pending ? "Turning on…" : `Remind me at ${formatReminderMinute(suggested)}`}
+        <button
+          type="button"
+          className={primaryButton}
+          disabled={busy}
+          aria-busy={pending?.target === "offer"}
+          onClick={() => void turnOn(suggested, "offer")}
+        >
+          {pending?.target === "offer" ? (
+            <>
+              <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden /> Turning on…
+            </>
+          ) : (
+            <>
+              <BellRing size={16} aria-hidden /> Remind me at {formatReminderMinute(suggested)}
+            </>
+          )}
         </button>
-        <button type="button" className={secondaryButton} disabled={pending} onClick={() => setSheetOpen(true)}>
+        <button type="button" className={secondaryButton} disabled={busy} onClick={() => setSheetOpen(true)}>
           Choose another time
         </button>
       </div>
+      <p role="status" aria-live="polite" className="mt-2 min-h-5 text-[13px] text-[#686863]">
+        {pending?.target === "offer" ? PENDING_MESSAGE.on : ""}
+      </p>
       <TimeSheet
         open={sheetOpen}
         onOpenChange={setSheetOpen}
         title="When should we remind you?"
         selected={suggested}
         pending={pending}
-        onPick={(minute) => void turnOn(minute)}
+        onPick={(minute, source) => void turnOn(minute, pickTarget(minute, source))}
       />
     </OfferCard>
   );
@@ -270,13 +310,15 @@ function TimeSheet({
   onOpenChange: (open: boolean) => void;
   title: string;
   selected: number;
-  pending: boolean;
-  onPick: (minute: number) => void;
+  pending: Pending;
+  onPick: (minute: number, source: PickSource) => void;
   onTurnOff?: () => void;
 }) {
   const [custom, setCustom] = useState(formatReminderMinute(selected));
   const customMinute = parseReminderTime(custom);
   const customValid = customMinute !== null && customMinute === clampReminderMinute(customMinute);
+  const busy = pending !== null;
+  const spinner = <Loader2 size={16} className="animate-spin motion-reduce:animate-none" aria-hidden />;
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -298,16 +340,25 @@ function TimeSheet({
                 <button
                   key={preset.minute}
                   type="button"
-                  disabled={pending}
+                  disabled={busy}
                   aria-pressed={preset.minute === selected}
-                  onClick={() => onPick(preset.minute)}
+                  aria-busy={pending?.target === preset.minute}
+                  onClick={() => onPick(preset.minute, "preset")}
                   className={cn(
                     "flex min-h-14 touch-manipulation flex-col items-start justify-center rounded-xl border px-4 py-2 text-left active:bg-[#EDEDE8] disabled:opacity-60",
                     preset.minute === selected ? "border-[#2546E8] bg-[#EFF2FE]" : "border-[#EAEAE5] bg-white"
                   )}
                 >
                   <span className="text-[17px] font-bold tabular-nums text-[#191919]">{formatReminderMinute(preset.minute)}</span>
-                  <span className="text-[13px] text-[#686863]">{preset.label}</span>
+                  <span className="flex items-center gap-1.5 text-[13px] text-[#686863]">
+                    {pending?.target === preset.minute ? (
+                      <>
+                        {spinner} Saving…
+                      </>
+                    ) : (
+                      preset.label
+                    )}
+                  </span>
                 </button>
               ))}
             </div>
@@ -316,7 +367,7 @@ function TimeSheet({
               className="mt-4 flex items-end gap-2"
               onSubmit={(event) => {
                 event.preventDefault();
-                if (customValid && customMinute !== null) onPick(customMinute);
+                if (!busy && customValid && customMinute !== null) onPick(customMinute, "custom");
               }}
             >
               <label className="flex flex-1 flex-col gap-1 text-[14px] font-semibold text-[#2E2E2B]">
@@ -333,11 +384,19 @@ function TimeSheet({
                   className="min-h-11 rounded-xl border border-[#EAEAE5] bg-white px-3 text-[16px] tabular-nums text-[#191919]"
                 />
               </label>
-              <button type="submit" className={secondaryButton} disabled={pending || !customValid}>
-                Use this time
+              <button
+                type="submit"
+                className={cn(secondaryButton, "min-w-[8.5rem]")}
+                disabled={busy || !customValid}
+                aria-busy={pending?.target === "custom"}
+              >
+                {pending?.target === "custom" ? <>{spinner} Saving…</> : "Use this time"}
               </button>
             </form>
-            <p id="reminder-time-hint" className="mt-2 text-[13px] text-[#686863]">
+            <p role="status" aria-live="polite" className="mt-3 min-h-5 text-[14px] font-semibold text-[#2546E8]">
+              {pending ? PENDING_MESSAGE[pending.action] : ""}
+            </p>
+            <p id="reminder-time-hint" className="mt-1 text-[13px] text-[#686863]">
               Between {formatReminderMinute(REMINDER_MINUTE_MIN)} and {formatReminderMinute(REMINDER_MINUTE_MAX)}. We never
               send anything at night.
             </p>
@@ -345,11 +404,13 @@ function TimeSheet({
             {onTurnOff ? (
               <button
                 type="button"
-                disabled={pending}
+                disabled={busy}
+                aria-busy={pending?.action === "off"}
                 onClick={onTurnOff}
                 className={cn(secondaryButton, "mt-5 w-full text-[#B42318]")}
               >
-                <BellOff size={16} aria-hidden /> Turn off reminders
+                {pending?.action === "off" ? spinner : <BellOff size={16} aria-hidden />}
+                {pending?.action === "off" ? "Turning off…" : "Turn off reminders"}
               </button>
             ) : null}
           </div>

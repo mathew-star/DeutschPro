@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { BookOpen, CalendarDays } from "lucide-react";
+import { BookOpen, CalendarDays, Newspaper } from "lucide-react";
 import { getPublicProfile, safeDecode } from "@/lib/public/profiles";
 import { t } from "@/lib/design/tokens";
 import { serializeJsonLd } from "@/lib/security/json-ld";
@@ -10,6 +10,7 @@ import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ProfileActivity } from "@/components/daily/profile-activity";
+import { ProfileOwnerActions } from "@/components/public/profile-owner-actions";
 
 // Profiles render on first visit and are cached; profile edits revalidate them.
 export const revalidate = 60;
@@ -19,7 +20,7 @@ export function generateStaticParams() {
 }
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? "https://deutschpro.dev";
-const memberSince = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
+const memberSince = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
 
 type Props = { params: Promise<{ username: string }> };
 
@@ -71,7 +72,7 @@ export default async function PublicProfilePage({ params }: Props) {
   };
 
   return (
-    <div className="landing-base flex min-h-screen flex-col antialiased" style={{ background: t.paper }}>
+    <div className="landing-base flex min-h-dvh flex-col antialiased" style={{ background: t.paper }}>
       <PublicHeader />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
@@ -83,7 +84,7 @@ export default async function PublicProfilePage({ params }: Props) {
           media={
             <div
               aria-hidden
-              className="flex h-14 w-14 items-center justify-center rounded-full border text-lg font-bold sm:h-18 sm:w-18 sm:text-2xl"
+              className="flex h-16 w-16 items-center justify-center rounded-full border text-xl font-bold sm:h-20 sm:w-20 sm:text-2xl"
               style={{ background: t.paperRaised, borderColor: t.hairline, color: t.ink }}
             >
               {initials}
@@ -91,8 +92,11 @@ export default async function PublicProfilePage({ params }: Props) {
           }
         >
           {profile.profession ? (
-            <Link href={`/vocabulary/${profile.profession.slug}`} className="lp-btn lp-btn--secondary lp-btn--sm">
-              {profile.profession.name}
+            <Link
+              href={`/vocabulary/${profile.profession.slug}`}
+              className="inline-flex min-h-11 max-w-full items-center rounded-full border border-[#D6DDFB] bg-[#EFF2FE] px-4 text-[14px] font-semibold text-[#2546E8] [touch-action:manipulation] active:bg-[#E3E8FD]"
+            >
+              <span className="truncate">{profile.profession.name}</span>
             </Link>
           ) : null}
           <ReadingChip>
@@ -101,26 +105,33 @@ export default async function PublicProfilePage({ params }: Props) {
           <ReadingChip>
             <BookOpen size={13} aria-hidden /> {profile.publishedCount} {profile.publishedCount === 1 ? "story" : "stories"}
           </ReadingChip>
+          <ProfileOwnerActions username={profile.username} />
         </PageHeader>
 
         <ProfileActivity username={profile.username} publicActivity={profile.activity} />
 
-        <section className="px-5 sm:px-8 py-14">
+        <section aria-labelledby="stories-title" className="px-5 pt-8 pb-10 sm:px-8 sm:py-14">
           <div className="mx-auto max-w-5xl">
             <h2
-              className="mb-6 text-xl font-bold"
+              id="stories-title"
+              className="mb-4 text-[19px] font-bold sm:mb-6 sm:text-xl"
               style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
             >
               Stories
             </h2>
             {profile.posts.length === 0 ? (
-              <div className="py-16 text-center" style={{ border: `1px dashed ${t.line}` }}>
-                <p className="text-[14px]" style={{ color: t.graphite }}>
+              <div className="rounded-2xl border border-[#EAEAE5] bg-white px-5 py-8 text-center">
+                <Newspaper size={24} className="mx-auto text-[#8A8A84]" aria-hidden />
+                <p className="mt-3 text-[16px] font-semibold text-[#191919]">No stories yet</p>
+                <p className="mt-1 text-[15px] text-[#686863]">
                   {profile.name} hasn&apos;t published a story yet.
                 </p>
+                <Link href="/blog" className="lp-btn lp-btn--secondary lp-btn--sm mt-5">
+                  Read stories from other workers
+                </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {profile.posts.map((post) => (
                   <BlogCard key={post.id} post={post} />
                 ))}

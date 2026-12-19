@@ -9,6 +9,7 @@ import { HOW_STEPS, SAMPLE_SKILLS } from "./constants";
 import { homeText, type HomeKey } from "./home-text";
 import { useSiteLang } from "@/lib/public/site-lang";
 import type { SiteLang } from "@/lib/public/site-langs";
+import { professionName } from "@/lib/public/profession-names";
 
 const STEP_KEYS = ["tour.step1", "tour.step2", "tour.step3"] as const;
 const SKILL_KEY: Record<(typeof SAMPLE_SKILLS)[number]["label"], HomeKey> = {
@@ -35,7 +36,7 @@ export interface TourProfession {
 
 /** The real start of a profession test: pick a trade and a level, then open that test with the level preselected. */
 function SetupScreen({ professions }: { professions: TourProfession[] }) {
-  const { t, textLang } = useTourText();
+  const { lang, t, textLang } = useTourText();
   const id = useId();
   const [slug, setSlug] = useState(() => (professions.find((p) => p.slug === "nurse") ?? professions[0])?.slug ?? "");
   const [level, setLevel] = useState<CefrLevel>("B1");
@@ -52,14 +53,14 @@ function SetupScreen({ professions }: { professions: TourProfession[] }) {
         <label htmlFor={`${id}-profession`} className="lp-field__label">{t("tour.profession")}</label>
         <div className="lp-select lp-select--live">
           <span>
-            {current ? current.en : t("tour.choose")}{" "}
+            {current ? professionName(current.slug, current.en, lang) : t("tour.choose")}{" "}
             {current ? <span className="lp-small" lang="de">{current.de}</span> : null}
           </span>
           <ChevronDown size={18} aria-hidden />
           <select id={`${id}-profession`} value={slug} onChange={(e) => setSlug(e.target.value)}>
             {professions.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.en} ({p.de})
+                {professionName(p.slug, p.en, lang)} ({p.de})
               </option>
             ))}
           </select>

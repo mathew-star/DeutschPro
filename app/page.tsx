@@ -17,6 +17,7 @@ import type { TradeRow } from "@/components/landing/professions";
 import type { DeckWord } from "@/components/landing/vocab-preview";
 import type { FieldNote } from "@/components/landing/blog-teaser";
 import { landingFontVariables } from "@/components/landing/fonts";
+import { StickyTestCta } from "@/components/landing/sticky-test-cta";
 import { getActiveProfessions, getGeneralVocabCount, getVocabSampleAcrossProfessions } from "@/lib/public/content";
 import { getFeaturedBlogPosts } from "@/lib/public/blog";
 import { cn } from "@/lib/utils";
@@ -128,6 +129,7 @@ export default async function LandingPage() {
         <FoundersTeaser />
         <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>
+      <StickyTestCta />
       <LandingFooter />
     </div>
   );

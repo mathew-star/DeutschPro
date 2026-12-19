@@ -18,19 +18,21 @@ import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { ProfName, Tx } from "@/components/site/tx";
+import type { Phrase } from "@/lib/public/phrases";
 
 /** Copy that differs between reading practice and listening practice (each has its own stories). */
 const COPY: Record<
   PracticeMode,
   {
     label: string;
-    eyebrow: string;
-    indexTitle: string;
-    indexSubtitle: string;
+    eyebrow: Phrase;
+    indexTitle: Phrase;
+    indexSubtitle: Phrase;
     indexMetaTitle: string;
     indexMetaDescription: string;
-    start: string;
-    switchLabel: string;
+    start: Phrase;
+    switchLabel: Phrase;
     Icon: typeof BookOpen;
   }
 > = {
@@ -109,17 +111,17 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
   return (
     <Shell>
       <PageHeader
-        back={{ href: "/", label: "Home" }}
-        eyebrow={copy.eyebrow}
-        title={copy.indexTitle}
-        description={copy.indexSubtitle}
+        back={{ href: "/", label: <Tx en="Home" /> }}
+        eyebrow={<Tx en={copy.eyebrow} />}
+        title={<Tx en={copy.indexTitle} />}
+        description={<Tx en={copy.indexSubtitle} />}
       >
         <Link
           href={PRACTICE_PATH[OTHER[mode]]}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
-          {copy.switchLabel}
+          <Tx en={copy.switchLabel} />
         </Link>
       </PageHeader>
 
@@ -142,7 +144,7 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
                   <Icon size={21} />
                 </span>
                 <h2 className="mt-4 text-[20px] font-bold tracking-[-0.02em] text-[#191919]">
-                  {p.nameEn}
+                  <ProfName slug={p.slug} en={p.nameEn} />
                 </h2>
                 <p className="mt-0.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-[#686863]">
                   {p.nameDe}
@@ -151,11 +153,13 @@ export function PracticeIndexPage({ mode }: { mode: PracticeMode }) {
                   {p.intro}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  <ReadingChip>{p.stories.length} stories</ReadingChip>
+                  <ReadingChip>
+                    <Tx en="{n} stories" vars={{ n: p.stories.length }} />
+                  </ReadingChip>
                   <ReadingChip>{levels}</ReadingChip>
                 </div>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#2546E8]">
-                  {copy.start}{" "}
+                  <Tx en={copy.start} />{" "}
                   <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </span>
               </Link>
@@ -174,29 +178,34 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
   return (
     <Shell>
       <PageHeader
-        back={{ href: PRACTICE_PATH[mode], label: `All ${mode}` }}
-        eyebrow={`${copy.label} practice · ${p.nameDe}`}
-        title={<>{p.nameEn} stories</>}
+        back={{ href: PRACTICE_PATH[mode], label: <Tx en={mode === "reading" ? "All reading" : "All listening"} /> }}
+        eyebrow={
+          <Tx
+            en={mode === "reading" ? "Reading practice · {de}" : "Listening practice · {de}"}
+            vars={{ de: p.nameDe }}
+          />
+        }
+        title={<Tx en="{name} stories" prof={{ slug: p.slug, en: p.nameEn }} />}
         description={p.intro}
       >
         <Link
           href={`/test/${p.slug}`}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
         >
-          <GraduationCap size={15} /> Take the {p.nameEn} test
+          <GraduationCap size={15} /> <Tx en="Take the {name} test" prof={{ slug: p.slug, en: p.nameEn }} />
         </Link>
         <Link
           href={`/vocabulary/${p.slug}`}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
-          <Layers size={15} /> {p.nameEn} vocabulary
+          <Layers size={15} /> <Tx en="{name} vocabulary" prof={{ slug: p.slug, en: p.nameEn }} />
         </Link>
         <Link
           href={practiceProfessionPath(OTHER[mode], p.slug)}
           className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
         >
           {mode === "reading" ? <Headphones size={15} /> : <BookOpen size={15} />}
-          {copy.switchLabel}
+          <Tx en={copy.switchLabel} />
         </Link>
       </PageHeader>
 
@@ -221,11 +230,15 @@ export function PracticeProfessionPage({ mode, profession: p }: { mode: Practice
                   <div className="mt-3 flex flex-wrap gap-2">
                     <ReadingChip>{s.level}</ReadingChip>
                     <ReadingChip>
-                      {mode === "reading"
-                        ? `${wordCount(s.text)} words`
-                        : `about ${Math.max(1, Math.round(wordCount(s.text) / 110))} min`}
+                      {mode === "reading" ? (
+                        <Tx en="{n} words" vars={{ n: wordCount(s.text) }} />
+                      ) : (
+                        <Tx en="about {n} min" vars={{ n: Math.max(1, Math.round(wordCount(s.text) / 110)) }} />
+                      )}
                     </ReadingChip>
-                    <ReadingChip>{s.questions.length} questions</ReadingChip>
+                    <ReadingChip>
+                      <Tx en="{n} questions" vars={{ n: s.questions.length }} />
+                    </ReadingChip>
                   </div>
                 </div>
                 <ArrowRight

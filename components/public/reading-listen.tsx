@@ -3,6 +3,8 @@
 import { BookOpenText } from "lucide-react";
 import { StoryAudioBar, useSentenceSpeech } from "@/components/public/story-audio";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
 
 interface ReadingStoryCardProps {
   /** Story text grouped into paragraphs, each split into speakable sentences. */
@@ -15,6 +17,8 @@ interface ReadingStoryCardProps {
  * sentence-by-sentence highlighting when playing.
  */
 export function ReadingStoryCard({ paragraphs, accent }: ReadingStoryCardProps) {
+  const lang = useSiteLang();
+  const uiLang = lang === "en" ? undefined : lang;
   const sentences = paragraphs.flat();
   const speech = useSentenceSpeech(sentences);
   const isAudioOpen = speech.supported && speech.status !== "idle";
@@ -36,12 +40,14 @@ export function ReadingStoryCard({ paragraphs, accent }: ReadingStoryCardProps) 
             <BookOpenText size={17} />
           </span>
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-              Read the story
+            <p lang={uiLang ?? "en"} className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">
+              {phrase("Read the story", lang)}
             </p>
             {speech.supported ? (
-              <p className="text-[12px] text-[#686863]">
-                {isAudioOpen ? "Tap any sentence below to jump" : "Tap any sentence or press listen"}
+              <p lang={uiLang ?? "en"} className="text-[12px] text-[#686863]">
+                {isAudioOpen
+                  ? phrase("Tap any sentence below to jump", lang)
+                  : phrase("Tap any sentence or press listen", lang)}
               </p>
             ) : null}
           </div>
@@ -88,7 +94,7 @@ export function ReadingStoryCard({ paragraphs, accent }: ReadingStoryCardProps) 
                         speech.playFrom(idx, true);
                       }
                     }}
-                    aria-label={`Listen to sentence ${idx + 1}: ${sentence}`}
+                    aria-label={phrase("Listen to sentence {n}: {s}", lang, { n: idx + 1, s: sentence })}
                     aria-current={isCurrent ? "true" : undefined}
                     className={cn(
                       "story-sentence story-sentence--interactive focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2546E8]",

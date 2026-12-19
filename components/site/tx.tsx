@@ -1,0 +1,58 @@
+"use client";
+
+import { useSiteLang } from "@/lib/public/site-lang";
+import { anyPhrase, phrase, type Phrase } from "@/lib/public/phrases";
+import { professionName } from "@/lib/public/profession-names";
+import { homeText } from "@/components/landing/home-text";
+import type { SiteLang } from "@/lib/public/site-langs";
+import type { CategoryKey } from "@/lib/design/tokens";
+
+type Vars = Record<string, string | number>;
+
+/** Marks translated text with its language, so uppercase and line breaks follow that language's rules. */
+function Lang({ lang, text }: { lang: SiteLang; text: string }) {
+  return lang === "en" ? <>{text}</> : <span lang={lang}>{text}</span>;
+}
+
+/**
+ * Interface text in the learner's language, for server components. Server-rendered in English and
+ * swapped after load. `prof` fills `{name}` with the profession's name in that language (lowercased
+ * in English when `lower` is set, as in "All nurse stories").
+ */
+export function Tx({
+  en,
+  vars,
+  prof,
+  lower,
+}: {
+  en: Phrase;
+  vars?: Vars;
+  prof?: { slug: string; en: string };
+  lower?: boolean;
+}) {
+  const lang = useSiteLang();
+  const all = { ...vars };
+  if (prof) {
+    const name = professionName(prof.slug, prof.en, lang);
+    all.name = lower && lang === "en" ? name.toLowerCase() : name;
+  }
+  return <Lang lang={lang} text={phrase(en, lang, all)} />;
+}
+
+/** A label that comes from data: translated when the phrasebook has it, English otherwise. */
+export function TxAny({ en }: { en: string }) {
+  const lang = useSiteLang();
+  return <Lang lang={lang} text={anyPhrase(en, lang)} />;
+}
+
+/** A profession's name in the learner's language. */
+export function ProfName({ slug, en }: { slug: string; en: string }) {
+  const lang = useSiteLang();
+  return <Lang lang={lang} text={professionName(slug, en, lang)} />;
+}
+
+/** A profession field (Healthcare, Trades…) in the learner's language. */
+export function FieldName({ category }: { category: CategoryKey }) {
+  const lang = useSiteLang();
+  return <Lang lang={lang} text={homeText(`cat.${category}`, lang)} />;
+}

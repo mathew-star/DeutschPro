@@ -19,6 +19,7 @@ import { ReadingStoryCard } from "@/components/public/reading-listen";
 import { ReadingQuiz } from "@/components/public/reading-quiz";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx } from "@/components/site/tx";
 
 export const dynamicParams = false;
 
@@ -57,14 +58,18 @@ export default async function ReadingStoryPage({ params }: Props) {
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
-          back={{ href: listHref, label: `${p.nameEn} stories` }}
-          eyebrow={`${p.nameDe} · Reading`}
+          back={{ href: listHref, label: <Tx en="{name} stories" prof={{ slug: p.slug, en: p.nameEn }} /> }}
+          eyebrow={<Tx en="{de} · Reading" vars={{ de: p.nameDe }} />}
           title={s.title}
           description={s.titleEn}
         >
           <ReadingChip onInk>{s.level}</ReadingChip>
-          <ReadingChip onInk>{wordCount(s.text)} words</ReadingChip>
-          <ReadingChip onInk>{s.questions.length} questions</ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} words" vars={{ n: wordCount(s.text) }} />
+          </ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} questions" vars={{ n: s.questions.length }} />
+          </ReadingChip>
         </PageHeader>
 
         <section className="px-5 sm:px-8 pt-8 sm:pt-10">
@@ -77,10 +82,10 @@ export default async function ReadingStoryPage({ params }: Props) {
           <div className="max-w-3xl mx-auto">
             <div className="mb-5 flex items-baseline justify-between gap-4">
               <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
-                Questions
+                <Tx en="Questions" />
               </h2>
               <span className="text-[13px] text-[#686863]">
-                Answer all {s.questions.length} to check
+                <Tx en="Answer all {n} to check" vars={{ n: s.questions.length }} />
               </span>
             </div>
 
@@ -93,6 +98,7 @@ export default async function ReadingStoryPage({ params }: Props) {
               testHref={`/test/${p.slug}`}
               vocabHref={`/vocabulary/${p.slug}`}
               professionName={p.nameEn}
+              professionSlug={p.slug}
             />
 
             <Link
@@ -105,10 +111,14 @@ export default async function ReadingStoryPage({ params }: Props) {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-[#191919]">
-                    Ready for more? Try listening
+                    <Tx en="Ready for more? Try listening" />
                   </p>
                   <p className="text-[13px] text-[#4A4A46]">
-                    New {p.nameEn.toLowerCase()} stories to hear, with the German text hidden.
+                    <Tx
+                      en="New {name} stories to hear, with the German text hidden."
+                      prof={{ slug: p.slug, en: p.nameEn }}
+                      lower
+                    />
                   </p>
                 </div>
               </div>

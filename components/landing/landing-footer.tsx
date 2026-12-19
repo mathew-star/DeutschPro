@@ -5,6 +5,7 @@ import { FooterSectionsSync } from "./footer-sections-sync";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/public/contact";
 import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
 import { T } from "./t";
+import { Tx, TxAny } from "@/components/site/tx";
 
 /**
  * On phones the link columns are collapsed sections (the tab bar already
@@ -24,11 +25,11 @@ export function LandingFooter() {
           <nav aria-label="Footer" className="lp-footer__nav">
             {FOOTER_COLUMNS.map((col) => (
               <details key={col.heading} className="lp-footer__section">
-                <summary className="lp-footer__title">{col.heading}</summary>
+                <summary className="lp-footer__title"><TxAny en={col.heading} /></summary>
                 <ul className="lp-footer__links">
                   {col.links.map((link) => (
                     <li key={link.href}>
-                      <Link href={link.href}>{link.label}</Link>
+                      <Link href={link.href}><TxAny en={link.label} /></Link>
                     </li>
                   ))}
                 </ul>
@@ -55,7 +56,7 @@ export function LandingFooter() {
           <span className="lp-footer__legal">
             <Link href={IMPRESSUM_PATH}>Impressum</Link>
             <span aria-hidden>·</span>
-            <Link href={PRIVACY_PATH}>Privacy</Link>
+            <Link href={PRIVACY_PATH}><Tx en="Privacy" /></Link>
           </span>
         </div>
       </div>

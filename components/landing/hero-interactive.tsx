@@ -8,6 +8,7 @@ import { SpeakButton } from "@/components/public/speak-button";
 import { TrialQuestionCard } from "./trial-question";
 import { TRIAL_QUESTIONS, type DeckWord } from "./constants";
 import { HERO_COPY } from "./hero-copy";
+import { homeText } from "./home-text";
 import { useSiteLang } from "@/lib/public/site-lang";
 
 const FACTS = ["Free", "No sign-up", "About 5 minutes"] as const;
@@ -51,7 +52,7 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
     <div className="lp-container lp-hero__grid" ref={setMenuHost}>
       <div className="lp-hero__copy">
         <Link href={copy ? copy.badgeHref : "/grammar/der-die-das/ml"} className="lp-announce">
-          <span className="lp-announce__tag">New</span>
+          <span className="lp-announce__tag" lang={htmlLang}>{homeText("new", siteLang)}</span>
           <span lang={copy ? htmlLang : "ml"}>{copy ? copy.badge : "Grammar ഇനി മലയാളത്തിലും"}</span>
           <ArrowRight size={14} aria-hidden />
         </Link>
@@ -119,17 +120,17 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
             <span className="lp-qhead__icon" aria-hidden="true"><TradeIcon size={22} /></span>
             <span className="lp-qhead__name">
               <strong lang="de">{question.tradeDe}</strong>
-              <span>Question 7 of 25</span>
+              <span lang={htmlLang}>{homeText("tour.question", siteLang)}</span>
             </span>
-            <span className="lp-tag">Level {question.level}</span>
+            <span className="lp-tag" lang={htmlLang}>{homeText("card.level", siteLang, question.level)}</span>
           </div>
-          <TrialQuestionCard question={question} onNext={next} />
+          <TrialQuestionCard question={question} onNext={next} lang={siteLang} job={copy ? jobWord : question.trade.toLowerCase()} />
         </div>
 
         {word && (
           <div className="lp-app lp-bento__word" key={`w-${question.slug}`}>
             <div className="lp-wordchip__text">
-              <span className="lp-small">Word for your shift</span>
+              <span className="lp-small" lang={htmlLang}>{homeText("card.word", siteLang)}</span>
               <span className="lp-wordchip__de" lang="de">{word.de}</span>
               <span className="lp-wordchip__en">{word.en}</span>
             </div>
@@ -139,9 +140,9 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
 
         <div className="lp-bento__result" aria-hidden="true">
           <span className="lp-bento__grade">B1</span>
-          <span className="lp-bento__resulttext">
-            <strong>Your level, estimated</strong>
-            <span>Example result after 25 questions</span>
+          <span className="lp-bento__resulttext" lang={htmlLang}>
+            <strong>{homeText("card.estimated", siteLang)}</strong>
+            <span>{homeText("card.example", siteLang)}</span>
           </span>
         </div>
       </div>

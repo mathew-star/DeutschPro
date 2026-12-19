@@ -18,6 +18,9 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { NetworkStatus } from "@/components/public/network-status";
+import { homeText } from "@/components/landing/home-text";
+import { navDescription, navLabel } from "@/components/landing/nav-text";
+import { useSiteLang } from "@/lib/public/site-lang";
 
 /** Three stacked shifts: the layers in "Schicht", the last one in Signal. */
 function BrandMark() {
@@ -46,6 +49,8 @@ export function LandingHeader() {
   const pathname = usePathname() ?? "";
   const { data: session, isPending } = authClient.useSession();
   const practiceActive = isPracticePath(pathname);
+  const lang = useSiteLang();
+  const textLang = lang === "en" ? undefined : lang;
 
   const testsLink = PRIMARY_NAV[0];
   const vocabLink = PRIMARY_NAV[1];
@@ -61,7 +66,7 @@ export function LandingHeader() {
           <LandingBrand />
         </div>
 
-        <nav aria-label="Main" className="lp-nav">
+        <nav aria-label="Main" className="lp-nav" lang={textLang}>
           {[testsLink, vocabLink].map((link) => {
             const active = isActivePath(pathname, link.match);
             return (
@@ -71,7 +76,7 @@ export function LandingHeader() {
                 aria-current={active ? "page" : undefined}
                 className={cn("lp-nav__link", active && "is-active")}
               >
-                {link.label}
+                {navLabel(link, lang)}
               </Link>
             );
           })}
@@ -82,12 +87,13 @@ export function LandingHeader() {
               className={cn("lp-nav__link lp-nav__trigger", practiceActive && "is-active")}
               data-active={practiceActive ? "true" : undefined}
             >
-              <span>Practice</span>
+              <span>{homeText("nav.practice", lang)}</span>
               <ChevronDown size={14} className="lp-nav__chevron" aria-hidden />
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="center"
               sideOffset={10}
+              lang={textLang}
               className="lp lp-nav-menu w-auto min-w-[17rem] rounded-2xl border border-[#EAEAE5] bg-white p-1.5 shadow-lg ring-0"
             >
               {PRACTICE_NAV.map((item) => {
@@ -104,8 +110,8 @@ export function LandingHeader() {
                         <Icon size={16} />
                       </span>
                       <span className="lp-nav-menu__copy">
-                        <strong>{item.label}</strong>
-                        <span>{item.description}</span>
+                        <strong>{navLabel(item, lang)}</strong>
+                        <span>{navDescription(item, lang)}</span>
                       </span>
                     </Link>
                   </DropdownMenuItem>
@@ -119,7 +125,7 @@ export function LandingHeader() {
             aria-current={isActivePath(pathname, blogLink.match) ? "page" : undefined}
             className={cn("lp-nav__link", isActivePath(pathname, blogLink.match) && "is-active")}
           >
-            {blogLink.label}
+            {navLabel(blogLink, lang)}
           </Link>
         </nav>
 
@@ -135,14 +141,15 @@ export function LandingHeader() {
             <Link
               href="/login"
               aria-current={pathname === "/login" ? "page" : undefined}
+              lang={textLang}
               className={cn("lp-nav__link lp-hide-sm", pathname === "/login" && "is-active")}
             >
-              Sign in
+              {homeText("nav.signin", lang)}
             </Link>
           )}
 
-          <Link href="/test" className="lp-btn lp-btn--primary lp-btn--sm lp-hide-sm">
-            Start free test
+          <Link href="/test" className="lp-btn lp-btn--primary lp-btn--sm lp-hide-sm" lang={textLang}>
+            {homeText("sticky.test", lang)}
           </Link>
 
         </div>

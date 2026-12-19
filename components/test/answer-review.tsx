@@ -4,17 +4,18 @@ import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { Check, X, Minus } from "lucide-react";
 import { t } from "@/lib/design/tokens";
-import { SKILL_LABEL } from "@/lib/public/test-config";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { testText, type TestKey } from "@/lib/public/test-text";
 import type { GradedAnswer, QuestionSnapshot } from "@/lib/public/test-types";
 
 const OPTION_LABELS = ["A", "B", "C", "D"];
 
 type Filter = "all" | "incorrect" | "skipped";
 
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "incorrect", label: "Incorrect" },
-  { value: "skipped", label: "Skipped" },
+const FILTERS: { value: Filter; label: TestKey }[] = [
+  { value: "all", label: "rev.all" },
+  { value: "incorrect", label: "rev.incorrect" },
+  { value: "skipped", label: "rev.skipped" },
 ];
 
 interface AnswerReviewProps {
@@ -23,6 +24,8 @@ interface AnswerReviewProps {
 }
 
 export function AnswerReview({ questions, answers }: AnswerReviewProps) {
+  const lang = useSiteLang();
+  const tx = (key: TestKey, vars?: Record<string, string | number>) => testText(key, lang, vars);
   const [filter, setFilter] = useState<Filter>("all");
 
   const answerById = useMemo(
@@ -54,11 +57,11 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
   };
 
   return (
-    <div>
+    <div lang={lang === "en" ? undefined : lang}>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <p className="font-mono-tag text-[10px] uppercase mb-1" style={{ color: t.signal }}>
-            Appendix · Answer log
+            {tx("rev.eyebrow")}
           </p>
           <h2
             className="font-bold"
@@ -68,10 +71,10 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
               fontFamily: "var(--font-unbounded), sans-serif",
             }}
           >
-            Review every answer
+            {tx("rev.title")}
           </h2>
         </div>
-        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter answers">
+        <div className="flex flex-wrap gap-2" role="group" aria-label={tx("rev.filter")}>
           {FILTERS.map(({ value, label }) => {
             const active = filter === value;
             return (
@@ -87,7 +90,7 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
                   border: `1px solid ${active ? t.signal : t.line}`,
                 }}
               >
-                {label} ({counts[value]})
+                {tx(label, { n: counts[value] })}
               </button>
             );
           })}
@@ -100,12 +103,10 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
           style={{ border: `1px dashed ${t.line}` }}
         >
           <p className="text-[14px] font-semibold" style={{ color: t.ink }}>
-            {filter === "skipped" ? "No skipped questions" : "Perfect run — nothing to review"}
+            {filter === "skipped" ? tx("rev.noSkippedTitle") : tx("rev.perfectTitle")}
           </p>
           <p className="text-[13px] mt-1" style={{ color: t.graphite }}>
-            {filter === "skipped"
-              ? "You answered every question."
-              : "Every answer was correct. Take a harder difficulty next time."}
+            {filter === "skipped" ? tx("rev.noSkippedText") : tx("rev.perfectText")}
           </p>
         </div>
       ) : (
@@ -143,11 +144,11 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
                     </span>
                   </span>
                   <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.graphite }}>
-                    · {question.cefrLevel} · {SKILL_LABEL[question.skillTag]}
+                    · {question.cefrLevel} · {tx(`skill.${question.skillTag}` as TestKey)}
                   </span>
                   {selected == null ? (
                     <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signalDark }}>
-                      · Not answered
+                      {tx("rev.notAnswered")}
                     </span>
                   ) : null}
                 </div>
@@ -193,7 +194,7 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
                             className="font-mono-tag text-[9px] uppercase px-1.5 py-0.5"
                             style={{ color: t.moss, border: `1px solid ${t.moss}66` }}
                           >
-                            Correct
+                            {tx("rev.correct")}
                           </span>
                         ) : null}
                         {wrongChoice ? (
@@ -201,7 +202,7 @@ export function AnswerReview({ questions, answers }: AnswerReviewProps) {
                             className="font-mono-tag text-[9px] uppercase px-1.5 py-0.5"
                             style={{ color: t.signal, border: `1px solid ${t.signal}66` }}
                           >
-                            Yours
+                            {tx("rev.yours")}
                           </span>
                         ) : null}
                       </div>

@@ -83,6 +83,7 @@ interface TickGaugeProps {
 
 /** Calibrated tick meter — reads like an inspection gauge, not a generic bar. */
 export function TickGauge({ label, score, index = 0, dark = false }: TickGaugeProps) {
+  const lang = useSiteLang();
   const total = 20;
   const filled = Math.round((score / 100) * total);
   const ink = dark ? t.prose : t.ink;
@@ -112,7 +113,7 @@ export function TickGauge({ label, score, index = 0, dark = false }: TickGaugePr
         ))}
       </div>
       <span className="font-mono-tag text-[9px] mt-1 block" style={{ color: muted }}>
-        {filled}/{total} ticks
+        {testText("res.ticks", lang, { n: filled, total })}
       </span>
     </div>
   );

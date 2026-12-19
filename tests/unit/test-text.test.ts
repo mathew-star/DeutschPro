@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { TEST_TEXT, testText, type TestKey } from "@/lib/public/test-text";
-import { SKILL_LABEL } from "@/lib/public/test-config";
+import { TEST_TEXT, levelBoundText, shareText, testText, type TestKey } from "@/lib/public/test-text";
+import { CEFR_ORDER, SKILL_LABEL, levelBoundNote } from "@/lib/public/test-config";
+import { shareResultText } from "@/lib/public/share-result";
 
 const LANGS = ["ml", "tr", "bs"] as const;
 const keys = Object.keys(TEST_TEXT) as TestKey[];
@@ -31,5 +32,23 @@ describe("test pages text", () => {
     expect(testText("run.answered", "tr", { n: 3, total: 25 })).toBe("25 sorudan 3 tanesi cevaplandı");
     expect(testText("run.answered", "en", { n: 3, total: 25 })).toBe("3 of 25 answered");
     expect(testText("timer.left", "bs", { n: 40 })).toBe("Preostalo 40%");
+  });
+
+  it("gives the same English level notes and share text as before", () => {
+    for (const level of CEFR_ORDER) {
+      for (const bound of ["exact", "atLeast", "atMost", undefined] as const) {
+        expect(levelBoundText(level, bound, "en"), `${level} ${bound}`).toEqual(levelBoundNote(level, bound));
+      }
+    }
+    for (const professionName of ["Nurse", null]) {
+      const opts = { cefr: "B1", scorePercent: 64, professionName, levelSuffix: "or higher" };
+      expect(shareText(opts, "en")).toBe(shareResultText(opts));
+    }
+  });
+
+  it("writes level notes in the learner's language", () => {
+    expect(levelBoundText("A2", "atLeast", "tr")?.hint).toContain(TEST_TEXT["diff.intermediate"].tr);
+    expect(levelBoundText("C1", "atMost", "bs")?.hint).toContain("C1");
+    expect(shareText({ cefr: "B1", scorePercent: 64, professionName: null }, "ml")).toContain("B1");
   });
 });

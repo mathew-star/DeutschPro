@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/public/site-url";
 import { DAILY_PATH } from "@/lib/public/daily";
+import { BASICS_PATH } from "@/lib/public/basics";
+import { getActiveProfessions } from "@/lib/public/content";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { PageHeader } from "@/components/public/page-header";
-import { DailyHub } from "@/components/public/daily-hub";
+import { DailyHub } from "@/components/daily/daily-hub";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { BASICS_PATH } from "@/lib/public/basics";
+
+// Static shell; the day's set and personal progress load in the browser from /api/daily.
+// The profession list (for the picker) refreshes hourly.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Daily German practice: word of the day and 5-question challenge",
   description:
-    "Five minutes of German a day: a new job word with der, die or das, five quick questions and your flashcard reviews. Keep your streak going. Free, no sign-up.",
+    "Five minutes of German a day: a new job word with der, die or das, five quick questions and your flashcard reviews. Free, no sign-up. Create an account to keep your streak on every phone.",
   alternates: { canonical: `${SITE_URL}${DAILY_PATH}` },
 };
 
-export default function TodayPage() {
+export default async function TodayPage() {
+  const professions = (await getActiveProfessions()).map((p) => ({ id: p.id, name: p.nameEn }));
+
   return (
-    <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
+    <div className={cn("lp flex min-h-dvh flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
@@ -29,11 +36,8 @@ export default function TodayPage() {
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
-            <DailyHub />
-            <p className="mt-6 text-center text-[12px] text-[#8A8A84]">
-              Your streak is saved in this browser. Use the same phone and browser each day to keep it.
-            </p>
-            <p className="mt-2 text-center text-[13px] text-[#686863]">
+            <DailyHub professions={professions} />
+            <p className="mt-6 text-center text-[13px] text-[#686863]">
               New to German?{" "}
               <Link href={BASICS_PATH} className="font-semibold text-[#2546E8] underline-offset-2 hover:underline">
                 Start with the alphabet and numbers

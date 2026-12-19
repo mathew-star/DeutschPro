@@ -4,6 +4,9 @@ import { findPublicProfile } from "@/db/queries/users";
 import { getPublishedBlogPosts, type PublicBlogPost } from "@/lib/public/blog";
 import { normalizeUsername, USERNAME_PATTERN } from "@/lib/auth/username";
 import type { CategoryKey } from "@/lib/design/tokens";
+import { getActivity } from "@/lib/daily/daily-service";
+import { DEFAULT_TIME_ZONE } from "@/lib/daily/day";
+import type { DailyActivityResponse } from "@/lib/daily/schemas";
 
 const PROFILE_POST_LIMIT = 50;
 
@@ -24,6 +27,8 @@ export interface PublicProfileView {
   profession: { name: string; slug: string; category: CategoryKey } | null;
   publishedCount: number;
   posts: PublicBlogPost[];
+  /** The practice calendar, only when the learner chose to show it. */
+  activity: DailyActivityResponse | null;
 }
 
 /**
@@ -37,10 +42,13 @@ export const getPublicProfile = cache(async (rawUsername: string): Promise<Publi
   const row = await findPublicProfile(username);
   if (!row || !row.username) return null;
 
-  const posts =
+  const [posts, activity] = await Promise.all([
     Number(row.publishedCount) > 0
-      ? await getPublishedBlogPosts({ authorId: row.id, limit: PROFILE_POST_LIMIT })
-      : [];
+      ? getPublishedBlogPosts({ authorId: row.id, limit: PROFILE_POST_LIMIT })
+      : Promise.resolve([]),
+    // Public pages are cached for everyone, so "today" is Berlin's day here.
+    row.showActivity ? getActivity(row.id, DEFAULT_TIME_ZONE) : Promise.resolve(null),
+  ]);
 
   return {
     name: row.name,
@@ -53,5 +61,6 @@ export const getPublicProfile = cache(async (rawUsername: string): Promise<Publi
         : null,
     publishedCount: Number(row.publishedCount),
     posts,
+    activity,
   };
 });

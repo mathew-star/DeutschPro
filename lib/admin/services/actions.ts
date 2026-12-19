@@ -15,6 +15,7 @@ import * as svc from "@/lib/admin/services/admin-service";
 import { AdminServiceError } from "@/lib/admin/services/admin-service";
 import {
   blogRejectSchema,
+  dailyQuestionInputSchema,
   professionSchema,
   questionSchema,
   vocabSchema,
@@ -22,6 +23,7 @@ import {
 import { GENERAL_PROFESSION_FILTER } from "@/lib/admin/types";
 import { MAX_IMPORT_BYTES } from "@/lib/admin/import/shared";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/session";
+import * as daily from "@/lib/daily/admin-service";
 
 export type ActionResult<T> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -47,6 +49,7 @@ const professionInput = professionSchema.extend({
   slug: professionSchema.shape.slug.max(80),
   iconUrl: optionalHttpUrl,
 });
+const dailyQuestionInput = dailyQuestionInputSchema;
 const vocabInput = vocabSchema.extend({
   professionId: nullableUuid,
   imageUrl: optionalHttpUrl,
@@ -325,4 +328,70 @@ export async function getAnalyticsAction() {
 
 export async function getLevelFeedbackAction() {
   return run("getLevelFeedback", () => svc.getLevelFeedback());
+}
+
+// Daily practice ------------------------------------------------------------
+
+/** "general" or a profession id; null means the General track. */
+const dailyTrack = scope.transform((v) => (v === GENERAL_PROFESSION_FILTER ? null : v));
+
+const dailyQuestionFilters = z
+  .object({
+    search,
+    page: z.number().int().min(1).max(10_000).default(1),
+    pageSize: z.number().int().min(1).max(100).default(20),
+  })
+  .default({ search: "", page: 1, pageSize: 20 });
+
+/** The daily page is client-rendered from /api/daily; only the hub shell is cached. */
+function revalidateDaily() {
+  revalidatePath("/today");
+}
+
+export async function listDailyTracksAction() {
+  return run("listDailyTracks", () => daily.listTracks());
+}
+
+export async function getDailyScheduleAction(track: unknown) {
+  return run("getDailySchedule", () => daily.getSchedule(dailyTrack.parse(track)));
+}
+
+export async function prepareDailyScheduleAction(track: unknown) {
+  return run("prepareDailySchedule", () => daily.prepareSchedule(dailyTrack.parse(track)));
+}
+
+export async function reshuffleDailySetAction(setId: unknown) {
+  return run("reshuffleDailySet", async () => {
+    await daily.reshuffleSet(id.parse(setId));
+    revalidateDaily();
+  });
+}
+
+export async function searchDailyWordsAction(track: unknown, query: unknown) {
+  return run("searchDailyWords", () => daily.searchWords(dailyTrack.parse(track), search.parse(query)));
+}
+
+export async function swapDailyWordAction(setId: unknown, vocabItemId: unknown) {
+  return run("swapDailyWord", async () => {
+    await daily.swapWord(id.parse(setId), id.parse(vocabItemId));
+    revalidateDaily();
+  });
+}
+
+export async function listDailyQuestionsAction(track: unknown, filters: unknown) {
+  return run("listDailyQuestions", () =>
+    daily.listQuestions({ professionId: dailyTrack.parse(track), ...dailyQuestionFilters.parse(filters) })
+  );
+}
+
+export async function createDailyQuestionAction(input: unknown) {
+  return run("createDailyQuestion", () => daily.createQuestion(dailyQuestionInput.parse(input)));
+}
+
+export async function updateDailyQuestionAction(questionId: unknown, input: unknown) {
+  return run("updateDailyQuestion", () => daily.updateQuestion(id.parse(questionId), dailyQuestionInput.parse(input)));
+}
+
+export async function deleteDailyQuestionAction(questionId: unknown) {
+  return run("deleteDailyQuestion", () => daily.deleteQuestion(id.parse(questionId)));
 }

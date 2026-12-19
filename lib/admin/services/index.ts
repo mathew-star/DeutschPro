@@ -15,6 +15,7 @@ import type {
   UpdateQuestionInput,
   UpdateVocabInput,
 } from "@/lib/admin/types";
+import type { DailyQuestionFormValues } from "@/lib/admin/validation/schemas";
 
 // Filters stay loosely typed (UI select values are plain strings); the server
 // action validates them against the real enums.
@@ -75,3 +76,20 @@ export const featureBlogPost = (post: ReviewedPost) =>
 export const getDashboardMetrics = () => unwrap(actions.getDashboardMetricsAction());
 export const getAnalytics = () => unwrap(actions.getAnalyticsAction());
 export const getLevelFeedback = () => unwrap(actions.getLevelFeedbackAction());
+
+// Daily practice: `track` is "general" or a profession id.
+export const listDailyTracks = () => unwrap(actions.listDailyTracksAction());
+export const getDailySchedule = (track: string) => unwrap(actions.getDailyScheduleAction(track));
+export const prepareDailySchedule = (track: string) => unwrap(actions.prepareDailyScheduleAction(track));
+export const reshuffleDailySet = (setId: string) => unwrap(actions.reshuffleDailySetAction(setId));
+export const searchDailyWords = (track: string, query: string) =>
+  unwrap(actions.searchDailyWordsAction(track, query));
+export const swapDailyWord = (setId: string, vocabItemId: string) =>
+  unwrap(actions.swapDailyWordAction(setId, vocabItemId));
+export const listDailyQuestions = (track: string, filters: LooseFilters = {}) =>
+  unwrap(actions.listDailyQuestionsAction(track, filters));
+export const createDailyQuestion = (input: DailyQuestionFormValues) =>
+  unwrap(actions.createDailyQuestionAction(input));
+export const updateDailyQuestion = (id: string, input: DailyQuestionFormValues) =>
+  unwrap(actions.updateDailyQuestionAction(id, input));
+export const deleteDailyQuestion = (id: string) => unwrap(actions.deleteDailyQuestionAction(id));

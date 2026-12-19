@@ -53,6 +53,7 @@ export async function findPublicProfile(username: string) {
       username: user.username,
       bio: user.bio,
       createdAt: user.createdAt,
+      showActivity: user.showActivity,
       professionName: professions.nameEn,
       professionSlug: professions.slug,
       professionCategory: professions.category,

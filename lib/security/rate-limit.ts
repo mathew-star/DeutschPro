@@ -24,6 +24,10 @@ export const RATE_LIMITS = {
   usernameCheck: { limit: 60, windowSec: 60 },
   tutorBurst: { limit: 5, windowSec: 60 },
   tutorChat: { limit: 30, windowSec: 60 * 60 },
+  dailyRead: { limit: 60, windowSec: 60 },
+  dailyAnswer: { limit: 60, windowSec: 60 },
+  dailyStep: { limit: 20, windowSec: 60 },
+  dailyImport: { limit: 3, windowSec: 60 * 60 },
 } as const satisfies Record<string, RateLimitRule>;
 
 const PRUNE_PROBABILITY = 0.01;

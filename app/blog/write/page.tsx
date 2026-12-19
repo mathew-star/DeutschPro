@@ -4,6 +4,7 @@ import { BlogEditor } from "@/components/blog/blog-editor";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getActiveProfessions } from "@/lib/public/content";
 import { getUserBlogPosts } from "@/lib/public/blog";
+import { findStoryPrompt } from "@/lib/blog/story-prompts";
 import { t } from "@/lib/design/tokens";
 import { PageHeader } from "@/components/public/page-header";
 
@@ -14,14 +15,18 @@ export const metadata = {
 export default async function BlogWritePage({
   searchParams,
 }: {
-  searchParams: Promise<{ edit?: string }>;
+  searchParams: Promise<{ edit?: string; prompt?: string }>;
 }) {
+  const { edit, prompt: promptId } = await searchParams;
+  const prompt = edit ? undefined : findStoryPrompt(promptId);
+
   const user = await getCurrentUser();
   if (!user) {
-    redirect("/login?next=/blog/write");
+    // Keep the chosen prompt through sign-in so its outline is waiting afterwards.
+    const next = prompt ? `/blog/write?prompt=${prompt.id}` : "/blog/write";
+    redirect(`/login?next=${encodeURIComponent(next)}`);
   }
 
-  const { edit } = await searchParams;
   const [professions, myPosts] = await Promise.all([
     getActiveProfessions(),
     getUserBlogPosts(user.id),

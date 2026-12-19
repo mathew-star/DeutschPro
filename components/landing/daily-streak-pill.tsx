@@ -4,6 +4,8 @@ import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Flame } from "lucide-react";
+import { authClient } from "@/lib/auth/client";
+import { useDailyActivity } from "@/lib/daily/activity-store";
 import { DAILY_EVENT, DAILY_PATH, currentStreak, dayKey, loadProgress } from "@/lib/public/daily";
 import { cn } from "@/lib/utils";
 
@@ -16,12 +18,19 @@ function subscribe(onChange: () => void) {
   };
 }
 
-const readStreak = () => currentStreak(loadProgress(), dayKey(new Date()));
+const readLocalStreak = () => currentStreak(loadProgress(), dayKey(new Date()));
 
-/** Header link to the daily practice page, showing the learner's streak once they have one. */
+/**
+ * Header link to the daily practice page with the learner's streak: from the
+ * account when signed in, from this browser otherwise.
+ */
 export function DailyStreakPill() {
   const pathname = usePathname();
-  const streak = useSyncExternalStore(subscribe, readStreak, () => 0);
+  const { data: session } = authClient.useSession();
+  const localStreak = useSyncExternalStore(subscribe, readLocalStreak, () => 0);
+  const activity = useDailyActivity(session?.user.id ?? null);
+
+  const streak = session ? (activity.data?.streak.current ?? 0) : localStreak;
   const active = pathname === DAILY_PATH;
 
   return (

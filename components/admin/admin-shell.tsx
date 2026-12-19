@@ -10,6 +10,7 @@ import {
   HelpCircle,
   LayoutDashboard,
   Settings,
+  CalendarDays,
 } from "lucide-react";
 import {
   Sidebar,
@@ -39,6 +40,7 @@ const iconMap = {
   BookOpen,
   FileText,
   BarChart3,
+  CalendarDays,
   Settings,
 } as const;
 

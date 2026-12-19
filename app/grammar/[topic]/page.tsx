@@ -7,7 +7,8 @@ import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { GrammarLesson } from "@/components/public/grammar-lesson";
-import { malayalamTopic } from "@/lib/public/grammar-ml";
+import { topicTranslations } from "@/lib/public/grammar-lang";
+import { SITE_LANGS } from "@/lib/public/site-langs";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +40,8 @@ export default async function GrammarTopicPage({ params }: Props) {
   const found = getGrammarTopic(topic);
   if (!found) notFound();
   const { topic: t, next } = found;
-  const malayalam = malayalamTopic(t);
+  const translations = topicTranslations(t);
+  const translatedLangs = SITE_LANGS.filter((l) => l.value !== "en" && translations[l.value]);
 
   return (
     <div className={cn("lp flex min-h-screen flex-col", landingFontVariables)}>
@@ -54,14 +56,19 @@ export default async function GrammarTopicPage({ params }: Props) {
           <ReadingChip onInk>{t.level}</ReadingChip>
           <ReadingChip onInk>{t.sections.length} short parts</ReadingChip>
           <ReadingChip onInk>{t.questions.length} questions</ReadingChip>
-          {malayalam ? (
+          {translatedLangs.length > 0 ? (
             <ReadingChip onInk>
-              <span lang="ml">മലയാളത്തിലും</span>
+              {translatedLangs.map((l, i) => (
+                <span key={l.value} lang={l.htmlLang}>
+                  {i > 0 ? " · " : ""}
+                  {l.value === "bs" ? "Bosanski" : l.label}
+                </span>
+              ))}
             </ReadingChip>
           ) : null}
         </PageHeader>
 
-        <GrammarLesson topic={t} malayalam={malayalam}>
+        <GrammarLesson topic={t} translations={translations}>
           <div className="mt-10 flex flex-col gap-3">
             {next ? (
               <Link href={grammarTopicPath(next.slug)} className={cardLink}>

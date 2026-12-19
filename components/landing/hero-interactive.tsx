@@ -7,6 +7,8 @@ import { ArrowRight, Check, ChevronDown, Flame, HeartPulse, Wrench, Zap, type Lu
 import { SpeakButton } from "@/components/public/speak-button";
 import { TrialQuestionCard } from "./trial-question";
 import { TRIAL_QUESTIONS, type DeckWord } from "./constants";
+import { HERO_COPY } from "./hero-copy";
+import { useSiteLang } from "@/lib/public/site-lang";
 
 const FACTS = ["Free", "No sign-up", "About 5 minutes"] as const;
 
@@ -40,20 +42,24 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
   const job = AS_A[question.slug] ?? `a ${question.trade.toLowerCase()}`;
   const [article, ...rest] = job.split(" ");
   const next = () => setIndex((i) => (i + 1) % TRIAL_QUESTIONS.length);
+  const siteLang = useSiteLang();
+  const copy = siteLang === "en" ? null : HERO_COPY[siteLang];
+  const htmlLang = copy ? siteLang : undefined;
+  const jobWord = copy ? (copy.jobs[question.slug] ?? question.trade) : rest.join(" ");
 
   return (
     <div className="lp-container lp-hero__grid" ref={setMenuHost}>
       <div className="lp-hero__copy">
-        <Link href="/grammar/der-die-das?lang=ml" className="lp-announce">
+        <Link href={copy ? copy.badgeHref : "/grammar/der-die-das?lang=ml"} className="lp-announce">
           <span className="lp-announce__tag">New</span>
-          <span lang="ml">Grammar ഇനി മലയാളത്തിലും</span>
+          <span lang={copy ? htmlLang : "ml"}>{copy ? copy.badge : "Grammar ഇനി മലയാളത്തിലും"}</span>
           <ArrowRight size={14} aria-hidden />
         </Link>
-        <h1 id="hero-title" className="lp-display">
-          German for your first shift as {article}{" "}
+        <h1 id="hero-title" className="lp-display" lang={htmlLang}>
+          {copy ? copy.before : <>German for your first shift as {article} </>}
           <DropdownMenu.Root>
             <DropdownMenu.Trigger className="lp-jobpick" aria-label={`${rest.join(" ")}, change profession`}>
-              <span key={question.slug} className="lp-jobpick__word">{rest.join(" ")}</span>
+              <span key={question.slug} className="lp-jobpick__word">{jobWord}</span>
               <ChevronDown className="lp-jobpick__caret" aria-hidden />
             </DropdownMenu.Trigger>
             <DropdownMenu.Portal container={menuHost}>
@@ -61,7 +67,7 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
                 <DropdownMenu.RadioGroup value={question.slug} onValueChange={(slug) => setIndex(TRIAL_QUESTIONS.findIndex((q) => q.slug === slug))}>
                   {TRIAL_QUESTIONS.map((q) => (
                     <DropdownMenu.RadioItem key={q.slug} value={q.slug} className="lp-menu__item">
-                      {q.trade}
+                      {copy ? (copy.jobs[q.slug] ?? q.trade) : q.trade}
                       <DropdownMenu.ItemIndicator className="lp-menu__check"><Check size={16} aria-hidden /></DropdownMenu.ItemIndicator>
                     </DropdownMenu.RadioItem>
                   ))}
@@ -69,32 +75,39 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
                 <DropdownMenu.Separator className="lp-menu__sep" />
                 <DropdownMenu.Item asChild className="lp-menu__item lp-menu__item--more">
                   <Link href="#professions">
-                    {professionCount > 0 ? `All ${professionCount} professions` : "All professions"}
+                    {copy && professionCount > 0
+                      ? copy.allProfessions(professionCount)
+                      : professionCount > 0
+                        ? `All ${professionCount} professions`
+                        : "All professions"}
                   </Link>
                 </DropdownMenu.Item>
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
+          {copy?.after}
         </h1>
-        <p className="lp-lead">Test your level and learn the words your workplace uses, before you start.</p>
+        <p className="lp-lead" lang={htmlLang}>
+          {copy ? copy.lead : "Test your level and learn the words your workplace uses, before you start."}
+        </p>
         <div className="lp-actions">
           <Link href={`/test/${question.slug}`} id="hero-cta-primary" className="lp-btn lp-btn--primary lp-btn--lg">
-            Take the {question.trade.toLowerCase()} test
+            {copy ? copy.primary(jobWord) : `Take the ${question.trade.toLowerCase()} test`}
           </Link>
           <Link href="/test/general" id="hero-cta-secondary" className="lp-btn lp-btn--secondary lp-btn--lg">
-            General German test
+            {copy ? copy.secondary : "General German test"}
           </Link>
         </div>
-        <ul className="lp-facts" aria-label="About the test">
-          {FACTS.map((fact) => (
+        <ul className="lp-facts" aria-label="About the test" lang={htmlLang}>
+          {(copy ? copy.facts : FACTS).map((fact) => (
             <li key={fact}><Check size={16} strokeWidth={2.5} aria-hidden />{fact}</li>
           ))}
         </ul>
         <Link href="/today" className="lp-today-card">
           <span className="lp-today-card__icon" aria-hidden="true"><Flame size={20} /></span>
-          <span className="lp-today-card__text">
-            <strong>Today&apos;s 5-minute German</strong>
-            <span>New words and questions every day. Keep your streak going.</span>
+          <span className="lp-today-card__text" lang={htmlLang}>
+            <strong>{copy ? copy.todayTitle : "Today\u2019s 5-minute German"}</strong>
+            <span>{copy ? copy.todayText : "New words and questions every day. Keep your streak going."}</span>
           </span>
           <ArrowRight size={18} className="lp-today-card__go" aria-hidden />
         </Link>

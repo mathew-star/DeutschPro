@@ -1,43 +1,31 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import type { GrammarTopic } from "@/lib/public/grammar";
-import type { GrammarLang } from "@/lib/public/grammar-ml";
+import { GRAMMAR_UI } from "@/lib/public/grammar-ui";
+import { setSiteLang, useSiteLang } from "@/lib/public/site-lang";
+import { SITE_LANGS, type SiteLang } from "@/lib/public/site-langs";
 import { GrammarSectionCard } from "@/components/public/grammar-blocks";
 import { GrammarQuiz } from "@/components/public/grammar-quiz";
 import { cn } from "@/lib/utils";
 
-/** The learner's choice of explanation language, kept for every grammar topic. */
-export const GRAMMAR_LANG_KEY = "wortschicht-grammar-lang";
-
-function readLang(): GrammarLang {
-  try {
-    // A link such as /grammar/dativ?lang=ml opens in Malayalam and remembers it.
-    const fromUrl = new URLSearchParams(window.location.search).get("lang");
-    if (fromUrl === "ml" || fromUrl === "en") {
-      window.localStorage.setItem(GRAMMAR_LANG_KEY, fromUrl);
-      return fromUrl;
-    }
-    return window.localStorage.getItem(GRAMMAR_LANG_KEY) === "ml" ? "ml" : "en";
-  } catch {
-    return "en";
-  }
-}
-
-function LangSwitch({ lang, onChange }: { lang: GrammarLang; onChange: (lang: GrammarLang) => void }) {
-  const options: { value: GrammarLang; label: string; htmlLang: string }[] = [
-    { value: "en", label: "English", htmlLang: "en" },
-    { value: "ml", label: "മലയാളം", htmlLang: "ml" },
-  ];
+function LangSwitch({
+  lang,
+  available,
+  onChange,
+}: {
+  lang: SiteLang;
+  available: SiteLang[];
+  onChange: (lang: SiteLang) => void;
+}) {
+  const options = SITE_LANGS.filter((o) => o.value === "en" || available.includes(o.value));
   return (
     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p className="text-[13px] text-[#686863]">
-        Explanation language <span lang="ml">· വിശദീകരണ ഭാഷ</span>
-      </p>
+      <p className="text-[13px] text-[#686863]">Explanation language</p>
       <div
         role="radiogroup"
         aria-label="Explanation language"
-        className="inline-flex self-start rounded-xl bg-[#F0F0EB] p-1"
+        className="inline-flex flex-wrap self-start rounded-xl bg-[#F0F0EB] p-1"
       >
         {options.map((o) => {
           const active = lang === o.value;
@@ -56,7 +44,7 @@ function LangSwitch({ lang, onChange }: { lang: GrammarLang; onChange: (lang: Gr
                   : "text-[#4A4A46] hover:text-[#191919]",
               )}
             >
-              {o.label}
+              {o.value === "bs" ? "Bosanski" : o.label}
             </button>
           );
         })}
@@ -66,45 +54,34 @@ function LangSwitch({ lang, onChange }: { lang: GrammarLang; onChange: (lang: Gr
 }
 
 /**
- * A grammar topic's explanation and quiz. When the topic has a Malayalam version, a switch
- * shows the explanations in English or Malayalam; the choice is remembered in this browser.
+ * A grammar topic's explanation and quiz. When the topic has translations, a switch shows the
+ * explanations in English or another language. The choice is the site language, so it is
+ * remembered in this browser and shared with the header picker.
  */
 export function GrammarLesson({
   topic,
-  malayalam,
+  translations,
   children,
 }: {
   topic: GrammarTopic;
-  malayalam: GrammarTopic | null;
+  translations: Partial<Record<SiteLang, GrammarTopic>>;
   /** Shown under the quiz (links to the next topic and the level test). */
   children?: ReactNode;
 }) {
-  const [lang, setLang] = useState<GrammarLang>("en");
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is only readable after mount
-    if (malayalam) setLang(readLang());
-  }, [malayalam]);
-
-  const choose = (next: GrammarLang) => {
-    setLang(next);
-    try {
-      window.localStorage.setItem(GRAMMAR_LANG_KEY, next);
-    } catch {
-      // Private mode or full storage: the choice just isn't remembered.
-    }
-  };
-
-  const ml = malayalam !== null && lang === "ml";
-  const shown = ml ? malayalam : topic;
+  const siteLang = useSiteLang();
+  const available = Object.keys(translations) as SiteLang[];
+  const lang: SiteLang = siteLang !== "en" && translations[siteLang] ? siteLang : "en";
+  const shown = lang === "en" ? topic : translations[lang]!;
+  const ui = GRAMMAR_UI[lang];
+  const htmlLang = lang === "en" ? undefined : lang;
 
   return (
     <>
       <div className="px-5 sm:px-8 pt-8 sm:pt-10">
         <div className="max-w-3xl mx-auto flex flex-col gap-5">
-          {malayalam ? <LangSwitch lang={ml ? "ml" : "en"} onChange={choose} /> : null}
+          {available.length > 0 ? <LangSwitch lang={lang} available={available} onChange={setSiteLang} /> : null}
           {shown.sections.map((s, i) => (
-            <GrammarSectionCard key={i} section={s} index={i} lang={ml ? "ml" : "en"} />
+            <GrammarSectionCard key={i} section={s} index={i} lang={lang} />
           ))}
         </div>
       </div>
@@ -112,15 +89,15 @@ export function GrammarLesson({
       <section className="px-5 sm:px-8 py-10 sm:py-12">
         <div className="max-w-3xl mx-auto">
           <div className="mb-5 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-            <h2 lang={ml ? "ml" : undefined} className="text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
-              {ml ? "സ്വയം പരിശോധിക്കൂ" : "Check yourself"}
+            <h2 lang={htmlLang} className="text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
+              {ui.checkYourself}
             </h2>
-            <span lang={ml ? "ml" : undefined} className="text-[13px] text-[#686863]">
-              {ml ? "ഓരോ ഉത്തരവും ഉടനെ ശരിയാണോ എന്ന് കാണിക്കും" : "Each answer is marked straight away"}
+            <span lang={htmlLang} className="text-[13px] text-[#686863]">
+              {ui.markedStraightAway}
             </span>
           </div>
 
-          <GrammarQuiz questions={shown.questions} lang={ml ? "ml" : "en"} />
+          <GrammarQuiz questions={shown.questions} lang={lang} />
 
           {children}
         </div>

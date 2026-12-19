@@ -1194,6 +1194,26 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
   font-size: var(--lp-text-xs); font-weight: 700; letter-spacing: 0.02em;
 }
 
+/* ── Hero: choose your language (English homepage) ── */
+.lp-langchoose {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-space-xs) var(--lp-space-sm);
+  margin-bottom: var(--lp-space-md);
+}
+.lp-langchoose__label {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--lp-sign-deep); font-size: var(--lp-text-sm); font-weight: 700;
+}
+.lp-langchoose__list { display: flex; flex-wrap: wrap; gap: var(--lp-space-xs); }
+.lp-langchoose__link {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
+  border: 1px solid var(--lp-sign-muted); border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign-tint); color: var(--lp-sign-deep);
+  font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease), border-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-langchoose__link:hover { background: var(--lp-sign-tint-2); border-color: var(--lp-sign-line); }
+.lp-langchoose__link:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+
 /* ── Hero: daily practice card ── */
 .lp-today-card {
   display: flex; align-items: center; gap: var(--lp-space-sm);

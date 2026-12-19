@@ -1252,3 +1252,11 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
 @media (pointer: coarse) { .lp-langpick { min-height: 44px; } }
 .lp-langpick__menu { min-width: 14rem; }
 .lp-langpick__label { padding: 6px var(--lp-space-sm) 4px; color: var(--lp-ink-3, #6b6b66); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── Grammar topic list on the translated homepages (/tr, /bs, /ml) ── */
+.lp-gramlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lp-space-lg); }
+@media (min-width: 40rem) { .lp-gramlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .lp-gramlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lp-gramlist__level { display: flex; flex-direction: column; gap: var(--lp-space-xs, 8px); }
+.lp-gramlist__level ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.lp-gramlist__level li { font-size: var(--lp-text-md, 16px); line-height: 1.4; }

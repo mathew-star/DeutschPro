@@ -12,6 +12,9 @@ import { CHALLENGES, CHALLENGE_PATH, challengePath } from "@/lib/public/challeng
 import { ABOUT_PATH } from "@/lib/public/about";
 import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
 import { ROADMAP_PATH } from "@/lib/public/roadmap";
+import { grammarTopicAlternates, TRANSLATED_LANGS } from "@/lib/public/grammar-seo";
+import { grammarTopicLangPath } from "@/lib/public/grammar-titles";
+import { LANDING_ALTERNATES } from "@/lib/public/landing-seo";
 
 // Rebuilt hourly so new professions and approved stories get listed.
 export const revalidate = 3600;
@@ -26,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const page = (
     path: string,
     priority: number,
-    changeFrequency: "daily" | "weekly" | "monthly"
+    changeFrequency: "daily" | "weekly" | "monthly",
   ): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${path}`,
     changeFrequency,
@@ -40,7 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     total === 0 ? [] : allPageHrefs(basePath, total, VOCAB_PAGE_SIZE).map((path) => page(path, 0.8, "weekly"));
 
   return [
-    page("/", 1, "weekly"),
+    // The homepage and its translated versions, each listing the others for Google (hreflang).
+    ...["/", ...TRANSLATED_LANGS.map((l) => `/${l}`)].map((path) => ({
+      ...page(path, path === "/" ? 1 : 0.9, "weekly"),
+      alternates: { languages: LANDING_ALTERNATES },
+    })),
     page("/test", 0.9, "weekly"),
     page("/test/general", 0.9, "weekly"),
     page("/vocabulary", 0.9, "weekly"),
@@ -57,7 +64,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page(IMPRESSUM_PATH, 0.1, "monthly"),
     page(PRIVACY_PATH, 0.1, "monthly"),
     ...CHALLENGES.map((c) => page(challengePath(c.slug), 0.6, "monthly")),
-    ...GRAMMAR_TOPICS.map((t) => page(grammarTopicPath(t.slug), 0.7, "monthly")),
+    ...GRAMMAR_TOPICS.flatMap((t) => {
+      const alternates = { languages: grammarTopicAlternates(t.slug) };
+      return [
+        { ...page(grammarTopicPath(t.slug), 0.7, "monthly"), alternates },
+        ...TRANSLATED_LANGS.map((l) => ({ ...page(grammarTopicLangPath(t.slug, l), 0.6, "monthly"), alternates })),
+      ];
+    }),
     ...(["reading", "listening"] as const).flatMap((mode) => [
       page(`/${mode}`, 0.8, "weekly"),
       ...PRACTICE_PROFESSIONS[mode].flatMap((p) => [

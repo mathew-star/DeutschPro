@@ -50,7 +50,7 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
   return (
     <div className="lp-container lp-hero__grid" ref={setMenuHost}>
       <div className="lp-hero__copy">
-        <Link href={copy ? copy.badgeHref : "/grammar/der-die-das?lang=ml"} className="lp-announce">
+        <Link href={copy ? copy.badgeHref : "/grammar/der-die-das/ml"} className="lp-announce">
           <span className="lp-announce__tag">New</span>
           <span lang={copy ? htmlLang : "ml"}>{copy ? copy.badge : "Grammar ഇനി മലയാളത്തിലും"}</span>
           <ArrowRight size={14} aria-hidden />

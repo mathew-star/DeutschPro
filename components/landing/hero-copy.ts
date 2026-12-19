@@ -21,7 +21,7 @@ export interface HeroCopy {
 export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
   ml: {
     badge: "Grammar ഇനി മലയാളത്തിലും",
-    badgeHref: "/grammar/der-die-das?lang=ml",
+    badgeHref: "/grammar/der-die-das/ml",
     before: "",
     after: " ആയി നിങ്ങളുടെ ആദ്യ ഷിഫ്റ്റിനുള്ള ജർമ്മൻ",
     jobs: { nurse: "നഴ്സ്", electrician: "ഇലക്ട്രീഷ്യൻ", "automotive-technician": "മെക്കാനിക്ക്" },
@@ -35,7 +35,7 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
   },
   tr: {
     badge: "Gramer artık Türkçe",
-    badgeHref: "/grammar/der-die-das?lang=tr",
+    badgeHref: "/grammar/der-die-das/tr",
     before: "",
     after: " olarak ilk vardiyan için Almanca",
     jobs: { nurse: "Hemşire", electrician: "Elektrikçi", "automotive-technician": "Oto teknisyeni" },
@@ -49,7 +49,7 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
   },
   bs: {
     badge: "Gramatika sada na bosanskom",
-    badgeHref: "/grammar/der-die-das?lang=bs",
+    badgeHref: "/grammar/der-die-das/bs",
     before: "Njemački za vašu prvu smjenu kao ",
     after: "",
     jobs: { nurse: "medicinska sestra", electrician: "električar", "automotive-technician": "automehaničar" },

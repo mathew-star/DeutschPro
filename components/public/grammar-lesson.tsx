@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import type { GrammarTopic } from "@/lib/public/grammar";
 import { GRAMMAR_UI } from "@/lib/public/grammar-ui";
-import { setSiteLang, useSiteLang } from "@/lib/public/site-lang";
+import { useChooseSiteLang, useSiteLang } from "@/lib/public/site-lang";
 import { SITE_LANGS, type SiteLang } from "@/lib/public/site-langs";
 import { GrammarSectionCard } from "@/components/public/grammar-blocks";
 import { GrammarQuiz } from "@/components/public/grammar-quiz";
@@ -69,6 +69,7 @@ export function GrammarLesson({
   children?: ReactNode;
 }) {
   const siteLang = useSiteLang();
+  const choose = useChooseSiteLang();
   const available = Object.keys(translations) as SiteLang[];
   const lang: SiteLang = siteLang !== "en" && translations[siteLang] ? siteLang : "en";
   const shown = lang === "en" ? topic : translations[lang]!;
@@ -79,7 +80,7 @@ export function GrammarLesson({
     <>
       <div className="px-5 sm:px-8 pt-8 sm:pt-10">
         <div className="max-w-3xl mx-auto flex flex-col gap-5">
-          {available.length > 0 ? <LangSwitch lang={lang} available={available} onChange={setSiteLang} /> : null}
+          {available.length > 0 ? <LangSwitch lang={lang} available={available} onChange={choose} /> : null}
           {shown.sections.map((s, i) => (
             <GrammarSectionCard key={i} section={s} index={i} lang={lang} />
           ))}

@@ -2,7 +2,7 @@
 
 import { DropdownMenu } from "radix-ui";
 import { Check, Globe } from "lucide-react";
-import { setSiteLang, useSiteLang } from "@/lib/public/site-lang";
+import { useChooseSiteLang, useSiteLang } from "@/lib/public/site-lang";
 import { SITE_LANGS } from "@/lib/public/site-langs";
 
 /**
@@ -11,10 +11,12 @@ import { SITE_LANGS } from "@/lib/public/site-langs";
  */
 export function LanguagePicker() {
   const lang = useSiteLang();
+  const choose = useChooseSiteLang();
   const current = SITE_LANGS.find((l) => l.value === lang) ?? SITE_LANGS[0];
 
   return (
-    <DropdownMenu.Root>
+    // Not modal: the modal scroll lock un-sticks the header on phones, so the menu opened off-screen after scrolling.
+    <DropdownMenu.Root modal={false}>
       <DropdownMenu.Trigger className="lp-langpick" aria-label={`Language: ${current.label}. Change language`}>
         <Globe size={16} aria-hidden />
         <span>{current.short}</span>
@@ -22,7 +24,7 @@ export function LanguagePicker() {
       <DropdownMenu.Portal>
         <DropdownMenu.Content className="lp lp-menu lp-langpick__menu" align="end" sideOffset={8}>
           <DropdownMenu.Label className="lp-langpick__label">Language</DropdownMenu.Label>
-          <DropdownMenu.RadioGroup value={lang} onValueChange={(v) => setSiteLang(v as typeof lang)}>
+          <DropdownMenu.RadioGroup value={lang} onValueChange={(v) => choose(v as typeof lang)}>
             {SITE_LANGS.map((l) => (
               <DropdownMenu.RadioItem key={l.value} value={l.value} lang={l.htmlLang} className="lp-menu__item">
                 {l.label}

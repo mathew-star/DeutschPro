@@ -1,4 +1,4 @@
-import { isIosDevice, resolveInstallState, type InstallState } from "@/lib/pwa/install-state";
+import { isAndroidDevice, isIosDevice, resolveInstallState, type InstallState } from "@/lib/pwa/install-state";
 
 /** Chromium's install prompt event; not in the DOM typings. */
 export interface BeforeInstallPromptEvent extends Event {
@@ -23,6 +23,7 @@ export const INSTALL_CAPTURE_SCRIPT =
 
 const listeners = new Set<() => void>();
 let installedThisVisit = false;
+let installedOnDevice = false;
 let attached = false;
 
 function notify() {
@@ -43,6 +44,28 @@ function attach() {
     notify();
   });
   window.matchMedia("(display-mode: standalone)").addEventListener("change", notify);
+  void checkInstalledOnDevice();
+}
+
+/**
+ * Chrome on Android can tell a tab that this site's app is already on the
+ * phone, via the manifest's self-referencing related_applications entry.
+ * Elsewhere the API is missing and we keep offering install.
+ */
+async function checkInstalledOnDevice() {
+  const nav = navigator as Navigator & {
+    getInstalledRelatedApps?: () => Promise<readonly { platform: string }[]>;
+  };
+  if (!nav.getInstalledRelatedApps) return;
+  try {
+    const apps = await nav.getInstalledRelatedApps();
+    if (apps.some((app) => app.platform === "webapp")) {
+      installedOnDevice = true;
+      notify();
+    }
+  } catch {
+    // Unsupported or blocked: keep offering install.
+  }
 }
 
 function isStandalone(): boolean {
@@ -59,8 +82,10 @@ export function subscribeInstall(listener: () => void): () => void {
 export function getInstallState(): InstallState {
   return resolveInstallState({
     standalone: installedThisVisit || isStandalone(),
+    installedOnDevice,
     hasPrompt: Boolean(window.__wsInstallPrompt),
     ios: isIosDevice(navigator.userAgent, navigator.platform, navigator.maxTouchPoints),
+    android: isAndroidDevice(navigator.userAgent),
   });
 }
 

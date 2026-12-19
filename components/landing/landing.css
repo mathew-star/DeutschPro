@@ -1175,3 +1175,4 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
   font-size: var(--lp-text-sm); font-weight: 700;
 }
 .lp-install-steps__glyph { display: inline; vertical-align: -3px; color: var(--lp-sign); }
+.lp-install-steps__note { margin: calc(-1 * var(--lp-space-sm)) 0 var(--lp-space-md); font-size: var(--lp-text-sm); color: var(--lp-ink-2); }

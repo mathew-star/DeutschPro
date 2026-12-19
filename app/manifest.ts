@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { t } from "@/lib/design/tokens";
+import { SITE_URL } from "@/lib/public/site-url";
 
 /** Installable identity for the public app and its offline fallback. */
 export default function manifest(): MetadataRoute.Manifest {
@@ -14,6 +15,10 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: t.paper,
     theme_color: t.paper,
     categories: ["education"],
+    // Points at itself so Chrome's getInstalledRelatedApps() can tell a tab the
+    // app is already installed, and the "Get app" button can hide.
+    related_applications: [{ platform: "webapp", url: `${SITE_URL}/manifest.webmanifest` }],
+    prefer_related_applications: false,
     shortcuts: [
       { name: "Take a test", url: "/test" },
       { name: "Vocabulary", url: "/vocabulary" },

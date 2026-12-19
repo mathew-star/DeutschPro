@@ -6,7 +6,7 @@ import { BASE_OPEN_GRAPH, SITE_DESCRIPTION, SITE_NAME } from "@/lib/public/seo";
 import { TutorChatMount } from "@/components/public/tutor-chat-mount";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { PwaRegistration } from "@/components/public/pwa-registration";
-import { IosInstallGuide } from "@/components/pwa/install-app";
+import { InstallGuide } from "@/components/pwa/install-app";
 import { INSTALL_CAPTURE_SCRIPT } from "@/lib/pwa/install-prompt";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -83,7 +83,7 @@ export default function RootLayout({
                 {children}
                 <TutorChatMount />
                 <PwaRegistration />
-                <IosInstallGuide />
+                <InstallGuide />
                 <Analytics />
             </body>
         </html>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Download, PlusSquare, Share, Smartphone } from "lucide-react";
+import { Download, EllipsisVertical, PlusSquare, Share, Smartphone } from "lucide-react";
 import { Sheet } from "@/components/ui/sheet";
 import { BottomSheet } from "@/components/landing/bottom-sheet";
 import {
@@ -10,16 +10,21 @@ import {
   promptInstall,
   subscribeInstall,
 } from "@/lib/pwa/install-prompt";
-import { isInstallCardSnoozed, parseDismissedAt } from "@/lib/pwa/install-state";
+import { canOfferInstall, isInstallCardSnoozed, parseDismissedAt } from "@/lib/pwa/install-state";
 
 // ── State ───────────────────────────────────────────────────────────────────
 
-/** One iOS guide for the whole page, so a button inside a closing sheet can still open it. */
-const guideListeners = new Set<() => void>();
-let guideOpen = false;
+type GuidePlatform = "ios" | "android";
 
-function setGuideOpen(open: boolean) {
-  guideOpen = open;
+/** One guide for the whole page, so a button inside a closing sheet can still open it. */
+const guideListeners = new Set<() => void>();
+let guide: GuidePlatform | null = null;
+/** Kept after closing so the sheet doesn't swap its text while it animates out. */
+let lastGuide: GuidePlatform = "ios";
+
+function setGuide(next: GuidePlatform | null) {
+  guide = next;
+  if (next) lastGuide = next;
   for (const listener of guideListeners) listener();
 }
 
@@ -33,8 +38,8 @@ function useInstallApp() {
   const [pending, setPending] = useState(false);
 
   async function install() {
-    if (state === "ios") {
-      setGuideOpen(true);
+    if (state === "ios" || state === "android-menu") {
+      setGuide(state === "ios" ? "ios" : "android");
       return;
     }
     if (state !== "promptable" || pending) return;
@@ -46,7 +51,7 @@ function useInstallApp() {
     }
   }
 
-  return { state, available: state === "promptable" || state === "ios", pending, install };
+  return { state, available: canOfferInstall(state), pending, install };
 }
 
 // ── Entry points ────────────────────────────────────────────────────────────
@@ -83,7 +88,7 @@ export function InstallSheetRow({ onNavigate }: { onNavigate: () => void }) {
           <Download size={18} className="lp-sheet__icon" aria-hidden />
           <span className="lp-sheet__link-copy">
             <strong>Install the app</strong>
-            <span>{state === "ios" ? "Add WortSchicht to your home screen" : "Free, opens full screen like an app"}</span>
+            <span>{state === "promptable" ? "Free, opens full screen like an app" : "Add WortSchicht to your home screen"}</span>
           </span>
         </button>
       </div>
@@ -142,7 +147,7 @@ export function InstallAppCard() {
         <div className="lp-install-card__actions">
           <button type="button" className="lp-btn lp-btn--primary lp-btn--sm" onClick={install} disabled={pending}>
             <Download size={15} aria-hidden />
-            {state === "ios" ? "Show me how" : "Install app"}
+            {state === "promptable" ? "Install app" : "Show me how"}
           </button>
           <button type="button" className="lp-install-card__later" onClick={snoozeCard}>
             Not now
@@ -153,38 +158,68 @@ export function InstallAppCard() {
   );
 }
 
-// ── iOS guide ───────────────────────────────────────────────────────────────
+// ── Manual install guide ────────────────────────────────────────────────────
 
-/** Mounted once in the root layout. Safari has no install prompt, so we show the three taps. */
-export function IosInstallGuide() {
-  const open = useSyncExternalStore(subscribeGuide, () => guideOpen, () => false);
+/**
+ * Mounted once in the root layout. iPhone has no install prompt, and Android
+ * browsers hold theirs back at times, so we show the taps instead.
+ */
+export function InstallGuide() {
+  const open = useSyncExternalStore(subscribeGuide, () => guide !== null, () => false);
+  const platform = useSyncExternalStore(subscribeGuide, () => lastGuide, () => "ios" as const);
 
   return (
-    <Sheet open={open} onOpenChange={setGuideOpen}>
-      <BottomSheet title="Add to your home screen" description="Three steps to install WortSchicht on iPhone or iPad">
+    <Sheet open={open} onOpenChange={(next) => setGuide(next ? lastGuide : null)}>
+      <BottomSheet title="Add to your home screen" description="The steps to install WortSchicht on this phone">
         <ol className="lp-install-steps">
-          <li>
-            <span className="lp-install-steps__n" aria-hidden>1</span>
-            <span>
-              Tap <strong>Share</strong> <Share size={16} className="lp-install-steps__glyph" aria-label="(the square with an arrow)" /> in
-              the browser bar.
-            </span>
-          </li>
-          <li>
-            <span className="lp-install-steps__n" aria-hidden>2</span>
-            <span>
-              Scroll down and tap <strong>Add to Home Screen</strong>{" "}
-              <PlusSquare size={16} className="lp-install-steps__glyph" aria-hidden />.
-            </span>
-          </li>
+          {platform === "ios" ? (
+            <>
+              <li>
+                <span className="lp-install-steps__n" aria-hidden>1</span>
+                <span>
+                  Tap <strong>Share</strong>{" "}
+                  <Share size={16} className="lp-install-steps__glyph" aria-label="(the square with an arrow)" /> in the
+                  browser bar.
+                </span>
+              </li>
+              <li>
+                <span className="lp-install-steps__n" aria-hidden>2</span>
+                <span>
+                  Scroll down and tap <strong>Add to Home Screen</strong>{" "}
+                  <PlusSquare size={16} className="lp-install-steps__glyph" aria-hidden />.
+                </span>
+              </li>
+            </>
+          ) : (
+            <>
+              <li>
+                <span className="lp-install-steps__n" aria-hidden>1</span>
+                <span>
+                  Tap the browser menu{" "}
+                  <EllipsisVertical size={16} className="lp-install-steps__glyph" aria-label="(three dots)" />, top right
+                  or at the bottom of the screen.
+                </span>
+              </li>
+              <li>
+                <span className="lp-install-steps__n" aria-hidden>2</span>
+                <span>
+                  Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                </span>
+              </li>
+            </>
+          )}
           <li>
             <span className="lp-install-steps__n" aria-hidden>3</span>
             <span>
-              Tap <strong>Add</strong>. WortSchicht now opens from your home screen like an app.
+              Tap <strong>{platform === "ios" ? "Add" : "Install"}</strong>. WortSchicht now opens from your home screen
+              like an app.
             </span>
           </li>
         </ol>
-        <button type="button" className="lp-btn lp-btn--primary" onClick={() => setGuideOpen(false)}>
+        <p className="lp-install-steps__note">
+          Already installed? Open WortSchicht from your home screen.
+        </p>
+        <button type="button" className="lp-btn lp-btn--primary" onClick={() => setGuide(null)}>
           Got it
         </button>
       </BottomSheet>

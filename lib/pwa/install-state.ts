@@ -4,22 +4,38 @@
  * - `installed`: already running from the home screen; offer nothing.
  * - `promptable`: Chrome/Edge/Samsung handed us an install prompt to show.
  * - `ios`: iPhone/iPad, where install is manual (Share → Add to Home Screen).
- * - `unavailable`: anything else, including Chrome when the app is already
- *   installed but opened in a tab (Chrome then sends no prompt).
+ * - `android-menu`: Android without a prompt. Chrome holds the prompt back
+ *   until the visitor has engaged, after a dismissal, and in browsers that
+ *   never send one, so we point to the browser menu's "Install app" instead.
+ * - `unavailable`: desktop browsers without a prompt; offer nothing.
  */
-export type InstallState = "installed" | "promptable" | "ios" | "unavailable";
+export type InstallState = "installed" | "promptable" | "ios" | "android-menu" | "unavailable";
 
 export interface InstallSignals {
+  /** Running from the home screen. */
   standalone: boolean;
+  /** The browser reports the app as installed on this device (getInstalledRelatedApps). */
+  installedOnDevice: boolean;
   hasPrompt: boolean;
   ios: boolean;
+  android: boolean;
 }
 
-export function resolveInstallState({ standalone, hasPrompt, ios }: InstallSignals): InstallState {
-  if (standalone) return "installed";
-  if (hasPrompt) return "promptable";
-  if (ios) return "ios";
+export function resolveInstallState(signals: InstallSignals): InstallState {
+  if (signals.standalone || signals.installedOnDevice) return "installed";
+  if (signals.hasPrompt) return "promptable";
+  if (signals.ios) return "ios";
+  if (signals.android) return "android-menu";
   return "unavailable";
+}
+
+/** States in which we show an install button. */
+export function canOfferInstall(state: InstallState): boolean {
+  return state === "promptable" || state === "ios" || state === "android-menu";
+}
+
+export function isAndroidDevice(userAgent: string): boolean {
+  return /Android/i.test(userAgent);
 }
 
 /** iPadOS reports itself as a Mac, so a touch-capable "Mac" counts as iOS. */

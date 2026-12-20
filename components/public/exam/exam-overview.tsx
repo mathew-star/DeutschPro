@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Check, Headphones, NotebookPen, PenLine, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, Check, Headphones, Mic, NotebookPen, PenLine, RotateCcw } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { PANEL, PANEL_MUTED, SECONDARY_BUTTON, TINT } from "../practice-styles";
 import { PASS_RATE, examSectionPath, passRule, percent, type ExamLevel, type ExamSectionId } from "@/lib/public/exam";
@@ -17,6 +17,7 @@ const ICON: Record<ExamSectionId, typeof BookOpen> = {
   hoeren: Headphones,
   sprachbausteine: PenLine,
   schreiben: NotebookPen,
+  sprechen: Mic,
 };
 
 export interface OverviewSection {

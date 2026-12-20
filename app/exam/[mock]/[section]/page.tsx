@@ -8,6 +8,7 @@ import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { ExamSectionRunner } from "@/components/public/exam/exam-section-runner";
 import { WritingRunner } from "@/components/public/exam/writing-runner";
+import { SpeakingRunner } from "@/components/public/exam/speaking-runner";
 
 export const dynamicParams = false;
 
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   return {
     title: `${found.mock.title}: ${found.section.title} (${found.section.titleDe})`,
-    description: found.section.writing
+    description: found.section.speaking
+      ? `Timed German ${found.mock.level} speaking practice in exam format: answer out loud and get AI marks on what you said.`
+      : found.section.writing
       ? `Timed German ${found.mock.level} writing practice in exam format, with AI marks and corrections.`
       : `Timed German ${found.mock.level} ${found.section.title.toLowerCase()} practice in exam format, marked automatically.`,
     alternates: { canonical: `${SITE_URL}${examSectionPath(found.mock.slug, found.section.id)}` },
@@ -57,14 +60,16 @@ export default async function ExamSectionPage({ params }: Props) {
           <ReadingChip onInk>
             <TxSummary summary={sectionSummary(s)} />
           </ReadingChip>
-          {s.writing ? (
+          {s.writing || s.speaking ? (
             <ReadingChip onInk>
               <Tx en="Marked by AI" />
             </ReadingChip>
           ) : null}
         </PageHeader>
         <section className="px-5 sm:px-8 py-12">
-          {s.writing ? (
+          {s.speaking ? (
+            <SpeakingRunner mockSlug={m.slug} mockTitle={m.title} level={m.level} section={s} />
+          ) : s.writing ? (
             <WritingRunner mockSlug={m.slug} mockTitle={m.title} level={m.level} section={s} />
           ) : (
             <ExamSectionRunner

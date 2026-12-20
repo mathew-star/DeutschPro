@@ -17,11 +17,30 @@ describe("mock exam content", () => {
     // A1 and A2 exams have no grammar part, as in the real exams.
     const expected =
       m.level === "A1" || m.level === "A2"
-        ? ["lesen", "hoeren", "schreiben"]
-        : ["lesen", "hoeren", "sprachbausteine", "schreiben"];
+        ? ["lesen", "hoeren", "schreiben", "sprechen"]
+        : ["lesen", "hoeren", "sprachbausteine", "schreiben", "sprechen"];
     expect(m.sections.map((s) => s.id)).toEqual(expected);
     for (const section of m.sections) {
       expect(section.minutes).toBeGreaterThan(0);
+      if (section.speaking) {
+        expect(section.id).toBe("sprechen");
+        expect(section.parts).toHaveLength(0);
+        expect(section.speaking.length).toBeGreaterThan(0);
+        expect(section.speaking.reduce((n, w) => n + w.minutes, 0)).toBe(section.minutes);
+        for (const task of section.speaking) {
+          expect(task.points.length).toBeGreaterThan(0);
+          expect(task.seconds).toBeGreaterThanOrEqual(15);
+          expect(task.id.startsWith(`${m.slug}-s`)).toBe(true);
+          expect(task.id).toMatch(/^[a-z0-9-]+$/);
+          if (task.kind === "dialogue") {
+            expect(task.examiner?.length ?? 0).toBeGreaterThanOrEqual(2);
+            expect(task.examiner!.length).toBeLessThanOrEqual(6);
+          } else {
+            expect(task.examiner).toBeUndefined();
+          }
+        }
+        continue;
+      }
       if (section.writing) {
         expect(section.parts).toHaveLength(0);
         expect(section.writing.length).toBeGreaterThan(0);
@@ -68,7 +87,7 @@ describe("mock exam content", () => {
 
   it("does not put every answer on the same option", () => {
     for (const m of MOCK_EXAMS) {
-      for (const s of m.sections.filter((x) => !x.writing)) {
+      for (const s of m.sections.filter((x) => !x.writing && !x.speaking)) {
         const answers = new Set(sectionQuestions(s).map((q) => q.answer));
         expect(answers.size).toBeGreaterThan(1);
       }
@@ -108,6 +127,8 @@ describe("lookups", () => {
     const [lesen, , , schreiben] = getMockExam("b1-1")!.sections;
     expect(sectionSummary(lesen)).toBe("15 questions");
     expect(sectionSummary(schreiben)).toBe("3 tasks");
+    expect(allExamSectionParams()).toContainEqual({ mock: "c1-1", section: "sprechen" });
+    expect(sectionSummary(getExamSection("b2-1", "sprechen")!.section)).toBe("2 tasks");
   });
 });
 

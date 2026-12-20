@@ -419,5 +419,53 @@ export const C1_MOCK_1: MockExam = {
         },
       ],
     },
+    {
+      id: "sprechen",
+      title: "Speaking",
+      titleDe: "Sprechen",
+      minutes: 25,
+      parts: [],
+      speaking: [
+        {
+          id: "c1-1-s1",
+          title: "Teil 1",
+          kind: "monologue",
+          textType: "presentation (Vortrag)",
+          register: "formal",
+          situation:
+            "Halten Sie einen Vortrag zur Frage: „Sollte der Staat gesunde Ernährung stärker fördern, zum Beispiel durch eine Zuckersteuer?“. Sprechen Sie etwa vier Minuten.",
+          points: [
+            "Erläutern Sie die Ausgangslage.",
+            "Stellen Sie verschiedene Maßnahmen vor.",
+            "Wägen Sie Vor- und Nachteile dieser Maßnahmen ab.",
+            "Beziehen Sie begründet Stellung.",
+          ],
+          seconds: 240,
+          minutes: 15,
+        },
+        {
+          id: "c1-1-s2",
+          title: "Teil 2",
+          kind: "dialogue",
+          textType: "discussion with a partner",
+          register: "formal",
+          situation:
+            "Diskutieren Sie mit Ihrem Gesprächspartner über die Frage: „Sollten wir in Zukunft bis 70 arbeiten?“. Er spricht zuerst. Vertreten Sie Ihre Position, gehen Sie auf seine Argumente ein und versuchen Sie, zu einem Ergebnis zu kommen.",
+          points: [
+            "Vertreten Sie Ihre Position mit Argumenten.",
+            "Gehen Sie auf die Argumente Ihres Partners ein.",
+            "Entwickeln Sie einen Lösungsvorschlag.",
+          ],
+          examiner: [
+            "Viele Fachleute sagen, dass wir künftig länger arbeiten müssen, weil die Gesellschaft altert. Halten Sie ein höheres Rentenalter für gerecht?",
+            "Man könnte aber einwenden, dass ein Dachdecker mit 67 körperlich kaum noch arbeiten kann, während eine Juristin problemlos weitermachen könnte. Wäre ein flexibles Rentenalter je nach Beruf eine Lösung?",
+            "Und welche Rolle sollten Zuwanderung und Weiterbildung dabei spielen?",
+            "Wenn Sie eine Reform gestalten dürften – was wäre Ihr wichtigster Punkt?",
+          ],
+          seconds: 50,
+          minutes: 10,
+        },
+      ],
+    },
   ],
 };

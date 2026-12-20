@@ -422,5 +422,67 @@ export const B1_MOCK_1: MockExam = {
         },
       ],
     },
+    {
+      id: "sprechen",
+      title: "Speaking",
+      titleDe: "Sprechen",
+      minutes: 20,
+      parts: [],
+      speaking: [
+        {
+          id: "b1-1-s1",
+          title: "Teil 1",
+          kind: "dialogue",
+          textType: "planning something together with a colleague",
+          register: "informal",
+          situation:
+            "Ihre Kollegin Anna hat am Freitag Geburtstag. Sie und Ihr Kollege Max möchten eine kleine Feier im Büro organisieren. Max spricht zuerst. Machen Sie Vorschläge und reagieren Sie auf seine Vorschläge.",
+          points: ["Wann soll die Feier stattfinden?", "Essen und Getränke", "Geschenk", "Wer macht was?"],
+          examiner: [
+            "Hallo! Anna hat ja am Freitag Geburtstag. Wollen wir für sie im Büro etwas organisieren?",
+            "Schön. Wann passt es dir am besten? Ich finde, in der Mittagspause ist es am einfachsten.",
+            "Und was machen wir mit dem Essen? Sollen wir einen Kuchen backen oder etwas bestellen?",
+            "Wer kümmert sich um das Geschenk? Ich habe diese Woche leider wenig Zeit.",
+            "Okay. Sollen wir die anderen Kollegen auch noch fragen, ob sie mitmachen?",
+          ],
+          seconds: 30,
+          minutes: 7,
+        },
+        {
+          id: "b1-1-s2",
+          title: "Teil 2",
+          kind: "monologue",
+          textType: "short presentation on a topic",
+          register: "neutral",
+          situation:
+            "Präsentieren Sie das Thema „Sollte man im Urlaub für die Arbeit erreichbar sein?“. Sprechen Sie etwa drei Minuten.",
+          points: [
+            "Stellen Sie Ihr Thema vor und erklären Sie, wie Ihre Präsentation aufgebaut ist.",
+            "Berichten Sie von Ihrer Situation oder einem Erlebnis.",
+            "Beschreiben Sie, wie es in Ihrem Heimatland ist.",
+            "Nennen Sie Vor- und Nachteile und sagen Sie Ihre Meinung.",
+            "Beenden Sie Ihre Präsentation und bedanken Sie sich.",
+          ],
+          seconds: 180,
+          minutes: 8,
+        },
+        {
+          id: "b1-1-s3",
+          title: "Teil 3",
+          kind: "dialogue",
+          textType: "answering questions about your presentation",
+          register: "neutral",
+          situation:
+            "Ihre Prüferin hat Ihre Präsentation gehört und stellt Ihnen Fragen dazu. Antworten Sie ausführlich.",
+          points: ["Beantworten Sie die Fragen.", "Begründen Sie Ihre Antworten."],
+          examiner: [
+            "Vielen Dank für Ihre Präsentation. Lesen Sie selbst im Urlaub berufliche E-Mails? Warum oder warum nicht?",
+            "Was könnten Firmen tun, damit Mitarbeiter im Urlaub wirklich eine Pause machen?",
+          ],
+          seconds: 40,
+          minutes: 5,
+        },
+      ],
+    },
   ],
 };

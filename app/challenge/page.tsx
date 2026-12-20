@@ -8,6 +8,7 @@ import { PageHeader } from "@/components/public/page-header";
 import { TodayChallengeCard } from "@/components/public/today-challenge-card";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx, TxAny } from "@/components/site/tx";
 
 export const metadata: Metadata = {
   title: "German pronunciation challenge: can you say these long words?",
@@ -25,16 +26,18 @@ export default function ChallengeIndexPage() {
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
-          back={{ href: "/", label: "Home" }}
-          eyebrow="Say-it challenge · pronunciation"
-          title="German is easy, right? 🇩🇪"
-          description="Long German work words, built up one piece at a time. Listen, say it, and let your browser score your pronunciation. 99% of learners get stuck on the last step. Can you do it?"
+          back={{ href: "/", label: <Tx en="Home" /> }}
+          eyebrow={<Tx en="Say-it challenge · pronunciation" />}
+          title={<Tx en="German is easy, right? 🇩🇪" />}
+          description={
+            <Tx en="Long German work words, built up one piece at a time. Listen, say it, and let your browser score your pronunciation. 99% of learners get stuck on the last step. Can you do it?" />
+          }
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto mb-8">
             <TodayChallengeCard />
             <h2 className="mt-10 text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
-              All challenges ({CHALLENGES.length})
+              <Tx en="All challenges ({n})" vars={{ n: CHALLENGES.length }} />
             </h2>
           </div>
           <ul className="max-w-3xl mx-auto grid gap-4">
@@ -43,10 +46,10 @@ export default function ChallengeIndexPage() {
                 <Link href={challengePath(c.slug)} className={cardLink}>
                   <div className="min-w-0">
                     <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-                      {c.trade} · {c.steps.length} steps
+                      <TxAny en={c.trade} /> · <Tx en="{n} steps" vars={{ n: c.steps.length }} />
                       {c.badge ? (
                         <span className="ml-2 whitespace-nowrap rounded-full bg-[#FFF1EC] px-2 py-0.5 text-[#D9482A] normal-case tracking-normal">
-                          {c.badge}
+                          <TxAny en={c.badge} />
                         </span>
                       ) : null}
                     </p>

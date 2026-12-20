@@ -15,6 +15,10 @@ import {
 import { speakGerman } from "@/lib/public/speech";
 import { SITE_URL } from "@/lib/public/site-url";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 
 const BLUE = "#2546E8";
 const ORANGE = "#FF633D";
@@ -239,6 +243,8 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
     [],
   );
 
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const shareUrl = `${SITE_URL}${challengePath(challenge.slug)}`;
   const best = Math.max(attempts.word?.score ?? 0, attempts.sentence?.score ?? 0);
 
@@ -295,7 +301,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
   const stop = () => recRef.current?.stop();
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" lang={lang === "en" ? undefined : lang}>
       {/* Step 1: build the word */}
       <section className={card} aria-labelledby="build">
         <div className="mb-5 flex items-center gap-3">
@@ -303,10 +309,10 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
             1
           </span>
           <h2 id="build" className="text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
-            Build the word, step by step
+            {tx("Build the word, step by step")}
           </h2>
         </div>
-        <p className="mb-4 text-[14px] text-[#686863]">Tap each step to hear it. Say it out loud after the voice.</p>
+        <p className="mb-4 text-[14px] text-[#686863]">{tx("Tap each step to hear it. Say it out loud after the voice.")}</p>
 
         <ol className="space-y-2.5">
           {challenge.steps.map((s, i) => (
@@ -326,7 +332,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                   </span>
                   <span className="block text-[14px] text-[#686863]">= {s.en}</span>
                 </span>
-                {i < revealed ? <Check size={16} className="shrink-0 text-[#157A45]" aria-label="Heard" /> : null}
+                {i < revealed ? <Check size={16} className="shrink-0 text-[#157A45]" aria-label={tx("Heard")} /> : null}
               </button>
             </li>
           ))}
@@ -341,16 +347,19 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
             2
           </span>
           <h2 id="say" className="text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
-            Now you say it
+            {tx("Now you say it")}
           </h2>
         </div>
 
         {!supported ? (
           <p className="rounded-xl bg-[#F5F5F1] p-4 text-[14px] text-[#4A4A46]">
             <MicOff size={16} className="mr-1.5 inline" aria-hidden />
-            This browser can&apos;t listen to your voice. Open this page in <strong>Chrome</strong> (Android or
-            computer) or <strong>Safari</strong> (iPhone) to get your score. You can still practise with the audio
-            above.
+            {withNodes(
+              tx(
+                "This browser can't listen to your voice. Open this page in {chrome} (Android or computer) or {safari} (iPhone) to get your score. You can still practise with the audio above.",
+              ),
+              { chrome: <strong>Chrome</strong>, safari: <strong>Safari</strong> },
+            )}
           </p>
         ) : (
           <div className="space-y-4">
@@ -362,13 +371,13 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
               return (
                 <div key={which} className="rounded-xl border border-[#EAEAE5] p-4">
                   <p className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-                    {which === "word" ? "Level 1 · The word" : "Level 2 · The real sentence"}
+                    {tx(which === "word" ? "Level 1 · The word" : "Level 2 · The real sentence")}
                   </p>
                   <div className="mt-1 flex items-start gap-1">
                     <p className="min-w-0 flex-1 break-words text-[20px] font-bold text-[#191919]" lang="de">
                       {text}
                     </p>
-                    <SpeakButton text={text} label={`Listen to ${text}`} color={BLUE} size={18} rate={0.85} />
+                    <SpeakButton text={text} label={tx("Listen to {word}", { word: text })} color={BLUE} size={18} rate={0.85} />
                   </div>
                   {which === "sentence" ? <p className="text-[14px] text-[#686863]">{challenge.sentenceEn}</p> : null}
 
@@ -379,7 +388,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                         onClick={stop}
                         className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#C42B1C] px-5 text-[14px] font-semibold text-white"
                       >
-                        <Square size={14} /> Listening… tap to stop
+                        <Square size={14} /> {tx("Listening… tap to stop")}
                       </button>
                     ) : (
                       <button
@@ -389,7 +398,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                         className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#1C3AD2] disabled:opacity-50"
                       >
                         {attempt ? <RotateCcw size={15} /> : <Mic size={15} />}{" "}
-                        {attempt ? "Try again" : "Record yourself"}
+                        {tx(attempt ? "Try again" : "Record yourself")}
                       </button>
                     )}
                     {attempt && !listening ? (
@@ -399,7 +408,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                         onClick={() => void shareStoryImage(challenge, best)}
                         className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#EAEAE5] px-4 text-[14px] font-semibold text-[#191919] transition-colors hover:bg-[#F5F5F1]"
                       >
-                        <Share2 size={15} /> Share score
+                        <Share2 size={15} /> {tx("Share score")}
                       </button>
                     ) : null}
                   </div>
@@ -408,10 +417,12 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
                     <div className="mt-4 flex items-center gap-4" aria-live="polite">
                       <ScoreRing score={attempt.score} />
                       <div className="min-w-0">
-                        <p className="text-[18px] font-bold text-[#191919]">{verdict.title}</p>
-                        <p className="text-[14px] text-[#4A4A46]">{verdict.note}</p>
+                        <p className="text-[18px] font-bold text-[#191919]" lang="de">
+                          {verdict.title}
+                        </p>
+                        <p className="text-[14px] text-[#4A4A46]">{anyPhrase(verdict.note, lang)}</p>
                         <p className="mt-1 break-words text-[13px] text-[#8A8A84]">
-                          We heard: <span lang="de">„{attempt.heard || "…"}“</span>
+                          {tx("We heard:")} <span lang="de">„{attempt.heard || "…"}“</span>
                         </p>
                       </div>
                     </div>
@@ -421,12 +432,11 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
             })}
             {error ? (
               <p role="alert" className="rounded-xl bg-[#FDECEA] p-3 text-[14px] text-[#8C1D12]">
-                {error}
+                {anyPhrase(error, lang)}
               </p>
             ) : null}
             <p className="text-[12px] text-[#8A8A84]">
-              Your voice is checked by your browser&apos;s speech recognition. WortSchicht doesn&apos;t record or store
-              it.
+              {tx("Your voice is checked by your browser's speech recognition. WortSchicht doesn't record or store it.")}
             </p>
           </div>
         )}
@@ -436,16 +446,16 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
       {best > 0 ? (
         <section className={cn(card, "text-center")} aria-labelledby="share">
           <h2 id="share" className="text-[19px] font-bold tracking-[-0.02em] text-[#191919]">
-            Your best: {best}% 🏆
+            {tx("Your best: {n}% 🏆", { n: best })}
           </h2>
-          <p className="mt-1 text-[14px] text-[#686863]">Challenge your friends. Who can say it better?</p>
+          <p className="mt-1 text-[14px] text-[#686863]">{tx("Challenge your friends. Who can say it better?")}</p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button
               type="button"
               onClick={() => void shareStoryImage(challenge, best)}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 text-[14px] font-semibold text-white hover:bg-[#1C3AD2]"
             >
-              <Download size={15} /> Story image
+              <Download size={15} /> {tx("Story image")}
             </button>
             <a
               href={`https://wa.me/?text=${encodeURIComponent(shareChallengeText(challenge, best, shareUrl))}`}
@@ -453,7 +463,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
               rel="noopener noreferrer"
               className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#EAEAE5] px-4 text-[14px] font-semibold text-[#191919] hover:bg-[#F5F5F1]"
             >
-              <Share2 size={15} /> Share on WhatsApp
+              <Share2 size={15} /> {tx("Share on WhatsApp")}
             </a>
           </div>
         </section>

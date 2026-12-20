@@ -65,3 +65,9 @@ export function withNodes(text: string, nodes: Record<string, React.ReactNode>):
     i % 2 === 1 ? <Fragment key={i}>{nodes[part] ?? `{${part}}`}</Fragment> : part,
   );
 }
+
+/** "Say-it challenge · Nursing" with the trade in the learner's language. */
+export function TxTrade({ trade }: { trade: string }) {
+  const lang = useSiteLang();
+  return <Lang lang={lang} text={phrase("Say-it challenge · {trade}", lang, { trade: anyPhrase(trade, lang) })} />;
+}

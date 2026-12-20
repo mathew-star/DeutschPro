@@ -54,6 +54,7 @@ export default async function MockExamPage({ params }: Props) {
           <div className="max-w-3xl mx-auto">
             <ExamOverview
               mockSlug={m.slug}
+              level={m.level}
               sections={m.sections.map((s) => ({
                 id: s.id,
                 title: s.title,

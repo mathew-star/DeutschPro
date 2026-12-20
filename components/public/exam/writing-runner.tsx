@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Clock, Loader2, Play, RotateCcw, Send, X } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { BOTTOM_BAR, PANEL, PANEL_BUTTON, PANEL_MUTED } from "../practice-styles";
-import { PASS_RATE, mockExamPath, percent, type ExamSection, type WritingTask } from "@/lib/public/exam";
+import { PASS_RATE, mockExamPath, percent, type ExamLevel, type ExamSection, type WritingTask } from "@/lib/public/exam";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
 import { useSiteLang } from "@/lib/public/site-lang";
 import { phrase, type Phrase } from "@/lib/public/phrases";
@@ -31,11 +31,12 @@ function clock(seconds: number): string {
 interface Props {
   mockSlug: string;
   mockTitle: string;
+  level: ExamLevel;
   section: ExamSection;
 }
 
 /** The timed writing part: write the tasks, hand in, get AI marks and corrections per task. */
-export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
+export function WritingRunner({ mockSlug, mockTitle, level, section }: Props) {
   const tasks = section.writing ?? [];
   const [phase, setPhase] = useState<Phase>("intro");
   const [texts, setTexts] = useState<string[]>(() => tasks.map(() => ""));
@@ -213,7 +214,8 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
           </p>
           <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
             {tx(
-              "Marked by AI against the usual B1 criteria. Read the corrections for each task below, then compare your text with the improved version.",
+              "Marked by AI against the usual {level} criteria. Read the corrections for each task below, then compare your text with the improved version.",
+              { level },
             )}
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
@@ -279,8 +281,8 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
           {tx(
-            "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam. AI marking can be wrong; use it as a guide.",
-            { title: anyPhrase(mockTitle, lang) },
+            "{title} is WortSchicht practice material in the style of {level} exams. It is not an official Goethe-Institut or telc exam. AI marking can be wrong; use it as a guide.",
+            { title: anyPhrase(mockTitle, lang), level },
           )}
         </p>
       ) : null}

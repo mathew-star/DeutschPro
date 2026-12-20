@@ -14,6 +14,7 @@ import {
   sectionQuestions,
   splitGapText,
   type ExamGroup,
+  type ExamLevel,
   type ExamQuestion,
   type ExamSection,
   type SectionScore,
@@ -30,6 +31,7 @@ const unbounded = { fontFamily: "var(--font-unbounded), sans-serif" };
 interface Props {
   mockSlug: string;
   mockTitle: string;
+  level: ExamLevel;
   section: ExamSection;
   next: { id: ExamSection["id"]; title: string } | null;
 }
@@ -43,7 +45,7 @@ function clock(seconds: number): string {
 }
 
 /** Runs one timed exam section: intro, questions with a countdown, then the marked result. */
-export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props) {
+export function ExamSectionRunner({ mockSlug, mockTitle, level, section, next }: Props) {
   const questions = useMemo(() => sectionQuestions(section), [section]);
   // Index of each group's first question, so numbering runs on across parts.
   const groupStarts = useMemo(() => {
@@ -286,8 +288,8 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
           {tx(
-            "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam, and the score is only a guide.",
-            { title: anyPhrase(mockTitle, lang) },
+            "{title} is WortSchicht practice material in the style of {level} exams. It is not an official Goethe-Institut or telc exam, and the score is only a guide.",
+            { title: anyPhrase(mockTitle, lang), level },
           )}
         </p>
       ) : null}

@@ -2564,6 +2564,22 @@ export const PHRASES = {
   },
   Less: { ml: "കുറവ്", tr: "Az", bs: "Manje" },
   More: { ml: "കൂടുതൽ", tr: "Çok", bs: "Više" },
+  "Page not found": { ml: "പേജ് കണ്ടെത്തിയില്ല", tr: "Sayfa bulunamadı", bs: "Stranica nije pronađena" },
+  "This page doesn't exist or has moved. Pick up where most people start:": {
+    ml: "ഈ പേജ് നിലവിലില്ല അല്ലെങ്കിൽ മാറ്റിയിരിക്കുന്നു. മിക്കവരും തുടങ്ങുന്നിടത്ത് നിന്ന് തുടരൂ:",
+    tr: "Bu sayfa yok ya da taşındı. Çoğu kişinin başladığı yerden devam edin:",
+    bs: "Ova stranica ne postoji ili je premještena. Nastavite odakle većina počinje:",
+  },
+  "Take a German test": { ml: "ഒരു ജർമ്മൻ ടെസ്റ്റ് എടുക്കൂ", tr: "Almanca testi yap", bs: "Uradi test njemačkog" },
+  "Browse vocabulary": { ml: "വാക്കുകൾ കാണൂ", tr: "Kelimelere göz at", bs: "Pregledaj vokabular" },
+  "Result not found": { ml: "ഫലം കണ്ടെത്തിയില്ല", tr: "Sonuç bulunamadı", bs: "Rezultat nije pronađen" },
+  "This result link is invalid, or the test was never finished. Results are only saved after you submit the last question.":
+    {
+      ml: "ഈ ഫല ലിങ്ക് അസാധുവാണ്, അല്ലെങ്കിൽ ടെസ്റ്റ് പൂർത്തിയാക്കിയില്ല. അവസാന ചോദ്യം സമർപ്പിച്ചതിന് ശേഷമേ ഫലങ്ങൾ സേവ് ചെയ്യൂ.",
+      tr: "Bu sonuç bağlantısı geçersiz ya da test hiç bitirilmedi. Sonuçlar yalnızca son soruyu gönderdikten sonra kaydedilir.",
+      bs: "Ovaj link rezultata nije ispravan ili test nije završen. Rezultati se spremaju tek nakon što pošaljete posljednje pitanje.",
+    },
+  "Start a new test": { ml: "പുതിയ ടെസ്റ്റ് തുടങ്ങൂ", tr: "Yeni test başlat", bs: "Započni novi test" },
   Beginner: { ml: "തുടക്കക്കാർ", tr: "Başlangıç", bs: "Početni" },
   Elementary: { ml: "പ്രാഥമികം", tr: "Temel", bs: "Osnovni" },
   Intermediate: { ml: "ഇടത്തരം", tr: "Orta", bs: "Srednji" },

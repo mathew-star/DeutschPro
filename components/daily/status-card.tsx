@@ -7,10 +7,9 @@ import { GoalRing, card } from "@/components/daily/ui";
 import { useSiteLang } from "@/lib/public/site-lang";
 import { phrase, type Phrase } from "@/lib/public/phrases";
 import type { SiteLang } from "@/lib/public/site-langs";
+import { weekdayName, weekdayOfKey } from "@/lib/public/date-names";
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
-const weekdayFormat = (lang: SiteLang) =>
-  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { weekday: "long", timeZone: "UTC" });
 
 /** "12 days in a row", with the number large: split around `{n}` so the number keeps its own style. */
 function StreakCount({ n, lang }: { n: number; lang: SiteLang }) {
@@ -104,14 +103,14 @@ export function AccountStatusCard({ me, username }: { me: DailyMeView; username:
                 {d.done ? <Flame size={14} aria-hidden /> : null}
                 <span className="sr-only">
                   {tx(d.done ? "{day}: practised" : d.future ? "{day}: coming" : "{day}: missed", {
-                    day: weekdayFormat(lang).format(new Date(`${d.day}T00:00:00Z`)),
+                    day: weekdayName(weekdayOfKey(d.day), lang),
                   })}
                 </span>
               </span>
               <span className="text-[11px] font-semibold text-[#8A8A84]" aria-hidden>
                 {lang === "en"
                   ? WEEKDAYS[i]
-                  : new Intl.DateTimeFormat(lang, { weekday: "narrow", timeZone: "UTC" }).format(new Date(`${d.day}T00:00:00Z`))}
+                  : weekdayName(weekdayOfKey(d.day), lang).slice(0, 1).toLocaleUpperCase(lang)}
               </span>
             </li>
           ))}

@@ -1,0 +1,86 @@
+import type { SiteLang } from "@/lib/public/site-langs";
+
+/**
+ * Month and weekday names for the site languages. Written out because some
+ * browsers report Bosnian support but print "M01" for month names.
+ */
+const MONTHS: Record<SiteLang, string[]> = {
+  en: [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ],
+  ml: [
+    "ജനുവരി",
+    "ഫെബ്രുവരി",
+    "മാർച്ച്",
+    "ഏപ്രിൽ",
+    "മേയ്",
+    "ജൂൺ",
+    "ജൂലൈ",
+    "ഓഗസ്റ്റ്",
+    "സെപ്റ്റംബർ",
+    "ഒക്ടോബർ",
+    "നവംബർ",
+    "ഡിസംബർ",
+  ],
+  tr: ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"],
+  bs: [
+    "januar",
+    "februar",
+    "mart",
+    "april",
+    "maj",
+    "juni",
+    "juli",
+    "august",
+    "septembar",
+    "oktobar",
+    "novembar",
+    "decembar",
+  ],
+};
+
+/** Monday first. */
+const WEEKDAYS: Record<SiteLang, string[]> = {
+  en: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+  ml: ["തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി", "ഞായർ"],
+  tr: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
+  bs: ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"],
+};
+
+/** 0 = January. */
+export function monthName(month: number, lang: SiteLang): string {
+  return MONTHS[lang][month];
+}
+
+/** 0 = Monday. */
+export function weekdayName(day: number, lang: SiteLang): string {
+  return WEEKDAYS[lang][day];
+}
+
+/** Weekday of a "YYYY-MM-DD" day key, Monday = 0. */
+export function weekdayOfKey(key: string): number {
+  return (new Date(`${key}T00:00:00Z`).getUTCDay() + 6) % 7;
+}
+
+/** "Sunday, 20 December" in the learner's language (the order each language uses). */
+export function longDate(key: string, lang: SiteLang): string {
+  const d = new Date(`${key}T00:00:00Z`);
+  const day = d.getUTCDate();
+  const wd = weekdayName(weekdayOfKey(key), lang);
+  const month = monthName(d.getUTCMonth(), lang);
+  if (lang === "en") return `${wd} ${day} ${month}`;
+  if (lang === "tr") return `${day} ${month}, ${wd}`;
+  if (lang === "bs") return `${wd}, ${day}. ${month}`;
+  return `${month} ${day}, ${wd}`;
+}

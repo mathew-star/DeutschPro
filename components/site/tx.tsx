@@ -71,3 +71,11 @@ export function TxTrade({ trade }: { trade: string }) {
   const lang = useSiteLang();
   return <Lang lang={lang} text={phrase("Say-it challenge · {trade}", lang, { trade: anyPhrase(trade, lang) })} />;
 }
+
+/** Translated text where **pieces** are bold (German examples, key words). */
+export function TxRich({ en }: { en: Phrase }) {
+  const lang = useSiteLang();
+  const parts = phrase(en, lang).split("**");
+  const nodes = parts.map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
+  return lang === "en" ? <>{nodes}</> : <span lang={lang}>{nodes}</span>;
+}

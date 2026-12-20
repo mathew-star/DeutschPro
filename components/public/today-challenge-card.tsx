@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CalendarDays, Mic } from "lucide-react";
 import { challengeOfTheDay, challengePath, wordPieces } from "@/lib/public/challenge";
 import { dayKey } from "@/lib/public/daily";
+import { longDate } from "@/lib/public/date-names";
 import { useSiteLang } from "@/lib/public/site-lang";
 import { phrase, type Phrase } from "@/lib/public/phrases";
 
@@ -24,11 +25,7 @@ export function TodayChallengeCard() {
   }
 
   const c = challengeOfTheDay(key);
-  const date = new Date(`${key}T12:00:00`).toLocaleDateString(lang === "en" ? "en-GB" : lang, {
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-  });
+  const date = longDate(key, lang);
 
   return (
     <Link

@@ -61,7 +61,8 @@ export function splitGapText(text: string): (string | number)[] {
 
 /** Short size line for a section: "15 questions" or "3 tasks". */
 export function sectionSummary(section: ExamSection): string {
-  if (section.writing) return `${section.writing.length} ${section.writing.length === 1 ? "task" : "tasks"}`;
+  const tasks = section.speaking ?? section.writing;
+  if (tasks) return `${tasks.length} ${tasks.length === 1 ? "task" : "tasks"}`;
   const n = sectionQuestions(section).length;
   return `${n} ${n === 1 ? "question" : "questions"}`;
 }

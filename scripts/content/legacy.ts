@@ -251,7 +251,10 @@ export function buildLegacyContent(): ContentSeed {
     description: mock.description,
     passPercent: Math.round(PASS_RATE * 100),
     sortOrder: i,
-    sections: mock.sections.map((section, si) => ({
+    // Speaking is marked live from the browser; the content database has no table for it.
+    sections: mock.sections
+      .filter((section): section is typeof section & { id: ExamSectionSeed["section"] } => section.id !== "sprechen")
+      .map((section, si) => ({
       section: section.id,
       title: section.title,
       titleDe: section.titleDe,

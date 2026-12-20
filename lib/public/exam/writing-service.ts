@@ -14,7 +14,7 @@ import {
 } from "./writing";
 
 /** What each level expects, in the words an examiner would use. */
-const LEVEL_GUIDE: Record<ExamLevel, { exams: string; coherence: string; grammar: string }> = {
+export const LEVEL_GUIDE: Record<ExamLevel, { exams: string; coherence: string; grammar: string }> = {
   A1: {
     exams: "Goethe-Zertifikat A1: Start Deutsch 1 and telc Deutsch A1",
     coherence: "simple sentences joined with und, aber, oder; a greeting and a closing.",
@@ -74,7 +74,7 @@ Reply with JSON only, no markdown, exactly this shape:
 }
 
 /** Language names as the model should read them; Bosnian also serves Croatian and Serbian readers. */
-const FEEDBACK_LANGUAGE: Record<SiteLang, string> = {
+export const FEEDBACK_LANGUAGE: Record<SiteLang, string> = {
   en: "English",
   ml: "Malayalam (in Malayalam script; German words may stay in German)",
   tr: "Turkish",

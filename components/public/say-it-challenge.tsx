@@ -13,6 +13,14 @@ import {
   type SayItChallenge,
 } from "@/lib/public/challenge";
 import { speakGerman } from "@/lib/public/speech";
+import {
+  RECOGNITION_ERRORS,
+  RECOGNITION_FALLBACK_ERROR,
+  canRecognise,
+  recognitionCtor,
+  subscribeRecognition,
+  type Recognition,
+} from "@/lib/public/recognition";
 import { SITE_URL } from "@/lib/public/site-url";
 import { cn } from "@/lib/utils";
 import { useSiteLang } from "@/lib/public/site-lang";
@@ -25,57 +33,13 @@ const ORANGE = "#FF633D";
 const STEP_COLORS = ["#2546E8", "#FF633D", "#16A06A", "#8B4DE8", "#E0A800"];
 const card = "rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-7 shadow-[0_1px_2px_rgba(25,25,25,0.05)]";
 
-/* Minimal typing for the Web Speech recognition API, which TypeScript's DOM lib does not ship. */
-interface RecognitionAlternative {
-  transcript: string;
-}
-interface RecognitionEvent {
-  results: ArrayLike<ArrayLike<RecognitionAlternative>>;
-}
-
 /** Stop listening this long after the last thing heard, so a short pause doesn't cut the learner off. */
 const SILENCE_MS = 2000;
 /** Never listen longer than this, in case the browser never goes quiet. */
 const MAX_LISTEN_MS = 15000;
-interface Recognition {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  continuous: boolean;
-  onresult: ((e: RecognitionEvent) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  stop(): void;
-  abort(): void;
-}
-type RecognitionCtor = new () => Recognition;
-
-function recognitionCtor(): RecognitionCtor | null {
-  if (typeof window === "undefined") return null;
-  const w = window as unknown as {
-    SpeechRecognition?: RecognitionCtor;
-    webkitSpeechRecognition?: RecognitionCtor;
-  };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-}
-
-const subscribe = () => () => {};
-const canRecognise = () => recognitionCtor() !== null;
-
 type Target = "word" | "sentence";
 type Attempt = { score: number; heard: string };
 type MicState = "idle" | "listening" | "error";
-
-const ERROR_TEXT: Record<string, string> = {
-  "not-allowed":
-    "Microphone access was blocked. Allow the microphone for this site in your browser settings, then try again.",
-  "service-not-allowed":
-    "Microphone access was blocked. Allow the microphone for this site in your browser settings, then try again.",
-  "no-speech": "We didn't hear anything. Hold the phone closer and speak after you tap the button.",
-  "audio-capture": "No microphone was found. Check that one is connected.",
-  network: "Speech recognition needs an internet connection. Check your connection and try again.",
-};
 
 /** Shows one step of the word, each piece in the colour of the step that added it. */
 function ChainWord({ challenge, upTo }: { challenge: SayItChallenge; upTo: number }) {
@@ -220,7 +184,7 @@ async function shareStoryImage(challenge: SayItChallenge, score: number): Promis
 }
 
 export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge }) {
-  const supported = useSyncExternalStore(subscribe, canRecognise, () => false);
+  const supported = useSyncExternalStore(subscribeRecognition, canRecognise, () => false);
   const [revealed, setRevealed] = useState(0);
   const [mic, setMic] = useState<MicState>("idle");
   const [target, setTarget] = useState<Target>("word");
@@ -275,7 +239,7 @@ export function SayItChallengeRunner({ challenge }: { challenge: SayItChallenge 
     rec.onerror = (e) => {
       if (e.error === "aborted") return;
       clearTimers();
-      setError(ERROR_TEXT[e.error] ?? "Something went wrong with the microphone. Please try again.");
+      setError(RECOGNITION_ERRORS[e.error] ?? RECOGNITION_FALLBACK_ERROR);
       setMic("error");
     };
     rec.onend = () => {

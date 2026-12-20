@@ -25,7 +25,7 @@ export default function ExamIndexPage() {
           eyebrow={<Tx en="Mock exams · A1 to C1" />}
           title={<Tx en="Practise the real exam, part by part" />}
           description={
-            <Tx en="Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part." />
+            <Tx en="Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing and speaking with corrections, with a result for each part." />
           }
         />
 
@@ -80,7 +80,7 @@ export default function ExamIndexPage() {
                   <Tx en="Coming next" />
                 </h2>
                 <p>
-                  <Tx en="Speaking practice, more mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege." />
+                  <Tx en="More mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege." />
                 </p>
               </div>
               <div>

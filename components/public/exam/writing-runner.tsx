@@ -368,7 +368,8 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
   );
 }
 
-function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
+/** Feedback for one task; speaking passes its own hint per criterion. */
+export function TaskFeedback({ feedback: f, hints }: { feedback: WritingFeedback; hints?: Partial<Record<string, string>> }) {
   const lang = useSiteLang();
   const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   return (
@@ -397,7 +398,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
               ))}
             </div>
             <p className="mt-1 text-[11px]" style={{ color: t.graphite }}>
-              {anyPhrase(c.hint, lang)}
+              {anyPhrase(hints?.[c.key] ?? c.hint, lang)}
             </p>
           </div>
         ))}

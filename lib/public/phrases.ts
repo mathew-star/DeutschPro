@@ -3284,16 +3284,16 @@ export const PHRASES = {
     tr: "Deneme sınavları · A1'den C1'e",
     bs: "Probni ispiti · od A1 do C1",
   },
-  "Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part.":
+  "Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing and speaking with corrections, with a result for each part.":
     {
-      ml: "Goethe-Zertifikat, telc പോലുള്ള ജർമ്മൻ പരീക്ഷകളുടെ രീതിയിൽ A1 മുതൽ C1 വരെയുള്ള സമയബന്ധിത മോക്ക് പരീക്ഷകൾ. വായന, കേൾവി, വ്യാകരണം ഉടനെ മാർക്ക് ചെയ്യും, എഴുത്ത് AI തിരുത്തലുകളോടെ മാർക്ക് ചെയ്യും, ഓരോ ഭാഗത്തിനും ഫലം ലഭിക്കും.",
-      tr: "Goethe-Zertifikat ve telc gibi Almanca sınavlar tarzında A1'den C1'e süreli deneme sınavları. Okuma, dinleme ve dilbilgisi hemen puanlanır; yazını yapay zekâ düzeltmelerle puanlar ve her bölüm için bir sonuç alırsın.",
-      bs: "Probni ispiti s vremenskim ograničenjem od A1 do C1 u stilu njemačkih ispita kao što su Goethe-Zertifikat i telc. Čitanje, slušanje i gramatika se ocjenjuju odmah, a vaše pisanje ocjenjuje AI s ispravkama, uz rezultat za svaki dio.",
+      ml: "Goethe-Zertifikat, telc പോലുള്ള ജർമ്മൻ പരീക്ഷകളുടെ രീതിയിൽ A1 മുതൽ C1 വരെയുള്ള സമയബന്ധിത മോക്ക് പരീക്ഷകൾ. വായന, കേൾവി, വ്യാകരണം ഉടനെ മാർക്ക് ചെയ്യും, എഴുത്തും സംസാരവും AI തിരുത്തലുകളോടെ മാർക്ക് ചെയ്യും, ഓരോ ഭാഗത്തിനും ഫലം ലഭിക്കും.",
+      tr: "Goethe-Zertifikat ve telc gibi Almanca sınavlar tarzında A1'den C1'e süreli deneme sınavları. Okuma, dinleme ve dilbilgisi hemen puanlanır; yazını ve konuşmanı yapay zekâ düzeltmelerle puanlar ve her bölüm için bir sonuç alırsın.",
+      bs: "Probni ispiti s vremenskim ograničenjem od A1 do C1 u stilu njemačkih ispita kao što su Goethe-Zertifikat i telc. Čitanje, slušanje i gramatika se ocjenjuju odmah, a vaše pisanje i govor ocjenjuje AI s ispravkama, uz rezultat za svaki dio.",
     },
-  "Speaking practice, more mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.": {
-    ml: "സംസാര പ്രാക്ടീസ്, ഓരോ ലെവലിനും കൂടുതൽ മോക്കുകൾ, telc Deutsch B1·B2 Pflege രീതിയിലുള്ള ഒരു നഴ്സിങ് മോക്ക് പരീക്ഷ.",
-    tr: "Konuşma alıştırması, her seviye için daha fazla deneme ve telc Deutsch B1·B2 Pflege tarzında bir hemşirelik deneme sınavı.",
-    bs: "Vježba govora, još probnih ispita za svaki nivo i probni ispit za njegu u stilu telc Deutsch B1·B2 Pflege.",
+  "More mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.": {
+    ml: "ഓരോ ലെവലിനും കൂടുതൽ മോക്കുകൾ, telc Deutsch B1·B2 Pflege രീതിയിലുള്ള ഒരു നഴ്സിങ് മോക്ക് പരീക്ഷ.",
+    tr: "Her seviye için daha fazla deneme ve telc Deutsch B1·B2 Pflege tarzında bir hemşirelik deneme sınavı.",
+    bs: "Još probnih ispita za svaki nivo i probni ispit za njegu u stilu telc Deutsch B1·B2 Pflege.",
   },
   "Your result · passed": { ml: "നിങ്ങളുടെ ഫലം · പാസ്", tr: "Sonucun · geçtin", bs: "Vaš rezultat · položeno" },
   "Your result · not passed yet": {
@@ -3510,6 +3510,128 @@ export const PHRASES = {
     bs: "Pročitajte pismo. Izaberite pravu riječ za svaku prazninu [1]–[10].",
   },
   "{n} writing task": { ml: "{n} എഴുത്ത് ടാസ്ക്", tr: "{n} yazma görevi", bs: "{n} zadatak pisanja" },
+  Speaking: { ml: "സംസാരം", tr: "Konuşma", bs: "Govor" },
+  "{n} tasks, **{m} minutes** in total, preparation included.": {
+    ml: "{n} ടാസ്കുകൾ, തയ്യാറെടുപ്പ് ഉൾപ്പെടെ ആകെ **{m} മിനിറ്റ്**.",
+    tr: "{n} görev, hazırlık dahil toplam **{m} dakika**.",
+    bs: "{n} zadatka, ukupno **{m} minuta**, uključujući pripremu.",
+  },
+  "Find a quiet place. Tap the microphone, speak German, and tap stop when you are done. Your words appear as text.": {
+    ml: "ശാന്തമായ ഒരു സ്ഥലം കണ്ടെത്തൂ. മൈക്രോഫോൺ ടാപ്പ് ചെയ്ത് ജർമ്മൻ സംസാരിക്കൂ, കഴിഞ്ഞാൽ സ്റ്റോപ്പ് ടാപ്പ് ചെയ്യൂ. നിങ്ങൾ പറഞ്ഞത് ടെക്സ്റ്റായി കാണാം.",
+    tr: "Sessiz bir yer bul. Mikrofona dokun, Almanca konuş ve bitince durdur'a dokun. Söylediklerin metin olarak görünür.",
+    bs: "Pronađite mirno mjesto. Dodirnite mikrofon, govorite njemački i dodirnite stop kada završite. Vaše riječi se pojavljuju kao tekst.",
+  },
+  "In conversations, tap play to hear the examiner first, then answer.": {
+    ml: "സംഭാഷണങ്ങളിൽ, ആദ്യം പ്ലേ ടാപ്പ് ചെയ്ത് പരീക്ഷകൻ പറയുന്നത് കേൾക്കൂ, എന്നിട്ട് മറുപടി പറയൂ.",
+    tr: "Konuşmalarda önce oynat'a dokunup sınav görevlisini dinle, sonra cevap ver.",
+    bs: "U razgovorima prvo dodirnite reprodukciju da čujete ispitivača, a zatim odgovorite.",
+  },
+  "If the text has a recognition mistake, you can correct it before you hand in. Don't write new answers by hand.": {
+    ml: "ടെക്സ്റ്റിൽ തിരിച്ചറിയൽ പിശക് ഉണ്ടെങ്കിൽ, സമർപ്പിക്കുന്നതിന് മുമ്പ് തിരുത്താം. പുതിയ ഉത്തരങ്ങൾ കൈകൊണ്ട് എഴുതരുത്.",
+    tr: "Metinde bir tanıma hatası varsa teslim etmeden önce düzeltebilirsin. Yeni cevapları elle yazma.",
+    bs: "Ako tekst ima grešku u prepoznavanju, možete je ispraviti prije predaje. Nemojte ručno pisati nove odgovore.",
+  },
+  "An AI examiner marks what you said on task, structure, vocabulary and grammar. It only sees the text, so pronunciation is not marked. Its marks are a guide, not an official result.":
+    {
+      ml: "ടാസ്ക്, ഘടന, പദസമ്പത്ത്, വ്യാകരണം എന്നിവയിൽ നിങ്ങൾ പറഞ്ഞത് ഒരു AI പരീക്ഷകൻ മാർക്ക് ചെയ്യും. ടെക്സ്റ്റ് മാത്രമേ കാണൂ, അതുകൊണ്ട് ഉച്ചാരണം മാർക്ക് ചെയ്യില്ല. മാർക്കുകൾ ഒരു സൂചന മാത്രം, ഔദ്യോഗിക ഫലമല്ല.",
+      tr: "Bir yapay zekâ sınav görevlisi söylediklerini görev, yapı, kelime bilgisi ve dilbilgisi açısından puanlar. Yalnızca metni görür, bu yüzden telaffuz puanlanmaz. Puanlar bir göstergedir, resmî sonuç değildir.",
+      bs: "AI ispitivač ocjenjuje ono što ste rekli prema zadatku, strukturi, vokabularu i gramatici. Vidi samo tekst, pa se izgovor ne ocjenjuje. Ocjene su smjernica, a ne službeni rezultat.",
+    },
+  "This browser can't turn speech into text. Open this page in Chrome, Edge or Safari to speak. Here you can only type what you would say.":
+    {
+      ml: "ഈ ബ്രൗസറിന് സംസാരം ടെക്സ്റ്റാക്കാൻ കഴിയില്ല. സംസാരിക്കാൻ ഈ പേജ് Chrome, Edge അല്ലെങ്കിൽ Safari-യിൽ തുറക്കൂ. ഇവിടെ നിങ്ങൾ പറയുന്നത് ടൈപ്പ് ചെയ്യാൻ മാത്രമേ കഴിയൂ.",
+      tr: "Bu tarayıcı konuşmayı metne çeviremiyor. Konuşmak için bu sayfayı Chrome, Edge veya Safari'de aç. Burada yalnızca söyleyeceğini yazabilirsin.",
+      bs: "Ovaj preglednik ne može pretvoriti govor u tekst. Otvorite ovu stranicu u Chromeu, Edgeu ili Safariju da biste govorili. Ovdje možete samo upisati ono što biste rekli.",
+    },
+  "Start speaking ({n} min)": {
+    ml: "സംസാരം തുടങ്ങൂ ({n} മിനിറ്റ്)",
+    tr: "Konuşmaya başla ({n} dk)",
+    bs: "Počnite govoriti ({n} min)",
+  },
+  "Marking your speaking…": {
+    ml: "നിങ്ങളുടെ സംസാരം മാർക്ക് ചെയ്യുന്നു…",
+    tr: "Konuşman puanlanıyor…",
+    bs: "Ocjenjujemo vaš govor…",
+  },
+  "Marked by AI against the usual {level} criteria, from the text of what you said. Read the corrections for each task below, then compare your answers with the model answer.":
+    {
+      ml: "നിങ്ങൾ പറഞ്ഞതിന്റെ ടെക്സ്റ്റിൽ നിന്ന്, സാധാരണ {level} മാനദണ്ഡങ്ങൾ പ്രകാരം AI മാർക്ക് ചെയ്തു. താഴെ ഓരോ ടാസ്കിന്റെയും തിരുത്തലുകൾ വായിക്കൂ, പിന്നെ നിങ്ങളുടെ ഉത്തരങ്ങൾ മാതൃകാ ഉത്തരവുമായി താരതമ്യം ചെയ്യൂ.",
+      tr: "Yapay zekâ, söylediklerinin metninden olağan {level} ölçütlerine göre puanladı. Aşağıda her görevin düzeltmelerini oku, sonra cevaplarını örnek cevapla karşılaştır.",
+      bs: "AI je ocijenio prema uobičajenim {level} kriterijima, na osnovu teksta onoga što ste rekli. Pročitajte ispravke za svaki zadatak ispod, pa uporedite svoje odgovore s modelom odgovora.",
+    },
+  "Speak again": { ml: "വീണ്ടും സംസാരിക്കൂ", tr: "Tekrar konuş", bs: "Govorite ponovo" },
+  "Sprechen · {title} · conversation · {n} min": {
+    ml: "Sprechen · {title} · സംഭാഷണം · {n} മിനിറ്റ്",
+    tr: "Sprechen · {title} · konuşma · {n} dk",
+    bs: "Sprechen · {title} · razgovor · {n} min",
+  },
+  "Sprechen · {title} · about {s} seconds · {n} min": {
+    ml: "Sprechen · {title} · ഏകദേശം {s} സെക്കൻഡ് · {n} മിനിറ്റ്",
+    tr: "Sprechen · {title} · yaklaşık {s} saniye · {n} dk",
+    bs: "Sprechen · {title} · oko {s} sekundi · {n} min",
+  },
+  "Play what the examiner says": {
+    ml: "പരീക്ഷകൻ പറയുന്നത് പ്ലേ ചെയ്യൂ",
+    tr: "Sınav görevlisinin söylediğini oynat",
+    bs: "Reproducirajte ono što ispitivač kaže",
+  },
+  Answer: { ml: "മറുപടി പറയൂ", tr: "Cevap ver", bs: "Odgovorite" },
+  "Add more": { ml: "കൂടുതൽ ചേർക്കൂ", tr: "Daha fazla ekle", bs: "Dodajte još" },
+  "Listening… {time} / about {s} s": {
+    ml: "കേൾക്കുന്നു… {time} / ഏകദേശം {s} സെ",
+    tr: "Dinleniyor… {time} / yaklaşık {s} sn",
+    bs: "Slušam… {time} / oko {s} s",
+  },
+  "Your answer for {title}": {
+    ml: "{title} എന്നതിനുള്ള നിങ്ങളുടെ ഉത്തരം",
+    tr: "{title} için cevabın",
+    bs: "Vaš odgovor za {title}",
+  },
+  "Tap the microphone and speak.": {
+    ml: "മൈക്രോഫോൺ ടാപ്പ് ചെയ്ത് സംസാരിക്കൂ.",
+    tr: "Mikrofona dokun ve konuş.",
+    bs: "Dodirnite mikrofon i govorite.",
+  },
+  "Speaking feedback is not available right now.": {
+    ml: "സംസാര ഫീഡ്ബാക്ക് ഇപ്പോൾ ലഭ്യമല്ല.",
+    tr: "Konuşma geri bildirimi şu anda kullanılamıyor.",
+    bs: "Povratna informacija za govor trenutno nije dostupna.",
+  },
+  "Speaking feedback is temporarily unavailable. Please try again shortly.": {
+    ml: "സംസാര ഫീഡ്ബാക്ക് താൽക്കാലികമായി ലഭ്യമല്ല. അൽപ്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Konuşma geri bildirimi geçici olarak kullanılamıyor. Lütfen birazdan tekrar dene.",
+    bs: "Povratna informacija za govor privremeno nije dostupna. Molimo pokušajte ponovo uskoro.",
+  },
+  "The marking could not finish just now. Your answers are still here; please try again.": {
+    ml: "മാർക്കിങ് ഇപ്പോൾ പൂർത്തിയാക്കാനായില്ല. നിങ്ങളുടെ ഉത്തരങ്ങൾ ഇവിടെത്തന്നെയുണ്ട്; വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Puanlama şu an tamamlanamadı. Cevapların hâlâ burada; lütfen tekrar dene.",
+    bs: "Ocjenjivanje trenutno nije moglo završiti. Vaši odgovori su još ovdje; molimo pokušajte ponovo.",
+  },
+  "The marking could not finish. Your answers are still here; please try again.": {
+    ml: "മാർക്കിങ് പൂർത്തിയാക്കാനായില്ല. നിങ്ങളുടെ ഉത്തരങ്ങൾ ഇവിടെത്തന്നെയുണ്ട്; വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Puanlama tamamlanamadı. Cevapların hâlâ burada; lütfen tekrar dene.",
+    bs: "Ocjenjivanje nije moglo završiti. Vaši odgovori su još ovdje; molimo pokušajte ponovo.",
+  },
+  "No connection. Your answers are still here; check your internet and try again.": {
+    ml: "കണക്ഷൻ ഇല്ല. നിങ്ങളുടെ ഉത്തരങ്ങൾ ഇവിടെത്തന്നെയുണ്ട്; ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Bağlantı yok. Cevapların hâlâ burada; internetini kontrol et ve tekrar dene.",
+    bs: "Nema veze. Vaši odgovori su još ovdje; provjerite internet i pokušajte ponovo.",
+  },
+  "Unknown speaking task.": {
+    ml: "അറിയാത്ത സംസാര ടാസ്ക്.",
+    tr: "Bilinmeyen konuşma görevi.",
+    bs: "Nepoznat zadatak govora.",
+  },
+  "All points covered, fitting answers, right register and length": {
+    ml: "എല്ലാ പോയിന്റുകളും, യോജിച്ച മറുപടികൾ, ശരിയായ ശൈലിയും നീളവും",
+    tr: "Tüm noktalar, uygun cevaplar, doğru üslup ve uzunluk",
+    bs: "Sve tačke obuhvaćene, odgovarajući odgovori, pravi registar i dužina",
+  },
+  "Logical order, linking words, reacting to what was said": {
+    ml: "യുക്തിസഹമായ ക്രമം, ബന്ധിപ്പിക്കുന്ന വാക്കുകൾ, പറഞ്ഞതിനോടുള്ള പ്രതികരണം",
+    tr: "Mantıklı sıra, bağlaçlar, söylenene tepki verme",
+    bs: "Logičan redoslijed, veznici, reagovanje na rečeno",
+  },
 } satisfies Record<string, Entry>;
 
 export type Phrase = keyof typeof PHRASES;

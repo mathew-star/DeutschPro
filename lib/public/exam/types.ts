@@ -1,5 +1,5 @@
-/** Mock exam parts. Writing is marked by the AI; speaking comes later. A1 and A2 have no grammar part. */
-export type ExamSectionId = "lesen" | "hoeren" | "sprachbausteine" | "schreiben";
+/** Mock exam parts. Writing and speaking are marked by the AI. A1 and A2 have no grammar part. */
+export type ExamSectionId = "lesen" | "hoeren" | "sprachbausteine" | "schreiben" | "sprechen";
 
 export interface ExamQuestion {
   /** The question or statement, in German. For gap texts, the gap number is implied by order. */
@@ -63,6 +63,31 @@ export interface WritingTask {
   minutes: number;
 }
 
+/**
+ * One speaking task. The browser turns the learner's speech into text and the
+ * AI marks that transcript, so pronunciation itself is not scored.
+ */
+export interface SpeakingTask {
+  /** Stable id, unique within the mock. */
+  id: string;
+  title: string;
+  /** "monologue": the learner talks alone. "dialogue": an examiner or partner speaks first and the learner answers each line. */
+  kind: "monologue" | "dialogue";
+  /** What the learner does, in English, for the AI examiner (e.g. "short presentation"). */
+  textType: string;
+  register: "informal" | "formal" | "neutral";
+  /** The situation, in German. */
+  situation: string;
+  /** What the learner should cover, in German. */
+  points: string[];
+  /** Dialogue only: what the examiner or partner says, one line per turn, read aloud by the browser. */
+  examiner?: string[];
+  /** Suggested speaking time in seconds: for the whole monologue, or for each answer in a dialogue. */
+  seconds: number;
+  /** Suggested minutes for this task within the section time, preparation included. */
+  minutes: number;
+}
+
 export interface ExamSection {
   id: ExamSectionId;
   title: string;
@@ -72,6 +97,8 @@ export interface ExamSection {
   parts: ExamPart[];
   /** Set only on the writing section. */
   writing?: WritingTask[];
+  /** Set only on the speaking section. */
+  speaking?: SpeakingTask[];
 }
 
 export type ExamLevel = "A1" | "A2" | "B1" | "B2" | "C1";

@@ -464,5 +464,54 @@ export const B2_MOCK_1: MockExam = {
         },
       ],
     },
+    {
+      id: "sprechen",
+      title: "Speaking",
+      titleDe: "Sprechen",
+      minutes: 25,
+      parts: [],
+      speaking: [
+        {
+          id: "b2-1-s1",
+          title: "Teil 1",
+          kind: "monologue",
+          textType: "presentation (Vortrag)",
+          register: "formal",
+          situation:
+            "Halten Sie einen Vortrag zum Thema „Online-Unterricht an Schulen“. Sprechen Sie etwa vier Minuten.",
+          points: [
+            "Beschreiben Sie verschiedene Formen von Online-Unterricht.",
+            "Erläutern Sie eine dieser Formen genauer.",
+            "Nennen Sie Vor- und Nachteile und bewerten Sie diese.",
+            "Beschreiben Sie, wie es in Ihrem Heimatland aussieht.",
+            "Fassen Sie zusammen und sagen Sie Ihre Meinung.",
+          ],
+          seconds: 240,
+          minutes: 15,
+        },
+        {
+          id: "b2-1-s2",
+          title: "Teil 2",
+          kind: "dialogue",
+          textType: "discussion with a partner",
+          register: "neutral",
+          situation:
+            "Diskutieren Sie mit Ihrer Gesprächspartnerin über die Frage: „Sollten Autos aus den Innenstädten verbannt werden?“. Sie spricht zuerst. Begründen Sie Ihre Meinung und gehen Sie auf ihre Argumente ein.",
+          points: [
+            "Äußern Sie Ihre Meinung und begründen Sie sie.",
+            "Reagieren Sie auf die Argumente Ihrer Partnerin.",
+            "Schlagen Sie eine Lösung vor.",
+          ],
+          examiner: [
+            "Ich finde, Autos sollten aus der Innenstadt verschwinden. Die Luft wäre besser, und man hätte mehr Platz für Menschen. Wie sehen Sie das?",
+            "Aber was ist mit Menschen, die schlecht zu Fuß sind, oder mit Handwerkern? Die brauchen doch ihr Auto.",
+            "Das stimmt. Glauben Sie, dass der öffentliche Nahverkehr in den meisten Städten gut genug dafür ist?",
+            "Welche Lösung würden Sie also vorschlagen?",
+          ],
+          seconds: 45,
+          minutes: 10,
+        },
+      ],
+    },
   ],
 };

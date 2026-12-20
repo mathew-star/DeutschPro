@@ -58,6 +58,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mock: mockSlug,
+          lang,
           answers: tasks.map((task, i) => ({ taskId: task.id, text: texts[i].slice(0, WRITING_LIMITS.maxChars) })),
         }),
       });

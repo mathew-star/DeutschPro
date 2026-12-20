@@ -8,7 +8,7 @@ import {
   parseReminderTime,
   suggestReminderMinute,
 } from "@/lib/push/reminder-time";
-import { registerDeviceSchema, updateDeviceSchema } from "@/lib/push/schemas";
+import { deviceStatusRequestSchema, registerDeviceSchema, updateDeviceSchema } from "@/lib/push/schemas";
 
 const word = { article: "die", noun: "Schicht", en: "the shift" };
 
@@ -62,6 +62,28 @@ describe("composeReminder", () => {
     const long = { ...word, en: "x".repeat(400) };
     expect(composeReminder(ctx({ word: long })).body.length).toBeLessThanOrEqual(160);
   });
+
+  it("writes the reminder in the learner's language and keeps the German word", () => {
+    const ml = composeReminder(ctx({ lang: "ml", streak: 5, lastPracticeDay: "2026-12-18", dueCount: 3 }));
+    expect(ml.title).toContain("5 ദിവസത്തെ സ്ട്രീക്ക്");
+    expect(ml.body).toContain("die Schicht (the shift)");
+    expect(ml.body).toContain("ആവർത്തിക്കാൻ 3 വാക്കുകൾ");
+
+    expect(composeReminder(ctx({ lang: "tr", word: null })).title).toBe("Günlük Almancan hazır");
+    expect(composeReminder(ctx({ lang: "tr" })).title).toBe("die Schicht");
+    expect(composeReminder(ctx({ lang: "bs", engagedDay: "2026-12-05" })).title).toBe("Vaš njemački vas čeka");
+  });
+
+  it("uses the right Bosnian plural for words to review", () => {
+    expect(composeReminder(ctx({ lang: "bs", dueCount: 1 })).body).toContain("Za ponavljanje: 1 riječ.");
+    expect(composeReminder(ctx({ lang: "bs", dueCount: 21 })).body).toContain("21 riječ.");
+    expect(composeReminder(ctx({ lang: "bs", dueCount: 11 })).body).toContain("11 riječi.");
+    expect(composeReminder(ctx({ lang: "bs", dueCount: 4 })).body).toContain("4 riječi.");
+  });
+
+  it("keeps English for devices without a language", () => {
+    expect(composeReminder(ctx({ word: null, lang: undefined })).title).toBe("Your daily German is ready");
+  });
 });
 
 describe("reminder times", () => {
@@ -104,6 +126,16 @@ describe("request schemas", () => {
     const auth = { deviceId: "7d0c9b52-55e5-4d3c-9b16-0e8d1f7f6a11", secret: "s".repeat(43) };
     expect(updateDeviceSchema.safeParse(auth).success).toBe(false);
     expect(updateDeviceSchema.safeParse({ ...auth, reminderMinute: 8 * 60 }).success).toBe(true);
+    expect(updateDeviceSchema.safeParse({ ...auth, lang: "ml" }).success).toBe(true);
+  });
+
+  it("takes the site language, English when it is missing", () => {
+    expect(registerDeviceSchema.parse(valid).lang).toBe("en");
+    expect(registerDeviceSchema.parse({ ...valid, lang: "tr" }).lang).toBe("tr");
+    expect(registerDeviceSchema.safeParse({ ...valid, lang: "de" }).success).toBe(false);
+    const status = { deviceId: "7d0c9b52-55e5-4d3c-9b16-0e8d1f7f6a11", secret: "s".repeat(43), timeZone: "Europe/Berlin", status: valid.status };
+    expect(deviceStatusRequestSchema.parse(status).lang).toBeUndefined();
+    expect(deviceStatusRequestSchema.parse({ ...status, lang: "bs" }).lang).toBe("bs");
   });
 });
 

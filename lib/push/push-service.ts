@@ -7,6 +7,7 @@ import { composeReminder, type ReminderContext } from "@/lib/push/compose";
 import { deviceSecretMatches, hashDeviceSecret, newDeviceSecret } from "@/lib/push/device-secret";
 import { fcmCredentials, sendWebPush, type FcmCredentials, type SendResult } from "@/lib/push/fcm";
 import { decideDelivery, nextSendAt } from "@/lib/push/schedule";
+import { isSiteLang } from "@/lib/public/site-langs";
 import type {
   DeleteDeviceRequest,
   DeviceStatus,
@@ -42,6 +43,7 @@ export async function registerDevice(
     userId,
     timeZone: input.timeZone,
     reminderMinute: input.reminderMinute,
+    lang: input.lang,
     lastPracticeDay,
     streak: input.status.streak,
     dueCount: input.status.dueCount,
@@ -79,6 +81,7 @@ export async function updateDeviceSettings(
     fid: input.fid ?? device.fid,
     timeZone,
     reminderMinute,
+    lang: input.lang ?? device.lang,
     engagedDay: today,
     userId: userId ?? device.userId,
     failureCount: 0,
@@ -109,6 +112,7 @@ export async function recordDeviceStatus(
   const status: DeviceStatus = { ...input.status, lastPracticeDay: sanePracticeDay(input.status.lastPracticeDay, today) };
   await q.updateDevice(device.id, {
     timeZone: input.timeZone,
+    lang: input.lang ?? device.lang,
     lastPracticeDay: status.lastPracticeDay,
     streak: status.streak,
     dueCount: status.dueCount,
@@ -232,6 +236,7 @@ async function dispatchBatch(
       streak: device.streak,
       dueCount: device.dueCount,
       word: words.get(trackKey(device.professionId, targetDay)) ?? null,
+      lang: isSiteLang(device.lang) ? device.lang : "en",
     });
     const result = await send(creds, device.fid, { ...message }, TTL_SEC);
     if (!result.ok && result.reason === "config") configBroken = true;

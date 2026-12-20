@@ -2,6 +2,7 @@ import "server-only";
 import { groqConversation } from "@/lib/ai/groq";
 import { getMockExam } from "./index";
 import type { WritingTask } from "./types";
+import type { SiteLang } from "@/lib/public/site-langs";
 import {
   MAX_CRITERION_SCORE,
   WRITING_LIMITS,
@@ -27,10 +28,24 @@ Reply with JSON only, no markdown, exactly this shape:
 {"scores":{"task":0,"coherence":0,"vocabulary":0,"grammar":0},"pointsCovered":[true],"summary":"","corrections":[{"original":"","corrected":"","explanation":""}],"improved":"","tip":""}
 
 - pointsCovered: one true/false per content point, in order.
-- summary: two short sentences in simple English: what was good, what to improve.
-- corrections: up to ${WRITING_LIMITS.maxCorrections} most important errors. "original" is the exact wrong words copied from the text (short), "corrected" the fixed words, "explanation" one simple English sentence.
+- summary: two short sentences in simple FEEDBACK_LANGUAGE: what was good, what to improve.
+- corrections: up to ${WRITING_LIMITS.maxCorrections} most important errors. "original" is the exact wrong words copied from the text (short), "corrected" the fixed words, "explanation" one simple FEEDBACK_LANGUAGE sentence.
 - improved: the learner's text rewritten in correct, natural B1 German. Keep their ideas, their register and roughly their length. Use line breaks between greeting, body and closing.
-- tip: one concrete tip in simple English for the next text.`;
+- tip: one concrete tip in simple FEEDBACK_LANGUAGE for the next text.
+- Only summary, explanation and tip are in FEEDBACK_LANGUAGE. "original", "corrected" and "improved" are always German.`;
+
+/** Language names as the model should read them; Bosnian also serves Croatian and Serbian readers. */
+const FEEDBACK_LANGUAGE: Record<SiteLang, string> = {
+  en: "English",
+  ml: "Malayalam (in Malayalam script; German words may stay in German)",
+  tr: "Turkish",
+  bs: "Bosnian (Latin script, understandable for Croatian and Serbian readers too)",
+};
+
+/** The marking instructions with every explanation asked for in the learner's language. */
+export function writingSystemPrompt(lang: SiteLang): string {
+  return SYSTEM.replaceAll("FEEDBACK_LANGUAGE", FEEDBACK_LANGUAGE[lang]);
+}
 
 function userPrompt(task: WritingTask, text: string): string {
   const points = task.points.map((p, i) => `${i + 1}. ${p}`).join("\n");
@@ -53,7 +68,10 @@ export type WritingMarkResult =
   | { ok: false; reason: "unknown-mock" | "unknown-task" | "model-unavailable" };
 
 /** Marks every answer of the writing section. Empty answers score 0 without an AI call. */
-export async function markWriting(request: WritingRequest, signal?: AbortSignal): Promise<WritingMarkResult> {
+export async function markWriting(
+  request: Omit<WritingRequest, "lang"> & { lang?: SiteLang },
+  signal?: AbortSignal
+): Promise<WritingMarkResult> {
   const mock = getMockExam(request.mock);
   const tasks = mock?.sections.find((s) => s.writing)?.writing;
   if (!mock || !tasks) return { ok: false, reason: "unknown-mock" };
@@ -61,15 +79,17 @@ export async function markWriting(request: WritingRequest, signal?: AbortSignal)
   const pairs = request.answers.map((a) => ({ answer: a, task: tasks.find((t) => t.id === a.taskId) }));
   if (pairs.some((p) => !p.task)) return { ok: false, reason: "unknown-task" };
 
+  const lang = request.lang ?? "en";
   const feedback = await Promise.all(
     pairs.map(async ({ answer, task }) => {
       const t = task!;
       if (countWords(answer.text) === 0) return emptyFeedback(t.id, t.points.length);
       const raw = await groqConversation({
-        system: SYSTEM,
+        system: writingSystemPrompt(lang),
         turns: [{ role: "user", content: userPrompt(t, answer.text) }],
         temperature: 0.2,
-        maxTokens: 1400,
+        // Malayalam script takes several times more tokens than English for the same sentence.
+        maxTokens: lang === "ml" ? 2600 : lang === "en" ? 1400 : 1800,
         signal,
       });
       return raw ? parseWritingFeedback(raw, t.id, t.points.length) : null;

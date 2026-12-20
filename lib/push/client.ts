@@ -1,6 +1,7 @@
 import { browserTimeZone } from "@/lib/daily/client";
 import { FIREBASE_CONFIG } from "@/lib/push/firebase-config";
 import type { DeviceStatus, RegisterDeviceResponse } from "@/lib/push/schemas";
+import { SITE_LANG_KEY, isSiteLang, type SiteLang } from "@/lib/public/site-langs";
 
 /**
  * Browser side of the daily reminder. Firebase is imported only when a learner
@@ -109,6 +110,16 @@ export function snoozeReminderOffer(now = Date.now()) {
   }
 }
 
+/** The language the learner chose on the site; reminders are written in it. */
+function browserSiteLang(): SiteLang {
+  try {
+    const stored = window.localStorage.getItem(SITE_LANG_KEY);
+    return isSiteLang(stored) ? stored : "en";
+  } catch {
+    return "en";
+  }
+}
+
 // ── Server calls ────────────────────────────────────────────────────────────
 
 async function call<T>(path: string, method: string, body: unknown, keepalive = false): Promise<T> {
@@ -213,6 +224,7 @@ export async function enableReminder(reminderMinute: number, status: DeviceStatu
     fid,
     timeZone: browserTimeZone(),
     reminderMinute,
+    lang: browserSiteLang(),
     status,
   });
   const device: StoredDevice = { deviceId, secret, fid, reminderMinute, checkedAt: Date.now() };
@@ -227,6 +239,7 @@ export async function changeReminderTime(device: StoredDevice, reminderMinute: n
       secret: device.secret,
       reminderMinute,
       timeZone: browserTimeZone(),
+      lang: browserSiteLang(),
     });
   } catch (error) {
     if (error instanceof ReminderError && error.code === "gone") saveStoredDevice(null);
@@ -258,7 +271,7 @@ export async function syncReminder(device: StoredDevice, status: DeviceStatus, n
     await call(
       "/api/push/devices/status",
       "POST",
-      { deviceId: device.deviceId, secret: device.secret, timeZone: browserTimeZone(), status },
+      { deviceId: device.deviceId, secret: device.secret, timeZone: browserTimeZone(), lang: browserSiteLang(), status },
       true
     );
   } catch (error) {

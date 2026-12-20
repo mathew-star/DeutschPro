@@ -108,8 +108,8 @@ export function DailyReminder({ practisedToday, status }: { practisedToday: bool
     setSuggested(suggestReminderMinute(new Date()));
   }, []);
 
-  // Report progress whenever it changes, so tomorrow's reminder is skipped or worded right.
-  const statusKey = JSON.stringify(status);
+  // Report progress (and the site language) whenever it changes, so tomorrow's reminder is skipped or worded right.
+  const statusKey = `${lang}|${JSON.stringify(status)}`;
   const lastSynced = useRef<string | null>(null);
   const device = view.kind === "on" ? view.device : null;
   useEffect(() => {

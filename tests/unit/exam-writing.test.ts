@@ -10,7 +10,7 @@ import {
   parseWritingFeedback,
   writingRequestSchema,
 } from "@/lib/public/exam/writing";
-import { markWriting } from "@/lib/public/exam/writing-service";
+import { markWriting, writingSystemPrompt } from "@/lib/public/exam/writing-service";
 
 const reply = {
   scores: { task: 4, coherence: 3, vocabulary: 4, grammar: 3 },
@@ -104,6 +104,23 @@ describe("markWriting", () => {
     const call = groqConversation.mock.calls[0][0] as { system: string; turns: { content: string }[] };
     expect(call.system).not.toContain("Ausflug gemacht");
     expect(call.turns[0].content).toContain("<<<TEXT\nLiebe Maria, wir haben einen Ausflug gemacht.\nTEXT>>>");
+  });
+
+  it("asks for the explanations in the learner's language", async () => {
+    groqConversation.mockResolvedValue(JSON.stringify(reply));
+    await markWriting({ mock: "b1-1", lang: "ml", answers: [{ taskId: "b1-1-w1", text: "Hallo Maria" }] });
+    const call = groqConversation.mock.calls[0][0] as { system: string };
+    expect(call.system).toContain("simple Malayalam");
+    expect(call.system).not.toContain("simple English");
+    expect(call.system).not.toContain("FEEDBACK_LANGUAGE");
+  });
+
+  it("keeps English feedback by default", () => {
+    expect(writingRequestSchema.parse({ mock: "b1-1", answers: [{ taskId: "b1-1-w1", text: "x" }] }).lang).toBe("en");
+    expect(writingRequestSchema.safeParse({ mock: "b1-1", lang: "de", answers: [{ taskId: "b1-1-w1", text: "x" }] }).success).toBe(false);
+    for (const lang of ["en", "ml", "tr", "bs"] as const) {
+      expect(writingSystemPrompt(lang)).not.toContain("FEEDBACK_LANGUAGE");
+    }
   });
 
   it("fails when the model gives no usable answer", async () => {

@@ -1,0 +1,2 @@
+ALTER TABLE "push_devices" ADD COLUMN "lang" text DEFAULT 'en' NOT NULL;--> statement-breakpoint
+ALTER TABLE "push_devices" ADD CONSTRAINT "push_devices_lang_check" CHECK ("lang" IN ('en', 'ml', 'tr', 'bs'));

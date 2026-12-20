@@ -20,6 +20,8 @@ export const pushDevices = pgTable(
     timeZone: text("time_zone").notNull(),
     /** Local time of day for the reminder, in minutes after midnight. */
     reminderMinute: smallint("reminder_minute").notNull(),
+    /** Site language the reminder is written in (lib/public/site-langs.ts). */
+    lang: text("lang").notNull().default("en"),
     /** Snapshot sent by the browser: the last day the challenge was finished, the streak and reviews due. */
     lastPracticeDay: date("last_practice_day", { mode: "string" }),
     streak: smallint("streak").notNull().default(0),
@@ -43,6 +45,7 @@ export const pushDevices = pgTable(
     // The dispatcher's only query: due devices, oldest first.
     index("idx_push_devices_next_send").on(t.nextSendAt).where(sql`${t.nextSendAt} IS NOT NULL`),
     check("push_devices_reminder_minute_check", sql`${t.reminderMinute} BETWEEN 420 AND 1290`),
+    check("push_devices_lang_check", sql`${t.lang} IN ('en', 'ml', 'tr', 'bs')`),
     check("push_devices_counts_check", sql`${t.streak} >= 0 AND ${t.dueCount} >= 0 AND ${t.failureCount} >= 0`),
   ]
 );

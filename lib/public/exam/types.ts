@@ -1,4 +1,4 @@
-/** Mock exam parts. Writing is marked by the AI; speaking comes later. */
+/** Mock exam parts. Writing is marked by the AI; speaking comes later. A1 and A2 have no grammar part. */
 export type ExamSectionId = "lesen" | "hoeren" | "sprachbausteine" | "schreiben";
 
 export interface ExamQuestion {
@@ -74,9 +74,17 @@ export interface ExamSection {
   writing?: WritingTask[];
 }
 
+export type ExamLevel = "A1" | "A2" | "B1" | "B2" | "C1";
+
+/**
+ * How the result is passed. A1 and A2 exams usually count the total score;
+ * from B1 on each part (module) must be passed on its own.
+ */
+export type PassRule = "total" | "each-part";
+
 export interface MockExam {
   slug: string;
-  level: "B1";
+  level: ExamLevel;
   title: string;
   description: string;
   sections: ExamSection[];

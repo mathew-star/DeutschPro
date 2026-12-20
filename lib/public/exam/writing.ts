@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { SITE_LANGS, type SiteLang } from "@/lib/public/site-langs";
 
-/** The four criteria B1 writing is usually marked on, each scored 0–5 here. */
+/** The four criteria exam writing is usually marked on, each scored 0–5 here. */
 export const WRITING_CRITERIA = [
   { key: "task", label: "Task", hint: "All points covered, right text type, register and length" },
   { key: "coherence", label: "Structure", hint: "Greeting and closing, logical order, linking words" },
   { key: "vocabulary", label: "Vocabulary", hint: "Range and fitting words" },
-  { key: "grammar", label: "Grammar", hint: "Correct B1 structures" },
+  { key: "grammar", label: "Grammar", hint: "Correct structures for the level" },
 ] as const;
 
 export type WritingCriterion = (typeof WRITING_CRITERIA)[number]["key"];
@@ -14,7 +14,8 @@ export const MAX_CRITERION_SCORE = 5;
 export const MAX_TASK_SCORE = WRITING_CRITERIA.length * MAX_CRITERION_SCORE;
 
 export const WRITING_LIMITS = {
-  maxChars: 1500,
+  /** Room for a C1 essay of about 230 words. */
+  maxChars: 3000,
   maxCorrections: 6,
 } as const;
 
@@ -82,7 +83,7 @@ const modelReplySchema = z.object({
   corrections: z
     .array(z.object({ original: text(200), corrected: text(200), explanation: text(450) }).catch({ original: "", corrected: "", explanation: "" }))
     .catch([]),
-  improved: text(2500),
+  improved: text(4500),
   tip: text(600),
 });
 

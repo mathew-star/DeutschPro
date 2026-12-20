@@ -3279,6 +3279,237 @@ export const PHRASES = {
     tr: " Instagram'da (yeni sekmede açılır)",
     bs: " na Instagramu (otvara se u novoj kartici)",
   },
+  "Mock exams · A1 to C1": {
+    ml: "മോക്ക് പരീക്ഷകൾ · A1 മുതൽ C1 വരെ",
+    tr: "Deneme sınavları · A1'den C1'e",
+    bs: "Probni ispiti · od A1 do C1",
+  },
+  "Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part.":
+    {
+      ml: "Goethe-Zertifikat, telc പോലുള്ള ജർമ്മൻ പരീക്ഷകളുടെ രീതിയിൽ A1 മുതൽ C1 വരെയുള്ള സമയബന്ധിത മോക്ക് പരീക്ഷകൾ. വായന, കേൾവി, വ്യാകരണം ഉടനെ മാർക്ക് ചെയ്യും, എഴുത്ത് AI തിരുത്തലുകളോടെ മാർക്ക് ചെയ്യും, ഓരോ ഭാഗത്തിനും ഫലം ലഭിക്കും.",
+      tr: "Goethe-Zertifikat ve telc gibi Almanca sınavlar tarzında A1'den C1'e süreli deneme sınavları. Okuma, dinleme ve dilbilgisi hemen puanlanır; yazını yapay zekâ düzeltmelerle puanlar ve her bölüm için bir sonuç alırsın.",
+      bs: "Probni ispiti s vremenskim ograničenjem od A1 do C1 u stilu njemačkih ispita kao što su Goethe-Zertifikat i telc. Čitanje, slušanje i gramatika se ocjenjuju odmah, a vaše pisanje ocjenjuje AI s ispravkama, uz rezultat za svaki dio.",
+    },
+  "Speaking practice, more mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.": {
+    ml: "സംസാര പ്രാക്ടീസ്, ഓരോ ലെവലിനും കൂടുതൽ മോക്കുകൾ, telc Deutsch B1·B2 Pflege രീതിയിലുള്ള ഒരു നഴ്സിങ് മോക്ക് പരീക്ഷ.",
+    tr: "Konuşma alıştırması, her seviye için daha fazla deneme ve telc Deutsch B1·B2 Pflege tarzında bir hemşirelik deneme sınavı.",
+    bs: "Vježba govora, još probnih ispita za svaki nivo i probni ispit za njegu u stilu telc Deutsch B1·B2 Pflege.",
+  },
+  "Your result · passed": { ml: "നിങ്ങളുടെ ഫലം · പാസ്", tr: "Sonucun · geçtin", bs: "Vaš rezultat · položeno" },
+  "Your result · not passed yet": {
+    ml: "നിങ്ങളുടെ ഫലം · ഇതുവരെ പാസായില്ല",
+    tr: "Sonucun · henüz geçmedin",
+    bs: "Vaš rezultat · još nije položeno",
+  },
+  "Well done. You reached the pass line overall. Try the parts again in a few weeks, or move on to the next level.": {
+    ml: "നന്നായി. ആകെ സ്കോറിൽ പാസ് മാർക്ക് നേടി. ഏതാനും ആഴ്ചകൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കൂ, അല്ലെങ്കിൽ അടുത്ത ലെവലിലേക്ക് പോകൂ.",
+    tr: "Tebrikler. Toplamda geçme sınırına ulaştın. Birkaç hafta sonra bölümleri tekrar dene ya da bir sonraki seviyeye geç.",
+    bs: "Bravo. Ukupno ste dostigli prolaznu granicu. Ponovite dijelove za nekoliko sedmica ili pređite na sljedeći nivo.",
+  },
+  "Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to the next level.":
+    {
+      ml: "നന്നായി. എല്ലാ ഭാഗത്തും പാസ് മാർക്ക് നേടി. ഏതാനും ആഴ്ചകൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കൂ, അല്ലെങ്കിൽ അടുത്ത ലെവലിലേക്ക് പോകൂ.",
+      tr: "Tebrikler. Her bölümde geçme sınırına ulaştın. Birkaç hafta sonra bölümleri tekrar dene ya da bir sonraki seviyeye geç.",
+      bs: "Bravo. Dostigli ste prolaznu granicu u svakom dijelu. Ponovite dijelove za nekoliko sedmica ili pređite na sljedeći nivo.",
+    },
+  "In {level} exams the total score counts, so you need {n}% overall. Practise the parts marked below and try them again.":
+    {
+      ml: "{level} പരീക്ഷകളിൽ ആകെ സ്കോറാണ് കണക്കാക്കുന്നത്, അതുകൊണ്ട് ആകെ {n}% വേണം. താഴെ അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ പ്രാക്ടീസ് ചെയ്ത് വീണ്ടും ശ്രമിക്കൂ.",
+      tr: "{level} sınavlarında toplam puan sayılır, bu yüzden toplamda %{n} gerekir. Aşağıda işaretli bölümleri çalış ve tekrar dene.",
+      bs: "Na {level} ispitima računa se ukupan rezultat, pa vam treba ukupno {n}%. Vježbajte dijelove označene ispod i pokušajte ponovo.",
+    },
+  "In {level} exams each part counts on its own, so you need {n}% in every part. Practise the parts marked below and try them again.":
+    {
+      ml: "{level} പരീക്ഷകളിൽ ഓരോ ഭാഗവും വെവ്വേറെ കണക്കാക്കുന്നു, അതുകൊണ്ട് ഓരോ ഭാഗത്തും {n}% വേണം. താഴെ അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ പ്രാക്ടീസ് ചെയ്ത് വീണ്ടും ശ്രമിക്കൂ.",
+      tr: "{level} sınavlarında her bölüm ayrı sayılır, bu yüzden her bölümde %{n} gerekir. Aşağıda işaretli bölümleri çalış ve tekrar dene.",
+      bs: "Na {level} ispitima svaki dio se računa zasebno, pa vam treba {n}% u svakom dijelu. Vježbajte dijelove označene ispod i pokušajte ponovo.",
+    },
+  "{title} is WortSchicht practice material in the style of {level} exams. It is not an official Goethe-Institut or telc exam, and the score is only a guide.":
+    {
+      ml: "{title} {level} പരീക്ഷകളുടെ രീതിയിലുള്ള WortSchicht പ്രാക്ടീസ് മെറ്റീരിയലാണ്. ഇത് ഔദ്യോഗിക Goethe-Institut അല്ലെങ്കിൽ telc പരീക്ഷയല്ല, സ്കോർ ഒരു സൂചന മാത്രം.",
+      tr: "{title}, {level} sınavları tarzında WortSchicht alıştırma materyalidir. Resmî bir Goethe-Institut veya telc sınavı değildir ve puan yalnızca bir göstergedir.",
+      bs: "{title} je WortSchicht materijal za vježbu u stilu {level} ispita. Nije službeni ispit Goethe-Instituta ili telca, a rezultat je samo smjernica.",
+    },
+  "{title} is WortSchicht practice material in the style of {level} exams. It is not an official Goethe-Institut or telc exam. AI marking can be wrong; use it as a guide.":
+    {
+      ml: "{title} {level} പരീക്ഷകളുടെ രീതിയിലുള്ള WortSchicht പ്രാക്ടീസ് മെറ്റീരിയലാണ്. ഇത് ഔദ്യോഗിക Goethe-Institut അല്ലെങ്കിൽ telc പരീക്ഷയല്ല. AI മാർക്കിങ് തെറ്റാകാം; ഒരു സൂചനയായി മാത്രം ഉപയോഗിക്കൂ.",
+      tr: "{title}, {level} sınavları tarzında WortSchicht alıştırma materyalidir. Resmî bir Goethe-Institut veya telc sınavı değildir. Yapay zekâ puanlaması yanılabilir; bir gösterge olarak kullan.",
+      bs: "{title} je WortSchicht materijal za vježbu u stilu {level} ispita. Nije službeni ispit Goethe-Instituta ili telca. AI ocjenjivanje može pogriješiti; koristite ga kao smjernicu.",
+    },
+  "Marked by AI against the usual {level} criteria. Read the corrections for each task below, then compare your text with the improved version.":
+    {
+      ml: "സാധാരണ {level} മാനദണ്ഡങ്ങൾ പ്രകാരം AI മാർക്ക് ചെയ്തു. താഴെ ഓരോ ടാസ്കിന്റെയും തിരുത്തലുകൾ വായിക്കൂ, പിന്നെ നിങ്ങളുടെ ടെക്സ്റ്റ് മെച്ചപ്പെടുത്തിയ പതിപ്പുമായി താരതമ്യം ചെയ്യൂ.",
+      tr: "Yapay zekâ olağan {level} ölçütlerine göre puanladı. Aşağıda her görevin düzeltmelerini oku, sonra metnini geliştirilmiş sürümle karşılaştır.",
+      bs: "AI je ocijenio prema uobičajenim {level} kriterijima. Pročitajte ispravke za svaki zadatak ispod, pa uporedite svoj tekst s poboljšanom verzijom.",
+    },
+  "Correct structures for the level": {
+    ml: "ലെവലിന് ചേർന്ന ശരിയായ ഘടനകൾ",
+    tr: "Seviyeye uygun doğru yapılar",
+    bs: "Tačne strukture za nivo",
+  },
+  "A1 mock exam 1": { ml: "A1 മോക്ക് പരീക്ഷ 1", tr: "A1 deneme sınavı 1", bs: "A1 probni ispit 1" },
+  "A2 mock exam 1": { ml: "A2 മോക്ക് പരീക്ഷ 1", tr: "A2 deneme sınavı 1", bs: "A2 probni ispit 1" },
+  "B2 mock exam 1": { ml: "B2 മോക്ക് പരീക്ഷ 1", tr: "B2 deneme sınavı 1", bs: "B2 probni ispit 1" },
+  "C1 mock exam 1": { ml: "C1 മോക്ക് പരീക്ഷ 1", tr: "C1 deneme sınavı 1", bs: "C1 probni ispit 1" },
+  "First steps in Germany: short notes, signs and ads, announcements at the station, phone messages and a short message to a friend.":
+    {
+      ml: "ജർമ്മനിയിലെ ആദ്യ ചുവടുകൾ: ചെറിയ കുറിപ്പുകൾ, ബോർഡുകളും പരസ്യങ്ങളും, സ്റ്റേഷനിലെ അറിയിപ്പുകൾ, ഫോൺ സന്ദേശങ്ങൾ, ഒരു സുഹൃത്തിന് ചെറിയൊരു സന്ദേശം.",
+      tr: "Almanya'da ilk adımlar: kısa notlar, tabelalar ve ilanlar, istasyon anonsları, telefon mesajları ve bir arkadaşa kısa bir mesaj.",
+      bs: "Prvi koraci u Njemačkoj: kratke poruke, natpisi i oglasi, obavještenja na stanici, poruke na telefonu i kratka poruka prijatelju.",
+    },
+  "Daily life in Germany: a local newspaper story, a store guide, an email from a friend, small ads, radio news, a conversation about the week and a short interview.":
+    {
+      ml: "ജർമ്മനിയിലെ ദൈനംദിന ജീവിതം: ഒരു പ്രാദേശിക പത്രവാർത്ത, ഒരു കടയിലെ വഴികാട്ടി, ഒരു സുഹൃത്തിന്റെ ഇമെയിൽ, ചെറിയ പരസ്യങ്ങൾ, റേഡിയോ വാർത്തകൾ, ആഴ്ചയെക്കുറിച്ചുള്ള ഒരു സംഭാഷണം, ഒരു ചെറിയ അഭിമുഖം.",
+      tr: "Almanya'da günlük yaşam: yerel bir gazete haberi, bir mağaza rehberi, bir arkadaştan e-posta, küçük ilanlar, radyo haberleri, hafta hakkında bir konuşma ve kısa bir röportaj.",
+      bs: "Svakodnevni život u Njemačkoj: lokalna novinska priča, vodič kroz robnu kuću, e-mail od prijateljice, mali oglasi, radijske vijesti, razgovor o sedmici i kratak intervju.",
+    },
+  "Work and society: opinions on the four-day week, an article on skilled workers from abroad, a report on loneliness, radio texts, an interview, a panel discussion and two writing tasks.":
+    {
+      ml: "ജോലിയും സമൂഹവും: നാല് ദിവസത്തെ ജോലി ആഴ്ചയെക്കുറിച്ചുള്ള അഭിപ്രായങ്ങൾ, വിദേശ വിദഗ്ധ തൊഴിലാളികളെക്കുറിച്ചുള്ള ലേഖനം, ഏകാന്തതയെക്കുറിച്ചുള്ള റിപ്പോർട്ട്, റേഡിയോ ടെക്സ്റ്റുകൾ, ഒരു അഭിമുഖം, ഒരു ചർച്ച, രണ്ട് എഴുത്ത് ടാസ്കുകൾ.",
+      tr: "İş ve toplum: dört günlük çalışma haftası üzerine görüşler, yurt dışından gelen nitelikli çalışanlar hakkında bir makale, yalnızlık üzerine bir rapor, radyo metinleri, bir röportaj, bir panel tartışması ve iki yazma görevi.",
+      bs: "Posao i društvo: mišljenja o četverodnevnoj radnoj sedmici, članak o stručnim radnicima iz inostranstva, izvještaj o usamljenosti, radijski tekstovi, intervju, panel-diskusija i dva zadatka pisanja.",
+    },
+  "Science, work and society: an essay on artificial intelligence at work, four views on cities and cars, a report on sleep research, a lecture, an interview, academic gap texts and two writing tasks.":
+    {
+      ml: "ശാസ്ത്രം, ജോലി, സമൂഹം: ജോലിയിലെ നിർമ്മിത ബുദ്ധിയെക്കുറിച്ചുള്ള ഒരു ലേഖനം, നഗരങ്ങളെയും കാറുകളെയും കുറിച്ചുള്ള നാല് കാഴ്ചപ്പാടുകൾ, ഉറക്ക ഗവേഷണത്തെക്കുറിച്ചുള്ള റിപ്പോർട്ട്, ഒരു പ്രഭാഷണം, ഒരു അഭിമുഖം, അക്കാദമിക് വിടവ് ടെക്സ്റ്റുകൾ, രണ്ട് എഴുത്ത് ടാസ്കുകൾ.",
+      tr: "Bilim, iş ve toplum: işte yapay zekâ üzerine bir deneme, şehirler ve arabalar hakkında dört görüş, uyku araştırması üzerine bir rapor, bir ders, bir röportaj, akademik boşluk doldurma metinleri ve iki yazma görevi.",
+      bs: "Nauka, posao i društvo: esej o umjetnoj inteligenciji na poslu, četiri mišljenja o gradovima i automobilima, izvještaj o istraživanju sna, predavanje, intervju, akademski tekstovi s prazninama i dva zadatka pisanja.",
+    },
+  "Read the two short texts. Are the statements right (Richtig) or wrong (Falsch)?": {
+    ml: "രണ്ട് ചെറിയ ടെക്സ്റ്റുകൾ വായിക്കൂ. പ്രസ്താവനകൾ ശരിയോ (Richtig) തെറ്റോ (Falsch)?",
+    tr: "İki kısa metni oku. İfadeler doğru (Richtig) mu, yanlış (Falsch) mı?",
+    bs: "Pročitajte dva kratka teksta. Jesu li tvrdnje tačne (Richtig) ili netačne (Falsch)?",
+  },
+  "Read the situations and the two texts. Where can you find the information: a or b?": {
+    ml: "സാഹചര്യങ്ങളും രണ്ട് ടെക്സ്റ്റുകളും വായിക്കൂ. വിവരം എവിടെ കണ്ടെത്താം: a അതോ b?",
+    tr: "Durumları ve iki metni oku. Bilgiyi nerede bulursun: a mı, b mi?",
+    bs: "Pročitajte situacije i dva teksta. Gdje možete naći informaciju: a ili b?",
+  },
+  "Read the signs and notices. Are the statements right (Richtig) or wrong (Falsch)?": {
+    ml: "ബോർഡുകളും അറിയിപ്പുകളും വായിക്കൂ. പ്രസ്താവനകൾ ശരിയോ (Richtig) തെറ്റോ (Falsch)?",
+    tr: "Tabelaları ve duyuruları oku. İfadeler doğru (Richtig) mu, yanlış (Falsch) mı?",
+    bs: "Pročitajte natpise i obavještenja. Jesu li tvrdnje tačne (Richtig) ili netačne (Falsch)?",
+  },
+  "You will hear short conversations. You can play each one twice. Choose a, b or c.": {
+    ml: "നിങ്ങൾ ചെറിയ സംഭാഷണങ്ങൾ കേൾക്കും. ഓരോന്നും രണ്ട് തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Kısa konuşmalar dinleyeceksin. Her birini iki kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete kratke razgovore. Svaki možete pustiti dvaput. Izaberite a, b ili c.",
+  },
+  "You will hear announcements. You can play each one once. Are the statements right or wrong?": {
+    ml: "നിങ്ങൾ അറിയിപ്പുകൾ കേൾക്കും. ഓരോന്നും ഒരു തവണ പ്ലേ ചെയ്യാം. പ്രസ്താവനകൾ ശരിയോ തെറ്റോ?",
+    tr: "Anonslar dinleyeceksin. Her birini bir kez çalabilirsin. İfadeler doğru mu, yanlış mı?",
+    bs: "Čut ćete obavještenja. Svako možete pustiti jednom. Jesu li tvrdnje tačne ili netačne?",
+  },
+  "You will hear messages on an answering machine. You can play each one twice. Choose a, b or c.": {
+    ml: "നിങ്ങൾ ആൻസറിങ് മെഷീനിലെ സന്ദേശങ്ങൾ കേൾക്കും. ഓരോന്നും രണ്ട് തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Telesekreterdeki mesajları dinleyeceksin. Her birini iki kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete poruke na telefonskoj sekretarici. Svaku možete pustiti dvaput. Izaberite a, b ili c.",
+  },
+  "Read the store guide. Which floor do you go to? Choose a, b or c.": {
+    ml: "കടയിലെ വഴികാട്ടി വായിക്കൂ. നിങ്ങൾ ഏത് നിലയിലേക്കാണ് പോകേണ്ടത്? a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Mağaza rehberini oku. Hangi kata gidersin? a, b veya c'yi seç.",
+    bs: "Pročitajte vodič kroz robnu kuću. Na koji sprat idete? Izaberite a, b ili c.",
+  },
+  "Read the email and choose the right answer: a, b or c.": {
+    ml: "ഇമെയിൽ വായിച്ച് ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ: a, b അല്ലെങ്കിൽ c.",
+    tr: "E-postayı oku ve doğru cevabı seç: a, b veya c.",
+    bs: "Pročitajte e-mail i izaberite tačan odgovor: a, b ili c.",
+  },
+  "Five people are looking for something on the internet. Read the ads a–f and choose the right ad for each person. One ad is not needed.":
+    {
+      ml: "അഞ്ച് പേർ ഇന്റർനെറ്റിൽ എന്തോ അന്വേഷിക്കുന്നു. a–f പരസ്യങ്ങൾ വായിച്ച് ഓരോരുത്തർക്കും ശരിയായ പരസ്യം തിരഞ്ഞെടുക്കൂ. ഒരു പരസ്യം ആവശ്യമില്ല.",
+      tr: "Beş kişi internette bir şey arıyor. a–f ilanlarını oku ve her kişi için doğru ilanı seç. Bir ilan gerekmiyor.",
+      bs: "Pet osoba nešto traži na internetu. Pročitajte oglase a–f i izaberite pravi oglas za svaku osobu. Jedan oglas nije potreban.",
+    },
+  "You will hear five short texts from the radio and the phone. You can play each one twice. Choose a, b or c.": {
+    ml: "റേഡിയോയിൽ നിന്നും ഫോണിൽ നിന്നുമുള്ള അഞ്ച് ചെറിയ ടെക്സ്റ്റുകൾ നിങ്ങൾ കേൾക്കും. ഓരോന്നും രണ്ട് തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Radyodan ve telefondan beş kısa metin dinleyeceksin. Her birini iki kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete pet kratkih tekstova s radija i telefona. Svaki možete pustiti dvaput. Izaberite a, b ili c.",
+  },
+  "You will hear a conversation between Jan and his friend Aylin about Jan's week. You can play it once. What does Jan do on which day?":
+    {
+      ml: "Jan-ന്റെ ആഴ്ചയെക്കുറിച്ച് Jan-ഉം സുഹൃത്ത് Aylin-ഉം തമ്മിലുള്ള സംഭാഷണം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. Jan ഏത് ദിവസം എന്ത് ചെയ്യുന്നു?",
+      tr: "Jan ile arkadaşı Aylin arasında Jan'ın haftası hakkında bir konuşma dinleyeceksin. Bir kez çalabilirsin. Jan hangi gün ne yapıyor?",
+      bs: "Čut ćete razgovor između Jana i njegove prijateljice Aylin o Janovoj sedmici. Možete ga pustiti jednom. Šta Jan radi kojeg dana?",
+    },
+  "You will hear five short conversations. You can play each one once. Choose a, b or c.": {
+    ml: "നിങ്ങൾ അഞ്ച് ചെറിയ സംഭാഷണങ്ങൾ കേൾക്കും. ഓരോന്നും ഒരു തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Beş kısa konuşma dinleyeceksin. Her birini bir kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete pet kratkih razgovora. Svaki možete pustiti jednom. Izaberite a, b ili c.",
+  },
+  "You will hear a radio interview. You can play it twice. Are the statements right (Ja) or wrong (Nein)?": {
+    ml: "നിങ്ങൾ ഒരു റേഡിയോ അഭിമുഖം കേൾക്കും. രണ്ട് തവണ പ്ലേ ചെയ്യാം. പ്രസ്താവനകൾ ശരിയോ (Ja) തെറ്റോ (Nein)?",
+    tr: "Bir radyo röportajı dinleyeceksin. İki kez çalabilirsin. İfadeler doğru (Ja) mu, yanlış (Nein) mı?",
+    bs: "Čut ćete radijski intervju. Možete ga pustiti dvaput. Jesu li tvrdnje tačne (Ja) ili netačne (Nein)?",
+  },
+  "Four people write about the four-day working week. Read their posts. Which person says what? Choose the right name for each statement.":
+    {
+      ml: "നാല് പേർ നാല് ദിവസത്തെ ജോലി ആഴ്ചയെക്കുറിച്ച് എഴുതുന്നു. അവരുടെ പോസ്റ്റുകൾ വായിക്കൂ. ആര് എന്ത് പറയുന്നു? ഓരോ പ്രസ്താവനയ്ക്കും ശരിയായ പേര് തിരഞ്ഞെടുക്കൂ.",
+      tr: "Dört kişi dört günlük çalışma haftası hakkında yazıyor. Yazılarını oku. Kim ne diyor? Her ifade için doğru ismi seç.",
+      bs: "Četiri osobe pišu o četverodnevnoj radnoj sedmici. Pročitajte njihove objave. Ko šta kaže? Izaberite pravo ime za svaku tvrdnju.",
+    },
+  "Read the article and choose the right answer: a, b or c.": {
+    ml: "ലേഖനം വായിച്ച് ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ: a, b അല്ലെങ്കിൽ c.",
+    tr: "Makaleyi oku ve doğru cevabı seç: a, b veya c.",
+    bs: "Pročitajte članak i izaberite tačan odgovor: a, b ili c.",
+  },
+  "Read the report. Are the statements right (Richtig) or wrong (Falsch)?": {
+    ml: "റിപ്പോർട്ട് വായിക്കൂ. പ്രസ്താവനകൾ ശരിയോ (Richtig) തെറ്റോ (Falsch)?",
+    tr: "Raporu oku. İfadeler doğru (Richtig) mu, yanlış (Falsch) mı?",
+    bs: "Pročitajte izvještaj. Jesu li tvrdnje tačne (Richtig) ili netačne (Falsch)?",
+  },
+  "You will hear four short texts. You can play each text once. Answer two questions for each text.": {
+    ml: "നിങ്ങൾ നാല് ചെറിയ ടെക്സ്റ്റുകൾ കേൾക്കും. ഓരോന്നും ഒരു തവണ പ്ലേ ചെയ്യാം. ഓരോ ടെക്സ്റ്റിനും രണ്ട് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകൂ.",
+    tr: "Dört kısa metin dinleyeceksin. Her metni bir kez çalabilirsin. Her metin için iki soruyu cevapla.",
+    bs: "Čut ćete četiri kratka teksta. Svaki tekst možete pustiti jednom. Odgovorite na dva pitanja za svaki tekst.",
+  },
+  "You will hear a radio interview with a nurse who trains new colleagues. You can play it once. Choose a, b or c.": {
+    ml: "പുതിയ സഹപ്രവർത്തകരെ പരിശീലിപ്പിക്കുന്ന ഒരു നഴ്സുമായുള്ള റേഡിയോ അഭിമുഖം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Yeni meslektaşlarını yetiştiren bir hemşireyle yapılan bir radyo röportajı dinleyeceksin. Bir kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete radijski intervju s medicinskom sestrom koja obučava nove kolege. Možete ga pustiti jednom. Izaberite a, b ili c.",
+  },
+  "You will hear a panel discussion on working from home. You can play it twice. Who says what: the presenter, Dr. Albers or Mr. Kowalski?":
+    {
+      ml: "വീട്ടിലിരുന്ന് ജോലി ചെയ്യുന്നതിനെക്കുറിച്ചുള്ള ഒരു ചർച്ച നിങ്ങൾ കേൾക്കും. രണ്ട് തവണ പ്ലേ ചെയ്യാം. ആര് എന്ത് പറയുന്നു: അവതാരക, Dr. Albers, അതോ Kowalski?",
+      tr: "Evden çalışma üzerine bir panel tartışması dinleyeceksin. İki kez çalabilirsin. Kim ne diyor: sunucu mu, Dr. Albers mi, Bay Kowalski mi?",
+      bs: "Čut ćete panel-diskusiju o radu od kuće. Možete je pustiti dvaput. Ko šta kaže: voditeljica, dr. Albers ili gospodin Kowalski?",
+    },
+  "Read the text. Choose the right word for each gap [1]–[10].": {
+    ml: "ടെക്സ്റ്റ് വായിക്കൂ. ഓരോ വിടവിനും [1]–[10] ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ.",
+    tr: "Metni oku. Her boşluk [1]–[10] için doğru kelimeyi seç.",
+    bs: "Pročitajte tekst. Izaberite pravu riječ za svaku prazninu [1]–[10].",
+  },
+  "Read the essay and choose the right answer: a, b or c.": {
+    ml: "ലേഖനം വായിച്ച് ശരിയായ ഉത്തരം തിരഞ്ഞെടുക്കൂ: a, b അല്ലെങ്കിൽ c.",
+    tr: "Denemeyi oku ve doğru cevabı seç: a, b veya c.",
+    bs: "Pročitajte esej i izaberite tačan odgovor: a, b ili c.",
+  },
+  "Read four short texts on car-free city centres. Which text matches each statement? Choose Text A, B, C or D.": {
+    ml: "കാറില്ലാത്ത നഗരകേന്ദ്രങ്ങളെക്കുറിച്ചുള്ള നാല് ചെറിയ ടെക്സ്റ്റുകൾ വായിക്കൂ. ഓരോ പ്രസ്താവനയ്ക്കും ഏത് ടെക്സ്റ്റ് ചേരും? Text A, B, C അല്ലെങ്കിൽ D തിരഞ്ഞെടുക്കൂ.",
+    tr: "Arabasız şehir merkezleri hakkında dört kısa metin oku. Her ifadeye hangi metin uyuyor? Text A, B, C veya D'yi seç.",
+    bs: "Pročitajte četiri kratka teksta o gradskim centrima bez automobila. Koji tekst odgovara svakoj tvrdnji? Izaberite Text A, B, C ili D.",
+  },
+  "You will hear part of a lecture. You can play it once. Choose a, b or c.": {
+    ml: "ഒരു പ്രഭാഷണത്തിന്റെ ഭാഗം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Bir dersin bir bölümünü dinleyeceksin. Bir kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete dio predavanja. Možete ga pustiti jednom. Izaberite a, b ili c.",
+  },
+  "You will hear an interview with the founder of a social business. You can play it twice. Choose a, b or c.": {
+    ml: "ഒരു സാമൂഹിക സംരംഭത്തിന്റെ സ്ഥാപകനുമായുള്ള അഭിമുഖം നിങ്ങൾ കേൾക്കും. രണ്ട് തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Bir sosyal girişimin kurucusuyla yapılan bir röportaj dinleyeceksin. İki kez çalabilirsin. a, b veya c'yi seç.",
+    bs: "Čut ćete intervju s osnivačem društvenog preduzeća. Možete ga pustiti dvaput. Izaberite a, b ili c.",
+  },
+  "You will hear a radio feature. You can play it once. Are the statements right (Richtig) or wrong (Falsch)?": {
+    ml: "നിങ്ങൾ ഒരു റേഡിയോ ഫീച്ചർ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. പ്രസ്താവനകൾ ശരിയോ (Richtig) തെറ്റോ (Falsch)?",
+    tr: "Bir radyo programı dinleyeceksin. Bir kez çalabilirsin. İfadeler doğru (Richtig) mu, yanlış (Falsch) mı?",
+    bs: "Čut ćete radijsku reportažu. Možete je pustiti jednom. Jesu li tvrdnje tačne (Richtig) ili netačne (Falsch)?",
+  },
+  "Read the letter. Choose the right word for each gap [1]–[10].": {
+    ml: "കത്ത് വായിക്കൂ. ഓരോ വിടവിനും [1]–[10] ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ.",
+    tr: "Mektubu oku. Her boşluk [1]–[10] için doğru kelimeyi seç.",
+    bs: "Pročitajte pismo. Izaberite pravu riječ za svaku prazninu [1]–[10].",
+  },
+  "{n} writing task": { ml: "{n} എഴുത്ത് ടാസ്ക്", tr: "{n} yazma görevi", bs: "{n} zadatak pisanja" },
 } satisfies Record<string, Entry>;
 
 export type Phrase = keyof typeof PHRASES;

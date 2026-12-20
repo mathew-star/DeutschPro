@@ -10,7 +10,7 @@ import {
   parseWritingFeedback,
   writingRequestSchema,
 } from "@/lib/public/exam/writing";
-import { markWriting, writingSystemPrompt } from "@/lib/public/exam/writing-service";
+import { markWriting, writingMaxTokens, writingSystemPrompt } from "@/lib/public/exam/writing-service";
 
 const reply = {
   scores: { task: 4, coherence: 3, vocabulary: 4, grammar: 3 },
@@ -66,7 +66,7 @@ describe("writing request and helpers", () => {
     expect(writingRequestSchema.safeParse({ mock: "b1-1", answers: [] }).success).toBe(false);
     expect(writingRequestSchema.safeParse({ mock: "B1 1", answers: [{ taskId: "x", text: "" }] }).success).toBe(false);
     expect(
-      writingRequestSchema.safeParse({ mock: "b1-1", answers: [{ taskId: "b1-1-w1", text: "x".repeat(1501) }] }).success
+      writingRequestSchema.safeParse({ mock: "b1-1", answers: [{ taskId: "b1-1-w1", text: "x".repeat(3001) }] }).success
     ).toBe(false);
   });
 
@@ -113,6 +113,18 @@ describe("markWriting", () => {
     expect(call.system).toContain("simple Malayalam");
     expect(call.system).not.toContain("simple English");
     expect(call.system).not.toContain("FEEDBACK_LANGUAGE");
+  });
+
+  it("marks each mock against its own level", async () => {
+    groqConversation.mockResolvedValue(JSON.stringify({ ...reply, pointsCovered: [true, true, true] }));
+    await markWriting({ mock: "a1-1", answers: [{ taskId: "a1-1-w1", text: "Hallo Paul, komm am Samstag!" }] });
+    await markWriting({ mock: "c1-1", answers: [{ taskId: "c1-1-w2", text: "Sehr geehrte Damen und Herren" }] });
+    const [a1, c1] = groqConversation.mock.calls.map((c) => c[0] as { system: string; maxTokens: number });
+    expect(a1.system).toContain("German A1 writing exams");
+    expect(c1.system).toContain("German C1 writing exams");
+    expect(c1.system).not.toContain("B1");
+    expect(c1.maxTokens).toBeGreaterThan(a1.maxTokens);
+    expect(writingMaxTokens("ml", 80)).toBeGreaterThan(writingMaxTokens("en", 80));
   });
 
   it("keeps English feedback by default", () => {

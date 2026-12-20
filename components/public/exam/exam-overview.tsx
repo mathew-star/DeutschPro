@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Headphones, NotebookPen, PenLine, RotateCcw } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { PANEL, PANEL_MUTED, SECONDARY_BUTTON, TINT } from "../practice-styles";
-import { PASS_RATE, examSectionPath, percent, type ExamSectionId } from "@/lib/public/exam";
+import { PASS_RATE, examSectionPath, passRule, percent, type ExamLevel, type ExamSectionId } from "@/lib/public/exam";
 import { useSiteLang } from "@/lib/public/site-lang";
 import { phrase, type Phrase } from "@/lib/public/phrases";
 import { anyPhrase } from "@/lib/public/phrases";
@@ -29,7 +29,7 @@ export interface OverviewSection {
 }
 
 /** The parts of one mock exam with this browser's results, and the total once all parts are done. */
-export function ExamOverview({ mockSlug, sections }: { mockSlug: string; sections: OverviewSection[] }) {
+export function ExamOverview({ mockSlug, level, sections }: { mockSlug: string; level: ExamLevel; sections: OverviewSection[] }) {
   const results = useSyncExternalStore(
     mockResultsStore.subscribe,
     () => mockResultsStore.get(mockSlug),
@@ -41,7 +41,12 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
     (acc, s) => ({ correct: acc.correct + results[s.id]!.correct, total: acc.total + results[s.id]!.total }),
     { correct: 0, total: 0 }
   );
-  const allPassed = allDone && sections.every((s) => results[s.id]!.correct / results[s.id]!.total >= PASS_RATE);
+  const byTotal = passRule(level) === "total";
+  const allPassed =
+    allDone &&
+    (byTotal
+      ? total.correct / total.total >= PASS_RATE
+      : sections.every((s) => results[s.id]!.correct / results[s.id]!.total >= PASS_RATE));
   const nextUp = sections.find((s) => !results[s.id]);
   const lang = useSiteLang();
   const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
@@ -51,17 +56,27 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
       {allDone ? (
         <div className="p-6 sm:p-8" style={PANEL}>
           <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
-            {tx(allPassed ? "Your result · all parts passed" : "Your result · not all parts passed yet")}
+            {byTotal
+              ? tx(allPassed ? "Your result · passed" : "Your result · not passed yet")
+              : tx(allPassed ? "Your result · all parts passed" : "Your result · not all parts passed yet")}
           </p>
           <p className="mt-2 font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", fontFamily: "var(--font-unbounded), sans-serif" }}>
             {total.correct} / {total.total} · {percent(total)}%
           </p>
           <p className="mt-2 text-[14px]" style={{ color: PANEL_MUTED }}>
             {allPassed
-              ? tx("Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to B2 practice.")
-              : tx("In B1 exams each part counts on its own, so you need {n}% in every part. Practise the parts marked below and try them again.", {
-                  n: Math.round(PASS_RATE * 100),
-                })}
+              ? byTotal
+                ? tx("Well done. You reached the pass line overall. Try the parts again in a few weeks, or move on to the next level.")
+                : tx("Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to the next level.")
+              : byTotal
+                ? tx("In {level} exams the total score counts, so you need {n}% overall. Practise the parts marked below and try them again.", {
+                    level,
+                    n: Math.round(PASS_RATE * 100),
+                  })
+                : tx("In {level} exams each part counts on its own, so you need {n}% in every part. Practise the parts marked below and try them again.", {
+                    level,
+                    n: Math.round(PASS_RATE * 100),
+                  })}
           </p>
         </div>
       ) : null}

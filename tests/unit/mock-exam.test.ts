@@ -5,6 +5,7 @@ import {
   allExamSectionParams,
   getExamSection,
   getMockExam,
+  passRule,
   scoreSection,
   sectionQuestions,
   sectionSummary,
@@ -13,7 +14,12 @@ import {
 
 describe("mock exam content", () => {
   it.each(MOCK_EXAMS.map((m) => [m.slug, m] as const))("%s is well formed", (_slug, m) => {
-    expect(m.sections.map((s) => s.id)).toEqual(["lesen", "hoeren", "sprachbausteine", "schreiben"]);
+    // A1 and A2 exams have no grammar part, as in the real exams.
+    const expected =
+      m.level === "A1" || m.level === "A2"
+        ? ["lesen", "hoeren", "schreiben"]
+        : ["lesen", "hoeren", "sprachbausteine", "schreiben"];
+    expect(m.sections.map((s) => s.id)).toEqual(expected);
     for (const section of m.sections) {
       expect(section.minutes).toBeGreaterThan(0);
       if (section.writing) {
@@ -23,6 +29,7 @@ describe("mock exam content", () => {
         for (const w of section.writing) {
           expect(w.points.length).toBeGreaterThan(0);
           expect(w.words).toBeGreaterThanOrEqual(30);
+          expect(w.id.startsWith(`${m.slug}-`)).toBe(true);
           expect(w.id).toMatch(/^[a-z0-9-]+$/);
         }
         continue;
@@ -69,6 +76,27 @@ describe("mock exam content", () => {
   });
 });
 
+describe("levels", () => {
+  it("offers one mock per level from A1 to C1, in order", () => {
+    expect(MOCK_EXAMS.map((m) => m.level)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+    expect(new Set(MOCK_EXAMS.map((m) => m.slug)).size).toBe(MOCK_EXAMS.length);
+  });
+
+  it("passes A1 and A2 on the total, later levels part by part", () => {
+    expect(passRule("A1")).toBe("total");
+    expect(passRule("A2")).toBe("total");
+    expect(passRule("B1")).toBe("each-part");
+    expect(passRule("C1")).toBe("each-part");
+  });
+
+  it("asks for more writing at higher levels", () => {
+    const words = (slug: string) => Math.max(...(getMockExam(slug)?.sections.flatMap((s) => s.writing ?? []).map((w) => w.words) ?? [0]));
+    expect(words("a1-1")).toBeLessThan(words("b1-1"));
+    expect(words("b1-1")).toBeLessThan(words("b2-1"));
+    expect(words("b2-1")).toBeLessThan(words("c1-1"));
+  });
+});
+
 describe("lookups", () => {
   it("finds sections and lists static params", () => {
     expect(getMockExam("b1-1")?.level).toBe("B1");
@@ -77,14 +105,14 @@ describe("lookups", () => {
     expect(getMockExam("nope")).toBeNull();
     expect(allExamSectionParams()).toContainEqual({ mock: "b1-1", section: "lesen" });
     expect(allExamSectionParams()).toContainEqual({ mock: "b1-1", section: "schreiben" });
-    const [lesen, , , schreiben] = MOCK_EXAMS[0].sections;
+    const [lesen, , , schreiben] = getMockExam("b1-1")!.sections;
     expect(sectionSummary(lesen)).toBe("15 questions");
     expect(sectionSummary(schreiben)).toBe("3 tasks");
   });
 });
 
 describe("scoreSection", () => {
-  const section = MOCK_EXAMS[0].sections[2];
+  const section = getMockExam("b1-1")!.sections[2];
   const questions = sectionQuestions(section);
 
   it("gives full marks for all correct answers", () => {

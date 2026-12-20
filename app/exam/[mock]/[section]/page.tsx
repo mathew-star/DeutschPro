@@ -65,11 +65,12 @@ export default async function ExamSectionPage({ params }: Props) {
         </PageHeader>
         <section className="px-5 sm:px-8 py-12">
           {s.writing ? (
-            <WritingRunner mockSlug={m.slug} mockTitle={m.title} section={s} />
+            <WritingRunner mockSlug={m.slug} mockTitle={m.title} level={m.level} section={s} />
           ) : (
             <ExamSectionRunner
               mockSlug={m.slug}
               mockTitle={m.title}
+              level={m.level}
               section={s}
               next={next ? { id: next.id, title: next.title } : null}
             />

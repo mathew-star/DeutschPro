@@ -9,9 +9,9 @@ import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
 
 export const metadata: Metadata = {
-  title: "Free German B1 mock exam online: telc & Goethe style practice test",
+  title: "Free German mock exams A1, A2, B1, B2, C1 online: Goethe & telc style",
   description:
-    "Free B1 practice test in the style of telc Deutsch B1 and Goethe-Zertifikat B1: timed reading, listening, grammar and writing with AI feedback. Not an official exam. No sign-up.",
+    "Free German practice exams from A1 to C1 in the style of Goethe-Zertifikat and telc: timed reading, listening, grammar and writing with AI feedback. Not an official exam. No sign-up.",
   alternates: { canonical: `${SITE_URL}/exam` },
 };
 
@@ -22,10 +22,10 @@ export default function ExamIndexPage() {
       <main className="flex-1">
         <PageHeader
           back={{ href: "/", label: <Tx en="Home" /> }}
-          eyebrow={<Tx en="Mock exams · B1" />}
+          eyebrow={<Tx en="Mock exams · A1 to C1" />}
           title={<Tx en="Practise the real exam, part by part" />}
           description={
-            <Tx en="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part." />
+            <Tx en="Timed mock exams from A1 to C1 in the style of German exams such as Goethe-Zertifikat and telc. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part." />
           }
         />
 
@@ -59,7 +59,7 @@ export default function ExamIndexPage() {
                       </ReadingChip>
                       {tasks > 0 ? (
                         <ReadingChip>
-                          <Tx en="{n} writing tasks" vars={{ n: tasks }} />
+                          <Tx en={tasks === 1 ? "{n} writing task" : "{n} writing tasks"} vars={{ n: tasks }} />
                         </ReadingChip>
                       ) : null}
                       <ReadingChip>
@@ -80,7 +80,7 @@ export default function ExamIndexPage() {
                   <Tx en="Coming next" />
                 </h2>
                 <p>
-                  <Tx en="Speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege." />
+                  <Tx en="Speaking practice, more mocks for every level and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege." />
                 </p>
               </div>
               <div>

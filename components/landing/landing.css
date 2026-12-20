@@ -1176,25 +1176,29 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
 }
 .lp-install-steps__glyph { display: inline; vertical-align: -3px; color: var(--lp-sign); }
 
-/* ── Hero: choose your language (English homepage) ── */
+/* ── Hero: choose your language (English homepage), one line ── */
 .lp-langchoose {
-  display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-space-xs) var(--lp-space-sm);
-  margin-bottom: var(--lp-space-md);
+  display: flex; align-items: center; gap: var(--lp-space-xs);
+  margin-bottom: var(--lp-space-md); min-width: 0;
 }
-.lp-langchoose__label {
-  display: inline-flex; align-items: center; gap: 6px;
-  color: var(--lp-sign-deep); font-size: var(--lp-text-sm); font-weight: 700;
+.lp-langchoose__icon { flex: none; color: var(--lp-sign-deep); }
+/* Never wraps: on the narrowest phones the last name scrolls sideways instead of pushing the headline down. */
+.lp-langchoose__list {
+  display: flex; flex-wrap: nowrap; gap: 4px; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
 }
-.lp-langchoose__list { display: flex; flex-wrap: wrap; gap: var(--lp-space-xs); }
+.lp-langchoose__list::-webkit-scrollbar { display: none; }
 .lp-langchoose__link {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
+  display: inline-flex; flex: none; align-items: center; min-height: 32px; padding: 2px 8px;
   border: 1px solid var(--lp-sign-muted); border-radius: var(--lp-radius-pill);
-  background: var(--lp-sign-tint); color: var(--lp-sign-deep);
-  font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+  background: var(--lp-sign-tint); color: var(--lp-sign-deep); white-space: nowrap;
+  font-size: var(--lp-text-xs); font-weight: 600; text-decoration: none;
   transition: background-color var(--lp-dur-micro) var(--lp-ease), border-color var(--lp-dur-micro) var(--lp-ease);
 }
 .lp-langchoose__link:hover { background: var(--lp-sign-tint-2); border-color: var(--lp-sign-line); }
-.lp-langchoose__link:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+.lp-langchoose__link:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: -2px; }
+/* The narrowest phones drop the globe so all three names still fit on the line. */
+@media (max-width: 379px) { .lp-langchoose__icon { display: none; } }
 
 /* ── Hero: daily practice card ── */
 .lp-today-card {

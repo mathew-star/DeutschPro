@@ -1176,24 +1176,6 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
 }
 .lp-install-steps__glyph { display: inline; vertical-align: -3px; color: var(--lp-sign); }
 
-/* ── Hero: Malayalam grammar announcement ── */
-.lp-announce {
-  display: inline-flex; align-items: center; gap: var(--lp-space-xs);
-  align-self: flex-start; width: fit-content; max-width: 100%;
-  margin-bottom: var(--lp-space-md); padding: 6px 12px 6px 6px;
-  border: 1px solid var(--lp-sign-muted); border-radius: var(--lp-radius-pill);
-  background: var(--lp-sign-tint); color: var(--lp-sign-deep);
-  font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
-  transition: background-color var(--lp-dur-micro) var(--lp-ease), border-color var(--lp-dur-micro) var(--lp-ease);
-}
-.lp-announce:hover { background: var(--lp-sign-tint-2); border-color: var(--lp-sign-line); }
-.lp-announce:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
-.lp-announce__tag {
-  padding: 2px 8px; border-radius: var(--lp-radius-pill);
-  background: var(--lp-sign); color: var(--lp-sign-ink);
-  font-size: var(--lp-text-xs); font-weight: 700; letter-spacing: 0.02em;
-}
-
 /* ── Hero: choose your language (English homepage) ── */
 .lp-langchoose {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-space-xs) var(--lp-space-sm);

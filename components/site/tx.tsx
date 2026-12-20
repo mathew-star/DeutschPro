@@ -24,16 +24,20 @@ function Lang({ lang, text }: { lang: SiteLang; text: string }) {
 export function Tx({
   en,
   vars,
+  tvars,
   prof,
   lower,
 }: {
   en: Phrase;
   vars?: Vars;
+  /** Values that are themselves English text from data, translated when the phrasebook has them. */
+  tvars?: Record<string, string>;
   prof?: { slug: string; en: string };
   lower?: boolean;
 }) {
   const lang = useSiteLang();
-  const all = { ...vars };
+  const all: Vars = { ...vars };
+  for (const [k, v] of Object.entries(tvars ?? {})) all[k] = anyPhrase(v, lang);
   if (prof) {
     const name = professionName(prof.slug, prof.en, lang);
     all.name = lower && lang === "en" ? name.toLowerCase() : name;

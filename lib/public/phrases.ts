@@ -2332,6 +2332,705 @@ export const PHRASES = {
     tr: "Herkese açık profilinizin önizlemesi",
     bs: "Pregled vašeg javnog profila",
   },
+  Beginner: { ml: "തുടക്കക്കാർ", tr: "Başlangıç", bs: "Početni" },
+  Elementary: { ml: "പ്രാഥമികം", tr: "Temel", bs: "Osnovni" },
+  Intermediate: { ml: "ഇടത്തരം", tr: "Orta", bs: "Srednji" },
+  "Upper intermediate": { ml: "ഉയർന്ന ഇടത്തരം", tr: "Orta üstü", bs: "Viši srednji" },
+  Advanced: { ml: "അഡ്വാൻസ്ഡ്", tr: "İleri", bs: "Napredni" },
+  "Your first German: introduce yourself and get through simple everyday situations.": {
+    ml: "നിങ്ങളുടെ ആദ്യ ജർമ്മൻ: സ്വയം പരിചയപ്പെടുത്തുക, ലളിതമായ ദൈനംദിന സാഹചര്യങ്ങൾ കൈകാര്യം ചെയ്യുക.",
+    tr: "İlk Almancanız: kendinizi tanıtın ve basit günlük durumların üstesinden gelin.",
+    bs: "Vaš prvi njemački: predstavite se i snađite se u jednostavnim svakodnevnim situacijama.",
+  },
+  "Handle routine tasks, talk about your past and your job in simple sentences.": {
+    ml: "പതിവ് കാര്യങ്ങൾ ചെയ്യുക, നിങ്ങളുടെ ഭൂതകാലത്തെയും ജോലിയെയും കുറിച്ച് ലളിതമായ വാക്യങ്ങളിൽ സംസാരിക്കുക.",
+    tr: "Rutin işleri halledin, geçmişiniz ve işiniz hakkında basit cümlelerle konuşun.",
+    bs: "Obavljajte rutinske zadatke, govorite o prošlosti i poslu jednostavnim rečenicama.",
+  },
+  "Get by at work and in daily life, explain, give reasons and share opinions.": {
+    ml: "ജോലിയിലും ദൈനംദിന ജീവിതത്തിലും കാര്യങ്ങൾ നടത്തുക, വിശദീകരിക്കുക, കാരണങ്ങൾ പറയുക, അഭിപ്രായം പങ്കുവെക്കുക.",
+    tr: "İşte ve günlük hayatta idare edin, açıklayın, gerekçe verin ve fikrinizi söyleyin.",
+    bs: "Snađite se na poslu i u svakodnevici, objašnjavajte, navodite razloge i dijelite mišljenja.",
+  },
+  "Work fully in German: talk freely, understand technical texts in your field.": {
+    ml: "പൂർണ്ണമായും ജർമ്മനിൽ ജോലി ചെയ്യുക: സ്വതന്ത്രമായി സംസാരിക്കുക, നിങ്ങളുടെ മേഖലയിലെ സാങ്കേതിക ടെക്സ്റ്റുകൾ മനസ്സിലാക്കുക.",
+    tr: "Tamamen Almanca çalışın: rahatça konuşun, alanınızdaki teknik metinleri anlayın.",
+    bs: "Radite potpuno na njemačkom: govorite slobodno, razumijte stručne tekstove iz svoje oblasti.",
+  },
+  "Use German flexibly and precisely for study, management and complex work.": {
+    ml: "പഠനത്തിനും മാനേജ്മെന്റിനും സങ്കീർണ്ണമായ ജോലിക്കും ജർമ്മൻ വഴക്കത്തോടെയും കൃത്യമായും ഉപയോഗിക്കുക.",
+    tr: "Almancayı eğitim, yönetim ve karmaşık işler için esnek ve doğru kullanın.",
+    bs: "Koristite njemački fleksibilno i precizno za studij, upravljanje i složen posao.",
+  },
+  "Introduce yourself and say where you are from and what you do": {
+    ml: "സ്വയം പരിചയപ്പെടുത്തുക, എവിടെ നിന്നാണെന്നും എന്ത് ചെയ്യുന്നുവെന്നും പറയുക",
+    tr: "Kendinizi tanıtın, nereli olduğunuzu ve ne iş yaptığınızı söyleyin",
+    bs: "Predstavite se i recite odakle ste i čime se bavite",
+  },
+  "Ask and answer simple questions about yourself and others": {
+    ml: "നിങ്ങളെയും മറ്റുള്ളവരെയും കുറിച്ച് ലളിതമായ ചോദ്യങ്ങൾ ചോദിക്കുകയും ഉത്തരം നൽകുകയും ചെയ്യുക",
+    tr: "Kendiniz ve başkaları hakkında basit sorular sorun ve yanıtlayın",
+    bs: "Postavljajte i odgovarajte na jednostavna pitanja o sebi i drugima",
+  },
+  "Understand slow, clear speech about familiar things": {
+    ml: "പരിചിതമായ കാര്യങ്ങളെക്കുറിച്ചുള്ള പതുക്കെയുള്ള, വ്യക്തമായ സംസാരം മനസ്സിലാക്കുക",
+    tr: "Tanıdık konular hakkındaki yavaş ve net konuşmayı anlayın",
+    bs: "Razumijte spor i jasan govor o poznatim stvarima",
+  },
+  "Fill in a simple form with your name, address and date of birth": {
+    ml: "പേര്, വിലാസം, ജനനത്തീയതി എന്നിവ ഉപയോഗിച്ച് ലളിതമായ ഫോം പൂരിപ്പിക്കുക",
+    tr: "Adınız, adresiniz ve doğum tarihinizle basit bir form doldurun",
+    bs: "Popunite jednostavan obrazac s imenom, adresom i datumom rođenja",
+  },
+  "Deal with routine tasks: shopping, appointments, simple questions at work": {
+    ml: "പതിവ് കാര്യങ്ങൾ കൈകാര്യം ചെയ്യുക: ഷോപ്പിംഗ്, അപ്പോയിന്റ്മെന്റുകൾ, ജോലിയിലെ ലളിതമായ ചോദ്യങ്ങൾ",
+    tr: "Rutin işleri halledin: alışveriş, randevular, işte basit sorular",
+    bs: "Obavljajte rutinske zadatke: kupovina, termini, jednostavna pitanja na poslu",
+  },
+  "Describe your background, your job and what you did yesterday": {
+    ml: "നിങ്ങളുടെ പശ്ചാത്തലം, ജോലി, ഇന്നലെ ചെയ്തത് എന്നിവ വിവരിക്കുക",
+    tr: "Geçmişinizi, işinizi ve dün ne yaptığınızı anlatın",
+    bs: "Opišite svoje porijeklo, posao i šta ste radili jučer",
+  },
+  "Understand short messages, notices and announcements": {
+    ml: "ചെറിയ സന്ദേശങ്ങളും നോട്ടീസുകളും അറിയിപ്പുകളും മനസ്സിലാക്കുക",
+    tr: "Kısa mesajları, bildirimleri ve duyuruları anlayın",
+    bs: "Razumijte kratke poruke, obavještenja i najave",
+  },
+  "Write a short, simple message or email": {
+    ml: "ചെറുതും ലളിതവുമായ സന്ദേശമോ ഇമെയിലോ എഴുതുക",
+    tr: "Kısa, basit bir mesaj veya e-posta yazın",
+    bs: "Napišite kratku, jednostavnu poruku ili e-mail",
+  },
+  "Deal with most situations at work and when travelling": {
+    ml: "ജോലിയിലും യാത്രയിലും മിക്ക സാഹചര്യങ്ങളും കൈകാര്യം ചെയ്യുക",
+    tr: "İşte ve seyahatte çoğu durumla başa çıkın",
+    bs: "Snađite se u većini situacija na poslu i na putovanju",
+  },
+  "Describe experiences, plans and problems, and give reasons": {
+    ml: "അനുഭവങ്ങളും പദ്ധതികളും പ്രശ്നങ്ങളും വിവരിക്കുക, കാരണങ്ങൾ പറയുക",
+    tr: "Deneyimleri, planları ve sorunları anlatın, gerekçe verin",
+    bs: "Opišite iskustva, planove i probleme i navedite razloge",
+  },
+  "Follow the main points of clear talk about work and familiar topics": {
+    ml: "ജോലിയെയും പരിചിത വിഷയങ്ങളെയും കുറിച്ചുള്ള വ്യക്തമായ സംസാരത്തിലെ പ്രധാന കാര്യങ്ങൾ മനസ്സിലാക്കുക",
+    tr: "İş ve tanıdık konulardaki net konuşmaların ana noktalarını takip edin",
+    bs: "Pratite glavne tačke jasnog govora o poslu i poznatim temama",
+  },
+  "Write a simple connected text, such as an email to your employer": {
+    ml: "തൊഴിലുടമയ്ക്കുള്ള ഇമെയിൽ പോലെ ലളിതമായ ബന്ധിത ടെക്സ്റ്റ് എഴുതുക",
+    tr: "İşvereninize e-posta gibi basit, bağlantılı bir metin yazın",
+    bs: "Napišite jednostavan povezan tekst, npr. e-mail poslodavcu",
+  },
+  "Talk spontaneously and fluently with native speakers": {
+    ml: "ജർമ്മൻകാരുമായി സ്വാഭാവികമായും ഒഴുക്കോടെയും സംസാരിക്കുക",
+    tr: "Ana dili Almanca olanlarla kendiliğinden ve akıcı konuşun",
+    bs: "Razgovarajte spontano i tečno s izvornim govornicima",
+  },
+  "Understand the main ideas of complex texts, including technical ones in your field": {
+    ml: "നിങ്ങളുടെ മേഖലയിലെ സാങ്കേതിക ടെക്സ്റ്റുകൾ ഉൾപ്പെടെ സങ്കീർണ്ണ ടെക്സ്റ്റുകളുടെ പ്രധാന ആശയങ്ങൾ മനസ്സിലാക്കുക",
+    tr: "Alanınızdaki teknik metinler dahil karmaşık metinlerin ana fikirlerini anlayın",
+    bs: "Razumijte glavne ideje složenih tekstova, uključujući stručne iz vaše oblasti",
+  },
+  "Write clear, detailed texts and reports": {
+    ml: "വ്യക്തവും വിശദവുമായ ടെക്സ്റ്റുകളും റിപ്പോർട്ടുകളും എഴുതുക",
+    tr: "Net, ayrıntılı metinler ve raporlar yazın",
+    bs: "Pišite jasne, detaljne tekstove i izvještaje",
+  },
+  "Argue for a point of view and weigh up pros and cons": {
+    ml: "ഒരു കാഴ്ചപ്പാടിനായി വാദിക്കുക, ഗുണദോഷങ്ങൾ വിലയിരുത്തുക",
+    tr: "Bir görüşü savunun, artılarını ve eksilerini tartın",
+    bs: "Branite stav i odmjeravajte prednosti i nedostatke",
+  },
+  "Understand long, demanding texts and what is meant between the lines": {
+    ml: "നീണ്ട, കഠിനമായ ടെക്സ്റ്റുകളും വരികൾക്കിടയിലെ അർത്ഥവും മനസ്സിലാക്കുക",
+    tr: "Uzun, zorlu metinleri ve satır aralarındaki anlamı kavrayın",
+    bs: "Razumijte duge, zahtjevne tekstove i ono što se krije između redova",
+  },
+  "Express yourself fluently without searching for words": {
+    ml: "വാക്കുകൾ തിരയാതെ ഒഴുക്കോടെ സ്വയം പ്രകടിപ്പിക്കുക",
+    tr: "Kelime aramadan akıcı şekilde kendinizi ifade edin",
+    bs: "Izražavajte se tečno bez traženja riječi",
+  },
+  "Use German flexibly at work, in training and at university": {
+    ml: "ജോലിയിലും പരിശീലനത്തിലും സർവകലാശാലയിലും ജർമ്മൻ വഴക്കത്തോടെ ഉപയോഗിക്കുക",
+    tr: "Almancayı işte, eğitimde ve üniversitede esnekçe kullanın",
+    bs: "Koristite njemački fleksibilno na poslu, u obuci i na fakultetu",
+  },
+  "Write well-structured texts on complex subjects": {
+    ml: "സങ്കീർണ്ണ വിഷയങ്ങളിൽ നന്നായി ക്രമീകരിച്ച ടെക്സ്റ്റുകൾ എഴുതുക",
+    tr: "Karmaşık konularda iyi yapılandırılmış metinler yazın",
+    bs: "Pišite dobro strukturirane tekstove o složenim temama",
+  },
+  "Alphabet, sounds and numbers": {
+    ml: "അക്ഷരമാല, ശബ്ദങ്ങൾ, അക്കങ്ങൾ",
+    tr: "Alfabe, sesler ve sayılar",
+    bs: "Abeceda, glasovi i brojevi",
+  },
+  "Present tense, sein and haben": {
+    ml: "വർത്തമാനകാലം, sein, haben",
+    tr: "Şimdiki zaman, sein ve haben",
+    bs: "Prezent, sein i haben",
+  },
+  "Articles: der, die, das": {
+    ml: "ആർട്ടിക്കിളുകൾ: der, die, das",
+    tr: "Artikeller: der, die, das",
+    bs: "Članovi: der, die, das",
+  },
+  "Word order: verb in second place, questions": {
+    ml: "വാക്യക്രമം: ക്രിയ രണ്ടാം സ്ഥാനത്ത്, ചോദ്യങ്ങൾ",
+    tr: "Söz dizimi: fiil ikinci sırada, sorular",
+    bs: "Red riječi: glagol na drugom mjestu, pitanja",
+  },
+  "Negation with nicht and kein": {
+    ml: "nicht, kein എന്നിവ ഉപയോഗിച്ചുള്ള നിഷേധം",
+    tr: "nicht ve kein ile olumsuzluk",
+    bs: "Negacija s nicht i kein",
+  },
+  "Modal verbs: können, müssen, wollen…": {
+    ml: "മോഡൽ ക്രിയകൾ: können, müssen, wollen…",
+    tr: "Kip fiilleri: können, müssen, wollen…",
+    bs: "Modalni glagoli: können, müssen, wollen…",
+  },
+  "Separable verbs: aufstehen, anrufen": {
+    ml: "വേർപിരിയുന്ന ക്രിയകൾ: aufstehen, anrufen",
+    tr: "Ayrılabilen fiiller: aufstehen, anrufen",
+    bs: "Razdvojivi glagoli: aufstehen, anrufen",
+  },
+  "Possessive articles: mein, dein, sein": {
+    ml: "ഉടമസ്ഥ ആർട്ടിക്കിളുകൾ: mein, dein, sein",
+    tr: "İyelik artikelleri: mein, dein, sein",
+    bs: "Posvojni članovi: mein, dein, sein",
+  },
+  "Imperative: Kommen Sie bitte!": {
+    ml: "ആജ്ഞാരൂപം: Kommen Sie bitte!",
+    tr: "Emir kipi: Kommen Sie bitte!",
+    bs: "Imperativ: Kommen Sie bitte!",
+  },
+  "Perfekt: talking about the past": {
+    ml: "Perfekt: ഭൂതകാലത്തെക്കുറിച്ച് സംസാരിക്കൽ",
+    tr: "Perfekt: geçmiş hakkında konuşmak",
+    bs: "Perfekt: govor o prošlosti",
+  },
+  "Two-way prepositions: in, auf, an…": {
+    ml: "രണ്ടുവഴി പ്രീപൊസിഷനുകൾ: in, auf, an…",
+    tr: "Çift yönlü edatlar: in, auf, an…",
+    bs: "Dvosmjerni prijedlozi: in, auf, an…",
+  },
+  "Präteritum of sein, haben and modal verbs": {
+    ml: "sein, haben, മോഡൽ ക്രിയകൾ എന്നിവയുടെ Präteritum",
+    tr: "sein, haben ve kip fiillerinin Präteritum'u",
+    bs: "Präteritum glagola sein, haben i modalnih glagola",
+  },
+  "Reflexive verbs: sich freuen, sich waschen": {
+    ml: "റിഫ്ലെക്സീവ് ക്രിയകൾ: sich freuen, sich waschen",
+    tr: "Dönüşlü fiiller: sich freuen, sich waschen",
+    bs: "Povratni glagoli: sich freuen, sich waschen",
+  },
+  "Subordinate clauses: weil, dass, wenn": {
+    ml: "ഉപവാക്യങ്ങൾ: weil, dass, wenn",
+    tr: "Yan cümleler: weil, dass, wenn",
+    bs: "Zavisne rečenice: weil, dass, wenn",
+  },
+  "Comparison: größer, am größten": {
+    ml: "താരതമ്യം: größer, am größten",
+    tr: "Karşılaştırma: größer, am größten",
+    bs: "Poređenje: größer, am größten",
+  },
+  "Adjective endings (basics)": {
+    ml: "വിശേഷണ അവസാനങ്ങൾ (അടിസ്ഥാനം)",
+    tr: "Sıfat ekleri (temel)",
+    bs: "Nastavci pridjeva (osnove)",
+  },
+  "Präteritum of all verbs (for reading)": {
+    ml: "എല്ലാ ക്രിയകളുടെയും Präteritum (വായനയ്ക്ക്)",
+    tr: "Tüm fiillerin Präteritum'u (okuma için)",
+    bs: "Präteritum svih glagola (za čitanje)",
+  },
+  "Konjunktiv II: würde, hätte, wäre, könnte": {
+    ml: "Konjunktiv II: würde, hätte, wäre, könnte",
+    tr: "Konjunktiv II: würde, hätte, wäre, könnte",
+    bs: "Konjunktiv II: würde, hätte, wäre, könnte",
+  },
+  "Relative clauses: der Patient, der…": {
+    ml: "റിലേറ്റീവ് വാക്യങ്ങൾ: der Patient, der…",
+    tr: "İlgi cümleleri: der Patient, der…",
+    bs: "Relativne rečenice: der Patient, der…",
+  },
+  "Passive in the present: wird gemacht": {
+    ml: "വർത്തമാനകാല കർമ്മണി: wird gemacht",
+    tr: "Şimdiki zamanda edilgen: wird gemacht",
+    bs: "Pasiv u prezentu: wird gemacht",
+  },
+  "Infinitive with zu, um … zu": {
+    ml: "zu ഉള്ള ഇൻഫിനിറ്റീവ്, um … zu",
+    tr: "zu ile mastar, um … zu",
+    bs: "Infinitiv sa zu, um … zu",
+  },
+  "Connectors: obwohl, damit, trotzdem, deshalb": {
+    ml: "കണക്ടറുകൾ: obwohl, damit, trotzdem, deshalb",
+    tr: "Bağlaçlar: obwohl, damit, trotzdem, deshalb",
+    bs: "Veznici: obwohl, damit, trotzdem, deshalb",
+  },
+  "Verbs with prepositions: warten auf, sich kümmern um": {
+    ml: "പ്രീപൊസിഷനുള്ള ക്രിയകൾ: warten auf, sich kümmern um",
+    tr: "Edatlı fiiller: warten auf, sich kümmern um",
+    bs: "Glagoli s prijedlozima: warten auf, sich kümmern um",
+  },
+  "Genitive and wegen, während, trotz": {
+    ml: "Genitiv, wegen, während, trotz",
+    tr: "Genitif ve wegen, während, trotz",
+    bs: "Genitiv i wegen, während, trotz",
+  },
+  "Future: werden + infinitive": {
+    ml: "ഭാവികാലം: werden + ഇൻഫിനിറ്റീവ്",
+    tr: "Gelecek zaman: werden + mastar",
+    bs: "Futur: werden + infinitiv",
+  },
+  "Passive in all tenses and with modal verbs": {
+    ml: "എല്ലാ കാലങ്ങളിലും മോഡൽ ക്രിയകളോടൊപ്പവും കർമ്മണി",
+    tr: "Tüm zamanlarda ve kip fiilleriyle edilgen",
+    bs: "Pasiv u svim vremenima i s modalnim glagolima",
+  },
+  "Plusquamperfekt: hatte gemacht": {
+    ml: "Plusquamperfekt: hatte gemacht",
+    tr: "Plusquamperfekt: hatte gemacht",
+    bs: "Pluskvamperfekt: hatte gemacht",
+  },
+  "Konjunktiv II in the past: hätte gemacht": {
+    ml: "ഭൂതകാലത്തിലെ Konjunktiv II: hätte gemacht",
+    tr: "Geçmişte Konjunktiv II: hätte gemacht",
+    bs: "Konjunktiv II u prošlosti: hätte gemacht",
+  },
+  "Konjunktiv I: reported speech": {
+    ml: "Konjunktiv I: പരോക്ഷ സംഭാഷണം",
+    tr: "Konjunktiv I: dolaylı anlatım",
+    bs: "Konjunktiv I: neupravni govor",
+  },
+  "Participles as adjectives: der gestern operierte Patient": {
+    ml: "വിശേഷണമായി പാർട്ടിസിപ്പിൾ: der gestern operierte Patient",
+    tr: "Sıfat olarak ortaçlar: der gestern operierte Patient",
+    bs: "Participi kao pridjevi: der gestern operierte Patient",
+  },
+  "Two-part connectors: sowohl … als auch, je … desto": {
+    ml: "രണ്ട് ഭാഗമുള്ള കണക്ടറുകൾ: sowohl … als auch, je … desto",
+    tr: "İki parçalı bağlaçlar: sowohl … als auch, je … desto",
+    bs: "Dvodijelni veznici: sowohl … als auch, je … desto",
+  },
+  "Nouns from verbs: die Behandlung, die Versorgung": {
+    ml: "ക്രിയകളിൽ നിന്നുള്ള നാമങ്ങൾ: die Behandlung, die Versorgung",
+    tr: "Fiillerden isimler: die Behandlung, die Versorgung",
+    bs: "Imenice od glagola: die Behandlung, die Versorgung",
+  },
+  "Modal particles: doch, mal, eben": {
+    ml: "മോഡൽ പാർട്ടിക്കിളുകൾ: doch, mal, eben",
+    tr: "Kip edatları: doch, mal, eben",
+    bs: "Modalne čestice: doch, mal, eben",
+  },
+  "Nominal style: formal and written German": {
+    ml: "നാമപ്രധാന ശൈലി: ഔപചാരികവും എഴുത്തുമായ ജർമ്മൻ",
+    tr: "İsim ağırlıklı üslup: resmî ve yazılı Almanca",
+    bs: "Nominalni stil: formalni i pisani njemački",
+  },
+  "Passive alternatives: sich lassen, sein + zu": {
+    ml: "കർമ്മണിയുടെ പകരങ്ങൾ: sich lassen, sein + zu",
+    tr: "Edilgen alternatifleri: sich lassen, sein + zu",
+    bs: "Alternative pasivu: sich lassen, sein + zu",
+  },
+  "Long participle phrases before nouns": {
+    ml: "നാമങ്ങൾക്ക് മുമ്പുള്ള നീണ്ട പാർട്ടിസിപ്പിൾ വാക്യാംശങ്ങൾ",
+    tr: "İsimlerden önce uzun ortaç grupları",
+    bs: "Duge participske fraze ispred imenica",
+  },
+  "Noun-verb phrases: zur Verfügung stellen, in Frage kommen": {
+    ml: "നാമ-ക്രിയ പ്രയോഗങ്ങൾ: zur Verfügung stellen, in Frage kommen",
+    tr: "İsim-fiil kalıpları: zur Verfügung stellen, in Frage kommen",
+    bs: "Imeničko-glagolske fraze: zur Verfügung stellen, in Frage kommen",
+  },
+  "Linking ideas across a text": {
+    ml: "ഒരു ടെക്സ്റ്റിലുടനീളം ആശയങ്ങൾ ബന്ധിപ്പിക്കൽ",
+    tr: "Metin boyunca fikirleri bağlamak",
+    bs: "Povezivanje ideja kroz tekst",
+  },
+  "Greetings, introductions and family": {
+    ml: "അഭിവാദ്യങ്ങൾ, പരിചയപ്പെടുത്തൽ, കുടുംബം",
+    tr: "Selamlaşma, tanışma ve aile",
+    bs: "Pozdravi, upoznavanje i porodica",
+  },
+  "Numbers, time, days and dates": {
+    ml: "അക്കങ്ങൾ, സമയം, ദിവസങ്ങൾ, തീയതികൾ",
+    tr: "Sayılar, saat, günler ve tarihler",
+    bs: "Brojevi, vrijeme, dani i datumi",
+  },
+  "Food, drinks and shopping": {
+    ml: "ഭക്ഷണം, പാനീയങ്ങൾ, ഷോപ്പിംഗ്",
+    tr: "Yiyecek, içecek ve alışveriş",
+    bs: "Hrana, piće i kupovina",
+  },
+  "Home and daily routine": { ml: "വീടും ദിനചര്യയും", tr: "Ev ve günlük rutin", bs: "Dom i dnevna rutina" },
+  "The body and saying you feel ill": {
+    ml: "ശരീരവും സുഖമില്ലെന്ന് പറയലും",
+    tr: "Vücut ve hasta olduğunu söylemek",
+    bs: "Tijelo i kako reći da ste bolesni",
+  },
+  "Work, colleagues and daily tasks": {
+    ml: "ജോലി, സഹപ്രവർത്തകർ, ദൈനംദിന ജോലികൾ",
+    tr: "İş, iş arkadaşları ve günlük görevler",
+    bs: "Posao, kolege i dnevni zadaci",
+  },
+  "Health, the doctor and appointments": {
+    ml: "ആരോഗ്യം, ഡോക്ടർ, അപ്പോയിന്റ്മെന്റുകൾ",
+    tr: "Sağlık, doktor ve randevular",
+    bs: "Zdravlje, ljekar i termini",
+  },
+  "Travel, transport and directions": {
+    ml: "യാത്ര, ഗതാഗതം, വഴികൾ",
+    tr: "Seyahat, ulaşım ve yol tarifi",
+    bs: "Putovanje, prevoz i smjerovi",
+  },
+  "Housing, renting and the neighbourhood": {
+    ml: "താമസം, വാടക, അയൽപക്കം",
+    tr: "Konut, kiralama ve mahalle",
+    bs: "Stanovanje, najam i susjedstvo",
+  },
+  "Offices and forms (Amt, Anmeldung)": {
+    ml: "ഓഫീസുകളും ഫോമുകളും (Amt, Anmeldung)",
+    tr: "Resmî daireler ve formlar (Amt, Anmeldung)",
+    bs: "Uredi i obrasci (Amt, Anmeldung)",
+  },
+  "Job applications and interviews": {
+    ml: "ജോലി അപേക്ഷകളും ഇന്റർവ്യൂകളും",
+    tr: "İş başvuruları ve mülakatlar",
+    bs: "Prijave za posao i intervjui",
+  },
+  "Your trade's vocabulary at work": {
+    ml: "ജോലിസ്ഥലത്ത് നിങ്ങളുടെ തൊഴിലിന്റെ വാക്കുകൾ",
+    tr: "İşte mesleğinizin kelimeleri",
+    bs: "Vokabular vaše struke na poslu",
+  },
+  "Phone calls and work emails": {
+    ml: "ഫോൺ കോളുകളും ജോലി ഇമെയിലുകളും",
+    tr: "Telefon görüşmeleri ve iş e-postaları",
+    bs: "Telefonski pozivi i poslovni e-mailovi",
+  },
+  "Giving opinions, agreeing and disagreeing": {
+    ml: "അഭിപ്രായം പറയൽ, യോജിക്കൽ, വിയോജിക്കൽ",
+    tr: "Fikir bildirmek, katılmak ve katılmamak",
+    bs: "Iznošenje mišljenja, slaganje i neslaganje",
+  },
+  "Problems, complaints and solutions": {
+    ml: "പ്രശ്നങ്ങൾ, പരാതികൾ, പരിഹാരങ്ങൾ",
+    tr: "Sorunlar, şikâyetler ve çözümler",
+    bs: "Problemi, žalbe i rješenja",
+  },
+  "Documentation and reports at work": {
+    ml: "ജോലിയിലെ ഡോക്യുമെന്റേഷനും റിപ്പോർട്ടുകളും",
+    tr: "İşte dokümantasyon ve raporlar",
+    bs: "Dokumentacija i izvještaji na poslu",
+  },
+  "Meetings, discussions and negotiation": {
+    ml: "മീറ്റിംഗുകൾ, ചർച്ചകൾ, വിലപേശൽ",
+    tr: "Toplantılar, tartışmalar ve pazarlık",
+    bs: "Sastanci, rasprave i pregovori",
+  },
+  "Society, environment and news topics": {
+    ml: "സമൂഹം, പരിസ്ഥിതി, വാർത്താ വിഷയങ്ങൾ",
+    tr: "Toplum, çevre ve haber konuları",
+    bs: "Društvo, okoliš i teme iz vijesti",
+  },
+  "Common idioms and fixed expressions": {
+    ml: "സാധാരണ ശൈലികളും സ്ഥിര പ്രയോഗങ്ങളും",
+    tr: "Yaygın deyimler ve kalıp ifadeler",
+    bs: "Česti idiomi i ustaljeni izrazi",
+  },
+  "Specialist and academic texts": {
+    ml: "വിദഗ്ധ, അക്കാദമിക് ടെക്സ്റ്റുകൾ",
+    tr: "Uzmanlık ve akademik metinler",
+    bs: "Stručni i akademski tekstovi",
+  },
+  "Presentations and formal discussions": {
+    ml: "പ്രസന്റേഷനുകളും ഔപചാരിക ചർച്ചകളും",
+    tr: "Sunumlar ve resmî tartışmalar",
+    bs: "Prezentacije i formalne rasprave",
+  },
+  "Style: formal, neutral and casual German": {
+    ml: "ശൈലി: ഔപചാരികം, നിഷ്പക്ഷം, സാധാരണ ജർമ്മൻ",
+    tr: "Üslup: resmî, nötr ve gündelik Almanca",
+    bs: "Stil: formalni, neutralni i opušteni njemački",
+  },
+  "telc Deutsch B1-B2 Pflege (for nurses)": {
+    ml: "telc Deutsch B1-B2 Pflege (നഴ്സുമാർക്ക്)",
+    tr: "telc Deutsch B1-B2 Pflege (hemşireler için)",
+    bs: "telc Deutsch B1-B2 Pflege (za medicinske sestre)",
+  },
+  "DSH (for university)": { ml: "DSH (സർവകലാശാലയ്ക്ക്)", tr: "DSH (üniversite için)", bs: "DSH (za fakultet)" },
+  "A1 grammar lessons": { ml: "A1 ഗ്രാമർ പാഠങ്ങൾ", tr: "A1 dil bilgisi dersleri", bs: "A1 lekcije gramatike" },
+  "A2 grammar lessons": { ml: "A2 ഗ്രാമർ പാഠങ്ങൾ", tr: "A2 dil bilgisi dersleri", bs: "A2 lekcije gramatike" },
+  "Everyday German words": {
+    ml: "ദൈനംദിന ജർമ്മൻ വാക്കുകൾ",
+    tr: "Günlük Almanca kelimeler",
+    bs: "Svakodnevne njemačke riječi",
+  },
+  "Reading practice": { ml: "വായനാ പരിശീലനം", tr: "Okuma alıştırması", bs: "Vježba čitanja" },
+  "Listening practice": { ml: "കേൾവി പരിശീലനം", tr: "Dinleme alıştırması", bs: "Vježba slušanja" },
+  "Work vocabulary": { ml: "ജോലി വാക്കുകൾ", tr: "İş kelimeleri", bs: "Poslovni vokabular" },
+  "Reading & listening stories": {
+    ml: "വായന, കേൾവി കഥകൾ",
+    tr: "Okuma ve dinleme hikâyeleri",
+    bs: "Priče za čitanje i slušanje",
+  },
+  "Write a story in German": {
+    ml: "ജർമ്മനിൽ ഒരു കഥ എഴുതൂ",
+    tr: "Almanca bir hikâye yaz",
+    bs: "Napiši priču na njemačkom",
+  },
+  "Nursing recognition (Anerkennung)": {
+    ml: "നഴ്സിംഗ് അംഗീകാരം (Anerkennung)",
+    tr: "Hemşirelik denkliği (Anerkennung)",
+    bs: "Priznavanje diplome medicinske sestre (Anerkennung)",
+  },
+  "Often telc Deutsch B1-B2 Pflege or Goethe B2.": {
+    ml: "പലപ്പോഴും telc Deutsch B1-B2 Pflege അല്ലെങ്കിൽ Goethe B2.",
+    tr: "Genellikle telc Deutsch B1-B2 Pflege veya Goethe B2.",
+    bs: "Često telc Deutsch B1-B2 Pflege ili Goethe B2.",
+  },
+  "Most schools and employers ask for B1, some for B2.": {
+    ml: "മിക്ക സ്കൂളുകളും തൊഴിലുടമകളും B1 ചോദിക്കും, ചിലർ B2.",
+    tr: "Çoğu okul ve işveren B1, bazıları B2 ister.",
+    bs: "Većina škola i poslodavaca traži B1, neki B2.",
+  },
+  "Permanent residence or citizenship": {
+    ml: "സ്ഥിര താമസം അല്ലെങ്കിൽ പൗരത്വം",
+    tr: "Daimi oturum veya vatandaşlık",
+    bs: "Stalni boravak ili državljanstvo",
+  },
+  "B1 is the usual language requirement for both.": {
+    ml: "രണ്ടിനും സാധാരണ ഭാഷാ ആവശ്യകത B1 ആണ്.",
+    tr: "Her ikisi için de genel dil şartı B1'dir.",
+    bs: "B1 je uobičajen jezički uslov za oboje.",
+  },
+  "University in German": { ml: "ജർമ്മനിൽ സർവകലാശാല പഠനം", tr: "Almanca üniversite", bs: "Fakultet na njemačkom" },
+  "Usually TestDaF, DSH or telc C1 Hochschule.": {
+    ml: "സാധാരണയായി TestDaF, DSH അല്ലെങ്കിൽ telc C1 Hochschule.",
+    tr: "Genellikle TestDaF, DSH veya telc C1 Hochschule.",
+    bs: "Obično TestDaF, DSH ili telc C1 Hochschule.",
+  },
+  "Learning roadmap · A1 to C1": {
+    ml: "പഠന റോഡ്മാപ്പ് · A1 മുതൽ C1 വരെ",
+    tr: "Öğrenme yol haritası · A1'den C1'e",
+    bs: "Plan učenja · od A1 do C1",
+  },
+  "Your German roadmap, from A1 to C1": {
+    ml: "നിങ്ങളുടെ ജർമ്മൻ റോഡ്മാപ്പ്, A1 മുതൽ C1 വരെ",
+    tr: "Almanca yol haritanız, A1'den C1'e",
+    bs: "Vaš plan za njemački, od A1 do C1",
+  },
+  "What to learn at each level, in order: grammar, words, exams and the WortSchicht tools that help. Tick things off as you go. Your progress stays in this browser, no account needed.":
+    {
+      ml: "ഓരോ ലെവലിലും ക്രമത്തിൽ എന്ത് പഠിക്കണം: ഗ്രാമർ, വാക്കുകൾ, പരീക്ഷകൾ, സഹായിക്കുന്ന WortSchicht ടൂളുകൾ. മുന്നോട്ട് പോകുമ്പോൾ ടിക്ക് ചെയ്യൂ. നിങ്ങളുടെ പുരോഗതി ഈ ബ്രൗസറിൽ മാത്രം; അക്കൗണ്ട് വേണ്ട.",
+      tr: "Her seviyede sırayla ne öğrenmeli: dil bilgisi, kelimeler, sınavlar ve yardımcı WortSchicht araçları. İlerledikçe işaretleyin. İlerlemeniz bu tarayıcıda kalır, hesap gerekmez.",
+      bs: "Šta učiti na svakom nivou, redom: gramatika, riječi, ispiti i WortSchicht alati koji pomažu. Označavajte usput. Napredak ostaje u ovom pregledniku, račun nije potreban.",
+    },
+  Levels: { ml: "ലെവലുകൾ", tr: "Seviyeler", bs: "Nivoi" },
+  "Not sure where you are?": {
+    ml: "നിങ്ങൾ എവിടെയാണെന്ന് ഉറപ്പില്ലേ?",
+    tr: "Nerede olduğunuzdan emin değil misiniz?",
+    bs: "Niste sigurni gdje ste?",
+  },
+  "Take the free level test first, then start at your level.": {
+    ml: "ആദ്യം സൗജന്യ ലെവൽ ടെസ്റ്റ് എടുക്കൂ, പിന്നെ നിങ്ങളുടെ ലെവലിൽ തുടങ്ങൂ.",
+    tr: "Önce ücretsiz seviye testini yapın, sonra kendi seviyenizden başlayın.",
+    bs: "Prvo uradite besplatni test nivoa, pa počnite na svom nivou.",
+  },
+  "Step {n} · {name}": { ml: "ഘട്ടം {n} · {name}", tr: "Adım {n} · {name}", bs: "Korak {n} · {name}" },
+  "About {from}–{to} hours of study in total from zero": {
+    ml: "തുടക്കം മുതൽ ആകെ ഏകദേശം {from}–{to} മണിക്കൂർ പഠനം",
+    tr: "Sıfırdan toplam yaklaşık {from}–{to} saat çalışma",
+    bs: "Ukupno oko {from}–{to} sati učenja od nule",
+  },
+  "After {level} you can": {
+    ml: "{level} കഴിഞ്ഞാൽ നിങ്ങൾക്ക് കഴിയും",
+    tr: "{level} sonrasında yapabilecekleriniz",
+    bs: "Nakon {level} možete",
+  },
+  "Grammar to learn": { ml: "പഠിക്കേണ്ട ഗ്രാമർ", tr: "Öğrenilecek dil bilgisi", bs: "Gramatika za učenje" },
+  "Words and topics": { ml: "വാക്കുകളും വിഷയങ്ങളും", tr: "Kelimeler ve konular", bs: "Riječi i teme" },
+  "Exams at this level": { ml: "ഈ ലെവലിലെ പരീക്ഷകൾ", tr: "Bu seviyedeki sınavlar", bs: "Ispiti na ovom nivou" },
+  "Practise on WortSchicht": {
+    ml: "WortSchicht-ൽ പ്രാക്ടീസ് ചെയ്യൂ",
+    tr: "WortSchicht'te alıştırma yap",
+    bs: "Vježbajte na WortSchichtu",
+  },
+  "Which level do you need?": {
+    ml: "നിങ്ങൾക്ക് ഏത് ലെവൽ വേണം?",
+    tr: "Hangi seviyeye ihtiyacınız var?",
+    bs: "Koji nivo vam treba?",
+  },
+  "A rough guide only. Requirements differ by federal state, employer and school, so always check with the office or school you are applying to.":
+    {
+      ml: "ഇത് ഏകദേശ മാർഗ്ഗനിർദ്ദേശം മാത്രം. സംസ്ഥാനം, തൊഴിലുടമ, സ്കൂൾ എന്നിവ അനുസരിച്ച് ആവശ്യകതകൾ മാറും; അപേക്ഷിക്കുന്ന ഓഫീസിലോ സ്കൂളിലോ എപ്പോഴും ഉറപ്പാക്കൂ.",
+      tr: "Yalnızca kaba bir rehber. Şartlar eyalete, işverene ve okula göre değişir; başvurduğunuz kurum veya okulla mutlaka teyit edin.",
+      bs: "Samo okvirni vodič. Uslovi se razlikuju po saveznoj pokrajini, poslodavcu i školi, pa uvijek provjerite s uredom ili školom kojoj se prijavljujete.",
+    },
+  'Mark "{title}" as learned': {
+    ml: '"{title}" പഠിച്ചതായി അടയാളപ്പെടുത്തൂ',
+    tr: '"{title}" öğrenildi olarak işaretle',
+    bs: 'Označi "{title}" kao naučeno',
+  },
+  Lesson: { ml: "പാഠം", tr: "Ders", bs: "Lekcija" },
+  "Lesson soon": { ml: "പാഠം ഉടൻ", tr: "Ders yakında", bs: "Lekcija uskoro" },
+  "{count} of {total} learned": {
+    ml: "{total}-ൽ {count} പഠിച്ചു",
+    tr: "{total} konudan {count} öğrenildi",
+    bs: "Naučeno {count} od {total}",
+  },
+  "German for the people who came to work": {
+    ml: "ജോലിക്കായി വന്നവർക്കുള്ള ജർമ്മൻ",
+    tr: "Çalışmaya gelenler için Almanca",
+    bs: "Njemački za ljude koji su došli raditi",
+  },
+  "WortSchicht is free German practice for people building a working life in Germany: nurses, carers, electricians, mechanics and Ausbildung learners.":
+    {
+      ml: "ജർമ്മനിയിൽ തൊഴിൽ ജീവിതം കെട്ടിപ്പടുക്കുന്നവർക്കുള്ള സൗജന്യ ജർമ്മൻ പരിശീലനമാണ് WortSchicht: നഴ്സുമാർ, കെയറർമാർ, ഇലക്ട്രീഷ്യന്മാർ, മെക്കാനിക്കുകൾ, Ausbildung പഠിതാക്കൾ.",
+      tr: "WortSchicht, Almanya'da çalışma hayatı kuranlar için ücretsiz Almanca alıştırmadır: hemşireler, bakıcılar, elektrikçiler, mekanikerler ve Ausbildung öğrencileri.",
+      bs: "WortSchicht je besplatna vježba njemačkog za ljude koji grade radni život u Njemačkoj: medicinske sestre, njegovatelje, električare, mehaničare i polaznike Ausbildunga.",
+    },
+  "{n} professions": { ml: "{n} തൊഴിലുകൾ", tr: "{n} meslek", bs: "{n} zanimanja" },
+  "{n} work words": { ml: "{n} ജോലി വാക്കുകൾ", tr: "{n} iş kelimesi", bs: "{n} poslovnih riječi" },
+  "Free, no sign-up to practise": {
+    ml: "സൗജന്യം, പ്രാക്ടീസിന് സൈൻ അപ്പ് വേണ്ട",
+    tr: "Ücretsiz, alıştırma için kayıt gerekmez",
+    bs: "Besplatno, bez registracije za vježbu",
+  },
+  "Why we built WortSchicht": {
+    ml: "എന്തുകൊണ്ട് ഞങ്ങൾ WortSchicht നിർമ്മിച്ചു",
+    tr: "WortSchicht'i neden kurduk",
+    bs: "Zašto smo napravili WortSchicht",
+  },
+  "How we run it": { ml: "ഞങ്ങൾ ഇത് എങ്ങനെ നടത്തുന്നു", tr: "Nasıl yürütüyoruz", bs: "Kako ga vodimo" },
+  "Free to use": { ml: "ഉപയോഗിക്കാൻ സൗജന്യം", tr: "Kullanımı ücretsiz", bs: "Besplatno za korištenje" },
+  "Level tests, job vocabulary, daily practice and the B1 mock exam cost nothing.": {
+    ml: "ലെവൽ ടെസ്റ്റുകൾ, ജോലി വാക്കുകൾ, ദിവസേനയുള്ള പ്രാക്ടീസ്, B1 മോക്ക് പരീക്ഷ എന്നിവയ്ക്ക് പണം വേണ്ട.",
+    tr: "Seviye testleri, iş kelimeleri, günlük alıştırma ve B1 deneme sınavı ücretsizdir.",
+    bs: "Testovi nivoa, poslovni vokabular, dnevna vježba i B1 probni ispit ne koštaju ništa.",
+  },
+  "No sign-up to practise": {
+    ml: "പ്രാക്ടീസിന് സൈൻ അപ്പ് വേണ്ട",
+    tr: "Alıştırma için kayıt yok",
+    bs: "Bez registracije za vježbu",
+  },
+  "Take a test or study words without an account. Sign in only to keep progress across devices or to write a story.": {
+    ml: "അക്കൗണ്ട് ഇല്ലാതെ ടെസ്റ്റ് എടുക്കുകയോ വാക്കുകൾ പഠിക്കുകയോ ചെയ്യാം. ഉപകരണങ്ങളിലുടനീളം പുരോഗതി സൂക്ഷിക്കാനോ കഥ എഴുതാനോ മാത്രം സൈൻ ഇൻ ചെയ്താൽ മതി.",
+    tr: "Hesap olmadan test yapın veya kelime çalışın. Yalnızca ilerlemenizi cihazlar arasında korumak veya hikâye yazmak için giriş yapın.",
+    bs: "Uradite test ili učite riječi bez računa. Prijavite se samo da sačuvate napredak na svim uređajima ili da napišete priču.",
+  },
+  "Built around real jobs": {
+    ml: "യഥാർത്ഥ ജോലികളെ ചുറ്റിപ്പറ്റി നിർമ്മിച്ചത്",
+    tr: "Gerçek işlere göre tasarlandı",
+    bs: "Izgrađeno oko stvarnih poslova",
+  },
+  "Vocabulary is sorted by profession, so you learn the words used on your ward, site or workshop first.": {
+    ml: "വാക്കുകൾ തൊഴിൽ അനുസരിച്ച് തരംതിരിച്ചിരിക്കുന്നു, അതിനാൽ നിങ്ങളുടെ വാർഡിലോ സൈറ്റിലോ വർക്ക്ഷോപ്പിലോ ഉപയോഗിക്കുന്ന വാക്കുകൾ ആദ്യം പഠിക്കാം.",
+    tr: "Kelimeler mesleğe göre sıralanır; böylece önce servisinizde, şantiyenizde veya atölyenizde kullanılan kelimeleri öğrenirsiniz.",
+    bs: "Vokabular je razvrstan po zanimanjima, pa prvo učite riječi s vašeg odjela, gradilišta ili radionice.",
+  },
+  "Stories checked by people": {
+    ml: "ആളുകൾ പരിശോധിക്കുന്ന കഥകൾ",
+    tr: "İnsanlar tarafından kontrol edilen hikâyeler",
+    bs: "Priče koje provjeravaju ljudi",
+  },
+  "Every community story is read by an editor before it is published.": {
+    ml: "ഓരോ കമ്മ്യൂണിറ്റി കഥയും പ്രസിദ്ധീകരിക്കുന്നതിന് മുമ്പ് ഒരു എഡിറ്റർ വായിക്കുന്നു.",
+    tr: "Her topluluk hikâyesi yayımlanmadan önce bir editör tarafından okunur.",
+    bs: "Svaku priču zajednice prije objave pročita urednik.",
+  },
+  "What you can do here": {
+    ml: "ഇവിടെ നിങ്ങൾക്ക് ചെയ്യാവുന്നത്",
+    tr: "Burada neler yapabilirsiniz",
+    bs: "Šta ovdje možete raditi",
+  },
+  "German tests": { ml: "ജർമ്മൻ ടെസ്റ്റുകൾ", tr: "Almanca testleri", bs: "Testovi njemačkog" },
+  "General and job-specific level tests": {
+    ml: "പൊതുവായതും ജോലി-നിർദ്ദിഷ്ടവുമായ ലെവൽ ടെസ്റ്റുകൾ",
+    tr: "Genel ve mesleğe özel seviye testleri",
+    bs: "Opći testovi nivoa i testovi za određena zanimanja",
+  },
+  "Words for nurses, electricians and more": {
+    ml: "നഴ്സുമാർ, ഇലക്ട്രീഷ്യന്മാർ എന്നിവർക്കും മറ്റും വാക്കുകൾ",
+    tr: "Hemşireler, elektrikçiler ve daha fazlası için kelimeler",
+    bs: "Riječi za medicinske sestre, električare i druge",
+  },
+  "A few minutes of German every day": {
+    ml: "എല്ലാ ദിവസവും കുറച്ച് മിനിറ്റ് ജർമ്മൻ",
+    tr: "Her gün birkaç dakika Almanca",
+    bs: "Nekoliko minuta njemačkog svaki dan",
+  },
+  "A full practice exam, timed": {
+    ml: "സമയബന്ധിതമായ ഒരു പൂർണ്ണ പ്രാക്ടീസ് പരീക്ഷ",
+    tr: "Süreli, tam bir deneme sınavı",
+    bs: "Cijeli probni ispit, s vremenskim ograničenjem",
+  },
+  "Pronounce long work words": {
+    ml: "നീണ്ട ജോലി വാക്കുകൾ ഉച്ചരിക്കൂ",
+    tr: "Uzun iş kelimelerini telaffuz edin",
+    bs: "Izgovorite duge poslovne riječi",
+  },
+  "German basics with audio": {
+    ml: "ഓഡിയോ സഹിതം ജർമ്മൻ അടിസ്ഥാനങ്ങൾ",
+    tr: "Sesli Almanca temelleri",
+    bs: "Osnove njemačkog sa zvukom",
+  },
+  "Not sure where to start?": {
+    ml: "എവിടെ തുടങ്ങണമെന്ന് ഉറപ്പില്ലേ?",
+    tr: "Nereden başlayacağınızdan emin değil misiniz?",
+    bs: "Niste sigurni odakle početi?",
+  },
+  "Take the level test. You get your CEFR level and a short note on what to practise next.": {
+    ml: "ലെവൽ ടെസ്റ്റ് എടുക്കൂ. നിങ്ങളുടെ CEFR ലെവലും അടുത്തതായി എന്ത് പ്രാക്ടീസ് ചെയ്യണമെന്ന ചെറിയ കുറിപ്പും കിട്ടും.",
+    tr: "Seviye testini yapın. CEFR seviyenizi ve sonra ne çalışmanız gerektiğine dair kısa bir not alırsınız.",
+    bs: "Uradite test nivoa. Dobićete svoj CEFR nivo i kratku napomenu šta dalje vježbati.",
+  },
+  "Take the free test": { ml: "സൗജന്യ ടെസ്റ്റ് എടുക്കൂ", tr: "Ücretsiz testi yap", bs: "Uradi besplatni test" },
+  "Or share your own story": {
+    ml: "അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം കഥ പങ്കുവെക്കൂ",
+    tr: "Ya da kendi hikâyeni paylaş",
+    bs: "Ili podijeli svoju priču",
+  },
+  "Everything you can practise": {
+    ml: "നിങ്ങൾക്ക് പ്രാക്ടീസ് ചെയ്യാവുന്നതെല്ലാം",
+    tr: "Alıştırma yapabileceğiniz her şey",
+    bs: "Sve što možete vježbati",
+  },
+  "Moving to Germany for work means learning German fast, and not just textbook German. You need the words you hear on your shift: at the handover, with patients, with your boss, on the phone.":
+    {
+      ml: "ജോലിക്കായി ജർമ്മനിയിലേക്ക് മാറുക എന്നാൽ ജർമ്മൻ വേഗം പഠിക്കുക എന്നാണ്, പാഠപുസ്തക ജർമ്മൻ മാത്രമല്ല. ഷിഫ്റ്റിൽ കേൾക്കുന്ന വാക്കുകൾ വേണം: ഹാൻഡ്ഓവറിൽ, രോഗികളോടൊപ്പം, ബോസിനോടൊപ്പം, ഫോണിൽ.",
+      tr: "Almanya'ya çalışmak için taşınmak, Almancayı hızla öğrenmek demektir; sadece ders kitabı Almancası değil. Vardiyada duyduğunuz kelimelere ihtiyacınız var: devir tesliminde, hastalarla, şefinizle, telefonda.",
+      bs: "Preseljenje u Njemačku zbog posla znači brzo naučiti njemački, i to ne samo udžbenički. Trebaju vam riječi koje čujete u smjeni: pri primopredaji, s pacijentima, sa šefom, na telefonu.",
+    },
+  "Most courses are expensive or too general. So we started building the practice we wanted: short daily exercises, the vocabulary of real jobs, B1-style tests and pronunciation help, all free to use.":
+    {
+      ml: "മിക്ക കോഴ്സുകളും ചെലവേറിയതോ വളരെ പൊതുവായതോ ആണ്. അതിനാൽ ഞങ്ങൾ ആഗ്രഹിച്ച പരിശീലനം നിർമ്മിക്കാൻ തുടങ്ങി: ചെറിയ ദൈനംദിന അഭ്യാസങ്ങൾ, യഥാർത്ഥ ജോലികളുടെ വാക്കുകൾ, B1 ശൈലിയിലുള്ള ടെസ്റ്റുകൾ, ഉച്ചാരണ സഹായം, എല്ലാം സൗജന്യം.",
+      tr: "Çoğu kurs pahalı ya da fazla genel. Bu yüzden istediğimiz alıştırmayı kurmaya başladık: kısa günlük alıştırmalar, gerçek işlerin kelimeleri, B1 tarzı testler ve telaffuz yardımı; hepsi ücretsiz.",
+      bs: "Većina kurseva je skupa ili previše općenita. Zato smo počeli graditi vježbu kakvu smo željeli: kratke dnevne vježbe, vokabular stvarnih poslova, testove u B1 stilu i pomoć s izgovorom, sve besplatno.",
+    },
+  Founders: { ml: "സ്ഥാപകർ", tr: "Kurucular", bs: "Osnivači" },
+  "Co-founder": { ml: "സഹസ്ഥാപകൻ", tr: "Kurucu ortak", bs: "Suosnivač" },
+  "Tell us what to build next.": {
+    ml: "അടുത്തതായി എന്ത് നിർമ്മിക്കണമെന്ന് ഞങ്ങളോട് പറയൂ.",
+    tr: "Sırada ne yapmamız gerektiğini söyleyin.",
+    bs: "Recite nam šta da napravimo sljedeće.",
+  },
+  "Your job isn't listed, a word is wrong, or a test felt off? Write to us. It helps us decide what to add next.": {
+    ml: "നിങ്ങളുടെ ജോലി ലിസ്റ്റിൽ ഇല്ലേ, ഒരു വാക്ക് തെറ്റാണോ, ഒരു ടെസ്റ്റ് ശരിയല്ലെന്ന് തോന്നിയോ? ഞങ്ങൾക്ക് എഴുതൂ. അടുത്തതായി എന്ത് ചേർക്കണമെന്ന് തീരുമാനിക്കാൻ അത് സഹായിക്കും.",
+    tr: "Mesleğiniz listede yok mu, bir kelime yanlış mı, ya da bir test garip mi geldi? Bize yazın. Sırada ne ekleyeceğimize karar vermemize yardımcı olur.",
+    bs: "Vaše zanimanje nije na listi, neka riječ je pogrešna ili vam test nije djelovao dobro? Pišite nam. To nam pomaže da odlučimo šta dodati sljedeće.",
+  },
+  "Email us": { ml: "ഞങ്ങൾക്ക് ഇമെയിൽ ചെയ്യൂ", tr: "Bize e-posta gönderin", bs: "Pošaljite nam e-mail" },
+  " on Instagram (opens in a new tab)": {
+    ml: " Instagram-ൽ (പുതിയ ടാബിൽ തുറക്കും)",
+    tr: " Instagram'da (yeni sekmede açılır)",
+    bs: " na Instagramu (otvara se u novoj kartici)",
+  },
 } satisfies Record<string, Entry>;
 
 export type Phrase = keyof typeof PHRASES;

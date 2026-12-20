@@ -76,7 +76,7 @@ describe("site language strings", () => {
       expect(GRAMMAR_UI[value].score).toHaveLength(4);
       expect(GRAMMAR_UI[value].answered(2, 5)).toMatch(/2/);
       if (value !== "en") {
-        expect(HERO_COPY[value].badgeHref).toBe(`/grammar/der-die-das/${value}`);
+        expect(HERO_COPY[value].lead.length).toBeGreaterThan(0);
       }
     }
   });

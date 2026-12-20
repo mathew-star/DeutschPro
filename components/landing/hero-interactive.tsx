@@ -52,17 +52,9 @@ export function HeroInteractive({ words, professionCount }: HeroInteractiveProps
   return (
     <div className="lp-container lp-hero__grid" ref={setMenuHost}>
       <div className="lp-hero__copy">
-        {copy ? (
-          <Link href={copy.badgeHref} className="lp-announce">
-            <span className="lp-announce__tag" lang={htmlLang}>{homeText("new", siteLang)}</span>
-            <span lang={htmlLang}>{copy.badge}</span>
-            <ArrowRight size={14} aria-hidden />
-          </Link>
-        ) : (
-          <nav className="lp-langchoose" aria-labelledby="hero-langchoose">
-            <span id="hero-langchoose" className="lp-langchoose__label">
-              <Globe size={16} aria-hidden /> Choose your language
-            </span>
+        {copy ? null : (
+          <nav className="lp-langchoose" aria-label="Choose your language">
+            <Globe size={16} className="lp-langchoose__icon" aria-hidden />
             <span className="lp-langchoose__list">
               {SITE_LANGS.filter((l) => l.value !== "en").map((l) => (
                 <Link key={l.value} href={`/${l.value}`} lang={l.htmlLang} hrefLang={l.htmlLang} className="lp-langchoose__link">

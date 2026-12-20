@@ -4,6 +4,7 @@ import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 import { PageHeader, ReadingChip } from "@/components/public/page-header";
+import { TT } from "@/components/test/tt";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -34,13 +35,19 @@ export default async function GeneralTestSetupPage() {
       <main className="flex-1">
         <PageHeader
           width="narrow"
-          back={{ href: "/test", label: "All tests" }}
-          eyebrow="General German test"
-          title="Set up your test"
-          description="Choose a level and question count. Adjust the timer or skill focus if you need to. Get a CEFR estimate and feedback at the end."
+          back={{ href: "/test", label: <TT k="setup.allTests" /> }}
+          eyebrow={<TT k="setup.generalEyebrow" />}
+          title={<TT k="setup.title" />}
+          description={<TT k="setup.generalLead" />}
         >
-          {total > 0 ? <ReadingChip>{total} questions in the bank</ReadingChip> : null}
-          <ReadingChip>No sign-up</ReadingChip>
+          {total > 0 ? (
+            <ReadingChip>
+              <TT k="setup.bank" vars={{ n: total }} />
+            </ReadingChip>
+          ) : null}
+          <ReadingChip>
+            <TT k="setup.noSignup" />
+          </ReadingChip>
         </PageHeader>
 
         <div className="px-5 py-8 sm:px-8 sm:py-12">

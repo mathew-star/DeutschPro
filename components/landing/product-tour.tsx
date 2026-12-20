@@ -5,7 +5,26 @@ import Link from "next/link";
 import { Check, ChevronDown, Clock3, Sparkles } from "lucide-react";
 import { CEFR_SCALE } from "@/lib/design/tokens";
 import type { CefrLevel } from "@/lib/admin/types";
-import { HOW_STEPS, RESULT_FEATURES, SAMPLE_SKILLS } from "./constants";
+import { HOW_STEPS, SAMPLE_SKILLS } from "./constants";
+import { homeText, type HomeKey } from "./home-text";
+import { useSiteLang } from "@/lib/public/site-lang";
+import type { SiteLang } from "@/lib/public/site-langs";
+import { professionName } from "@/lib/public/profession-names";
+
+const STEP_KEYS = ["tour.step1", "tour.step2", "tour.step3"] as const;
+const SKILL_KEY: Record<(typeof SAMPLE_SKILLS)[number]["label"], HomeKey> = {
+  Vocabulary: "tour.skill.vocab",
+  Comprehension: "tour.skill.comprehension",
+  Grammar: "tour.skill.grammar",
+  Reading: "tour.skill.reading",
+};
+const FEATURE_KEYS = ["tour.feature1", "tour.feature2", "tour.feature3", "tour.feature4"] as const;
+
+/** Tour text in the page language; `lang` on the wrapper marks non-English text. */
+function useTourText() {
+  const lang: SiteLang = useSiteLang();
+  return { lang, t: (key: HomeKey, n?: number | string) => homeText(key, lang, n), textLang: lang === "en" ? undefined : lang };
+}
 
 const weakest = Math.min(...SAMPLE_SKILLS.map((s) => s.score));
 
@@ -17,6 +36,7 @@ export interface TourProfession {
 
 /** The real start of a profession test: pick a trade and a level, then open that test with the level preselected. */
 function SetupScreen({ professions }: { professions: TourProfession[] }) {
+  const { lang, t, textLang } = useTourText();
   const id = useId();
   const [slug, setSlug] = useState(() => (professions.find((p) => p.slug === "nurse") ?? professions[0])?.slug ?? "");
   const [level, setLevel] = useState<CefrLevel>("B1");
@@ -24,30 +44,30 @@ function SetupScreen({ professions }: { professions: TourProfession[] }) {
   const href = current ? `/test/${current.slug}?level=${level}` : "/test";
 
   return (
-    <div className="lp-app lp-screen">
+    <div className="lp-app lp-screen" lang={textLang}>
       <div className="lp-screen__bar">
-        <span className="lp-h3">Profession test</span>
-        <span className="lp-tag">Free</span>
+        <span className="lp-h3">{t("tour.profTest")}</span>
+        <span className="lp-tag">{t("tour.free")}</span>
       </div>
       <div className="lp-field">
-        <label htmlFor={`${id}-profession`} className="lp-field__label">Profession</label>
+        <label htmlFor={`${id}-profession`} className="lp-field__label">{t("tour.profession")}</label>
         <div className="lp-select lp-select--live">
           <span>
-            {current ? current.en : "Choose a profession"}{" "}
+            {current ? professionName(current.slug, current.en, lang) : t("tour.choose")}{" "}
             {current ? <span className="lp-small" lang="de">{current.de}</span> : null}
           </span>
           <ChevronDown size={18} aria-hidden />
           <select id={`${id}-profession`} value={slug} onChange={(e) => setSlug(e.target.value)}>
             {professions.map((p) => (
               <option key={p.slug} value={p.slug}>
-                {p.en} ({p.de})
+                {professionName(p.slug, p.en, lang)} ({p.de})
               </option>
             ))}
           </select>
         </div>
       </div>
       <div className="lp-field">
-        <span id={`${id}-level`} className="lp-field__label">Your level</span>
+        <span id={`${id}-level`} className="lp-field__label">{t("tour.level")}</span>
         <div className="lp-levels" role="group" aria-labelledby={`${id}-level`}>
           {CEFR_SCALE.map((lvl) => (
             <button
@@ -64,17 +84,18 @@ function SetupScreen({ professions }: { professions: TourProfession[] }) {
         </div>
       </div>
       <div className="lp-actions">
-        <Link href={href} className="lp-btn lp-btn--primary">Start the test</Link>
+        <Link href={href} className="lp-btn lp-btn--primary">{t("tour.start")}</Link>
       </div>
     </div>
   );
 }
 
 function QuestionScreen() {
+  const { t, textLang } = useTourText();
   return (
-    <div className="lp-app lp-screen">
+    <div className="lp-app lp-screen" lang={textLang}>
       <div className="lp-screen__bar">
-        <span className="lp-small lp-num">Question 7 of 25</span>
+        <span className="lp-small lp-num">{t("tour.question")}</span>
         <span className="lp-timer lp-num"><Clock3 size={16} aria-hidden /> 03:12</span>
       </div>
       <div className="lp-progress" aria-hidden="true">
@@ -96,23 +117,24 @@ function QuestionScreen() {
 }
 
 function ResultScreen() {
+  const { t, textLang } = useTourText();
   return (
-    <div className="lp-app lp-screen">
+    <div className="lp-app lp-screen" lang={textLang}>
       <div className="lp-screen__bar">
-        <span className="lp-small">Sample result, nurse test</span>
-        <span className="lp-tag lp-num">Score 76%</span>
+        <span className="lp-small">{t("tour.sample")}</span>
+        <span className="lp-tag lp-num">{t("tour.score", 76)}</span>
       </div>
       <div className="lp-result-top">
         <span className="lp-grade">B2</span>
         <div>
-          <p className="lp-h3">Upper-intermediate</p>
-          <p className="lp-small">Weighted across 25 questions</p>
+          <p className="lp-h3">{t("tour.grade")}</p>
+          <p className="lp-small">{t("tour.weighted")}</p>
         </div>
       </div>
       <ul className="lp-meters">
         {SAMPLE_SKILLS.map((s) => (
           <li key={s.label} className={s.score === weakest ? "lp-meter--weak" : undefined}>
-            <div className="lp-meter__row"><span>{s.label}</span><span className="lp-num">{s.score}%</span></div>
+            <div className="lp-meter__row"><span>{t(SKILL_KEY[s.label])}</span><span className="lp-num">{s.score}%</span></div>
             <div className="lp-progress"><div className="lp-progress__bar" style={{ "--lp-p": s.score / 100 } as CSSProperties} /></div>
           </li>
         ))}
@@ -120,13 +142,14 @@ function ResultScreen() {
       <div className="lp-insight">
         <Sparkles size={16} aria-hidden />
         <p>
-          Your medical vocabulary is strong, but separable verbs trip you up in patient instructions: “Bitte nehmen Sie die
-          Tablette <strong lang="de">ein</strong>”. Drill this pattern for two weeks and you will clear B2.
+          {t("tour.insightA")}
+          <strong lang="de">ein</strong>
+          {t("tour.insightB")}
         </p>
       </div>
       <ul className="lp-checks">
-        {RESULT_FEATURES.map((f) => (
-          <li key={f}><Check size={15} strokeWidth={2.5} aria-hidden />{f}</li>
+        {FEATURE_KEYS.map((k) => (
+          <li key={k}><Check size={15} strokeWidth={2.5} aria-hidden />{t(k)}</li>
         ))}
       </ul>
     </div>
@@ -135,6 +158,7 @@ function ResultScreen() {
 
 /** Three steps as tabs; each panel is the real screen, built small. Arrow keys move between steps. */
 export function ProductTour({ professions }: { professions: TourProfession[] }) {
+  const { t, textLang } = useTourText();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -155,7 +179,7 @@ export function ProductTour({ professions }: { professions: TourProfession[] }) 
 
   return (
     <div className="lp-tour">
-      <div className="lp-steps" role="tablist" aria-label="How it works" aria-orientation="vertical" onKeyDown={onKeyDown}>
+      <div className="lp-steps" role="tablist" aria-label={t("tour.label")} lang={textLang} aria-orientation="vertical" onKeyDown={onKeyDown}>
         {HOW_STEPS.map((s, i) => (
           <button
             key={s.step}
@@ -170,8 +194,8 @@ export function ProductTour({ professions }: { professions: TourProfession[] }) 
             onClick={() => setActive(i)}
           >
             <span className="lp-step__num" aria-hidden="true">{i + 1}</span>
-            <span className="lp-step__title">{s.title}</span>
-            <span className="lp-step__body">{s.body}</span>
+            <span className="lp-step__title">{t(`${STEP_KEYS[i]}.title`)}</span>
+            <span className="lp-step__body">{t(`${STEP_KEYS[i]}.body`)}</span>
           </button>
         ))}
       </div>

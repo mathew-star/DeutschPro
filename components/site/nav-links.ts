@@ -51,6 +51,21 @@ export const PRACTICE_NAV = [
   },
 ] as const;
 
+/** Translation keys (components/landing/home-text.ts) for the menu items above. */
+export const NAV_TEXT_KEY = {
+  "/test": "nav.tests",
+  "/vocabulary": "nav.vocabulary",
+  "/blog": "nav.blog",
+  "/today": "nav.today",
+  "/roadmap": "nav.roadmap",
+  "/reading": "nav.reading",
+  "/listening": "nav.listening",
+  "/grammar": "nav.grammar",
+  "/exam": "nav.exam",
+  "/basics": "nav.basics",
+  "/challenge": "nav.challenge",
+} as const;
+
 /** Flat navigation list kept for legacy/secondary consumers. */
 export const SITE_NAV = [
   { label: "Today", href: "/today", match: "/today" },

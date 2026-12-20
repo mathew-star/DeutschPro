@@ -4,6 +4,27 @@ import { useEffect, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import { CheckCircle2, CircleCheck, CircleX, XCircle } from "lucide-react";
 import type { TrialQuestion } from "./constants";
+import { HOME_TEXT as HOME_KEYS, homeText, type HomeKey } from "./home-text";
+import type { SiteLang } from "@/lib/public/site-langs";
+
+/** "Press {1} to {4}" in the page language, with the two numbers as key caps. */
+function PressHint({ lang }: { lang: SiteLang }) {
+  return (
+    <>
+      {homeText("card.press", lang)
+        .split(/(\{[14]\})/)
+        .map((part, i) =>
+          part === "{1}" || part === "{4}" ? (
+            <span key={i} className="lp-kbd">
+              {part.slice(1, 2)}
+            </span>
+          ) : (
+            part
+          )
+        )}
+    </>
+  );
+}
 
 type OptionState = "idle" | "correct" | "wrong" | "muted";
 
@@ -14,7 +35,22 @@ function optionState(index: number, picked: number | null, answer: number): Opti
 }
 
 /** One showcase question, marked instantly in the browser. Keys 1 to 4 answer. Remount (key) to reset. */
-export function TrialQuestionCard({ question, onNext }: { question: TrialQuestion; onNext: () => void }) {
+export function TrialQuestionCard({
+  question,
+  onNext,
+  lang = "en",
+  job,
+}: {
+  question: TrialQuestion;
+  onNext: () => void;
+  lang?: SiteLang;
+  /** The job as the page language names it, for the "take the full test" link. */
+  job?: string;
+}) {
+  const t = (key: HomeKey, n?: string) => homeText(key, lang, n);
+  const explainKey = `card.explain.${question.slug}` as HomeKey;
+  const explanation = lang !== "en" && explainKey in HOME_KEYS ? t(explainKey) : question.translation;
+  const textLang = lang === "en" ? undefined : lang;
   const [picked, setPicked] = useState<number | null>(null);
   const answered = picked !== null;
   const isCorrect = picked === question.answer;
@@ -66,29 +102,29 @@ export function TrialQuestionCard({ question, onNext }: { question: TrialQuestio
 
       <div aria-live="polite">
         {answered && (
-          <div className="lp-feedback" data-ok={isCorrect}>
+          <div className="lp-feedback" data-ok={isCorrect} lang={textLang}>
             {isCorrect ? <CheckCircle2 size={18} aria-hidden /> : <XCircle size={18} aria-hidden />}
             <div>
               <p className="lp-feedback__title">
-                {isCorrect ? "Richtig. That’s correct." : `Not quite. The answer is “${question.options[question.answer]}”.`}
+                {isCorrect ? t("card.correct") : t("card.wrong", question.options[question.answer])}
               </p>
-              <p>{question.translation}</p>
+              <p>{explanation}</p>
             </div>
           </div>
         )}
       </div>
 
-      <div className="lp-trial__foot">
+      <div className="lp-trial__foot" lang={textLang}>
         <Link href={`/test/${question.slug}`} className="lp-link">
-          Take the full {question.trade.toLowerCase()} test
+          {t("card.full", job ?? question.trade.toLowerCase())}
         </Link>
         {answered ? (
           <button type="button" className="lp-textbtn" onClick={onNext}>
-            Try another job
+            {t("card.another")}
           </button>
         ) : (
           <span className="lp-hint">
-            Press <span className="lp-kbd">1</span> to <span className="lp-kbd">4</span>
+            <PressHint lang={lang} />
           </span>
         )}
       </div>

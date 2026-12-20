@@ -1,4 +1,5 @@
 import type { GrammarTopic } from "@/lib/public/grammar";
+import { applyTranslation, type GrammarTranslation } from "@/lib/public/grammar-translate";
 
 /**
  * Malayalam explanations for grammar topics, for learners from Kerala.
@@ -9,23 +10,7 @@ import type { GrammarTopic } from "@/lib/public/grammar";
  * Tables keep their English labels.
  */
 
-export type GrammarLang = "en" | "ml";
-
-export interface GrammarSectionMl {
-  heading: string;
-  body: string[];
-  /** Malayalam translations of the section's examples, in the same order. */
-  examples?: string[];
-  tip?: string;
-}
-
-export interface GrammarTopicMl {
-  sections: GrammarSectionMl[];
-  /** Malayalam quiz explanations, in the same order as the questions. */
-  explanations: string[];
-}
-
-export const GRAMMAR_ML: Record<string, GrammarTopicMl> = {
+export const GRAMMAR_ML: Record<string, GrammarTranslation> = {
   "der-die-das": {
     sections: [
       {
@@ -300,19 +285,5 @@ export function hasMalayalam(slug: string): boolean {
  */
 export function malayalamTopic(topic: GrammarTopic): GrammarTopic | null {
   const ml = GRAMMAR_ML[topic.slug];
-  if (!ml) return null;
-  return {
-    ...topic,
-    sections: topic.sections.map((s, i) => {
-      const m = ml.sections[i];
-      return {
-        ...s,
-        heading: m.heading,
-        body: m.body,
-        tip: s.tip ? m.tip : undefined,
-        examples: s.examples?.map((ex, j) => ({ de: ex.de, en: m.examples?.[j] ?? ex.en })),
-      };
-    }),
-    questions: topic.questions.map((q, i) => ({ ...q, explanation: ml.explanations[i] })),
-  };
+  return ml ? applyTranslation(topic, ml) : null;
 }

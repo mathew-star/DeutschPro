@@ -1175,4 +1175,108 @@ button.lp-level:focus-visible { outline: 2px solid var(--lp-sign); outline-offse
   font-size: var(--lp-text-sm); font-weight: 700;
 }
 .lp-install-steps__glyph { display: inline; vertical-align: -3px; color: var(--lp-sign); }
-.lp-install-steps__note { margin: calc(-1 * var(--lp-space-sm)) 0 var(--lp-space-md); font-size: var(--lp-text-sm); color: var(--lp-ink-2); }
+
+/* ── Hero: Malayalam grammar announcement ── */
+.lp-announce {
+  display: inline-flex; align-items: center; gap: var(--lp-space-xs);
+  align-self: flex-start; width: fit-content; max-width: 100%;
+  margin-bottom: var(--lp-space-md); padding: 6px 12px 6px 6px;
+  border: 1px solid var(--lp-sign-muted); border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign-tint); color: var(--lp-sign-deep);
+  font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease), border-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-announce:hover { background: var(--lp-sign-tint-2); border-color: var(--lp-sign-line); }
+.lp-announce:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+.lp-announce__tag {
+  padding: 2px 8px; border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign); color: var(--lp-sign-ink);
+  font-size: var(--lp-text-xs); font-weight: 700; letter-spacing: 0.02em;
+}
+
+/* ── Hero: choose your language (English homepage) ── */
+.lp-langchoose {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--lp-space-xs) var(--lp-space-sm);
+  margin-bottom: var(--lp-space-md);
+}
+.lp-langchoose__label {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--lp-sign-deep); font-size: var(--lp-text-sm); font-weight: 700;
+}
+.lp-langchoose__list { display: flex; flex-wrap: wrap; gap: var(--lp-space-xs); }
+.lp-langchoose__link {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 4px 14px;
+  border: 1px solid var(--lp-sign-muted); border-radius: var(--lp-radius-pill);
+  background: var(--lp-sign-tint); color: var(--lp-sign-deep);
+  font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease), border-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-langchoose__link:hover { background: var(--lp-sign-tint-2); border-color: var(--lp-sign-line); }
+.lp-langchoose__link:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+
+/* ── Hero: daily practice card ── */
+.lp-today-card {
+  display: flex; align-items: center; gap: var(--lp-space-sm);
+  margin-top: var(--lp-space-lg); padding: var(--lp-space-sm) var(--lp-space-md);
+  border: 1px solid var(--lp-signal-tint-2); border-radius: var(--lp-radius-lg);
+  background: var(--lp-signal-tint); color: var(--lp-ink); text-decoration: none;
+  transition: border-color var(--lp-dur-micro) var(--lp-ease), transform var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-today-card:hover { border-color: var(--lp-signal); }
+.lp-today-card:focus-visible { outline: 2px solid var(--lp-focus); outline-offset: 2px; }
+.lp-today-card__icon {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: var(--lp-radius);
+  background: var(--lp-signal); color: #fff;
+}
+.lp-today-card__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.lp-today-card__text strong { font-size: var(--lp-text-md); font-weight: 700; }
+.lp-today-card__text span { color: var(--lp-ink-2); font-size: var(--lp-text-sm); line-height: 1.35; }
+.lp-today-card__go { flex: none; margin-left: auto; color: var(--lp-signal-text); }
+
+/* ── Phone: sticky "Start free test" bar, beside the tutor button and above the tab bar ── */
+.lp-sticky-cta { display: none; }
+@media (max-width: 52rem) {
+  .lp-sticky-cta {
+    position: fixed; z-index: 39; left: 16px; right: 84px;
+    bottom: var(--app-fab-bottom);
+    display: block;
+    opacity: 0; transform: translateY(12px); pointer-events: none;
+    transition: opacity var(--lp-dur-micro) var(--lp-ease), transform var(--lp-dur-micro) var(--lp-ease);
+  }
+  .lp-sticky-cta[data-shown] { opacity: 1; transform: none; pointer-events: auto; }
+  .lp-sticky-cta__btn { width: 100%; min-height: 48px; gap: var(--lp-space-xs); box-shadow: var(--lp-shadow-lg); }
+}
+@media (prefers-reduced-motion: reduce) { .lp-sticky-cta { transition: none; transform: none; } }
+
+/* ── Site language picker in the header ── */
+.lp-langpick {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--lp-line-strong);
+  border-radius: 999px;
+  background: var(--lp-surface);
+  color: var(--lp-ink-2, #4a4a46);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color var(--lp-dur-micro) var(--lp-ease);
+}
+.lp-langpick:hover { background: var(--lp-sunk); }
+.lp-langpick:focus-visible { outline: 2px solid var(--lp-sign); outline-offset: 2px; }
+@media (pointer: coarse) { .lp-langpick { min-height: 44px; } }
+.lp-langpick__menu { min-width: 14rem; }
+.lp-langpick__label { padding: 6px var(--lp-space-sm) 4px; color: var(--lp-ink-3, #6b6b66); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ── Grammar topic list on the translated homepages (/tr, /bs, /ml) ── */
+.lp-gramlist { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--lp-space-lg); }
+@media (min-width: 40rem) { .lp-gramlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .lp-gramlist { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.lp-gramlist__level { display: flex; flex-direction: column; gap: var(--lp-space-xs, 8px); }
+.lp-gramlist__level ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.lp-gramlist__level li { font-size: var(--lp-text-md, 16px); line-height: 1.4; }

@@ -12,7 +12,7 @@ const WIDTH = {
 
 interface PageHeaderProps {
   /** Where "back" goes. Omit on top-level pages the nav already covers. */
-  back?: { href: string; label: string };
+  back?: { href: string; label: React.ReactNode };
   /** Short context above the title, e.g. "Grammar · A1–C1". Sentence case. */
   eyebrow?: React.ReactNode;
   title: React.ReactNode;

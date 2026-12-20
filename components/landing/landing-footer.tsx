@@ -4,6 +4,7 @@ import { LandingBrand } from "./landing-header";
 import { FooterSectionsSync } from "./footer-sections-sync";
 import { CONTACT_EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/public/contact";
 import { IMPRESSUM_PATH, PRIVACY_PATH } from "@/lib/public/legal";
+import { T } from "./t";
 
 /**
  * On phones the link columns are collapsed sections (the tab bar already
@@ -18,7 +19,7 @@ export function LandingFooter() {
         <div className="lp-footer__grid">
           <div className="lp-footer__about">
             <LandingBrand />
-            <p>German for your working life. Tests, job vocabulary and stories from people who made the move.</p>
+            <p><T k="footer.tagline" /></p>
           </div>
           <nav aria-label="Footer" className="lp-footer__nav">
             {FOOTER_COLUMNS.map((col) => (
@@ -35,7 +36,7 @@ export function LandingFooter() {
             ))}
           </nav>
           <div className="lp-footer__contact-col">
-            <p className="lp-footer__title">Contact us</p>
+            <p className="lp-footer__title"><T k="footer.contact" /></p>
             <ul className="lp-footer__links lp-footer__contact">
               <li>
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -50,7 +51,7 @@ export function LandingFooter() {
         </div>
         <div className="lp-footer__base">
           <span>© {new Date().getFullYear()} WortSchicht</span>
-          <span>Free tests. No sign-up for tests or vocabulary.</span>
+          <span><T k="footer.free" /></span>
           <span className="lp-footer__legal">
             <Link href={IMPRESSUM_PATH}>Impressum</Link>
             <span aria-hidden>·</span>

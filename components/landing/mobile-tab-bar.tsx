@@ -37,6 +37,10 @@ import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { BottomSheet } from "@/components/landing/bottom-sheet";
 import { InstallSheetRow } from "@/components/pwa/install-app";
 import { cn } from "@/lib/utils";
+import { homeText, type HomeKey } from "@/components/landing/home-text";
+import { navDescription, navLabel } from "@/components/landing/nav-text";
+import { useSiteLang } from "@/lib/public/site-lang";
+import type { SiteLang } from "@/lib/public/site-langs";
 
 export const PRACTICE_ICON: Record<(typeof PRACTICE_NAV)[number]["href"], LucideIcon> = {
   "/roadmap": Route,
@@ -57,6 +61,8 @@ type SheetName = "practice" | "more";
 export function MobileTabBar() {
   const pathname = usePathname() ?? "";
   const [openSheet, setOpenSheet] = useState<SheetName | null>(null);
+  const lang = useSiteLang();
+  const t = (key: HomeKey) => homeText(key, lang);
 
   if (isFocusedTaskPath(pathname)) return null;
 
@@ -67,16 +73,16 @@ export function MobileTabBar() {
   });
 
   return (
-    <nav aria-label="App" className="lp lp-tabbar">
-      <TabLink href="/today" label="Today" icon={Flame} active={isActivePath(pathname, "/today")} />
-      <TabLink href="/test" label="Tests" icon={ClipboardCheck} active={isActivePath(pathname, "/test")} />
+    <nav aria-label="App" className="lp lp-tabbar" lang={lang === "en" ? undefined : lang}>
+      <TabLink href="/today" label={t("nav.today")} icon={Flame} active={isActivePath(pathname, "/today")} />
+      <TabLink href="/test" label={t("nav.tests")} icon={ClipboardCheck} active={isActivePath(pathname, "/test")} />
 
       <Sheet {...sheetProps("practice")}>
         <SheetTrigger className={cn("lp-tabbar__item", isPracticePath(pathname) && "is-active")}>
           <TabIcon icon={GraduationCap} />
-          <span>Practice</span>
+          <span>{t("nav.practice")}</span>
         </SheetTrigger>
-        <BottomSheet title="Practice & exam" description="Reading, listening, grammar and exam practice">
+        <BottomSheet title={t("nav.practiceSheet")} description={t("nav.practiceSheetDesc")}>
           <nav aria-label="Practice" className="lp-sheet__nav">
             {PRACTICE_NAV.map((item) => {
               const Icon = PRACTICE_ICON[item.href];
@@ -91,8 +97,8 @@ export function MobileTabBar() {
                 >
                   <Icon size={18} className="lp-sheet__icon" aria-hidden />
                   <span className="lp-sheet__link-copy">
-                    <strong>{item.label}</strong>
-                    <span>{item.description}</span>
+                    <strong>{navLabel(item, lang)}</strong>
+                    <span>{navDescription(item, lang)}</span>
                   </span>
                 </Link>
               );
@@ -101,15 +107,15 @@ export function MobileTabBar() {
         </BottomSheet>
       </Sheet>
 
-      <TabLink href="/vocabulary" label="Words" icon={Layers} active={isActivePath(pathname, "/vocabulary")} />
+      <TabLink href="/vocabulary" label={t("nav.words")} icon={Layers} active={isActivePath(pathname, "/vocabulary")} />
 
       <Sheet {...sheetProps("more")}>
         <SheetTrigger className={cn("lp-tabbar__item", isMorePath(pathname) && "is-active")}>
           <TabIcon icon={MoreHorizontal} />
-          <span>More</span>
+          <span>{t("nav.more")}</span>
         </SheetTrigger>
-        <BottomSheet title="More" description="Community stories and your account">
-          <MoreSheetBody pathname={pathname} onNavigate={close} />
+        <BottomSheet title={t("nav.more")} description={t("nav.moreDesc")}>
+          <MoreSheetBody pathname={pathname} onNavigate={close} lang={lang} />
         </BottomSheet>
       </Sheet>
     </nav>
@@ -133,7 +139,8 @@ function TabLink({ href, label, icon, active }: { href: string; label: string; i
   );
 }
 
-function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate: () => void }) {
+function MoreSheetBody({ pathname, onNavigate, lang }: { pathname: string; onNavigate: () => void; lang: SiteLang }) {
+  const t = (key: HomeKey) => homeText(key, lang);
   const router = useRouter();
   const { data: session } = authClient.useSession();
 
@@ -163,15 +170,15 @@ function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate:
       <InstallSheetRow onNavigate={onNavigate} />
 
       <div className="lp-sheet__group">
-        <p className="lp-sheet__label">Community</p>
+        <p className="lp-sheet__label">{t("nav.community")}</p>
         <div className="lp-sheet__nav">
-          {link("/blog", "Stories from workers", Newspaper)}
-          {link("/about", "About WortSchicht", Info)}
+          {link("/blog", t("nav.stories"), Newspaper)}
+          {link("/about", t("nav.about"), Info)}
         </div>
       </div>
 
       <div className="lp-sheet__group">
-        <p className="lp-sheet__label">Account</p>
+        <p className="lp-sheet__label">{t("nav.account")}</p>
         {session ? (
           <div className="lp-sheet__account">
             <div className="lp-sheet__user">
@@ -179,27 +186,27 @@ function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate:
               {session.user.username ? <span>@{session.user.username}</span> : null}
             </div>
             <div className="lp-sheet__nav">
-              {session.user.username ? link(`/u/${session.user.username}`, "Public profile", UserRound) : null}
-              {link("/blog/write", "Write a story", PenLine)}
-              {link("/blog/my-posts", "My posts", FileText)}
-              {link("/account", "Account settings", Settings)}
+              {session.user.username ? link(`/u/${session.user.username}`, t("nav.profile"), UserRound) : null}
+              {link("/blog/write", t("nav.write"), PenLine)}
+              {link("/blog/my-posts", t("nav.myPosts"), FileText)}
+              {link("/account", t("nav.settings"), Settings)}
               <button type="button" onClick={handleSignOut} className="lp-sheet__link lp-sheet__signout">
                 <LogOut size={18} className="lp-sheet__icon" aria-hidden />
-                <span>Sign out</span>
+                <span>{t("nav.signout")}</span>
               </button>
             </div>
           </div>
         ) : (
           <>
             <p className="lp-small lp-sheet__note">
-              An account is only for writing and commenting on stories. Tests and vocabulary never need one.
+              {t("nav.accountNote")}
             </p>
             <div className="lp-sheet__auth-grid">
               <Link href="/login" onClick={onNavigate} className="lp-btn lp-btn--secondary lp-btn--sm">
-                Sign in
+                {t("nav.signin")}
               </Link>
               <Link href="/signup" onClick={onNavigate} className="lp-btn lp-btn--secondary lp-btn--sm">
-                Create account
+                {t("nav.signup")}
               </Link>
             </div>
           </>
@@ -207,7 +214,7 @@ function MoreSheetBody({ pathname, onNavigate }: { pathname: string; onNavigate:
       </div>
 
       <Link href="/test" onClick={onNavigate} className="lp-btn lp-btn--primary">
-        <span>Start free test</span>
+        <span>{t("sticky.test")}</span>
         <ArrowRight size={16} aria-hidden />
       </Link>
     </>

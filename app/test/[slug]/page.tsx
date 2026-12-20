@@ -7,6 +7,7 @@ import { t } from "@/lib/design/tokens";
 import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 import { PageHeader, ReadingChip } from "@/components/public/page-header";
+import { TT, TTProfession } from "@/components/test/tt";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -71,13 +72,19 @@ export default async function ProfessionTestSetupPage({
       <main className="flex-1">
         <PageHeader
           width="narrow"
-          back={{ href: "/test", label: "All tests" }}
-          eyebrow={`${profession.nameEn} German test`}
-          title="Set up your test"
-          description={`Questions from real ${profession.nameEn.toLowerCase()} work situations. Choose a level and question count, then get a CEFR estimate and feedback.`}
+          back={{ href: "/test", label: <TT k="setup.allTests" /> }}
+          eyebrow={<TTProfession k="setup.profEyebrow" slug={profession.slug} en={profession.nameEn} />}
+          title={<TT k="setup.title" />}
+          description={<TTProfession k="setup.profLead" slug={profession.slug} en={profession.nameEn} lower />}
         >
-          {total > 0 ? <ReadingChip>{total} questions in the bank</ReadingChip> : null}
-          <ReadingChip>No sign-up</ReadingChip>
+          {total > 0 ? (
+            <ReadingChip>
+              <TT k="setup.bank" vars={{ n: total }} />
+            </ReadingChip>
+          ) : null}
+          <ReadingChip>
+            <TT k="setup.noSignup" />
+          </ReadingChip>
         </PageHeader>
 
         <div className="px-5 py-8 sm:px-8 sm:py-12">
@@ -89,13 +96,13 @@ export default async function ProfessionTestSetupPage({
             />
 
             <p className="mt-6 text-center text-[15px]" style={{ color: t.inkMuted }}>
-              Want the words first?{" "}
+              <TT k="setup.wordsFirst" />{" "}
               <Link
                 href={`/vocabulary/${profession.slug}`}
                 className="font-medium underline underline-offset-4"
                 style={{ color: t.signal }}
               >
-                Study {profession.nameEn} vocabulary
+                <TTProfession k="setup.studyVocab" slug={profession.slug} en={profession.nameEn} />
               </Link>
             </p>
           </div>

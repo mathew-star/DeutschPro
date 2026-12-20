@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { t } from "@/lib/design/tokens";
 import { EXAM_PATH, MOCK_EXAMS, getMockExam, mockExamPath, sectionSummary } from "@/lib/public/exam";
+import { Tx, TxAny } from "@/components/site/tx";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
@@ -37,13 +38,17 @@ export default async function MockExamPage({ params }: Props) {
       <PublicHeader />
       <main className="flex-1">
         <PageHeader
-          back={{ href: EXAM_PATH, label: "All mock exams" }}
-          eyebrow={`Mock exam · ${m.level}`}
-          title={m.title}
-          description="Do the parts in order, like the real exam, or one at a time. Your results stay on this device."
+          back={{ href: EXAM_PATH, label: <Tx en="All mock exams" /> }}
+          eyebrow={<Tx en="Mock exam · {level}" vars={{ level: m.level }} />}
+          title={<TxAny en={m.title} />}
+          description={<Tx en="Do the parts in order, like the real exam, or one at a time. Your results stay on this device." />}
         >
-          <ReadingChip onInk>{m.sections.length} parts</ReadingChip>
-          <ReadingChip onInk>{minutes} min in total</ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} parts" vars={{ n: m.sections.length }} />
+          </ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} min in total" vars={{ n: minutes }} />
+          </ReadingChip>
         </PageHeader>
         <section className="px-5 sm:px-8 py-14">
           <div className="max-w-3xl mx-auto">

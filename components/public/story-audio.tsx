@@ -4,6 +4,8 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Pause, Play, RotateCcw, SkipBack, SkipForward, Square, Volume2 } from "lucide-react";
 import { canSpeak, pickGermanVoice } from "@/lib/public/speech";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
 
 const subscribe = () => () => {};
 
@@ -178,6 +180,8 @@ export function StoryAudioBar({
   showCurrentPreview = false,
 }: StoryAudioBarProps) {
   const { status, index, rate, plays, playFrom, pause, resume, stop, step, repeat, changeSpeed } = speech;
+  const lang = useSiteLang();
+  const uiLang = lang === "en" ? undefined : lang;
   const active = status !== "idle";
   const isPlaying = status === "playing";
 
@@ -189,16 +193,17 @@ export function StoryAudioBar({
         className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-4 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2] active:translate-y-px"
       >
         <Volume2 size={16} aria-hidden />
-        <span>{plays > 0 ? "Listen again" : "Listen to story"}</span>
+        <span lang={uiLang ?? "en"}>{plays > 0 ? phrase("Listen again", lang) : phrase("Listen to story", lang)}</span>
       </button>
     );
   }
 
   return (
     <div
+      lang={uiLang ?? "en"}
       className="rounded-2xl border border-[#DCE3FC] bg-[#EFF2FE]/70 p-4 sm:p-5"
       role="region"
-      aria-label="Story audio player"
+      aria-label={phrase("Story audio player", lang)}
     >
       {/* Status + Speed row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -208,10 +213,14 @@ export function StoryAudioBar({
           </span>
           <div className="min-w-0">
             <p className="text-[13px] font-semibold text-[#191919] leading-tight">
-              {isPlaying ? "Listening in German" : status === "paused" ? "Audio paused" : "Ready to listen"}
+              {isPlaying
+                ? phrase("Listening in German", lang)
+                : status === "paused"
+                  ? phrase("Audio paused", lang)
+                  : phrase("Ready to listen", lang)}
             </p>
             <p className="text-[12px] text-[#4A4A46] tabular-nums" aria-live="polite">
-              Sentence {index + 1} of {total}
+              {phrase("Sentence {n} of {total}", lang, { n: index + 1, total })}
             </p>
           </div>
         </div>
@@ -225,7 +234,7 @@ export function StoryAudioBar({
                 type="button"
                 onClick={() => changeSpeed(s.rate)}
                 aria-pressed={selected}
-                title={`${s.name} (${s.label})`}
+                title={`${phrase(s.name, lang)} (${s.label})`}
                 className={cn(
                   "min-h-8 rounded-lg px-2.5 py-1 text-[12px] font-semibold tabular-nums transition-colors",
                   selected ? "bg-[#191919] text-white" : "text-[#4A4A46] hover:bg-[#F5F5F1] hover:text-[#191919]"
@@ -254,7 +263,7 @@ export function StoryAudioBar({
               key={i}
               type="button"
               onClick={() => playFrom(i, true)}
-              aria-label={`Play from sentence ${i + 1}`}
+              aria-label={phrase("Play from sentence {n}", lang, { n: i + 1 })}
               aria-current={current ? "step" : undefined}
               className="group flex min-h-11 min-w-11 flex-1 items-center py-2.5 cursor-pointer bg-transparent"
             >
@@ -284,11 +293,15 @@ export function StoryAudioBar({
           >
             {isPlaying ? (
               <>
-                <Pause size={15} aria-hidden /> Pause
+                <Pause size={15} aria-hidden /> {phrase("Pause", lang)}
               </>
             ) : (
               <>
-                <Play size={15} aria-hidden /> {status === "paused" ? "Resume" : plays > 0 ? "Play again" : "Play story"}
+                <Play size={15} aria-hidden /> {status === "paused"
+                  ? phrase("Resume", lang)
+                  : plays > 0
+                    ? phrase("Play again", lang)
+                    : phrase("Play story", lang)}
               </>
             )}
           </button>
@@ -297,7 +310,7 @@ export function StoryAudioBar({
             type="button"
             onClick={() => step(-1)}
             disabled={index === 0}
-            aria-label="Previous sentence"
+            aria-label={phrase("Previous sentence", lang)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D6D6CF] bg-white text-[#191919] transition-colors hover:bg-[#F5F5F1] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <SkipBack size={16} aria-hidden />
@@ -306,7 +319,7 @@ export function StoryAudioBar({
           <button
             type="button"
             onClick={repeat}
-            aria-label="Repeat current sentence"
+            aria-label={phrase("Repeat current sentence", lang)}
             className="inline-flex min-h-11 min-w-11 justify-center items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3 text-[13px] font-medium text-[#191919] transition-colors hover:bg-[#F5F5F1]"
           >
             <RotateCcw size={14} aria-hidden />
@@ -317,7 +330,7 @@ export function StoryAudioBar({
             type="button"
             onClick={() => step(1)}
             disabled={index >= total - 1}
-            aria-label="Next sentence"
+            aria-label={phrase("Next sentence", lang)}
             className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#D6D6CF] bg-white text-[#191919] transition-colors hover:bg-[#F5F5F1] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <SkipForward size={16} aria-hidden />
@@ -328,7 +341,7 @@ export function StoryAudioBar({
           <button
             type="button"
             onClick={stop}
-            aria-label="Stop audio"
+            aria-label={phrase("Stop audio", lang)}
             className="inline-flex min-h-11 min-w-11 justify-center items-center gap-1.5 rounded-xl border border-[#D6D6CF] bg-white px-3.5 text-[13px] font-medium text-[#4A4A46] transition-colors hover:bg-[#F5F5F1] hover:text-[#191919]"
           >
             <Square size={13} aria-hidden /> Stop

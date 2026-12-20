@@ -11,6 +11,9 @@ import {
   SubmitButton,
   type Status,
 } from "@/components/account/primitives";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
 
 export function PasswordForm() {
   const [current, setCurrent] = useState("");
@@ -18,21 +21,23 @@ export function PasswordForm() {
   const [confirm, setConfirm] = useState("");
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<Status>(null);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setStatus(null);
     const parsed = passwordSchema.safeParse(next);
     if (!parsed.success) {
-      setStatus({ kind: "error", message: parsed.error.issues[0]?.message ?? "Invalid password." });
+      setStatus({ kind: "error", message: anyPhrase(parsed.error.issues[0]?.message ?? "Invalid password.", lang) });
       return;
     }
     if (next !== confirm) {
-      setStatus({ kind: "error", message: "The new passwords don't match." });
+      setStatus({ kind: "error", message: tx("The new passwords don't match.") });
       return;
     }
     if (next === current) {
-      setStatus({ kind: "error", message: "Choose a password you haven't used here." });
+      setStatus({ kind: "error", message: tx("Choose a password you haven't used here.") });
       return;
     }
 
@@ -50,23 +55,23 @@ export function PasswordForm() {
         kind: "error",
         message:
           error.status === 429
-            ? "Too many attempts. Wait a minute and try again."
+            ? tx("Too many attempts. Wait a minute and try again.")
             : error.code === "INVALID_PASSWORD"
-              ? "Your current password is incorrect."
-              : "Could not change your password. Please try again.",
+              ? tx("Your current password is incorrect.")
+              : tx("Could not change your password. Please try again."),
       });
       return;
     }
     setCurrent("");
     setNext("");
     setConfirm("");
-    setStatus({ kind: "success", message: "Password changed. Your other devices were signed out." });
+    setStatus({ kind: "success", message: tx("Password changed. Your other devices were signed out.") });
   }
 
   return (
     <form onSubmit={onSubmit} className="grid gap-4" noValidate>
       <div>
-        <FieldLabel htmlFor="current-password">Current password</FieldLabel>
+        <FieldLabel htmlFor="current-password">{tx("Current password")}</FieldLabel>
         <input
           id="current-password"
           type="password"
@@ -80,7 +85,7 @@ export function PasswordForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <FieldLabel htmlFor="new-password">New password</FieldLabel>
+          <FieldLabel htmlFor="new-password">{tx("New password")}</FieldLabel>
           <input
             id="new-password"
             type="password"
@@ -95,7 +100,7 @@ export function PasswordForm() {
           />
         </div>
         <div>
-          <FieldLabel htmlFor="confirm-password">Confirm new password</FieldLabel>
+          <FieldLabel htmlFor="confirm-password">{tx("Confirm new password")}</FieldLabel>
           <input
             id="confirm-password"
             type="password"
@@ -110,7 +115,7 @@ export function PasswordForm() {
       </div>
       <div>
         <SubmitButton pending={pending} disabled={!current || !next || !confirm}>
-          Change password
+          {tx("Change password")}
         </SubmitButton>
       </div>
       <StatusMessage status={status} />

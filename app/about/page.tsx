@@ -24,6 +24,7 @@ import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { ContactCard, FounderNote } from "@/components/landing/founder-note";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx, TxAny } from "@/components/site/tx";
 
 export const revalidate = 3600;
 
@@ -98,39 +99,51 @@ export default async function AboutPage() {
       <PublicHeader />
       <main className="flex-1">
         <PageHeader
-          back={{ href: "/", label: "Home" }}
-          eyebrow="About us"
-          title="German for the people who came to work"
-          description="WortSchicht is free German practice for people building a working life in Germany: nurses, carers, electricians, mechanics and Ausbildung learners."
+          back={{ href: "/", label: <Tx en="Home" /> }}
+          eyebrow={<Tx en="About us" />}
+          title={<Tx en="German for the people who came to work" />}
+          description={
+            <Tx en="WortSchicht is free German practice for people building a working life in Germany: nurses, carers, electricians, mechanics and Ausbildung learners." />
+          }
         >
           {totals && totals.professionCount > 0 ? (
             <>
               <ReadingChip onInk>
-                <span className="lp-num">{totals.professionCount}</span> professions
+                <Tx en="{n} professions" vars={{ n: totals.professionCount }} />
               </ReadingChip>
               <ReadingChip onInk>
-                <span className="lp-num">{totals.wordCount.toLocaleString("en")}</span> work words
+                <Tx en="{n} work words" vars={{ n: totals.wordCount.toLocaleString("en") }} />
               </ReadingChip>
             </>
           ) : null}
-          <ReadingChip onInk>Free, no sign-up to practise</ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="Free, no sign-up to practise" />
+          </ReadingChip>
         </PageHeader>
 
         <div className="lp-about">
           <section aria-labelledby="story-title" className="lp-about__section">
-            <h2 id="story-title" className="lp-about__h2">Why we built WortSchicht</h2>
+            <h2 id="story-title" className="lp-about__h2">
+              <Tx en="Why we built WortSchicht" />
+            </h2>
             <FounderNote />
           </section>
 
           <section aria-labelledby="principles-title" className="lp-about__section">
-            <h2 id="principles-title" className="lp-about__h2">How we run it</h2>
+            <h2 id="principles-title" className="lp-about__h2">
+              <Tx en="How we run it" />
+            </h2>
             <ul className="lp-about__grid">
               {PRINCIPLES.map(({ icon: Icon, title, body }) => (
                 <li key={title} className="lp-about__principle">
                   <span className="lp-tile__icon" aria-hidden="true"><Icon size={20} /></span>
                   <span>
-                    <span className="lp-about__item-title">{title}</span>
-                    <span className="lp-about__item-body">{body}</span>
+                    <span className="lp-about__item-title">
+                      <TxAny en={title} />
+                    </span>
+                    <span className="lp-about__item-body">
+                      <TxAny en={body} />
+                    </span>
                   </span>
                 </li>
               ))}
@@ -138,7 +151,9 @@ export default async function AboutPage() {
           </section>
 
           <section aria-labelledby="offers-title" className="lp-about__section">
-            <h2 id="offers-title" className="lp-about__h2">What you can do here</h2>
+            <h2 id="offers-title" className="lp-about__h2">
+              <Tx en="What you can do here" />
+            </h2>
             <ul className="lp-about__grid lp-about__grid--3">
               {OFFERS.map((offer) => {
                 const Icon = OFFER_ICONS[offer.href];
@@ -147,8 +162,12 @@ export default async function AboutPage() {
                     <Link href={offer.href} className="lp-about__offer">
                       <span className="lp-tile__icon" aria-hidden="true"><Icon size={20} /></span>
                       <span className="min-w-0 flex-1">
-                        <span className="lp-about__item-title">{offer.label}</span>
-                        <span className="lp-about__item-body">{offer.description}</span>
+                        <span className="lp-about__item-title">
+                          <TxAny en={offer.label} />
+                        </span>
+                        <span className="lp-about__item-body">
+                          <TxAny en={offer.description} />
+                        </span>
                       </span>
                       <ArrowRight size={18} className="lp-about__go" aria-hidden />
                     </Link>
@@ -160,13 +179,17 @@ export default async function AboutPage() {
 
           <section aria-labelledby="start-title" className="lp-about__section lp-about__close">
             <div className="lp-about__start lp-on-sign">
-              <h2 id="start-title" className="lp-about__h2">Not sure where to start?</h2>
-              <p>Take the level test. You get your CEFR level and a short note on what to practise next.</p>
+              <h2 id="start-title" className="lp-about__h2">
+                <Tx en="Not sure where to start?" />
+              </h2>
+              <p>
+                <Tx en="Take the level test. You get your CEFR level and a short note on what to practise next." />
+              </p>
               <Link href="/test" className="lp-btn lp-btn--primary">
-                Take the free test <ArrowRight size={16} aria-hidden />
+                <Tx en="Take the free test" /> <ArrowRight size={16} aria-hidden />
               </Link>
             </div>
-            <ContactCard more={{ href: "/blog/write", label: "Or share your own story" }} />
+            <ContactCard more={{ href: "/blog/write", label: <Tx en="Or share your own story" /> }} />
           </section>
         </div>
       </main>

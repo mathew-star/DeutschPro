@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ABOUT_PATH } from "@/lib/public/about";
 import { ContactCard, FounderNote } from "@/components/landing/founder-note";
 import { T } from "./t";
+import { Tx } from "@/components/site/tx";
 
 /**
  * Homepage section introducing the founders: their note on why the product
@@ -21,7 +22,7 @@ export default function FoundersTeaser() {
 
         <div className="lp-founders">
           <FounderNote />
-          <ContactCard more={{ href: ABOUT_PATH, label: "Everything you can practise" }} />
+          <ContactCard more={{ href: ABOUT_PATH, label: <Tx en="Everything you can practise" /> }} />
         </div>
       </div>
     </section>

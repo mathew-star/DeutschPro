@@ -9,6 +9,7 @@ import { ReadingChip, PageHeader } from "@/components/public/page-header";
 import { SayItChallengeRunner } from "@/components/public/say-it-challenge";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx, TxTrade } from "@/components/site/tx";
 
 export const dynamicParams = false;
 
@@ -40,8 +41,8 @@ export default async function ChallengeWordPage({ params }: Props) {
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
-          back={{ href: CHALLENGE_PATH, label: "All challenges" }}
-          eyebrow={`Say-it challenge · ${challenge.trade}`}
+          back={{ href: CHALLENGE_PATH, label: <Tx en="All challenges" /> }}
+          eyebrow={<TxTrade trade={challenge.trade} />}
           title={
             <span lang="de">
               {wordPieces(challenge).map((piece, i) => (
@@ -52,17 +53,23 @@ export default async function ChallengeWordPage({ params }: Props) {
               ))}
             </span>
           }
-          description={`= ${challenge.en}. Build it step by step, then say it yourself and get your score.`}
+          description={<Tx en="= {meaning}. Build it step by step, then say it yourself and get your score." vars={{ meaning: challenge.en }} />}
         >
-          <ReadingChip onInk>{challenge.steps.length} steps</ReadingChip>
-          <ReadingChip onInk>2 levels</ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} steps" vars={{ n: challenge.steps.length }} />
+          </ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="2 levels" />
+          </ReadingChip>
         </PageHeader>
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
             <SayItChallengeRunner challenge={challenge} />
             {others.length ? (
               <div className="mt-10">
-                <h2 className="mb-3 text-[17px] font-bold text-[#191919]">Next challenge</h2>
+                <h2 className="mb-3 text-[17px] font-bold text-[#191919]">
+                  <Tx en="Next challenge" />
+                </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {others.slice(0, 2).map((c) => (
                     <Link

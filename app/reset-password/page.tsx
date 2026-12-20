@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { AuthSinglePage } from "@/components/auth/auth-page";
 import { ResetPasswordForm } from "@/components/auth/password-recovery";
+import { Tx } from "@/components/site/tx";
 
 export const metadata: Metadata = {
   title: "Choose a new password",
@@ -10,9 +11,9 @@ export const metadata: Metadata = {
 export default function ResetPasswordPage() {
   return (
     <AuthSinglePage
-      eyebrow="RESET PASSWORD"
-      title="Choose a new password"
-      lede="Pick something you don't use anywhere else."
+      eyebrow={<Tx en="RESET PASSWORD" />}
+      title={<Tx en="Choose a new password" />}
+      lede={<Tx en="Pick something you don't use anywhere else." />}
     >
       <ResetPasswordForm />
     </AuthSinglePage>

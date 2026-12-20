@@ -14,6 +14,8 @@ import {
   type ReviewStates,
 } from "@/lib/public/review-schedule";
 import { SpeakButton } from "@/components/public/speak-button";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
 
 interface FlashcardsProps {
   items: PublicVocabItem[];
@@ -36,6 +38,7 @@ function Flashcard({
   nextBox: number | undefined;
   onGrade: (knew: boolean) => void;
 }) {
+  const lang = useSiteLang();
   const [flipped, setFlipped] = useState(false);
   const days = BOX_INTERVAL_DAYS[nextBox ?? 1];
 
@@ -47,7 +50,7 @@ function Flashcard({
           onClick={() => setFlipped((f) => !f)}
           className="relative block w-full text-left cursor-pointer"
           style={{ perspective: "1000px" }}
-          aria-label={`Flip card for ${item.wordDe}`}
+          aria-label={phrase("Flip card for {word}", lang, { word: item.wordDe })}
           aria-pressed={flipped}
         >
           <div
@@ -67,7 +70,7 @@ function Flashcard({
               }}
             >
               <span className="text-[12px] font-medium" style={{ color: t.paperRaised }}>
-                tap to flip
+                {phrase("tap to flip", lang)}
               </span>
               <div>
                 <span
@@ -116,7 +119,11 @@ function Flashcard({
         {/* Outside the flip button: a button may not contain another button. */}
         <SpeakButton
           text={flipped && item.sentenceDe ? item.sentenceDe : item.wordDe}
-          label={flipped && item.sentenceDe ? `Listen to the example for ${item.wordDe}` : `Listen to ${item.wordDe}`}
+          label={
+            flipped && item.sentenceDe
+              ? phrase("Listen to the example for {word}", lang, { word: item.wordDe })
+              : phrase("Listen to {word}", lang, { word: item.wordDe })
+          }
           color={flipped ? t.ink : t.fog}
           rate={flipped ? 0.9 : 0.8}
           className="absolute top-2.5 right-2.5 z-10"
@@ -133,7 +140,7 @@ function Flashcard({
                 className="flex-1 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl py-2 text-[14px] font-semibold"
                 style={{ color: t.prose, border: `1px solid ${t.lineOnInk}` }}
               >
-                <X size={13} aria-hidden /> Again
+                <X size={13} aria-hidden /> {phrase("Again", lang)}
               </button>
               <button
                 type="button"
@@ -141,12 +148,12 @@ function Flashcard({
                 className="flex-1 inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl py-2 text-[14px] font-semibold"
                 style={{ background: t.moss, color: t.prose }}
               >
-                <Check size={13} aria-hidden /> Knew it
+                <Check size={13} aria-hidden /> {phrase("Knew it", lang)}
               </button>
             </>
           ) : (
             <span className="text-[13px]" style={{ color: t.paperRaised }}>
-              Flip, then rate yourself
+              {phrase("Flip, then rate yourself", lang)}
             </span>
           )
         ) : (
@@ -156,8 +163,8 @@ function Flashcard({
             role="status"
           >
             {result
-              ? `Next review in ${days} day${days === 1 ? "" : "s"}`
-              : "Coming back in the next set"}
+              ? phrase(days === 1 ? "Next review in {n} day" : "Next review in {n} days", lang, { n: days })
+              : phrase("Coming back in the next set", lang)}
           </span>
         )}
       </div>
@@ -181,6 +188,7 @@ function shuffled<T>(items: readonly T[]): T[] {
 export function VocabFlashcards({ items, accent, scope, limit = 10 }: FlashcardsProps) {
   // Start in the curated (admin) order so server HTML and hydration match;
   // saved progress is applied after mount.
+  const lang = useSiteLang();
   const [cards, setCards] = useState(() => items.slice(0, limit));
   const [states, setStates] = useState<ReviewStates>({});
   const [graded, setGraded] = useState<Record<string, boolean>>({});
@@ -226,8 +234,12 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
       <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
         <p className="text-[14px]" style={{ color: t.paperRaised }} aria-live="polite">
           {stats
-            ? `${stats.learned} learned · ${stats.due} due · ${stats.total - stats.seen} new`
-            : `${cards.length} card${cards.length === 1 ? "" : "s"} · tap to flip`}
+            ? phrase("{learned} learned · {due} due · {new} new", lang, {
+                learned: stats.learned,
+                due: stats.due,
+                new: stats.total - stats.seen,
+              })
+            : phrase(cards.length === 1 ? "{n} card · tap to flip" : "{n} cards · tap to flip", lang, { n: cards.length })}
         </p>
         <div className="flex items-center gap-4">
           <button
@@ -237,7 +249,7 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
             style={{ color: t.signalOnInk }}
           >
             <RotateCcw size={13} aria-hidden />
-            Next set
+            {phrase("Next set", lang)}
           </button>
           <button
             type="button"
@@ -246,7 +258,7 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
             style={{ color: t.paperRaised }}
           >
             <Shuffle size={13} aria-hidden />
-            Shuffle
+            {phrase("Shuffle", lang)}
           </button>
         </div>
       </div>
@@ -254,10 +266,10 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
       {caughtUp ? (
         <div className="py-12 text-center" style={{ border: `1px dashed ${t.lineOnInk}` }}>
           <p className="text-[15px] font-semibold" style={{ color: t.prose }}>
-            All caught up: no words are due right now.
+            {phrase("All caught up: no words are due right now.", lang)}
           </p>
           <p className="mt-2 text-[13px]" style={{ color: t.paperRaised }}>
-            Come back tomorrow, or press Shuffle to practise any words.
+            {phrase("Come back tomorrow, or press Shuffle to practise any words.", lang)}
           </p>
         </div>
       ) : (
@@ -284,13 +296,13 @@ export function VocabFlashcards({ items, accent, scope, limit = 10 }: Flashcards
             style={{ background: t.signal, color: t.prose }}
           >
             <RotateCcw size={14} aria-hidden />
-            Set done: next {limit} cards
+            {phrase("Set done: next {n} cards", lang, { n: limit })}
           </button>
         </div>
       ) : null}
 
       <p className="mt-6 text-[14px]" style={{ color: t.paperRaised }}>
-        Progress is saved on this device. Words you know come back after 1, 3, 7, 14 and 30 days.
+        {phrase("Progress is saved on this device. Words you know come back after 1, 3, 7, 14 and 30 days.", lang)}
       </p>
     </div>
   );

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { CATEGORY_COLOR, CATEGORY_LABEL, t } from "@/lib/design/tokens";
+import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { FieldName, Tx } from "@/components/site/tx";
 import { getGeneralVocabPage, getProfessionVocabPage } from "@/lib/public/content";
 import { pageHref, parsePageParam } from "@/lib/public/pagination";
 import { SITE_URL, VocabListView } from "@/components/public/vocab-list-view";
@@ -69,17 +70,27 @@ export async function ProfessionVocabRoute({ slug, page }: { slug: string; page:
       basePath={professionPath(profession.slug)}
       vocab={vocab}
       accent={color}
-      eyebrow={`${CATEGORY_LABEL[profession.category]} · ${profession.nameDe}`}
-      heading={`German for ${profession.nameEn}s`}
+      eyebrow={
+        <>
+          <FieldName category={profession.category} /> · {profession.nameDe}
+        </>
+      }
+      heading={<Tx en="German for {name}s" prof={{ slug: profession.slug, en: profession.nameEn }} />}
       description={profession.description}
       breadcrumbName={profession.nameEn}
       termSetName={`German vocabulary for ${profession.nameEn}s`}
       test={{
         href: `/test/${profession.slug}`,
-        label: `Take the ${profession.nameEn} test`,
-        ctaLabel: `Take the graded ${profession.nameEn} test`,
+        label: <Tx en="Take the {name} test" prof={{ slug: profession.slug, en: profession.nameEn }} />,
+        ctaLabel: <Tx en="Take the graded {name} test" prof={{ slug: profession.slug, en: profession.nameEn }} />,
       }}
-      emptyMessage={`We're adding ${profession.nameEn.toLowerCase()} vocabulary now. Check back soon.`}
+      emptyMessage={
+        <Tx
+          en="We're adding {name} vocabulary now. Check back soon."
+          prof={{ slug: profession.slug, en: profession.nameEn }}
+          lower
+        />
+      }
     />
   );
 }
@@ -116,17 +127,18 @@ export async function GeneralVocabRoute({ page }: { page: number }) {
       basePath={GENERAL_PATH}
       vocab={vocab}
       accent={t.signal}
-      eyebrow="General · Allgemein"
-      heading="Everyday German"
+      eyebrow={<Tx en="General · Allgemein" />}
+      heading={<Tx en="Everyday German" />}
       description={GENERAL_DESCRIPTION}
+      descriptionNode={<Tx en={GENERAL_DESCRIPTION} />}
       breadcrumbName="General"
       termSetName="General German vocabulary"
       test={{
         href: "/test/general",
-        label: "Take the general test",
-        ctaLabel: "Take the graded general test",
+        label: <Tx en="Take the general test" />,
+        ctaLabel: <Tx en="Take the graded general test" />,
       }}
-      emptyMessage="We're adding general vocabulary now. Check back soon."
+      emptyMessage={<Tx en="We're adding general vocabulary now. Check back soon." />}
     />
   );
 }

@@ -7,6 +7,8 @@ import { authClient } from "@/lib/auth/client";
 import { isAdminRole } from "@/lib/types/roles";
 import { t } from "@/lib/design/tokens";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -29,6 +31,7 @@ function initials(name: string): string {
  */
 export function UserNav({ variant = "ink" }: { variant?: "ink" | "paper" }) {
   const router = useRouter();
+  const lang = useSiteLang();
   const { data: session, isPending } = authClient.useSession();
   const isPaper = variant === "paper";
   const muted = variant === "ink" ? t.fog : t.graphite;
@@ -73,7 +76,7 @@ export function UserNav({ variant = "ink" }: { variant?: "ink" | "paper" }) {
           isPaper ? "h-9 w-9 rounded-[10px]" : "h-8 w-8"
         )}
         style={{ background: t.signal, color: t.prose }}
-        aria-label={`Account menu for ${name}`}
+        aria-label={phrase("Account menu for {name}", lang, { name })}
       >
         {initials(name)}
       </DropdownMenuTrigger>
@@ -92,35 +95,35 @@ export function UserNav({ variant = "ink" }: { variant?: "ink" | "paper" }) {
         {username ? (
           <DropdownMenuItem asChild>
             <Link href={`/u/${username}`}>
-              <UserRound className="size-4" /> Public profile
+              <UserRound className="size-4" /> {phrase("Public profile", lang)}
             </Link>
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuItem asChild>
           <Link href="/blog/write">
-            <PenLine className="size-4" /> Write a story
+            <PenLine className="size-4" /> {phrase("Write a story", lang)}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/blog/my-posts">
-            <FileText className="size-4" /> My posts
+            <FileText className="size-4" /> {phrase("My posts", lang)}
           </Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Link href="/account">
-            <Settings className="size-4" /> Account settings
+            <Settings className="size-4" /> {phrase("Account settings", lang)}
           </Link>
         </DropdownMenuItem>
         {isAdmin ? (
           <DropdownMenuItem asChild>
             <Link href="/admin">
-              <LayoutDashboard className="size-4" /> Admin panel
+              <LayoutDashboard className="size-4" /> {phrase("Admin panel", lang)}
             </Link>
           </DropdownMenuItem>
         ) : null}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={signOut}>
-          <LogOut className="size-4" /> Sign out
+          <LogOut className="size-4" /> {phrase("Sign out", lang)}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

@@ -3,6 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Check, GraduationCap, Layers, RotateCcw, X } from "lucide-react";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { professionName as localProfessionName } from "@/lib/public/profession-names";
 import {
   scoreReading,
   type KeyWord,
@@ -24,11 +27,13 @@ interface ReadingQuizProps {
   testHref: string;
   vocabHref: string;
   professionName: string;
+  /** For the profession's name in the learner's language. */
+  professionSlug?: string;
 }
 
 const LETTERS = ["A", "B", "C", "D"];
 
-function scoreMessage({ correct, total }: ReadingScore): string {
+function scoreMessage({ correct, total }: ReadingScore): Phrase {
   if (correct === total) return "Perfect. You understood the whole story.";
   if (correct >= total - 1) return "Very good. Check the one you missed below.";
   if (correct >= Math.ceil(total / 2)) return "Good start. Read the story again and look at the answers below.";
@@ -45,7 +50,11 @@ export function ReadingQuiz({
   testHref,
   vocabHref,
   professionName,
+  professionSlug,
 }: ReadingQuizProps) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
+  const name = localProfessionName(professionSlug ?? "", professionName, lang);
   const [answers, setAnswers] = useState<ReadingAnswers>(() => questions.map(() => null));
   const [score, setScore] = useState<ReadingScore | null>(null);
 
@@ -69,7 +78,7 @@ export function ReadingQuiz({
   };
 
   return (
-    <div>
+    <div lang={lang === "en" ? undefined : lang}>
       <div id="reading-result" className="scroll-mt-24">
         {score ? (
           <div
@@ -77,16 +86,16 @@ export function ReadingQuiz({
             role="status"
           >
             <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-[#D5DDFC]">
-              Your result
+              {tx("Your result")}
             </p>
             <p
               className="mt-1.5 font-bold tabular-nums tracking-[-0.03em]"
               style={{ fontSize: "clamp(1.65rem, 4vw, 2.25rem)" }}
             >
-              {score.correct} / {score.total} correct
+              {tx("{n} / {total} correct", { n: score.correct, total: score.total })}
             </p>
             <p className="mt-1.5 text-[14px] text-[#D5DDFC]">
-              {scoreMessage(score)}
+              {tx(scoreMessage(score))}
             </p>
           </div>
         ) : null}
@@ -98,7 +107,7 @@ export function ReadingQuiz({
           return (
             <li key={qi}>
               <fieldset className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
-                <legend className="sr-only">Question {qi + 1}</legend>
+                <legend className="sr-only">{tx("Question {n}", { n: qi + 1 })}</legend>
                 <p className="mb-4 flex items-baseline gap-3 text-[15px] font-semibold text-[#191919]">
                   <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-[#F5F5F1] px-1.5 text-[12px] font-bold tabular-nums text-[#686863]">
                     {String(qi + 1).padStart(2, "0")}
@@ -166,7 +175,7 @@ export function ReadingQuiz({
 
                 {score ? (
                   <p className={cn("mt-3 text-[13px] font-medium", result ? "text-[#157A45]" : "text-[#C42B1C]")}>
-                    {result ? "Correct." : "Not quite."}
+                    {result ? tx("Correct.") : tx("Not quite.")}
                     {q.reason ? <span className="font-normal text-[#4A4A46]"> {q.reason}</span> : null}
                   </p>
                 ) : null}
@@ -184,7 +193,7 @@ export function ReadingQuiz({
             className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-5 py-2.5 text-[14px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
           >
             <RotateCcw size={15} aria-hidden />
-            Try again
+            {tx("Try again")}
           </button>
         ) : (
           <>
@@ -195,10 +204,10 @@ export function ReadingQuiz({
               className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#2546E8] px-6 py-2.5 text-[14px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2] disabled:cursor-not-allowed disabled:opacity-45"
             >
               <Check size={15} aria-hidden />
-              Check answers
+              {tx("Check answers")}
             </button>
             <span className="text-[13px] font-medium tabular-nums text-[#686863]">
-              {answered} / {questions.length} answered
+              {tx("{n} / {total} answered", { n: answered, total: questions.length })}
             </span>
           </>
         )}
@@ -210,7 +219,7 @@ export function ReadingQuiz({
             {transcript ? (
               <div className="mb-6 pb-6 border-b border-[#EAEAE5]">
                 <h3 className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-                  What you heard
+                  {tx("What you heard")}
                 </h3>
                 <p className="text-[15px] leading-relaxed text-[#191919]" lang="de">
                   {transcript}
@@ -218,7 +227,7 @@ export function ReadingQuiz({
               </div>
             ) : null}
             <h3 className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-              English translation
+              {tx("English translation")}
             </h3>
             <p className="text-[15px] leading-relaxed text-[#4A4A46]">
               {textEn}
@@ -227,7 +236,7 @@ export function ReadingQuiz({
 
           <section className="rounded-2xl border border-[#EAEAE5] bg-white p-5 sm:p-6 shadow-[0_1px_2px_rgba(25,25,25,0.04)]">
             <h3 className="mb-3 text-[11px] font-bold uppercase tracking-[0.08em] text-[#686863]">
-              Key words
+              {tx("Key words")}
             </h3>
             <ul className="divide-y divide-[#EAEAE5]">
               {keyWords.map((k) => (
@@ -238,7 +247,7 @@ export function ReadingQuiz({
                     </span>
                     <SpeakButton
                       text={k.de}
-                      label={`Listen to ${k.de}`}
+                      label={tx("Listen to {word}", { word: k.de })}
                       color="#2546E8"
                       size={14}
                       rate={0.82}
@@ -261,7 +270,7 @@ export function ReadingQuiz({
               href={next.href}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
             >
-              Next story: {next.title}
+              {tx("Next story: {title}", { title: next.title })}
               <ArrowRight size={15} aria-hidden />
             </Link>
           ) : (
@@ -269,7 +278,7 @@ export function ReadingQuiz({
               href={listHref}
               className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2546E8] px-5 py-2.5 text-[13px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(22,45,158,0.28)] transition-colors hover:bg-[#1C3AD2]"
             >
-              All {professionName.toLowerCase()} stories
+              {tx("All {name} stories", { name: lang === "en" ? name.toLowerCase() : name })}
               <ArrowRight size={15} aria-hidden />
             </Link>
           )}
@@ -278,14 +287,14 @@ export function ReadingQuiz({
             className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#191919] px-5 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#242424]"
           >
             <GraduationCap size={15} aria-hidden />
-            Take the {professionName} test
+            {tx("Take the {name} test", { name })}
           </Link>
           <Link
             href={vocabHref}
             className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#D6D6CF] bg-white px-5 py-2.5 text-[13px] font-semibold text-[#191919] shadow-[0_1px_2px_rgba(25,25,25,0.06)] transition-colors hover:bg-[#F5F5F1]"
           >
             <Layers size={15} aria-hidden />
-            {professionName} vocabulary
+            {tx("{name} vocabulary", { name })}
           </Link>
         </div>
       ) : null}

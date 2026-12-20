@@ -11,6 +11,8 @@ import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { BlogCard } from "@/components/blog/blog-card";
 import { ProfileActivity } from "@/components/daily/profile-activity";
 import { ProfileOwnerActions } from "@/components/public/profile-owner-actions";
+import { ProfName, Tx } from "@/components/site/tx";
+import { MemberSince } from "@/components/public/member-since";
 
 // Profiles render on first visit and are cached; profile edits revalidate them.
 export const revalidate = 60;
@@ -96,14 +98,18 @@ export default async function PublicProfilePage({ params }: Props) {
               href={`/vocabulary/${profile.profession.slug}`}
               className="inline-flex min-h-11 max-w-full items-center rounded-full border border-[#D6DDFB] bg-[#EFF2FE] px-4 text-[14px] font-semibold text-[#2546E8] [touch-action:manipulation] active:bg-[#E3E8FD]"
             >
-              <span className="truncate">{profile.profession.name}</span>
+              <span className="truncate">
+                <ProfName slug={profile.profession.slug} en={profile.profession.name} />
+              </span>
             </Link>
           ) : null}
           <ReadingChip>
-            <CalendarDays size={13} aria-hidden /> Member since {memberSince.format(new Date(profile.memberSince))}
+            <CalendarDays size={13} aria-hidden />{" "}
+            <MemberSince iso={new Date(profile.memberSince).toISOString()} en={memberSince.format(new Date(profile.memberSince))} />
           </ReadingChip>
           <ReadingChip>
-            <BookOpen size={13} aria-hidden /> {profile.publishedCount} {profile.publishedCount === 1 ? "story" : "stories"}
+            <BookOpen size={13} aria-hidden />{" "}
+            {profile.publishedCount === 1 ? <Tx en="1 story" /> : <Tx en="{n} stories" vars={{ n: profile.publishedCount }} />}
           </ReadingChip>
           <ProfileOwnerActions username={profile.username} />
         </PageHeader>
@@ -117,17 +123,19 @@ export default async function PublicProfilePage({ params }: Props) {
               className="mb-4 text-[19px] font-bold sm:mb-6 sm:text-xl"
               style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
             >
-              Stories
+              <Tx en="Stories" />
             </h2>
             {profile.posts.length === 0 ? (
               <div className="rounded-2xl border border-[#EAEAE5] bg-white px-5 py-8 text-center">
                 <Newspaper size={24} className="mx-auto text-[#8A8A84]" aria-hidden />
-                <p className="mt-3 text-[16px] font-semibold text-[#191919]">No stories yet</p>
+                <p className="mt-3 text-[16px] font-semibold text-[#191919]">
+                  <Tx en="No stories yet" />
+                </p>
                 <p className="mt-1 text-[15px] text-[#686863]">
-                  {profile.name} hasn&apos;t published a story yet.
+                  <Tx en="{name} hasn't published a story yet." vars={{ name: profile.name }} />
                 </p>
                 <Link href="/blog" className="lp-btn lp-btn--secondary lp-btn--sm mt-5">
-                  Read stories from other workers
+                  <Tx en="Read stories from other workers" />
                 </Link>
               </div>
             ) : (

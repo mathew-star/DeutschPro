@@ -27,7 +27,7 @@ export interface AccountView {
   hasPassword: boolean;
   isAdmin: boolean;
   postCount: number;
-  professions: { id: string; name: string }[];
+  professions: { id: string; name: string; slug: string }[];
   sessions: AccountSessionView[];
 }
 
@@ -61,7 +61,7 @@ export async function getAccountView(): Promise<AccountView | null> {
     hasPassword: Boolean(profile.hasPassword),
     isAdmin: isAdminRole(profile.role),
     postCount,
-    professions: professions.map((p) => ({ id: p.id, name: p.nameEn })),
+    professions: professions.map((p) => ({ id: p.id, name: p.nameEn, slug: p.slug })),
     sessions: sessions.map((s) => ({
       id: s.id,
       device: describeUserAgent(s.userAgent),

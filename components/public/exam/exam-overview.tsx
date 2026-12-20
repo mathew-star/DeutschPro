@@ -6,6 +6,10 @@ import { ArrowRight, BookOpen, Check, Headphones, NotebookPen, PenLine, RotateCc
 import { t } from "@/lib/design/tokens";
 import { PANEL, PANEL_MUTED, SECONDARY_BUTTON, TINT } from "../practice-styles";
 import { PASS_RATE, examSectionPath, percent, type ExamSectionId } from "@/lib/public/exam";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { localSummary, withNodes } from "@/components/site/tx";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
 
 const ICON: Record<ExamSectionId, typeof BookOpen> = {
@@ -39,21 +43,25 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
   );
   const allPassed = allDone && sections.every((s) => results[s.id]!.correct / results[s.id]!.total >= PASS_RATE);
   const nextUp = sections.find((s) => !results[s.id]);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8" lang={lang === "en" ? undefined : lang}>
       {allDone ? (
         <div className="p-6 sm:p-8" style={PANEL}>
           <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
-            Your result · {allPassed ? "all parts passed" : "not all parts passed yet"}
+            {tx(allPassed ? "Your result · all parts passed" : "Your result · not all parts passed yet")}
           </p>
           <p className="mt-2 font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", fontFamily: "var(--font-unbounded), sans-serif" }}>
             {total.correct} / {total.total} · {percent(total)}%
           </p>
           <p className="mt-2 text-[14px]" style={{ color: PANEL_MUTED }}>
             {allPassed
-              ? "Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to B2 practice."
-              : `In B1 exams each part counts on its own, so you need ${Math.round(PASS_RATE * 100)}% in every part. Practise the parts marked below and try them again.`}
+              ? tx("Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to B2 practice.")
+              : tx("In B1 exams each part counts on its own, so you need {n}% in every part. Practise the parts marked below and try them again.", {
+                  n: Math.round(PASS_RATE * 100),
+                })}
           </p>
         </div>
       ) : null}
@@ -74,13 +82,16 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
                 </span>
                 <div className="flex-1">
                   <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-                    Part {i + 1} · {s.titleDe}
+                    {withNodes(tx("Part {n} · {name}", { n: i + 1 }), { name: <span lang="de">{s.titleDe}</span> })}
                   </p>
                   <h3 className="mt-1 text-[18px] font-bold" style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}>
-                    {s.title}
+                    {anyPhrase(s.title, lang)}
                   </h3>
                   <p className="mt-1 text-[13px]" style={{ color: t.graphite }}>
-                    {s.summary} · {s.minutes} minutes{s.id === "schreiben" ? " · marked by AI" : ""}
+                    {tx(s.id === "schreiben" ? "{summary} · {n} minutes · marked by AI" : "{summary} · {n} minutes", {
+                      summary: localSummary(s.summary, lang),
+                      n: s.minutes,
+                    })}
                   </p>
                 </div>
                 <div className="flex items-center gap-4">
@@ -102,7 +113,7 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
                     }
                   >
                     {r ? <RotateCcw size={14} aria-hidden /> : null}
-                    {r ? "Try again" : "Start"}
+                    {tx(r ? "Try again" : "Start")}
                     {r ? null : <ArrowRight size={14} aria-hidden />}
                   </Link>
                 </div>
@@ -119,7 +130,7 @@ export function ExamOverview({ mockSlug, sections }: { mockSlug: string; section
           className="self-start font-mono-tag text-[11px] uppercase underline underline-offset-4"
           style={{ color: t.graphite }}
         >
-          Clear my results
+          {tx("Clear my results")}
         </button>
       ) : null}
     </div>

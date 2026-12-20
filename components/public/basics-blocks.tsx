@@ -13,6 +13,17 @@ import {
 } from "@/lib/public/basics";
 import { canSpeak, speakGerman } from "@/lib/public/speech";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import type { SiteLang } from "@/lib/public/site-langs";
+import { monthName as localMonth, weekdayName } from "@/lib/public/date-names";
+
+function monthName(i: number, en: string, lang: SiteLang): string {
+  return lang === "en" ? en : localMonth(i, lang);
+}
+function dayName(i: number, en: string, lang: SiteLang): string {
+  return lang === "en" ? en : weekdayName(i, lang);
+}
 
 const BLUE = "#2546E8";
 const subscribe = () => () => {};
@@ -21,6 +32,8 @@ const subscribe = () => () => {};
 export function AlphabetGrid({ letters }: { letters: readonly AlphabetLetter[] }) {
   const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
   const [active, setActive] = useState<string | null>(null);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   const play = (a: AlphabetLetter) => {
     setActive(a.letter);
@@ -35,7 +48,7 @@ export function AlphabetGrid({ letters }: { letters: readonly AlphabetLetter[] }
             type="button"
             onClick={() => play(a)}
             disabled={!supported}
-            aria-label={`Listen to ${a.letter}, as in ${a.example}`}
+            aria-label={tx("Listen to {letter}, as in {word}", { letter: a.letter, word: a.example })}
             className={cn(
               "flex h-full w-full flex-col items-start rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-default",
               active === a.letter
@@ -68,6 +81,8 @@ export function AlphabetGrid({ letters }: { letters: readonly AlphabetLetter[] }
 
 /** Small table of numbers with their words and audio. Compact: stacked tiles, tap to play. */
 export function NumberTable({ numbers, compact = false }: { numbers: readonly number[]; compact?: boolean }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   if (compact) {
     return (
       <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -78,7 +93,7 @@ export function NumberTable({ numbers, compact = false }: { numbers: readonly nu
               <button
                 type="button"
                 onClick={() => speakGerman(word, 0.8)}
-                aria-label={`Listen to ${n}, ${word}`}
+                aria-label={phrase("Listen to {n}, {word}", lang, { n, word })}
                 className="flex h-full w-full flex-col items-center rounded-xl border border-[#EAEAE5] bg-white px-1.5 py-2.5 text-center transition-colors hover:border-[#2546E8] hover:bg-[#F7F8FE]"
               >
                 <span className="text-[22px] font-bold leading-none tabular-nums text-[#2546E8]">{n}</span>
@@ -104,7 +119,7 @@ export function NumberTable({ numbers, compact = false }: { numbers: readonly nu
             <span className="min-w-0 flex-1 text-[16px] text-[#191919] [overflow-wrap:anywhere]" lang="de">
               {word}
             </span>
-            <SpeakButton text={word} label={`Listen to ${n}`} color={BLUE} size={16} rate={0.8} />
+            <SpeakButton text={word} label={tx("Listen to {word}", { word: String(n) })} color={BLUE} size={16} rate={0.8} />
           </li>
         );
       })}
@@ -118,11 +133,13 @@ export function NumberConverter() {
   const n = Number(value);
   const valid = value.trim() !== "" && Number.isInteger(n) && n >= 0 && n <= MAX_NUMBER;
   const word = valid ? germanNumber(n) : "";
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
-    <div className="rounded-2xl border border-[#DCE3FC] bg-[#F7F8FE] p-5 sm:p-6">
+    <div className="rounded-2xl border border-[#DCE3FC] bg-[#F7F8FE] p-5 sm:p-6" lang={lang === "en" ? undefined : lang}>
       <label htmlFor="num" className="text-[15px] font-semibold text-[#191919]">
-        Type any number (0 to {MAX_NUMBER.toLocaleString("en-GB")})
+        {tx("Type any number (0 to {max})", { max: MAX_NUMBER.toLocaleString(lang === "en" ? "en-GB" : lang) })}
       </label>
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <input
@@ -138,7 +155,7 @@ export function NumberConverter() {
           disabled={!word}
           className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#2546E8] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#1C3AD2] disabled:opacity-50"
         >
-          <Volume2 size={16} aria-hidden /> Listen
+          <Volume2 size={16} aria-hidden /> {tx("Listen")}
         </button>
       </div>
       <p
@@ -146,7 +163,11 @@ export function NumberConverter() {
         lang="de"
         aria-live="polite"
       >
-        {word || <span className="text-[15px] font-normal text-[#686863]">Type a number to see it in German.</span>}
+        {word || (
+          <span className="text-[15px] font-normal text-[#686863]" lang={lang === "en" ? undefined : lang}>
+            {tx("Type a number to see it in German.")}
+          </span>
+        )}
       </p>
     </div>
   );
@@ -156,6 +177,8 @@ export function NumberConverter() {
 export function MonthGrid({ months }: { months: readonly Month[] }) {
   const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
   const [active, setActive] = useState<string | null>(null);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
     <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -170,7 +193,7 @@ export function MonthGrid({ months }: { months: readonly Month[] }) {
                 speakGerman(`der ${m.de}`, 0.8);
               }}
               disabled={!supported}
-              aria-label={`Listen to ${m.de}, ${m.en}`}
+              aria-label={tx("Listen to {word}, {meaning}", { word: m.de, meaning: monthName(i, m.en, lang) })}
               style={{ backgroundColor: style.bg }}
               className={cn(
                 "flex h-full w-full flex-col items-start rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-default",
@@ -190,7 +213,9 @@ export function MonthGrid({ months }: { months: readonly Month[] }) {
                 {m.de}
               </span>
               <span className="mt-0.5 text-[13px] font-semibold text-[#2546E8]">“{m.sound}”</span>
-              <span className="text-[13px] text-[#686863]">{m.en}</span>
+              <span className="text-[13px] text-[#686863]" lang={lang === "en" ? undefined : lang}>
+                {monthName(i, m.en, lang)}
+              </span>
             </button>
           </li>
         );
@@ -203,10 +228,12 @@ export function MonthGrid({ months }: { months: readonly Month[] }) {
 export function WeekdayGrid({ days }: { days: readonly Weekday[] }) {
   const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
   const [active, setActive] = useState<string | null>(null);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
     <ol className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-      {days.map((d) => (
+      {days.map((d, i) => (
         <li key={d.de}>
           <button
             type="button"
@@ -215,7 +242,7 @@ export function WeekdayGrid({ days }: { days: readonly Weekday[] }) {
               speakGerman(`der ${d.de}`, 0.8);
             }}
             disabled={!supported}
-            aria-label={`Listen to ${d.de}, ${d.en}`}
+            aria-label={tx("Listen to {word}, {meaning}", { word: d.de, meaning: dayName(i, d.en, lang) })}
             className={cn(
               "flex h-full w-full flex-col items-start rounded-2xl border p-3.5 text-left transition-colors disabled:cursor-default",
               active === d.de
@@ -240,7 +267,9 @@ export function WeekdayGrid({ days }: { days: readonly Weekday[] }) {
               {d.de}
             </span>
             <span className="mt-0.5 text-[13px] font-semibold text-[#2546E8]">“{d.sound}”</span>
-            <span className="text-[13px] text-[#686863]">{d.en}</span>
+            <span className="text-[13px] text-[#686863]" lang={lang === "en" ? undefined : lang}>
+              {dayName(i, d.en, lang)}
+            </span>
           </button>
         </li>
       ))}

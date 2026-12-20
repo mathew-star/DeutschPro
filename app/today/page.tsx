@@ -9,6 +9,7 @@ import { DailyHub } from "@/components/daily/daily-hub";
 import { InstallAppCard } from "@/components/pwa/install-app";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx } from "@/components/site/tx";
 import Link from "next/link";
 
 // Static shell; the day's set and personal progress load in the browser from /api/daily.
@@ -23,17 +24,19 @@ export const metadata: Metadata = {
 };
 
 export default async function TodayPage() {
-  const professions = (await getActiveProfessions()).map((p) => ({ id: p.id, name: p.nameEn }));
+  const professions = (await getActiveProfessions()).map((p) => ({ id: p.id, name: p.nameEn, slug: p.slug }));
 
   return (
     <div className={cn("lp flex min-h-dvh flex-col", landingFontVariables)}>
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
-          back={{ href: "/", label: "Home" }}
-          eyebrow="Daily practice · 5 minutes"
-          title="Your German, a little every day"
-          description="A new job word, five quick questions and the words you should review today. Everyone gets the same questions each day, so you can compare scores with friends."
+          back={{ href: "/", label: <Tx en="Home" /> }}
+          eyebrow={<Tx en="Daily practice · 5 minutes" />}
+          title={<Tx en="Your German, a little every day" />}
+          description={
+            <Tx en="A new job word, five quick questions and the words you should review today. Everyone gets the same questions each day, so you can compare scores with friends." />
+          }
         />
         <section className="px-5 sm:px-8 py-10 sm:py-12">
           <div className="max-w-3xl mx-auto">
@@ -42,9 +45,9 @@ export default async function TodayPage() {
               <InstallAppCard />
             </div>
             <p className="mt-6 text-center text-[13px] text-[#686863]">
-              New to German?{" "}
+              <Tx en="New to German?" />{" "}
               <Link href={BASICS_PATH} className="font-semibold text-[#2546E8] underline-offset-2 hover:underline">
-                Start with the alphabet and numbers
+                <Tx en="Start with the alphabet and numbers" />
               </Link>
               .
             </p>

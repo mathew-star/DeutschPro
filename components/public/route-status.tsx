@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { t } from "@/lib/design/tokens";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
+import { TxAny } from "@/components/site/tx";
 
 /** Full-page status screen (404 / error) in the public design language. */
 export function RouteStatus({
@@ -28,10 +29,10 @@ export function RouteStatus({
             className="mb-3 text-3xl font-bold"
             style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
           >
-            {title}
+            <TxAny en={title} />
           </h1>
           <p className="mb-8 text-[15px] leading-relaxed" style={{ color: t.graphite }}>
-            {message}
+            <TxAny en={message} />
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             {action}
@@ -46,7 +47,7 @@ export function RouteStatus({
                     : { color: t.ink, border: `1px solid ${t.line}` }
                 }
               >
-                {link.label}
+                <TxAny en={link.label} />
               </Link>
             ))}
           </div>

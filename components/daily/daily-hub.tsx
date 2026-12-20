@@ -37,6 +37,9 @@ import { WordCard } from "@/components/daily/word-card";
 import { secondaryButton } from "@/components/daily/ui";
 import { DailyReminder } from "@/components/push/daily-reminder";
 import { addDays } from "@/lib/daily/day";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { anyPhrase, phrase, type Phrase } from "@/lib/public/phrases";
+import { professionName } from "@/lib/public/profession-names";
 
 interface LocalState {
   today: string;
@@ -86,6 +89,8 @@ export function DailyHub({ professions }: { professions: ProfessionOption[] }) {
 }
 
 function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const queryClient = useQueryClient();
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const userId = session?.user.id ?? null;
@@ -117,24 +122,24 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
     postImport(days)
       .then(({ imported }) => {
         markImportedFor(userId);
-        if (imported > 0) toast.success("Your streak from this browser is now saved to your account.");
+        if (imported > 0) toast.success(tx("Your streak from this browser is now saved to your account."));
         void queryClient.invalidateQueries({ queryKey: dailyKeys.all });
         void refreshDailyActivity(userId);
       })
       .catch(() => {
         importing.current = false;
       });
-  }, [userId, me, local, queryClient]);
+  }, [userId, me, local, queryClient]); // eslint-disable-line react-hooks/exhaustive-deps -- tx only changes the toast text
 
   if (sessionPending || today.isPending || !local) return <Skeleton />;
 
   if (today.isError || !today.data) {
     return (
       <div className="rounded-2xl border border-[#EAEAE5] bg-white p-6 text-center">
-        <p className="text-[16px] font-semibold text-[#191919]">Today&apos;s practice didn&apos;t load.</p>
-        <p className="mt-1 text-[14px] text-[#686863]">{today.error?.message ?? "Check your connection and try again."}</p>
+        <p className="text-[16px] font-semibold text-[#191919]">{tx("Today's practice didn't load.")}</p>
+        <p className="mt-1 text-[14px] text-[#686863]">{today.error?.message ? anyPhrase(today.error.message, lang) : tx("Check your connection and try again.")}</p>
         <button type="button" onClick={() => void today.refetch()} className={`${secondaryButton} mt-4`}>
-          <RotateCcw size={15} aria-hidden /> Try again
+          <RotateCcw size={15} aria-hidden /> {tx("Try again")}
         </button>
       </div>
     );
@@ -144,7 +149,9 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
   const signedIn = me !== null;
   const entry = local.progress.days[local.today];
   const localStreak = currentStreak(local.progress, local.today);
-  const trackName = set.profession?.name ?? "General German";
+  const trackName = set.profession
+    ? professionName(set.profession.slug, set.profession.name, lang)
+    : tx("General German");
   const vocabHref = set.profession ? `/vocabulary/${set.profession.slug}` : "/vocabulary";
 
   const markLocal = (patch: DayEntry) => {
@@ -164,7 +171,7 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
     postStep(step)
       .then(() => (userId ? refreshDailyActivity(userId) : undefined))
       .catch(() => {
-        toast.error("Couldn't save that step. Check your connection.");
+        toast.error(tx("Couldn't save that step. Check your connection."));
         void queryClient.invalidateQueries({ queryKey: todayKey });
       });
   };
@@ -174,7 +181,7 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
     if (!completed) return;
     queryClient.setQueryData<DailyTodayResponse>(todayKey, (old) => (old ? withCompletion(old, completed) : old));
     if (userId) void refreshDailyActivity(userId);
-    if (completed.streak.current > 1) toast.success(`🔥 ${completed.streak.current}-day streak! See you tomorrow.`);
+    if (completed.streak.current > 1) toast.success(tx("🔥 {n}-day streak! See you tomorrow.", { n: completed.streak.current }));
   };
 
   const started = signedIn && (me.score !== null || me.answers.some(Boolean));
@@ -187,7 +194,7 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
   };
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5" lang={lang === "en" ? undefined : lang}>
       {signedIn ? (
         <>
           <AccountStatusCard me={me} username={username} />
@@ -209,12 +216,12 @@ function DailyHubContent({ professions }: { professions: ProfessionOption[] }) {
             doneToday={entry?.score !== undefined}
           />
           <p className="-mt-2 px-1 text-[13px] text-[#686863]">
-            Saved only in this browser.{" "}
+            {tx("Saved only in this browser.")}{" "}
             <Link
               href={`/signup?next=${encodeURIComponent(DAILY_PATH)}`}
               className="inline-flex min-h-11 items-center font-semibold text-[#E8590C] underline underline-offset-2"
             >
-              Keep it on every phone
+              {tx("Keep it on every phone")}
             </Link>
           </p>
         </>

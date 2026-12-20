@@ -7,6 +7,7 @@ import { getUserBlogPosts } from "@/lib/public/blog";
 import { findStoryPrompt } from "@/lib/blog/story-prompts";
 import { t } from "@/lib/design/tokens";
 import { PageHeader } from "@/components/public/page-header";
+import { Tx, TxNodes } from "@/components/site/tx";
 
 export const metadata = {
   title: "Write your story",
@@ -40,20 +41,19 @@ export default async function BlogWritePage({
   return (
     <main className="flex-1">
       <PageHeader
-        back={{ href: "/blog/my-posts", label: "My posts" }}
-        eyebrow={editing ? "Edit draft" : "Write a story"}
-        title={editing ? "Revise your story" : "Share your German journey"}
+        back={{ href: "/blog/my-posts", label: <Tx en="My posts" /> }}
+        eyebrow={<Tx en={editing ? "Edit draft" : "Write a story"} />}
+        title={<Tx en={editing ? "Revise your story" : "Share your German journey"} />}
         description={
           <>
             <p>
-              Write about what actually helped you: your first week on the job, exam prep,
-              words that stuck, mistakes you made. Markdown formatting is supported.
+              <Tx en="Write about what actually helped you: your first week on the job, exam prep, words that stuck, mistakes you made. Markdown formatting is supported." />
             </p>
             <p className="mt-2 text-[15px]">
-              Publishing as <strong style={{ color: t.ink }}>{user.name}</strong>
+              <TxNodes en="Publishing as {name}" nodes={{ name: <strong style={{ color: t.ink }}>{user.name}</strong> }} />
               {user.username ? <> (@{user.username})</> : null} ·{" "}
               <Link href="/account" className="font-medium underline underline-offset-4" style={{ color: t.signal }}>
-                Edit profile
+                <Tx en="Edit profile" />
               </Link>
             </p>
           </>
@@ -63,7 +63,7 @@ export default async function BlogWritePage({
       <div className="px-5 py-8 sm:px-8 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <BlogEditor
-            professions={professions.map((p) => ({ nameEn: p.nameEn }))}
+            professions={professions.map((p) => ({ nameEn: p.nameEn, slug: p.slug }))}
             postId={editing?.id}
             initial={
               editing

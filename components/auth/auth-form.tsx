@@ -13,6 +13,10 @@ import { suggestUsername } from "@/lib/auth/username";
 import { safeRedirectPath } from "@/lib/security/safe-redirect";
 import { t } from "@/lib/design/tokens";
 import { MemberPass } from "@/components/auth/member-pass";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 
 type Mode = AuthMode;
 type FieldName = AuthField;
@@ -45,6 +49,7 @@ export function FieldRow({
   aside?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  const lang = useSiteLang();
   return (
     <div>
       <div className="auth-field__label-row">
@@ -58,7 +63,7 @@ export function FieldRow({
       <div id={`${id}-msg`} className="auth-field__msg" aria-live="polite">
         {error ? (
           <span className="inline-flex items-start gap-1.5" style={{ color: t.error }}>
-            <X size={13} className="mt-[2px] shrink-0" aria-hidden /> {error}
+            <X size={13} className="mt-[2px] shrink-0" aria-hidden /> {anyPhrase(error, lang)}
           </span>
         ) : (
           (hint ?? null)
@@ -96,6 +101,8 @@ export function AuthForm({
   const [formError, setFormError] = useState("");
   const checkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const checkSeq = useRef(0);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const nameRef = useRef<HTMLInputElement>(null);
   const usernameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -189,8 +196,8 @@ export function AuthForm({
       }
     } else if (!email.trim() || !password) {
       const errors: FieldErrors = {
-        ...(!email.trim() && { email: "Enter your email." }),
-        ...(!password && { password: "Enter your password." }),
+        ...(!email.trim() && { email: tx("Enter your email.") }),
+        ...(!password && { password: tx("Enter your password.") }),
       };
       setFieldErrors(errors);
       focusFirst(errors);
@@ -256,16 +263,16 @@ export function AuthForm({
   const usernameHint =
     usernameCheck === "checking" ? (
       <span className="inline-flex items-center gap-1.5" style={{ color: t.graphite }}>
-        <Loader2 size={12} className="animate-spin" aria-hidden /> Checking availability…
+        <Loader2 size={12} className="animate-spin" aria-hidden /> {tx("Checking availability…")}
       </span>
     ) : usernameCheck?.status === "available" ? (
       <span className="inline-flex items-center gap-1.5" style={{ color: t.moss }}>
-        <Check size={12} aria-hidden /> Available
+        <Check size={12} aria-hidden /> {tx("Available")}
       </span>
     ) : usernameCheck ? (
-      <span style={{ color: t.error }}>{usernameCheck.message}</span>
+      <span style={{ color: t.error }}>{anyPhrase(usernameCheck.message, lang)}</span>
     ) : (
-      <span style={{ color: t.graphite }}>Lowercase letters, numbers and _ · 3–30 characters</span>
+      <span style={{ color: t.graphite }}>{tx("Lowercase letters, numbers and _ · 3–30 characters")}</span>
     );
 
   const form = (
@@ -291,11 +298,11 @@ export function AuthForm({
                 d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.3-.4-3.5z"
               />
             </svg>
-            Continue with Google
+            {tx("Continue with Google")}
           </button>
           <div className="auth-divider" aria-hidden>
             <span className="auth-divider__line" />
-            <span className="auth-divider__label">or with email</span>
+            <span className="auth-divider__label">{tx("or with email")}</span>
             <span className="auth-divider__line" />
           </div>
         </>
@@ -306,9 +313,9 @@ export function AuthForm({
           <FieldRow
             id="name"
             index="01"
-            label="Display name"
+            label={tx("Display name")}
             error={fieldErrors.name}
-            hint={<span style={{ color: t.graphite }}>Shown on your stories and comments</span>}
+            hint={<span style={{ color: t.graphite }}>{tx("Shown on your stories and comments")}</span>}
           >
             <input
               ref={nameRef}
@@ -326,7 +333,7 @@ export function AuthForm({
             />
           </FieldRow>
 
-          <FieldRow id="username" index="02" label="Username" error={fieldErrors.username} hint={usernameHint}>
+          <FieldRow id="username" index="02" label={tx("Username")} error={fieldErrors.username} hint={usernameHint}>
             <span className="auth-field__prefix" aria-hidden>
               @
             </span>
@@ -354,10 +361,10 @@ export function AuthForm({
       <FieldRow
         id="email"
         index={mode === "signup" ? "03" : "01"}
-        label="Email"
+        label={tx("Email")}
         error={fieldErrors.email}
         hint={
-          mode === "signup" ? <span style={{ color: t.graphite }}>Private. Never shown on the site.</span> : undefined
+          mode === "signup" ? <span style={{ color: t.graphite }}>{tx("Private. Never shown on the site.")}</span> : undefined
         }
       >
         <input
@@ -387,25 +394,26 @@ export function AuthForm({
       <FieldRow
         id="password"
         index={mode === "signup" ? "04" : "02"}
-        label="Password"
+        label={tx("Password")}
         error={fieldErrors.password}
         aside={
           mode === "login" && emailEnabled ? (
             <Link href="/forgot-password" className="auth-forgot-link">
-              Forgot password?
+              {tx("Forgot password?")}
             </Link>
           ) : undefined
         }
         hint={
           capsLock ? (
-            <span style={{ color: t.ochre }}>Caps Lock is on</span>
+            <span style={{ color: t.ochre }}>{tx("Caps Lock is on")}</span>
           ) : mode === "signup" ? (
             <span
               className="inline-flex items-center gap-1.5"
               style={{ color: password.length >= 10 ? t.moss : t.graphite }}
             >
               {password.length >= 10 ? <Check size={12} aria-hidden /> : null}
-              At least 10 characters{password ? ` · ${password.length}` : ""}
+              {tx("At least {n} characters", { n: 10 })}
+              {password ? ` · ${password.length}` : ""}
             </span>
           ) : undefined
         }
@@ -425,7 +433,7 @@ export function AuthForm({
             setCapsLock(false);
             validateField("password");
           }}
-          placeholder={mode === "signup" ? "Create a password" : "Enter your password"}
+          placeholder={mode === "signup" ? tx("Create a password") : tx("Enter your password.").replace(/\.$/, "")}
           autoComplete={mode === "signup" ? "new-password" : "current-password"}
           enterKeyHint={mode === "login" ? "go" : "done"}
           maxLength={128}
@@ -437,30 +445,30 @@ export function AuthForm({
           type="button"
           onClick={() => setShowPassword((v) => !v)}
           className="auth-password-toggle"
-          aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-label={tx(showPassword ? "Hide password" : "Show password")}
           aria-pressed={showPassword}
         >
           {showPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
-          <span>{showPassword ? "Hide" : "Show"}</span>
+          <span>{tx(showPassword ? "Hide" : "Show")}</span>
         </button>
       </FieldRow>
 
       {passwordWasReset && !shownFormError ? (
         <p className="auth-form__notice-box" role="status">
-          Your password was changed. Sign in with the new one.
+          {tx("Your password was changed. Sign in with the new one.")}
         </p>
       ) : null}
 
       <div className="auth-form__alert" aria-live="assertive">
         {shownFormError ? (
           <p role="alert" className="auth-form__alert-box">
-            {shownFormError}
+            {anyPhrase(shownFormError, lang)}
           </p>
         ) : null}
       </div>
 
       <button type="submit" disabled={loading} className="auth-submit group">
-        <span>{mode === "signup" ? "Create account" : "Sign in"}</span>
+        <span>{tx(mode === "signup" ? "Create account" : "Sign in")}</span>
         {loading ? (
           <Loader2 size={18} className="animate-spin" aria-hidden />
         ) : (
@@ -471,11 +479,11 @@ export function AuthForm({
       <p className="auth-switch-copy">
         {mode === "signup" ? (
           <>
-            Already a member? <Link href={`/login${query}`}>Sign in</Link>
+            {tx("Already a member?")} <Link href={`/login${query}`}>{tx("Sign in")}</Link>
           </>
         ) : (
           <>
-            New to WortSchicht? <Link href={`/signup${query}`}>Create an account</Link>
+            {tx("New to WortSchicht?")} <Link href={`/signup${query}`}>{tx("Create an account")}</Link>
           </>
         )}
       </p>
@@ -485,16 +493,17 @@ export function AuthForm({
   const signedIn = !sessionPending && session;
 
   return (
-    <div className="auth-layout">
+    <div className="auth-layout" lang={lang === "en" ? undefined : lang}>
       <section className="auth-intro" aria-labelledby="auth-intro-heading">
         <div className="auth-intro__eyebrow">
-          <span className="auth-intro__dot" /> WortSchicht community
+          <span className="auth-intro__dot" /> {tx("WortSchicht community")}
         </div>
         <p id="auth-intro-heading" className="auth-intro__headline">
-          Your German journey has a place here<span>.</span>
+          {tx("Your German journey has a place here")}
+          <span>.</span>
         </p>
         <p className="auth-intro__body">
-          Learn the language for the work you do. Share what you discover with people on the same path.
+          {tx("Learn the language for the work you do. Share what you discover with people on the same path.")}
         </p>
         <div className="auth-intro__visual" aria-hidden="true">
           <div className="auth-intro__visual-top">
@@ -504,56 +513,56 @@ export function AuthForm({
           <div className="auth-intro__word">
             Zusammen<span>arbeit</span>
           </div>
-          <div className="auth-intro__translation">/tsuˈzamənˌaʁbaɪ̯t/ &nbsp;·&nbsp; collaboration</div>
+          <div className="auth-intro__translation">/tsuˈzamənˌaʁbaɪ̯t/ &nbsp;·&nbsp; {tx("collaboration")}</div>
           <div className="auth-intro__visual-bottom">
-            <span>01 / Learn</span>
-            <span>02 / Practice</span>
-            <span>03 / Share</span>
+            <span>{tx("01 / Learn")}</span>
+            <span>{tx("02 / Practice")}</span>
+            <span>{tx("03 / Share")}</span>
           </div>
         </div>
         <p className="auth-intro__note">
-          <span>Tests and vocabulary are always free, with no account needed.</span>{" "}
+          <span>{tx("Tests and vocabulary are always free, with no account needed.")}</span>{" "}
           <Link href="/test">
-            Try a test <ArrowRight size={14} aria-hidden />
+            {tx("Try a test")} <ArrowRight size={14} aria-hidden />
           </Link>
         </p>
       </section>
 
       <section className="auth-form-panel" aria-labelledby="auth-title">
         <div className="auth-form-panel__topline">
-          <span>{mode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK"}</span>
+          <span>{tx(mode === "signup" ? "JOIN THE COMMUNITY" : "WELCOME BACK")}</span>
           <span>WS / 01</span>
         </div>
-        <nav className="auth-tabs" aria-label="Account">
+        <nav className="auth-tabs" aria-label={tx("Account")}>
           <Link href={`/login${query}`} aria-current={mode === "login" ? "page" : undefined}>
-            Sign in
+            {tx("Sign in")}
           </Link>
           <Link href={`/signup${query}`} aria-current={mode === "signup" ? "page" : undefined}>
-            Create account
+            {tx("Create account")}
           </Link>
         </nav>
         <div className="auth-form-panel__content">
-          <h1 id="auth-title">{mode === "signup" ? "Start your story." : "Good to see you again."}</h1>
+          <h1 id="auth-title">{tx(mode === "signup" ? "Start your story." : "Good to see you again.")}</h1>
           <p className="auth-form-panel__lede">
             {mode === "signup"
-              ? "Create a free account to write and join the conversation."
-              : "Sign in to continue your journey."}
+              ? tx("Create a free account to write and join the conversation.")
+              : tx("Sign in to continue your journey.")}
           </p>
           {reason ? (
             <p className="auth-reason-pill">
-              {mode === "signup" ? "Create a free account" : "Sign in"} to {reason}
+              {anyPhrase(`${mode === "signup" ? "Create a free account" : "Sign in"} to ${reason}`, lang)}
             </p>
           ) : null}
           <div className="auth-form-panel__fields">
             {signedIn ? (
               <div className="auth-signed-in">
                 <p className="auth-signed-in__summary">
-                  You&apos;re signed in as <strong>{session.user.name}</strong>
+                  {withNodes(tx("You're signed in as {name}"), { name: <strong>{session.user.name}</strong> })}
                   {session.user.username ? ` · @${session.user.username}` : null}
                 </p>
                 <div className="auth-signed-in__actions">
                   <Link href={next} className="auth-continue">
-                    Continue <ArrowRight size={16} aria-hidden />
+                    {tx("Continue")} <ArrowRight size={16} aria-hidden />
                   </Link>
                   <button
                     type="button"
@@ -563,7 +572,7 @@ export function AuthForm({
                       router.refresh();
                     }}
                   >
-                    Use another account
+                    {tx("Use another account")}
                   </button>
                 </div>
               </div>
@@ -573,7 +582,7 @@ export function AuthForm({
           </div>
           {mode === "signup" && !signedIn ? (
             <div className="auth-member-preview">
-              <p>Your public profile preview</p>
+              <p>{tx("Your public profile preview")}</p>
               <MemberPass name={name} username={username} />
             </div>
           ) : null}

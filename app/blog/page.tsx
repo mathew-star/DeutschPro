@@ -5,6 +5,7 @@ import { BlogCard } from "@/components/blog/blog-card";
 import { getPublishedBlogPosts } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
 import { PageHeader } from "@/components/public/page-header";
+import { Tx } from "@/components/site/tx";
 
 export const revalidate = 60;
 
@@ -24,16 +25,18 @@ export default async function BlogIndexPage() {
     <main className="flex-1">
       <PageHeader
         width="wide"
-        eyebrow="Community stories"
-        title="Stories from people who actually did it."
-        description="Not a company blog. Real experiences learning German for work in Germany, written by nurses, tradespeople, engineers and newcomers like you."
+        eyebrow={<Tx en="Community stories" />}
+        title={<Tx en="Stories from people who actually did it." />}
+        description={
+          <Tx en="Not a company blog. Real experiences learning German for work in Germany, written by nurses, tradespeople, engineers and newcomers like you." />
+        }
       >
         <Link href="/blog/write" className="lp-btn lp-btn--primary lp-btn--sm">
           <PenLine size={15} aria-hidden />
-          Write your story
+          <Tx en="Write your story" />
         </Link>
         <Link href="/blog/my-posts" className="lp-btn lp-btn--secondary lp-btn--sm">
-          My posts
+          <Tx en="My posts" />
         </Link>
       </PageHeader>
 
@@ -49,17 +52,17 @@ export default async function BlogIndexPage() {
                 className="mt-4 text-xl font-bold"
                 style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
               >
-                Stories are coming in
+                <Tx en="Stories are coming in" />
               </p>
               <p className="mt-2 max-w-md text-[14px]" style={{ color: t.graphite }}>
-                Be among the first to share how you learned German for your job in Germany.
+                <Tx en="Be among the first to share how you learned German for your job in Germany." />
               </p>
               <Link
                 href="/blog/write"
                 className="mt-6 px-5 py-2.5 text-[13px] font-semibold"
                 style={{ background: t.signal, color: t.prose }}
               >
-                Write the first story
+                <Tx en="Write the first story" />
               </Link>
             </div>
           ) : (
@@ -67,7 +70,7 @@ export default async function BlogIndexPage() {
               {featured.length > 0 ? (
                 <div>
                   <p className="mb-5 font-mono-tag text-[11px] uppercase" style={{ color: t.signal }}>
-                    Featured
+                    <Tx en="Featured" />
                   </p>
                   <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
                     {featured.map((post) => (
@@ -79,7 +82,7 @@ export default async function BlogIndexPage() {
 
               <div>
                 <p className="mb-5 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-                  All stories
+                  <Tx en="All stories" />
                 </p>
                 <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
                   {(featured.length > 0 ? regular : posts).map((post) => (

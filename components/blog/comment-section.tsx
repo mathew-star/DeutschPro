@@ -6,6 +6,11 @@ import { MessageSquare, Send } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import type { PublicBlogComment } from "@/lib/public/blog";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
+import { dayMonthYear } from "@/lib/public/date-names";
 
 export function CommentSection({
   postId,
@@ -23,6 +28,8 @@ export function CommentSection({
   const [body, setBody] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -39,7 +46,7 @@ export function CommentSection({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(typeof data.error === "string" ? data.error : "Could not post comment.");
+        setError(anyPhrase(typeof data.error === "string" ? data.error : "Could not post comment.", lang));
         return;
       }
 
@@ -49,7 +56,7 @@ export function CommentSection({
           id: data.comment.id,
           postId,
           userId: session?.user.id ?? "self",
-          authorName: session?.user.name ?? "You",
+          authorName: session?.user.name ?? tx("You"),
           authorUsername: session?.user.username ?? null,
           body: body.trim(),
           createdAt: data.comment.created_at,
@@ -62,14 +69,14 @@ export function CommentSection({
   }
 
   return (
-    <section className="space-y-8">
+    <section className="space-y-8" lang={lang === "en" ? undefined : lang}>
       <div className="flex items-center gap-2">
         <MessageSquare size={18} style={{ color: t.signal }} />
         <h2
           className="text-xl font-bold"
           style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}
         >
-          Comments ({comments.length})
+          {tx("Comments ({n})", { n: comments.length })}
         </h2>
       </div>
 
@@ -79,7 +86,7 @@ export function CommentSection({
             value={body}
             onChange={(e) => setBody(e.target.value)}
             rows={4}
-            placeholder="Share your experience or ask a question…"
+            placeholder={tx("Share your experience or ask a question…")}
             className="w-full resize-y px-4 py-3 text-[14px] outline-none"
             style={{
               background: t.paperRaised,
@@ -99,7 +106,7 @@ export function CommentSection({
             style={{ background: t.signal, color: t.prose }}
           >
             <Send size={14} />
-            {loading ? "Posting…" : "Post comment"}
+            {tx(loading ? "Posting…" : "Post comment")}
           </button>
         </form>
       ) : (
@@ -107,17 +114,24 @@ export function CommentSection({
           className="px-5 py-4 text-[14px]"
           style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}
         >
-          <Link href={`/login?next=${encodeURIComponent(`/blog/${postSlug}`)}`} className="font-semibold" style={{ color: t.signal }}>
-            Sign in
-          </Link>{" "}
-          to join the conversation.
+          {withNodes(tx("{signin} to join the conversation."), {
+            signin: (
+              <Link
+                href={`/login?next=${encodeURIComponent(`/blog/${postSlug}`)}`}
+                className="font-semibold"
+                style={{ color: t.signal }}
+              >
+                {tx("Sign in")}
+              </Link>
+            ),
+          })}
         </div>
       )}
 
       <div className="space-y-4">
         {comments.length === 0 ? (
           <p className="text-[14px]" style={{ color: t.graphite }}>
-            No comments yet. Be the first to respond.
+            {tx("No comments yet. Be the first to respond.")}
           </p>
         ) : (
           comments.map((comment) => (
@@ -145,11 +159,13 @@ export function CommentSection({
                   style={{ color: t.graphite }}
                   dateTime={comment.createdAt}
                 >
-                  {new Date(comment.createdAt).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })}
+                  {lang === "en"
+                    ? new Date(comment.createdAt).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "short",
+                        year: "numeric",
+                      })
+                    : dayMonthYear(new Date(comment.createdAt), lang)}
                 </time>
               </div>
               <p className="text-[14px] leading-relaxed whitespace-pre-wrap" style={{ color: t.graphite }}>

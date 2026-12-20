@@ -17,6 +17,7 @@ import { ListeningPlayer } from "@/components/public/listening-player";
 import { ReadingQuiz } from "@/components/public/reading-quiz";
 import { landingFontVariables } from "@/components/landing/fonts";
 import { cn } from "@/lib/utils";
+import { Tx } from "@/components/site/tx";
 
 export const dynamicParams = false;
 
@@ -51,13 +52,15 @@ export default async function ListeningStoryPage({ params }: Props) {
       <PublicHeader />
       <main className="flex-1 bg-[#FCFCFA]">
         <PageHeader
-          back={{ href: listHref, label: `${p.nameEn} stories` }}
-          eyebrow={`${p.nameDe} · Listening`}
+          back={{ href: listHref, label: <Tx en="{name} stories" prof={{ slug: p.slug, en: p.nameEn }} /> }}
+          eyebrow={<Tx en="{de} · Listening" vars={{ de: p.nameDe }} />}
           title={s.title}
           description={s.titleEn}
         >
           <ReadingChip onInk>{s.level}</ReadingChip>
-          <ReadingChip onInk>{s.questions.length} questions</ReadingChip>
+          <ReadingChip onInk>
+            <Tx en="{n} questions" vars={{ n: s.questions.length }} />
+          </ReadingChip>
         </PageHeader>
 
         <section className="px-5 sm:px-8 pt-8 sm:pt-10">
@@ -72,10 +75,10 @@ export default async function ListeningStoryPage({ params }: Props) {
               </span>
               <div>
                 <p className="text-[15px] font-semibold text-[#191919]">
-                  Listen first. The text stays hidden until you check your answers.
+                  <Tx en="Listen first. The text stays hidden until you check your answers." />
                 </p>
                 <p className="mt-1 text-[13px] text-[#4A4A46]">
-                  Play the whole story, jump between sentences, or switch to 0.75× if it&apos;s too fast.
+                  <Tx en="Play the whole story, jump between sentences, or switch to 0.75× if it's too fast." />
                 </p>
               </div>
             </div>
@@ -87,10 +90,10 @@ export default async function ListeningStoryPage({ params }: Props) {
           <div className="max-w-3xl mx-auto">
             <div className="mb-5 flex items-baseline justify-between gap-4">
               <h2 className="text-[22px] font-bold tracking-[-0.025em] text-[#191919]">
-                Questions
+                <Tx en="Questions" />
               </h2>
               <span className="text-[13px] text-[#686863]">
-                Answer all {s.questions.length} to reveal transcript
+                <Tx en="Answer all {n} to reveal transcript" vars={{ n: s.questions.length }} />
               </span>
             </div>
 
@@ -104,6 +107,7 @@ export default async function ListeningStoryPage({ params }: Props) {
               testHref={`/test/${p.slug}`}
               vocabHref={`/vocabulary/${p.slug}`}
               professionName={p.nameEn}
+              professionSlug={p.slug}
             />
 
             <Link
@@ -116,10 +120,14 @@ export default async function ListeningStoryPage({ params }: Props) {
                 </span>
                 <div className="min-w-0">
                   <p className="text-[14px] font-semibold text-[#191919]">
-                    Too fast? Start with reading
+                    <Tx en="Too fast? Start with reading" />
                   </p>
                   <p className="text-[13px] text-[#4A4A46]">
-                    Read the {p.nameEn.toLowerCase()} stories, with highlighted sentences as you listen.
+                    <Tx
+                      en="Read the {name} stories, with highlighted sentences as you listen."
+                      prof={{ slug: p.slug, en: p.nameEn }}
+                      lower
+                    />
                   </p>
                 </div>
               </div>

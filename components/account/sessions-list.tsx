@@ -8,24 +8,37 @@ import { revokeSessionAction } from "@/lib/account/actions";
 import type { AccountSessionView } from "@/lib/account/account-service";
 import { t } from "@/lib/design/tokens";
 import { StatusMessage, SubmitButton, type Status } from "@/components/account/primitives";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { dayMonthYear } from "@/lib/public/date-names";
+import type { SiteLang } from "@/lib/public/site-langs";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+const timeFormat = new Intl.DateTimeFormat("en-GB", { timeStyle: "short" });
+
+function when(iso: string | Date, lang: SiteLang): string {
+  const d = new Date(iso);
+  return lang === "en" ? dateFormat.format(d) : `${dayMonthYear(d, lang)}, ${timeFormat.format(d)}`;
+}
 
 export function SessionsList({ sessions }: { sessions: AccountSessionView[] }) {
   const router = useRouter();
   const [busyId, setBusyId] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>(null);
   const others = sessions.filter((s) => !s.isCurrent);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   async function revoke(id: string) {
     setBusyId(id);
     const result = await revokeSessionAction(id).catch(() => null);
     setBusyId(null);
     if (!result?.ok) {
-      setStatus({ kind: "error", message: result?.error ?? "Could not sign out that device." });
+      setStatus({ kind: "error", message: anyPhrase(result?.error ?? "Could not sign out that device.", lang) });
       return;
     }
-    setStatus({ kind: "success", message: "Device signed out." });
+    setStatus({ kind: "success", message: tx("Device signed out.") });
     router.refresh();
   }
 
@@ -34,10 +47,10 @@ export function SessionsList({ sessions }: { sessions: AccountSessionView[] }) {
     const { error } = await authClient.revokeOtherSessions();
     setBusyId(null);
     if (error) {
-      setStatus({ kind: "error", message: "Could not sign out other devices." });
+      setStatus({ kind: "error", message: tx("Could not sign out other devices.") });
       return;
     }
-    setStatus({ kind: "success", message: "All other devices were signed out." });
+    setStatus({ kind: "success", message: tx("All other devices were signed out.") });
     router.refresh();
   }
 
@@ -52,13 +65,15 @@ export function SessionsList({ sessions }: { sessions: AccountSessionView[] }) {
                 {s.device}
                 {s.isCurrent ? (
                   <span className="ml-2 font-mono-tag text-[10px] uppercase" style={{ color: "#15803d" }}>
-                    This device
+                    {tx("This device")}
                   </span>
                 ) : null}
               </p>
               <p className="text-[12px]" style={{ color: t.graphite }}>
-                Last active {dateFormat.format(new Date(s.lastActiveAt))} · signed in{" "}
-                {dateFormat.format(new Date(s.createdAt))}
+                {tx("Last active {last} · signed in {first}", {
+                  last: when(s.lastActiveAt, lang),
+                  first: when(s.createdAt, lang),
+                })}
               </p>
             </div>
             {s.isCurrent ? null : (
@@ -69,7 +84,7 @@ export function SessionsList({ sessions }: { sessions: AccountSessionView[] }) {
                 disabled={busyId !== null}
                 onClick={() => revoke(s.id)}
               >
-                Sign out
+                {tx("Sign out")}
               </SubmitButton>
             )}
           </li>
@@ -84,7 +99,7 @@ export function SessionsList({ sessions }: { sessions: AccountSessionView[] }) {
             disabled={busyId !== null}
             onClick={revokeOthers}
           >
-            Sign out all other devices
+            {tx("Sign out all other devices")}
           </SubmitButton>
         </div>
       ) : null}

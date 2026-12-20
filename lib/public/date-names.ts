@@ -84,3 +84,18 @@ export function longDate(key: string, lang: SiteLang): string {
   if (lang === "bs") return `${wd}, ${day}. ${month}`;
   return `${month} ${day}, ${wd}`;
 }
+
+/** "December 2026" in the learner's language (local time). */
+export function monthYear(date: Date, lang: SiteLang): string {
+  return `${monthName(date.getMonth(), lang)} ${date.getFullYear()}`;
+}
+
+/** "20 December 2026" in the learner's language, in that language's order (local time). */
+export function dayMonthYear(date: Date, lang: SiteLang): string {
+  const day = date.getDate();
+  const month = monthName(date.getMonth(), lang);
+  const year = date.getFullYear();
+  if (lang === "bs") return `${day}. ${month} ${year}.`;
+  if (lang === "ml") return `${month} ${day}, ${year}`;
+  return `${day} ${month} ${year}`;
+}

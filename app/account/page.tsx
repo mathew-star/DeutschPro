@@ -12,13 +12,13 @@ import { SessionsList } from "@/components/account/sessions-list";
 import { DeleteAccount } from "@/components/account/delete-account";
 import { VerifyEmailButton } from "@/components/account/verify-email";
 import { isEmailEnabled } from "@/lib/email/send";
+import { Tx } from "@/components/site/tx";
+import { AccountMeta } from "@/components/account/account-meta";
 
 export const metadata: Metadata = {
   title: "Account settings",
   robots: { index: false, follow: false },
 };
-
-const memberSince = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
 
 export default async function AccountPage({ searchParams }: { searchParams: Promise<{ verified?: string }> }) {
   const [view, { verified }] = await Promise.all([getAccountView(), searchParams]);
@@ -32,23 +32,26 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
       <main className="flex-1">
         <PageHeader
           width="narrow"
-          eyebrow="Account settings"
+          eyebrow={<Tx en="Account settings" />}
           title={profile.name}
           description={
             <p>
-              @{profile.username} · {profile.email} · member since{" "}
-              {memberSince.format(new Date(profile.memberSince))}
+              <AccountMeta
+                username={profile.username}
+                email={profile.email}
+                since={new Date(profile.memberSince).toISOString()}
+              />
             </p>
           }
         >
           <Link href={`/u/${profile.username}`} className="lp-btn lp-btn--secondary lp-btn--sm">
-            Public profile
+            <Tx en="Public profile" />
           </Link>
           <Link href="/blog/my-posts" className="lp-btn lp-btn--secondary lp-btn--sm">
-            My posts
+            <Tx en="My posts" />
           </Link>
           <Link href="/blog/write" className="lp-btn lp-btn--secondary lp-btn--sm">
-            Write a story
+            <Tx en="Write a story" />
           </Link>
         </PageHeader>
 
@@ -56,8 +59,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           <div className="mx-auto grid max-w-3xl gap-6">
             <Section
               id="profile"
-              title="Profile"
-              description="This is what other people see on your stories, comments and public profile."
+              title={<Tx en="Profile" />}
+              description={<Tx en="This is what other people see on your stories, comments and public profile." />}
             >
               <ProfileForm
                 initial={{
@@ -72,16 +75,21 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
             <Section
               id="email"
-              title="Email"
+              title={<Tx en="Email" />}
               description={
-                profile.emailVerified
-                  ? `${profile.email} is confirmed. Password reset links go here.`
-                  : `Confirm ${profile.email} so you can always reset your password and get back in.`
+                profile.emailVerified ? (
+                  <Tx en="{name} is confirmed. Password reset links go here." vars={{ name: profile.email }} />
+                ) : (
+                  <Tx
+                    en="Confirm {name} so you can always reset your password and get back in."
+                    vars={{ name: profile.email }}
+                  />
+                )
               }
             >
               {verified === "1" && profile.emailVerified ? (
                 <p role="status" className="text-[14px] font-semibold" style={{ color: t.moss }}>
-                  Thanks, your email is confirmed.
+                  <Tx en="Thanks, your email is confirmed." />
                 </p>
               ) : null}
               {!profile.emailVerified && isEmailEnabled() ? <VerifyEmailButton email={profile.email} /> : null}
@@ -89,11 +97,13 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
             <Section
               id="password"
-              title="Password"
+              title={<Tx en="Password" />}
               description={
-                view.hasPassword
-                  ? "Use at least 10 characters. Changing it signs out your other devices."
-                  : "You sign in with Google, so there's no WortSchicht password to change."
+                view.hasPassword ? (
+                  <Tx en="Use at least 10 characters. Changing it signs out your other devices." />
+                ) : (
+                  <Tx en="You sign in with Google, so there's no WortSchicht password to change." />
+                )
               }
             >
               {view.hasPassword ? <PasswordForm /> : null}
@@ -101,8 +111,8 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
 
             <Section
               id="sessions"
-              title="Signed-in devices"
-              description="Sign out anywhere you don't recognise."
+              title={<Tx en="Signed-in devices" />}
+              description={<Tx en="Sign out anywhere you don't recognise." />}
             >
               <SessionsList sessions={view.sessions} />
             </Section>
@@ -110,15 +120,15 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             {view.isAdmin ? (
               <Section
                 id="admin"
-                title="Admin account"
-                description="This account has admin access. Admin accounts can't be deleted from here."
+                title={<Tx en="Admin account" />}
+                description={<Tx en="This account has admin access. Admin accounts can't be deleted from here." />}
               >
                 <Link href="/admin" className="text-[13px] font-semibold" style={{ color: t.signal }}>
-                  Open the admin panel →
+                  <Tx en="Open the admin panel →" />
                 </Link>
               </Section>
             ) : (
-              <Section id="delete" title="Delete account" tone="danger">
+              <Section id="delete" title={<Tx en="Delete account" />} tone="danger">
                 <DeleteAccount hasPassword={view.hasPassword} postCount={view.postCount} />
               </Section>
             )}

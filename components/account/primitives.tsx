@@ -12,8 +12,8 @@ export function Section({
   tone = "default",
 }: {
   id: string;
-  title: string;
-  description?: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
   children: React.ReactNode;
   tone?: "default" | "danger";
 }) {

@@ -14,10 +14,14 @@ import {
   SubmitButton,
   type Status,
 } from "@/components/account/primitives";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { professionName } from "@/lib/public/profession-names";
 
 export interface ProfileFormProps {
   initial: { name: string; username: string; bio: string; professionId: string };
-  professions: { id: string; name: string }[];
+  professions: { id: string; name: string; slug: string }[];
 }
 
 export function ProfileForm({ initial, professions }: ProfileFormProps) {
@@ -29,6 +33,8 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
   const [usernameNote, setUsernameNote] = useState<string | null>(null);
   const checkTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const checkSeq = useRef(0);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   const dirty = JSON.stringify(values) !== JSON.stringify(saved);
 
@@ -46,12 +52,16 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
       return;
     }
     const seq = ++checkSeq.current;
-    setUsernameNote("Checking…");
+    setUsernameNote(tx("Checking…"));
     checkTimer.current = setTimeout(async () => {
       const result = await checkUsernameAction(value, true).catch(() => null);
       if (seq !== checkSeq.current) return;
       setUsernameNote(
-        !result ? null : result.status === "available" ? `/u/${result.username} is available` : result.message
+        !result
+          ? null
+          : result.status === "available"
+            ? tx("/u/{username} is available", { username: result.username })
+            : anyPhrase(result.message, lang)
       );
     }, 400);
   }
@@ -60,14 +70,14 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
     e.preventDefault();
     const parsed = profileSchema.safeParse(values);
     if (!parsed.success) {
-      setStatus({ kind: "error", message: parsed.error.issues[0]?.message ?? "Please check the form." });
+      setStatus({ kind: "error", message: anyPhrase(parsed.error.issues[0]?.message ?? "Please check the form.", lang) });
       return;
     }
     setPending(true);
     const result = await updateProfileAction(values).catch(() => null);
     setPending(false);
     if (!result || !result.ok) {
-      setStatus({ kind: "error", message: result?.error ?? "Could not save. Please try again." });
+      setStatus({ kind: "error", message: anyPhrase(result?.error ?? "Could not save. Please try again.", lang) });
       return;
     }
     const next = {
@@ -79,7 +89,7 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
     setValues(next);
     setSaved(next);
     setUsernameNote(null);
-    setStatus({ kind: "success", message: "Profile saved." });
+    setStatus({ kind: "success", message: tx("Profile saved.") });
     router.refresh();
   }
 
@@ -87,7 +97,7 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
     <form onSubmit={onSubmit} className="grid gap-5" noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <FieldLabel htmlFor="profile-name">Display name</FieldLabel>
+          <FieldLabel htmlFor="profile-name">{tx("Display name")}</FieldLabel>
           <input
             id="profile-name"
             value={values.name}
@@ -99,7 +109,7 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
           />
         </div>
         <div>
-          <FieldLabel htmlFor="profile-username">Username</FieldLabel>
+          <FieldLabel htmlFor="profile-username">{tx("Username")}</FieldLabel>
           <div className="flex items-stretch" style={inputStyle}>
             <span className="flex items-center pl-4 text-[14px]" style={{ color: t.graphite }} aria-hidden>
               @
@@ -117,13 +127,13 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
             />
           </div>
           <p id="profile-username-note" className="mt-1.5 text-[12px]" style={{ color: t.graphite }}>
-            {usernameNote ?? "Changing it changes your profile link; old links stop working."}
+            {usernameNote ?? tx("Changing it changes your profile link; old links stop working.")}
           </p>
         </div>
       </div>
 
       <div>
-        <FieldLabel htmlFor="profile-profession">Profession</FieldLabel>
+        <FieldLabel htmlFor="profile-profession">{tx("Profession")}</FieldLabel>
         <select
           id="profile-profession"
           value={values.professionId}
@@ -131,27 +141,27 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
           className={inputClass}
           style={inputStyle}
         >
-          <option value="">Not specified</option>
+          <option value="">{tx("Not specified")}</option>
           {professions.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name}
+              {professionName(p.slug, p.name, lang)}
             </option>
           ))}
         </select>
         <p className="mt-1.5 text-[12px]" style={{ color: t.graphite }}>
-          Shown as a badge next to your stories.
+          {tx("Shown as a badge next to your stories.")}
         </p>
       </div>
 
       <div>
-        <FieldLabel htmlFor="profile-bio">Bio</FieldLabel>
+        <FieldLabel htmlFor="profile-bio">{tx("Bio")}</FieldLabel>
         <textarea
           id="profile-bio"
           value={values.bio}
           onChange={(e) => set("bio", e.target.value)}
           rows={3}
           maxLength={BIO_MAX}
-          placeholder="e.g. Nurse from Kochi, B1 → B2, starting in Munich this spring."
+          placeholder={tx("e.g. Nurse from Kochi, B1 → B2, starting in Munich this spring.")}
           className={`${inputClass} resize-y`}
           style={inputStyle}
           aria-describedby="profile-bio-count"
@@ -163,11 +173,11 @@ export function ProfileForm({ initial, professions }: ProfileFormProps) {
 
       <div className="flex flex-wrap items-center gap-4">
         <SubmitButton pending={pending} disabled={!dirty}>
-          Save profile
+          {tx("Save profile")}
         </SubmitButton>
         {saved.username ? (
           <Link href={`/u/${saved.username}`} className="text-[13px] font-semibold" style={{ color: t.signal }}>
-            View public profile →
+            {tx("View public profile →")}
           </Link>
         ) : null}
       </div>

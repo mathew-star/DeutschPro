@@ -2548,7 +2548,7 @@ export const PHRASES = {
     bs: "Präteritum svih glagola (za čitanje)",
   },
   "Konjunktiv II: würde, hätte, wäre, könnte": {
-    ml: "Konjunktiv II: würde, hätte, wäre, könnte",
+    ml: "Konjunktiv II (സംഭാവനാരൂപം): würde, hätte, wäre, könnte",
     tr: "Konjunktiv II: würde, hätte, wäre, könnte",
     bs: "Konjunktiv II: würde, hätte, wäre, könnte",
   },
@@ -2578,7 +2578,7 @@ export const PHRASES = {
     bs: "Glagoli s prijedlozima: warten auf, sich kümmern um",
   },
   "Genitive and wegen, während, trotz": {
-    ml: "Genitiv, wegen, während, trotz",
+    ml: "Genitiv (ഷഷ്ഠി), wegen, während, trotz",
     tr: "Genitif ve wegen, während, trotz",
     bs: "Genitiv i wegen, während, trotz",
   },
@@ -2593,7 +2593,7 @@ export const PHRASES = {
     bs: "Pasiv u svim vremenima i s modalnim glagolima",
   },
   "Plusquamperfekt: hatte gemacht": {
-    ml: "Plusquamperfekt: hatte gemacht",
+    ml: "Plusquamperfekt (പൂർണ്ണ ഭൂതകാലം): hatte gemacht",
     tr: "Plusquamperfekt: hatte gemacht",
     bs: "Pluskvamperfekt: hatte gemacht",
   },

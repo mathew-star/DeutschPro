@@ -16,6 +16,7 @@ import { t } from "@/lib/design/tokens";
 import { PageHeader } from "@/components/public/page-header";
 import { SITE_URL } from "@/lib/public/site-url";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES, SITE_NAME } from "@/lib/public/seo";
+import { Tx, TxDate, TxProfTag } from "@/components/site/tx";
 
 export const revalidate = 60;
 
@@ -71,13 +72,14 @@ export default async function BlogPostPage({
 
   const comments = await getBlogComments(post.id);
   const publishedAt = post.publishedAt ?? post.createdAt;
-  const eyebrow = [
-    post.status === "featured" ? "Featured" : null,
-    post.professionTag || null,
-    post.levelTag ? `Level ${post.levelTag}` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const eyebrowParts = [
+    post.status === "featured" ? <Tx key="f" en="Featured" /> : null,
+    post.professionTag ? <TxProfTag key="p" en={post.professionTag} /> : null,
+    post.levelTag ? <Tx key="l" en="Level {level}" vars={{ level: post.levelTag }} /> : null,
+  ].filter(Boolean);
+  const eyebrow = eyebrowParts.length
+    ? eyebrowParts.flatMap((part, i) => (i === 0 ? [part] : [<span key={`s${i}`}> · </span>, part]))
+    : null;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -108,8 +110,8 @@ export default async function BlogPostPage({
 
       <PageHeader
         width="narrow"
-        back={{ href: "/blog", label: "All stories" }}
-        eyebrow={eyebrow || undefined}
+        back={{ href: "/blog", label: <Tx en="All stories" /> }}
+        eyebrow={eyebrow ? <>{eyebrow}</> : undefined}
         title={post.title}
       >
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px]" style={{ color: t.graphite }}>
@@ -128,16 +130,18 @@ export default async function BlogPostPage({
             </span>
           )}
           <span aria-hidden>·</span>
-          <time dateTime={publishedAt}>{formatPostDate(publishedAt)}</time>
+          <time dateTime={publishedAt}>
+            <TxDate iso={publishedAt} en={formatPostDate(publishedAt)} />
+          </time>
           <span aria-hidden>·</span>
           <span className="inline-flex items-center gap-1">
             <Clock size={13} aria-hidden />
-            {post.readTimeMinutes} min read
+            <Tx en="{n} min read" vars={{ n: post.readTimeMinutes }} />
           </span>
           <span aria-hidden>·</span>
           <span className="inline-flex items-center gap-1">
             <Eye size={13} aria-hidden />
-            {post.viewCount} {post.viewCount === 1 ? "view" : "views"}
+            {post.viewCount === 1 ? <Tx en="1 view" /> : <Tx en="{n} views" vars={{ n: post.viewCount }} />}
           </span>
         </p>
       </PageHeader>
@@ -158,7 +162,7 @@ export default async function BlogPostPage({
               className="text-[13px] font-semibold"
               style={{ color: t.signal }}
             >
-              Inspired? Write your story →
+              <Tx en="Inspired? Write your story →" />
             </Link>
           </div>
 

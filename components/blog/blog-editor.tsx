@@ -6,8 +6,12 @@ import { Eye, PenLine, Send } from "lucide-react";
 import { MarkdownContent } from "@/components/blog/markdown-content";
 import "./blog-editor.css";
 import { CEFR_SCALE, t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { professionName } from "@/lib/public/profession-names";
 
-type ProfessionOption = { nameEn: string };
+type ProfessionOption = { nameEn: string; slug?: string };
 
 export function BlogEditor({
   professions,
@@ -33,6 +37,8 @@ export function BlogEditor({
   const [preview, setPreview] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -62,10 +68,10 @@ export function BlogEditor({
       if (!res.ok) {
         const msg =
           typeof data.error === "string"
-            ? data.error
+            ? anyPhrase(data.error, lang)
             : Object.values(data.error ?? {})
                 .flat()
-                .join(" ") || "Could not save your story.";
+                .join(" ") || tx("Could not save your story.");
         setError(msg);
         return;
       }
@@ -73,7 +79,7 @@ export function BlogEditor({
       router.push("/blog/my-posts?submitted=1");
       router.refresh();
     } catch {
-      setError("Could not save your story. Check your connection and try again. Your draft is still here.");
+      setError(tx("Could not save your story. Check your connection and try again. Your draft is still here."));
     } finally {
       requestInFlight.current = false;
       setLoading(false);
@@ -81,17 +87,17 @@ export function BlogEditor({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="blog-editor space-y-6" aria-busy={loading}>
+    <form onSubmit={handleSubmit} className="blog-editor space-y-6" aria-busy={loading} lang={lang === "en" ? undefined : lang}>
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor={`${id}-title`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
-            Title
+            {tx("Title")}
           </label>
           <input
             id={`${id}-title`}
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="How I learned enough German for my first week on the ward"
+            placeholder={tx("How I learned enough German for my first week on the ward")}
             className="w-full px-4 py-3 text-[16px] outline-none"
             style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             required
@@ -103,7 +109,7 @@ export function BlogEditor({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <label htmlFor={`${id}-profession`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
-              Profession
+              {tx("Profession")}
             </label>
             <select
               id={`${id}-profession`}
@@ -112,17 +118,17 @@ export function BlogEditor({
               className="w-full px-4 py-3 text-[16px] outline-none"
               style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             >
-              <option value="">General / other</option>
+              <option value="">{tx("General / other")}</option>
               {professions.map((p) => (
                 <option key={p.nameEn} value={p.nameEn}>
-                  {p.nameEn}
+                  {p.slug ? professionName(p.slug, p.nameEn, lang) : p.nameEn}
                 </option>
               ))}
             </select>
           </div>
           <div className="space-y-2">
             <label htmlFor={`${id}-level`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
-              German level
+              {tx("German level")}
             </label>
             <select
               id={`${id}-level`}
@@ -131,7 +137,7 @@ export function BlogEditor({
               className="w-full px-4 py-3 text-[16px] outline-none"
               style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
             >
-              <option value="">Not sure</option>
+              <option value="">{tx("Not sure")}</option>
               {CEFR_SCALE.map((level) => (
                 <option key={level} value={level}>
                   {level}
@@ -144,7 +150,7 @@ export function BlogEditor({
 
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={`${id}-body`} className="text-sm font-medium" style={{ color: t.inkMuted }}>
-          Your story
+          {tx("Your story")}
         </label>
         <button
           type="button"
@@ -153,7 +159,7 @@ export function BlogEditor({
           style={{ background: t.ink, color: t.prose, border: `1px solid ${t.lineOnInk}` }}
         >
           {preview ? <PenLine size={14} /> : <Eye size={14} />}
-          {preview ? "Edit" : "Preview"}
+          {tx(preview ? "Edit" : "Preview")}
         </button>
       </div>
 
@@ -166,7 +172,7 @@ export function BlogEditor({
             <MarkdownContent markdown={bodyMarkdown} />
           ) : (
             <p className="text-[14px]" style={{ color: t.graphite }}>
-              Nothing to preview yet.
+              {tx("Nothing to preview yet.")}
             </p>
           )}
         </div>
@@ -177,7 +183,9 @@ export function BlogEditor({
           value={bodyMarkdown}
           onChange={(e) => setBodyMarkdown(e.target.value)}
           rows={18}
-          placeholder={"Write your story here.\n\n## What helped me\n\n- Daily practice on the job\n- Flashcards for trade vocabulary\n\nShare what actually worked for you."}
+          placeholder={tx(
+            "Write your story here.\n\n## What helped me\n\n- Daily practice on the job\n- Flashcards for trade vocabulary\n\nShare what actually worked for you."
+          )}
           className="w-full resize-y px-4 py-4 text-[16px] leading-relaxed outline-none"
           style={{ background: t.paperRaised, border: `1px solid ${t.line}`, color: t.ink }}
           required
@@ -185,14 +193,17 @@ export function BlogEditor({
         />
       )}
 
-      <p id={`${id}-hint`} className="text-sm" style={{ color: t.inkMuted }}>At least 120 characters. Markdown formatting is supported.</p>
+      <p id={`${id}-hint`} className="text-sm" style={{ color: t.inkMuted }}>
+        {tx("At least 120 characters. Markdown formatting is supported.")}
+      </p>
 
       <div
         className="px-4 py-3 text-[13px]"
         style={{ background: `${t.signal}10`, border: `1px solid ${t.signal}25`, color: t.graphite }}
       >
-        Your story goes into a moderation queue. We usually review within 24 hours.
-        No spam, no AI-generated filler — real experiences only.
+        {tx(
+          "Your story goes into a moderation queue. We usually review within 24 hours. No spam, no AI-generated filler — real experiences only."
+        )}
       </div>
 
       {error ? (
@@ -209,7 +220,7 @@ export function BlogEditor({
         style={{ background: t.signal, color: t.prose }}
       >
         <Send size={15} />
-        {loading ? "Submitting…" : postId ? "Save changes" : "Submit for review"}
+        {tx(loading ? "Submitting…" : postId ? "Save changes" : "Submit for review")}
       </button>
       </div>
     </form>

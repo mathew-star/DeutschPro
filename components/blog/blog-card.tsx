@@ -3,6 +3,7 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import type { PublicBlogPost } from "@/lib/public/blog";
 import { professionCategoryHint } from "@/lib/public/blog";
 import { CATEGORY_COLOR, t } from "@/lib/design/tokens";
+import { Tx, TxProfTag } from "@/components/site/tx";
 
 export function BlogCard({
   post,
@@ -31,14 +32,14 @@ export function BlogCard({
               className="font-mono-tag px-2.5 py-1 text-[10px] uppercase"
               style={{ background: `${accent}18`, color: accent, border: `1px solid ${accent}33` }}
             >
-              {post.professionTag}
+              <TxProfTag en={post.professionTag} />
             </span>
           ) : (
             <span
               className="font-mono-tag px-2.5 py-1 text-[10px] uppercase"
               style={{ background: `${t.signal}15`, color: t.signal, border: `1px solid ${t.signal}30` }}
             >
-              General
+              <Tx en="General" />
             </span>
           )}
           {post.levelTag ? (
@@ -48,7 +49,7 @@ export function BlogCard({
           ) : null}
           {featured ? (
             <span className="font-mono-tag text-[10px] uppercase" style={{ color: t.signal }}>
-              Featured
+              <Tx en="Featured" />
             </span>
           ) : null}
         </div>
@@ -81,10 +82,10 @@ export function BlogCard({
             <div className="mt-1 flex items-center gap-3">
               <span className="flex items-center gap-1 font-mono-tag text-[10px]" style={{ color: t.graphite }}>
                 <Clock size={11} />
-                {post.readTimeMinutes} min
+                <Tx en="{n} min" vars={{ n: post.readTimeMinutes }} />
               </span>
               <span className="font-mono-tag text-[10px]" style={{ color: t.graphite }}>
-                {post.upvotes} upvotes
+                {post.upvotes === 1 ? <Tx en="1 upvote" /> : <Tx en="{n} upvotes" vars={{ n: post.upvotes }} />}
               </span>
             </div>
           </div>

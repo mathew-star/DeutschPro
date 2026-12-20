@@ -8,6 +8,7 @@ import { professionName } from "@/lib/public/profession-names";
 import { homeText } from "@/components/landing/home-text";
 import type { SiteLang } from "@/lib/public/site-langs";
 import type { CategoryKey } from "@/lib/design/tokens";
+import { dayMonthYear } from "@/lib/public/date-names";
 
 type Vars = Record<string, string | number>;
 
@@ -93,4 +94,26 @@ export function localSummary(summary: string, lang: SiteLang): string {
 export function TxSummary({ summary }: { summary: string }) {
   const lang = useSiteLang();
   return <Lang lang={lang} text={localSummary(summary, lang)} />;
+}
+
+/** A profession saved by its English name (blog tags), in the learner's language when known. */
+export function TxProfTag({ en }: { en: string }) {
+  const lang = useSiteLang();
+  const slug = en
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  return <Lang lang={lang} text={professionName(slug, en, lang)} />;
+}
+
+/** A date in the learner's language; `en` is the server-rendered English text, kept as is in English. */
+export function TxDate({ iso, en }: { iso: string; en: string }) {
+  const lang = useSiteLang();
+  return lang === "en" ? <>{en}</> : <Lang lang={lang} text={dayMonthYear(new Date(iso), lang)} />;
+}
+
+/** A phrase with React nodes in its `{placeholders}`, such as a bold name. */
+export function TxNodes({ en, nodes }: { en: Phrase; nodes: Record<string, React.ReactNode> }) {
+  const lang = useSiteLang();
+  return <>{withNodes(phrase(en, lang), nodes)}</>;
 }

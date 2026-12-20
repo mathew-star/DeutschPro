@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { ArrowBigUp } from "lucide-react";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
 
 export function UpvoteButton({
   postId,
@@ -14,6 +16,7 @@ export function UpvoteButton({
   const [count, setCount] = useState(initialCount);
   const [voted, setVoted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const lang = useSiteLang();
 
   async function handleUpvote() {
     if (loading || voted) return;
@@ -49,7 +52,7 @@ export function UpvoteButton({
       aria-pressed={voted}
     >
       <ArrowBigUp size={16} className={voted ? "fill-current" : undefined} />
-      {count} {count === 1 ? "upvote" : "upvotes"}
+      {count === 1 ? phrase("1 upvote", lang) : phrase("{n} upvotes", lang, { n: count })}
     </button>
   );
 }

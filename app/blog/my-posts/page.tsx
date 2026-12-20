@@ -6,6 +6,7 @@ import { getUserBlogPosts } from "@/lib/public/blog";
 import { PenLine } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { PageHeader } from "@/components/public/page-header";
+import { Tx, TxNodes } from "@/components/site/tx";
 
 export const metadata = {
   title: "My posts",
@@ -25,12 +26,12 @@ export default async function MyPostsPage({
   return (
     <main className="flex-1">
       <PageHeader
-        back={{ href: "/blog", label: "All stories" }}
-        eyebrow="Your stories"
-        title="My posts"
+        back={{ href: "/blog", label: <Tx en="All stories" /> }}
+        eyebrow={<Tx en="Your stories" />}
+        title={<Tx en="My posts" />}
         description={
           <p>
-            Signed in as <strong style={{ color: t.ink }}>{user.name}</strong>
+            <TxNodes en="Signed in as {name}" nodes={{ name: <strong style={{ color: t.ink }}>{user.name}</strong> }} />
             {user.username ? (
               <>
                 {" "}
@@ -42,13 +43,13 @@ export default async function MyPostsPage({
             ) : null}{" "}
             ·{" "}
             <Link href="/account" className="font-medium underline underline-offset-4" style={{ color: t.signal }}>
-              Edit profile
+              <Tx en="Edit profile" />
             </Link>
           </p>
         }
       >
         <Link href="/blog/write" className="lp-btn lp-btn--primary lp-btn--sm">
-          <PenLine size={15} aria-hidden /> New story
+          <PenLine size={15} aria-hidden /> <Tx en="New story" />
         </Link>
       </PageHeader>
 
@@ -59,7 +60,7 @@ export default async function MyPostsPage({
               className="mb-6 px-4 py-3 text-[13px]"
               style={{ background: `${t.moss}15`, border: `1px solid ${t.moss}44`, color: t.ink }}
             >
-              Story submitted for review. We&apos;ll publish it once approved.
+              <Tx en="Story submitted for review. We'll publish it once approved." />
             </div>
           ) : null}
 

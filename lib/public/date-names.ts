@@ -99,3 +99,15 @@ export function dayMonthYear(date: Date, lang: SiteLang): string {
   if (lang === "ml") return `${month} ${day}, ${year}`;
   return `${day} ${month} ${year}`;
 }
+
+const MONTHS_SHORT: Record<SiteLang, string[]> = {
+  en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  ml: ["ജനു", "ഫെബ്രു", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"],
+  tr: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
+  bs: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+};
+
+/** Short month name for tight labels; 0 = January. */
+export function monthShort(month: number, lang: SiteLang): string {
+  return MONTHS_SHORT[lang][month];
+}

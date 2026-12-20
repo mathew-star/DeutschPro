@@ -7,14 +7,19 @@ import { ArrowRight, Check, Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth/client";
 import { FieldRow } from "@/components/auth/auth-form";
 import { t } from "@/lib/design/tokens";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 
 const MIN_PASSWORD = 10;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
+function SubmitButton({ loading, label }: { loading: boolean; label: Phrase }) {
+  const lang = useSiteLang();
   return (
     <button type="submit" disabled={loading} className="auth-submit group">
-      <span>{label}</span>
+      <span>{phrase(label, lang)}</span>
       {loading ? (
         <Loader2 size={18} className="animate-spin" aria-hidden />
       ) : (
@@ -25,11 +30,12 @@ function SubmitButton({ loading, label }: { loading: boolean; label: string }) {
 }
 
 function FormAlert({ message }: { message: string }) {
+  const lang = useSiteLang();
   return (
     <div className="auth-form__alert" aria-live="assertive">
       {message ? (
         <p role="alert" className="auth-form__alert-box">
-          {message}
+          {anyPhrase(message, lang)}
         </p>
       ) : null}
     </div>
@@ -46,6 +52,8 @@ export function ForgotPasswordForm() {
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -77,11 +85,15 @@ export function ForgotPasswordForm() {
     return (
       <div className="auth-form">
         <p className="auth-form__notice-box" role="status">
-          If <strong>{sentTo}</strong> has a WortSchicht account, a link to choose a new password is on its way. It
-          works for one hour. Check your spam folder if it doesn&apos;t arrive in a few minutes.
+          {withNodes(
+            tx(
+              "If {email} has a WortSchicht account, a link to choose a new password is on its way. It works for one hour. Check your spam folder if it doesn't arrive in a few minutes."
+            ),
+            { email: <strong>{sentTo}</strong> }
+          )}
         </p>
         <Link href="/login" className="auth-submit group">
-          <span>Back to sign in</span>
+          <span>{tx("Back to sign in")}</span>
           <ArrowRight size={18} aria-hidden />
         </Link>
       </div>
@@ -90,7 +102,7 @@ export function ForgotPasswordForm() {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="auth-form" aria-busy={loading}>
-      <FieldRow id="email" index="01" label="Email" error={emailError}>
+      <FieldRow id="email" index="01" label={tx("Email")} error={emailError}>
         <input
           id="email"
           type="email"
@@ -116,7 +128,7 @@ export function ForgotPasswordForm() {
       <FormAlert message={formError} />
       <SubmitButton loading={loading} label="Send reset link" />
       <p className="auth-switch-copy">
-        Remembered it? <Link href="/login">Sign in</Link>
+        {tx("Remembered it?")} <Link href="/login">{tx("Sign in")}</Link>
       </p>
     </form>
   );
@@ -134,15 +146,17 @@ export function ResetPasswordForm() {
   const [passwordError, setPasswordError] = useState("");
   const [formError, setFormError] = useState("");
   const [loading, setLoading] = useState(false);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   if (linkBroken) {
     return (
       <div className="auth-form">
         <p className="auth-form__alert-box" role="alert">
-          This reset link has expired or was already used. Links work once, for one hour.
+          {tx("This reset link has expired or was already used. Links work once, for one hour.")}
         </p>
         <Link href="/forgot-password" className="auth-submit group">
-          <span>Get a new link</span>
+          <span>{tx("Get a new link")}</span>
           <ArrowRight size={18} aria-hidden />
         </Link>
       </div>
@@ -181,12 +195,13 @@ export function ResetPasswordForm() {
       <FieldRow
         id="password"
         index="01"
-        label="New password"
+        label={tx("New password")}
         error={passwordError}
         hint={
           <span className="inline-flex items-center gap-1.5" style={{ color: long ? t.moss : t.graphite }}>
             {long ? <Check size={12} aria-hidden /> : null}
-            At least {MIN_PASSWORD} characters{password ? ` · ${password.length}` : ""}
+            {tx("At least {n} characters", { n: MIN_PASSWORD })}
+            {password ? ` · ${password.length}` : ""}
           </span>
         }
       >
@@ -198,7 +213,7 @@ export function ResetPasswordForm() {
             setPassword(e.target.value);
             setPasswordError("");
           }}
-          placeholder="Choose a new password"
+          placeholder={tx("Choose a new password")}
           autoComplete="new-password"
           enterKeyHint="done"
           maxLength={128}
@@ -211,16 +226,16 @@ export function ResetPasswordForm() {
           type="button"
           onClick={() => setShowPassword((v) => !v)}
           className="auth-password-toggle"
-          aria-label={showPassword ? "Hide password" : "Show password"}
+          aria-label={tx(showPassword ? "Hide password" : "Show password")}
           aria-pressed={showPassword}
         >
           {showPassword ? <EyeOff size={16} aria-hidden /> : <Eye size={16} aria-hidden />}
-          <span>{showPassword ? "Hide" : "Show"}</span>
+          <span>{tx(showPassword ? "Hide" : "Show")}</span>
         </button>
       </FieldRow>
       <FormAlert message={formError} />
       <SubmitButton loading={loading} label="Save new password" />
-      <p className="auth-switch-copy">You&apos;ll be signed out on every device and can sign in with the new password.</p>
+      <p className="auth-switch-copy">{tx("You'll be signed out on every device and can sign in with the new password.")}</p>
     </form>
   );
 }

@@ -39,9 +39,9 @@ export function AuthSinglePage({
   lede,
   children,
 }: {
-  eyebrow: string;
-  title: string;
-  lede: string;
+  eyebrow: React.ReactNode;
+  title: React.ReactNode;
+  lede: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (

@@ -1,4 +1,6 @@
-const monthYear = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric" });
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase } from "@/lib/public/phrases";
+import { monthName } from "@/lib/public/date-names";
 
 function initials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -12,12 +14,14 @@ function initials(name: string): string {
  * next to their stories and comments, and nothing more.
  */
 export function MemberPass({ name, username }: { name: string; username: string }) {
-  const shownName = name.trim() || "Your name";
+  const lang = useSiteLang();
+  const shownName = name.trim() || phrase("Your name", lang);
+  const now = new Date();
   const shownHandle = username.trim() || "username";
 
   return (
-    <div className="auth-pass" aria-label="Preview of your public profile" role="img">
-      <div className="auth-pass__heading"><span>YOUR SPACE</span><span>WORTSCHICHT / COMMUNITY</span></div>
+    <div className="auth-pass" aria-label={phrase("Preview of your public profile", lang)} role="img">
+      <div className="auth-pass__heading"><span>{phrase("YOUR SPACE", lang)}</span><span>WORTSCHICHT / COMMUNITY</span></div>
       <div className="auth-pass__identity">
         <div className="auth-pass__avatar" aria-hidden>{initials(name)}</div>
         <div className="auth-pass__person">
@@ -27,7 +31,7 @@ export function MemberPass({ name, username }: { name: string; username: string 
       </div>
       <div className="auth-pass__footer">
         <span className="auth-pass__handle">/u/{shownHandle}</span>
-        <span className="shrink-0" suppressHydrationWarning>{monthYear.format(new Date())}</span>
+        <span className="shrink-0" suppressHydrationWarning>{monthName(now.getMonth(), lang).slice(0, lang === "en" ? 3 : undefined)} {now.getFullYear()}</span>
       </div>
     </div>
   );

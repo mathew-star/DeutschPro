@@ -14,6 +14,7 @@ export interface DeviceWrite {
   userId: string | null;
   timeZone: string;
   reminderMinute: number;
+  lang: string;
   lastPracticeDay: string | null;
   streak: number;
   dueCount: number;
@@ -36,6 +37,7 @@ export async function upsertDevice(input: DeviceWrite): Promise<string> {
         userId: sql`COALESCE(${input.userId}::uuid, ${pushDevices.userId})`,
         timeZone: input.timeZone,
         reminderMinute: input.reminderMinute,
+        lang: input.lang,
         lastPracticeDay: input.lastPracticeDay,
         streak: input.streak,
         dueCount: input.dueCount,
@@ -82,6 +84,7 @@ const claimedRowSchema = z.object({
   profession_id: z.string().nullable(),
   time_zone: z.string(),
   reminder_minute: z.coerce.number(),
+  lang: z.string(),
   last_practice_day: z.string().nullable(),
   engaged_day: z.string(),
   last_sent_day: z.string().nullable(),
@@ -98,6 +101,7 @@ export interface ClaimedDevice {
   professionId: string | null;
   timeZone: string;
   reminderMinute: number;
+  lang: string;
   lastPracticeDay: string | null;
   engagedDay: string;
   lastSentDay: string | null;
@@ -134,6 +138,7 @@ export async function claimDueDevices(now: Date, limit: number, leaseMinutes: nu
       due.profession_id::text AS profession_id,
       d.time_zone,
       d.reminder_minute,
+      d.lang,
       d.last_practice_day::text AS last_practice_day,
       d.engaged_day::text AS engaged_day,
       d.last_sent_day::text AS last_sent_day,
@@ -152,6 +157,7 @@ export async function claimDueDevices(now: Date, limit: number, leaseMinutes: nu
       professionId: r.profession_id,
       timeZone: r.time_zone,
       reminderMinute: r.reminder_minute,
+      lang: r.lang,
       lastPracticeDay: r.last_practice_day,
       engagedDay: r.engaged_day,
       lastSentDay: r.last_sent_day,

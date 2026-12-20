@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment } from "react";
+
 import { useSiteLang } from "@/lib/public/site-lang";
 import { anyPhrase, phrase, type Phrase } from "@/lib/public/phrases";
 import { professionName } from "@/lib/public/profession-names";
@@ -55,4 +57,11 @@ export function ProfName({ slug, en }: { slug: string; en: string }) {
 export function FieldName({ category }: { category: CategoryKey }) {
   const lang = useSiteLang();
   return <Lang lang={lang} text={homeText(`cat.${category}`, lang)} />;
+}
+
+/** Splits translated text on its `{name}` placeholders and puts the given elements in their place. */
+export function withNodes(text: string, nodes: Record<string, React.ReactNode>): React.ReactNode[] {
+  return text.split(/\{(\w+)\}/g).map((part, i) =>
+    i % 2 === 1 ? <Fragment key={i}>{nodes[part] ?? `{${part}}`}</Fragment> : part,
+  );
 }

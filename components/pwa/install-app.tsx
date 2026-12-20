@@ -10,6 +10,9 @@ import {
   promptInstall,
   subscribeInstall,
 } from "@/lib/pwa/install-prompt";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 import { isInstallCardSnoozed, parseDismissedAt } from "@/lib/pwa/install-state";
 
 // ── State ───────────────────────────────────────────────────────────────────
@@ -54,12 +57,13 @@ function useInstallApp() {
 /** Always-visible header button; renders nothing where install isn't possible. */
 export function InstallHeaderButton() {
   const { available, pending, install } = useInstallApp();
+  const lang = useSiteLang();
   if (!available) return null;
 
   return (
     <button type="button" className="lp-install" onClick={install} disabled={pending}>
       <Download size={16} aria-hidden />
-      <span className="lp-install__label">Get app</span>
+      <span className="lp-install__label" lang={lang === "en" ? undefined : lang}>{phrase("Get app", lang)}</span>
     </button>
   );
 }
@@ -67,6 +71,8 @@ export function InstallHeaderButton() {
 /** Row at the top of the phone "More" sheet. */
 export function InstallSheetRow({ onNavigate }: { onNavigate: () => void }) {
   const { state, available, pending, install } = useInstallApp();
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   if (!available) return null;
 
   function handleClick() {
@@ -81,9 +87,9 @@ export function InstallSheetRow({ onNavigate }: { onNavigate: () => void }) {
       <div className="lp-sheet__nav">
         <button type="button" onClick={handleClick} disabled={pending} className="lp-sheet__link lp-sheet__link--sub">
           <Download size={18} className="lp-sheet__icon" aria-hidden />
-          <span className="lp-sheet__link-copy">
-            <strong>Install the app</strong>
-            <span>{state === "ios" ? "Add WortSchicht to your home screen" : "Free, opens full screen like an app"}</span>
+          <span className="lp-sheet__link-copy" lang={lang === "en" ? undefined : lang}>
+            <strong>{tx("Install the app")}</strong>
+            <span>{tx(state === "ios" ? "Add WortSchicht to your home screen" : "Free, opens full screen like an app")}</span>
           </span>
         </button>
       </div>
@@ -124,28 +130,29 @@ function snoozeCard() {
 export function InstallAppCard() {
   const { state, available, pending, install } = useInstallApp();
   const snoozed = useSyncExternalStore(subscribeCard, readCardSnoozed, () => true);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   if (!available || snoozed) return null;
 
   return (
-    <aside className="lp-install-card" aria-labelledby="install-card-title">
+    <aside className="lp-install-card" aria-labelledby="install-card-title" lang={lang === "en" ? undefined : lang}>
       <span className="lp-install-card__icon" aria-hidden>
         <Smartphone size={22} />
       </span>
       <div className="lp-install-card__copy">
         <h2 id="install-card-title" className="lp-install-card__title">
-          Put WortSchicht on your home screen
+          {tx("Put WortSchicht on your home screen")}
         </h2>
         <p className="lp-install-card__text">
-          One tap to today&apos;s practice. It opens full screen like any other app, with no app store and no
-          sign-up.
+          {tx("One tap to today's practice. It opens full screen like any other app, with no app store and no sign-up.")}
         </p>
         <div className="lp-install-card__actions">
           <button type="button" className="lp-btn lp-btn--primary lp-btn--sm" onClick={install} disabled={pending}>
             <Download size={15} aria-hidden />
-            {state === "ios" ? "Show me how" : "Install app"}
+            {tx(state === "ios" ? "Show me how" : "Install app")}
           </button>
           <button type="button" className="lp-install-card__later" onClick={snoozeCard}>
-            Not now
+            {tx("Not now")}
           </button>
         </div>
       </div>
@@ -158,34 +165,50 @@ export function InstallAppCard() {
 /** Mounted once in the root layout. Safari has no install prompt, so we show the three taps. */
 export function IosInstallGuide() {
   const open = useSyncExternalStore(subscribeGuide, () => guideOpen, () => false);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
     <Sheet open={open} onOpenChange={setGuideOpen}>
-      <BottomSheet title="Add to your home screen" description="Three steps to install WortSchicht on iPhone or iPad">
-        <ol className="lp-install-steps">
+      <BottomSheet title={tx("Add to your home screen")} description={tx("Three steps to install WortSchicht on iPhone or iPad")}>
+        <ol className="lp-install-steps" lang={lang === "en" ? undefined : lang}>
           <li>
             <span className="lp-install-steps__n" aria-hidden>1</span>
             <span>
-              Tap <strong>Share</strong> <Share size={16} className="lp-install-steps__glyph" aria-label="(the square with an arrow)" /> in
-              the browser bar.
+              {withNodes(tx("Tap {share} in the browser bar."), {
+                share: (
+                  <>
+                    <strong>{tx("Share")}</strong>{" "}
+                    <Share size={16} className="lp-install-steps__glyph" aria-label={tx("(the square with an arrow)")} />
+                  </>
+                ),
+              })}
             </span>
           </li>
           <li>
             <span className="lp-install-steps__n" aria-hidden>2</span>
             <span>
-              Scroll down and tap <strong>Add to Home Screen</strong>{" "}
-              <PlusSquare size={16} className="lp-install-steps__glyph" aria-hidden />.
+              {withNodes(tx("Scroll down and tap {add}."), {
+                add: (
+                  <>
+                    <strong>{tx("Add to Home Screen")}</strong>{" "}
+                    <PlusSquare size={16} className="lp-install-steps__glyph" aria-hidden />
+                  </>
+                ),
+              })}
             </span>
           </li>
           <li>
             <span className="lp-install-steps__n" aria-hidden>3</span>
             <span>
-              Tap <strong>Add</strong>. WortSchicht now opens from your home screen like an app.
+              {withNodes(tx("Tap {add}. WortSchicht now opens from your home screen like an app."), {
+                add: <strong>{tx("Add")}</strong>,
+              })}
             </span>
           </li>
         </ol>
         <button type="button" className="lp-btn lp-btn--primary" onClick={() => setGuideOpen(false)}>
-          Got it
+          {tx("Got it")}
         </button>
       </BottomSheet>
     </Sheet>

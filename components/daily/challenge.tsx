@@ -8,15 +8,32 @@ import type { AnsweredQuestion, AnswerResponse, DailySetView } from "@/lib/daily
 import { DAILY_PATH, shareDailyText } from "@/lib/public/daily";
 import { SITE_URL } from "@/lib/public/site-url";
 import { cn } from "@/lib/utils";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import type { SiteLang } from "@/lib/public/site-langs";
 import { Rich, StepLabel, card, primaryButton, secondaryButton, whatsappHref } from "@/components/daily/ui";
 
 const LETTERS = ["A", "B", "C", "D"];
 
-function resultMessage(score: number, total: number): string {
+function resultMessage(score: number, total: number): Phrase {
   if (score === total) return "Perfect! Sehr gut!";
   if (score >= total - 1) return "Very good. Read the one you missed.";
   if (score >= 3) return "Good work. A little better every day.";
   return "Every day counts. Read the explanations and try again tomorrow.";
+}
+
+
+type Tx = (en: Phrase, vars?: Record<string, string | number>) => string;
+
+/** Prompts and explanations are built in English on the server; the known patterns are put in the learner's language here. */
+function localize(text: string, lang: SiteLang, tx: Tx): string {
+  if (lang === "en") return text;
+  const meaning = /^What does „(.+)“ mean\?$/.exec(text);
+  if (meaning) return tx("What does „{word}“ mean?", { word: meaning[1] });
+  const article = /^It's \*\*(.+?)\*\*\. ([\s\S]*)$/.exec(text);
+  if (article) return tx("It's **{word}**. {sentence}", { word: article[1], sentence: article[2] });
+  return text;
 }
 
 type Mode = "play" | "result";
@@ -46,6 +63,8 @@ export function Challenge({
   onFinished: (score: number) => void;
 }) {
   const questions = set.questions;
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const total = questions.length;
   const [answers, setAnswers] = useState<(AnsweredQuestion | null)[]>(() =>
     questions.map((_, i) => initialAnswers[i] ?? null)
@@ -58,9 +77,9 @@ export function Challenge({
 
   if (total === 0) {
     return (
-      <section className={card} aria-labelledby="challenge-title">
-        <StepLabel id="challenge-title" n={2} title="Today's 5-question challenge" done={false} />
-        <p className="text-[15px] text-[#4A4A46]">Today&apos;s questions aren&apos;t ready yet. Please check back soon.</p>
+      <section className={card} aria-labelledby="challenge-title" lang={lang === "en" ? undefined : lang}>
+        <StepLabel id="challenge-title" n={2} title={tx("Today's 5-question challenge")} done={false} />
+        <p className="text-[15px] text-[#4A4A46]">{tx("Today's questions aren't ready yet. Please check back soon.")}</p>
       </section>
     );
   }
@@ -76,7 +95,7 @@ export function Challenge({
       setAnswers((prev) => prev.map((a, i) => (i === index ? { choice, ...response.feedback } : a)));
       onAnswered(response);
     } catch (e) {
-      setError({ message: e instanceof DailyApiError ? e.message : "Something went wrong.", choice });
+      setError({ message: e instanceof DailyApiError ? e.message : tx("Something went wrong."), choice });
     } finally {
       setPending(null);
     }
@@ -101,8 +120,8 @@ export function Challenge({
   const done = savedScore !== null;
 
   return (
-    <section className={card} aria-labelledby="challenge-title">
-      <StepLabel id="challenge-title" n={2} title="Today's 5-question challenge" done={done} />
+    <section className={card} aria-labelledby="challenge-title" lang={lang === "en" ? undefined : lang}>
+      <StepLabel id="challenge-title" n={2} title={tx("Today's 5-question challenge")} done={done} />
       {mode === "result" ? (
         <ResultPanel
           score={savedScore ?? roundScore}
@@ -110,8 +129,8 @@ export function Challenge({
           streak={streak}
           note={
             savedScore !== null && answers.every(Boolean) && roundScore !== savedScore
-              ? `This round: ${roundScore}/${total}. Your first round of the day counts.`
-              : "New questions tomorrow."
+              ? tx("This round: {score}/{total}. Your first round of the day counts.", { score: roundScore, total })
+              : tx("New questions tomorrow.")
           }
           signedIn={signedIn}
           onAgain={replay}
@@ -152,6 +171,8 @@ function QuestionPanel({
   onChoose: (choice: number) => void;
   onNext: () => void;
 }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const isArticle = question.kind === "article";
 
   return (
@@ -169,12 +190,17 @@ function QuestionPanel({
 
       <fieldset className="min-w-0">
         <legend className="w-full [overflow-wrap:anywhere]">
-          <span className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]">{question.label}</span>
+          <span
+            className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#686863]"
+            lang={isArticle ? "de" : undefined}
+          >
+            {anyPhrase(question.label, lang)}
+          </span>
           <span
             className={cn("mt-1.5 block font-bold text-[#191919]", isArticle ? "text-[28px] tracking-[-0.02em]" : "text-[17px]")}
-            lang={question.promptIsGerman ? "de" : undefined}
+            lang={question.promptIsGerman ? "de" : lang === "en" ? undefined : lang}
           >
-            <Rich text={question.prompt} />
+            <Rich text={localize(question.prompt, lang, tx)} />
           </span>
           {question.hint ? <span className="mt-1 block text-[15px] text-[#686863]">{question.hint}</span> : null}
         </legend>
@@ -209,9 +235,9 @@ function QuestionPanel({
                 <span className={cn("min-w-0 [overflow-wrap:anywhere]", !isArticle && "flex-1")} lang={question.kind === "meaning" ? undefined : "de"}>
                   <Rich text={option} />
                 </span>
-                {pending === oi ? <Loader2 size={17} className="animate-spin text-[#2546E8]" aria-label="checking" /> : null}
-                {answered && isAnswer ? <Check size={17} className="text-[#157A45]" aria-label="correct answer" /> : null}
-                {answered && selected && !isAnswer ? <X size={17} className="text-[#C42B1C]" aria-label="your answer" /> : null}
+                {pending === oi ? <Loader2 size={17} className="animate-spin text-[#2546E8]" aria-label={tx("checking")} /> : null}
+                {answered && isAnswer ? <Check size={17} className="text-[#157A45]" aria-label={tx("correct answer")} /> : null}
+                {answered && selected && !isAnswer ? <X size={17} className="text-[#C42B1C]" aria-label={tx("your answer")} /> : null}
               </button>
             );
           })}
@@ -223,18 +249,18 @@ function QuestionPanel({
           <div className="mt-5 rounded-xl bg-[#FCEDEB] p-4">
             <p className="text-[15px] font-semibold text-[#C42B1C]">{error.message}</p>
             <button type="button" onClick={() => onChoose(error.choice)} className={cn(secondaryButton, "mt-3")}>
-              <RotateCcw size={15} aria-hidden /> Try again
+              <RotateCcw size={15} aria-hidden /> {tx("Try again")}
             </button>
           </div>
         ) : null}
         {answered ? (
           <div className={cn("mt-5 rounded-xl p-4", answered.correct ? "bg-[#ECF7F0]" : "bg-[#FCEDEB]")}>
             <p className={cn("text-[15px] font-bold", answered.correct ? "text-[#157A45]" : "text-[#C42B1C]")}>
-              {answered.correct ? "Richtig!" : "Not quite."}
+              {answered.correct ? <span lang="de">Richtig!</span> : tx("Not quite.")}
             </p>
             {answered.explanation ? (
               <p className="mt-1 text-[15px] leading-relaxed text-[#2E2E2B]">
-                <Rich text={answered.explanation} />
+                <Rich text={localize(answered.explanation, lang, tx)} />
               </p>
             ) : null}
             {answered.learnMore ? (
@@ -242,7 +268,7 @@ function QuestionPanel({
                 href={answered.learnMore.href}
                 className="mt-1 inline-flex min-h-11 items-center text-[14px] font-semibold text-[#2546E8] underline-offset-2 hover:underline"
               >
-                Read more: {answered.learnMore.label}
+                {tx("Read more: {label}", { label: anyPhrase(answered.learnMore.label, lang) })}
               </Link>
             ) : null}
           </div>
@@ -252,7 +278,7 @@ function QuestionPanel({
       {answered ? (
         <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+12px)] mt-5 sm:static">
           <button type="button" onClick={onNext} className={cn(primaryButton, "w-full sm:w-auto")}>
-            {index === total - 1 ? "See my score" : "Next question"} <ArrowRight size={16} aria-hidden />
+            {tx(index === total - 1 ? "See my score" : "Next question")} <ArrowRight size={16} aria-hidden />
           </button>
         </div>
       ) : null}
@@ -275,6 +301,8 @@ function ResultPanel({
   signedIn: boolean;
   onAgain: () => void;
 }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const share = shareDailyText(score, streak, `${SITE_URL}${DAILY_PATH}`);
   return (
     <div>
@@ -287,29 +315,29 @@ function ResultPanel({
         </span>
         <div className="flex-1">
           <p className="text-[18px] font-bold text-[#191919]" role="status">
-            {resultMessage(score, total)}
+            {tx(resultMessage(score, total))}
           </p>
           <p className="mt-1 text-[14px] text-[#686863]">{note}</p>
         </div>
       </div>
       <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
         <a href={whatsappHref(share)} target="_blank" rel="noopener noreferrer" className={primaryButton}>
-          <Share2 size={15} aria-hidden /> Share my score
+          <Share2 size={15} aria-hidden /> {tx("Share my score")}
         </a>
         <button type="button" onClick={onAgain} className={secondaryButton}>
-          <RotateCcw size={15} aria-hidden /> Practise again
+          <RotateCcw size={15} aria-hidden /> {tx("Practise again")}
         </button>
       </div>
       {!signedIn ? (
         <p className="mt-4 rounded-xl bg-[#FFF8F2] p-3 text-[14px] text-[#4A4A46]">
-          This score is only saved in this browser.{" "}
+          {tx("This score is only saved in this browser.")}{" "}
           <Link
             href={`/signup?next=${encodeURIComponent(DAILY_PATH)}`}
             className="font-semibold text-[#E8590C] underline underline-offset-2"
           >
-            Create a free account
+            {tx("Create a free account")}
           </Link>{" "}
-          to keep it and your streak on every phone.
+          {tx("to keep it and your streak on every phone.")}
         </p>
       ) : null}
     </div>

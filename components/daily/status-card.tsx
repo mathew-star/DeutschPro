@@ -4,14 +4,34 @@ import type { DailyMeView } from "@/lib/daily/schemas";
 import { DAILY_STEPS } from "@/lib/public/daily";
 import { cn } from "@/lib/utils";
 import { GoalRing, card } from "@/components/daily/ui";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import type { SiteLang } from "@/lib/public/site-langs";
 
 const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
-const weekdayLong = new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "UTC" });
+const weekdayFormat = (lang: SiteLang) =>
+  new Intl.DateTimeFormat(lang === "en" ? "en-GB" : lang, { weekday: "long", timeZone: "UTC" });
 
-function streakMessage(current: number, todayDone: boolean): string {
-  if (current === 0) return todayDone ? "Streak started. Come back tomorrow!" : "Finish today's challenge to start your streak.";
-  if (todayDone) return `Great! Come back tomorrow to make it ${current + 1}.`;
-  return "Do today's challenge to keep your streak.";
+/** "12 days in a row", with the number large: split around `{n}` so the number keeps its own style. */
+function StreakCount({ n, lang }: { n: number; lang: SiteLang }) {
+  const [before, after] = phrase(n === 1 ? "{n} day in a row" : "{n} days in a row", lang, { n: "\u0000" }).split("\u0000");
+  const small = "text-[16px] font-semibold text-[#4A4A46]";
+  return (
+    <>
+      {before ? <span className={small}>{before}</span> : null}
+      {n}
+      {after ? <span className={small}>{after}</span> : null}
+    </>
+  );
+}
+
+function streakMessage(current: number, todayDone: boolean, lang: SiteLang): string {
+  if (current === 0)
+    return todayDone
+      ? phrase("Streak started. Come back tomorrow!", lang)
+      : phrase("Finish today's challenge to start your streak.", lang);
+  if (todayDone) return phrase("Great! Come back tomorrow to make it {n}.", lang, { n: current + 1 });
+  return phrase("Do today's challenge to keep your streak.", lang);
 }
 
 function FlameBadge({ on }: { on: boolean }) {
@@ -29,15 +49,17 @@ function FlameBadge({ on }: { on: boolean }) {
 }
 
 function GoalBlock({ done }: { done: number }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   return (
     <div className="flex items-center gap-4 sm:border-l sm:border-[#EAEAE5] sm:pl-5">
       <GoalRing done={done} total={DAILY_STEPS} />
       <div>
-        <p className="text-[16px] font-bold text-[#191919]">{done === DAILY_STEPS ? "Today's goal reached" : "Today's goal"}</p>
+        <p className="text-[16px] font-bold text-[#191919]">{done === DAILY_STEPS ? tx("Today's goal reached") : tx("Today's goal")}</p>
         <p className="mt-1 text-[14px] text-[#686863]">
           {done === DAILY_STEPS
-            ? "All 3 steps done. Viel Erfolg morgen!"
-            : "Word of the day, the 5-question challenge and your reviews. About 5 minutes."}
+            ? tx("All 3 steps done. Viel Erfolg morgen!")
+            : tx("Word of the day, the 5-question challenge and your reviews. About 5 minutes.")}
         </p>
       </div>
     </div>
@@ -46,6 +68,8 @@ function GoalBlock({ done }: { done: number }) {
 
 /** Streak, goal ring and this week, saved on the server for signed-in learners. */
 export function AccountStatusCard({ me, username }: { me: DailyMeView; username: string | null }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const { streak } = me;
   const done = [me.wordLearned, me.score !== null, me.reviewed].filter(Boolean).length;
 
@@ -56,12 +80,11 @@ export function AccountStatusCard({ me, username }: { me: DailyMeView; username:
           <FlameBadge on={streak.current > 0} />
           <div>
             <p className="text-[28px] font-bold leading-none tabular-nums text-[#191919]">
-              {streak.current}{" "}
-              <span className="text-[16px] font-semibold text-[#4A4A46]">{streak.current === 1 ? "day" : "days"} in a row</span>
+              <StreakCount n={streak.current} lang={lang} />
             </p>
             <p className="mt-1.5 text-[14px] text-[#686863]">
-              {streakMessage(streak.current, streak.todayDone)}
-              {streak.best > streak.current ? ` Best: ${streak.best}.` : ""}
+              {streakMessage(streak.current, streak.todayDone, lang)}
+              {streak.best > streak.current ? tx(" Best: {n}.", { n: streak.best }) : ""}
             </p>
           </div>
         </div>
@@ -69,7 +92,7 @@ export function AccountStatusCard({ me, username }: { me: DailyMeView; username:
       </div>
 
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#EAEAE5] pt-4">
-        <ol className="flex gap-1" aria-label="This week">
+        <ol className="flex gap-1" aria-label={tx("This week")}>
           {me.week.map((d, i) => (
             <li key={d.day} className="flex flex-col items-center gap-1">
               <span
@@ -80,25 +103,29 @@ export function AccountStatusCard({ me, username }: { me: DailyMeView; username:
               >
                 {d.done ? <Flame size={14} aria-hidden /> : null}
                 <span className="sr-only">
-                  {weekdayLong.format(new Date(`${d.day}T00:00:00Z`))}: {d.done ? "practised" : d.future ? "coming" : "missed"}
+                  {tx(d.done ? "{day}: practised" : d.future ? "{day}: coming" : "{day}: missed", {
+                    day: weekdayFormat(lang).format(new Date(`${d.day}T00:00:00Z`)),
+                  })}
                 </span>
               </span>
               <span className="text-[11px] font-semibold text-[#8A8A84]" aria-hidden>
-                {WEEKDAYS[i]}
+                {lang === "en"
+                  ? WEEKDAYS[i]
+                  : new Intl.DateTimeFormat(lang, { weekday: "narrow", timeZone: "UTC" }).format(new Date(`${d.day}T00:00:00Z`))}
               </span>
             </li>
           ))}
         </ol>
         <div className="flex flex-col items-start gap-1 text-[13px] sm:items-end">
           <span className="inline-flex items-center gap-1.5 text-[#157A45]">
-            <Cloud size={14} aria-hidden /> Saved to your account
+            <Cloud size={14} aria-hidden /> {tx("Saved to your account")}
           </span>
           {username ? (
             <Link
               href={`/u/${username}#activity`}
               className="inline-flex min-h-11 items-center gap-1 font-semibold text-[#2546E8] underline-offset-2 hover:underline"
             >
-              See your year <ArrowRight size={14} aria-hidden />
+              {tx("See your year")} <ArrowRight size={14} aria-hidden />
             </Link>
           ) : null}
         </div>
@@ -109,17 +136,19 @@ export function AccountStatusCard({ me, username }: { me: DailyMeView; username:
 
 /** The browser-only streak for anonymous learners, as before. */
 export function LocalStatusCard({ streak, best, done, doneToday }: { streak: number; best: number; done: number; doneToday: boolean }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   return (
     <div className={cn(card, "grid gap-5 sm:grid-cols-2")}>
       <div className="flex items-center gap-4">
         <FlameBadge on={streak > 0} />
         <div>
           <p className="text-[28px] font-bold leading-none tabular-nums text-[#191919]">
-            {streak} <span className="text-[16px] font-semibold text-[#4A4A46]">{streak === 1 ? "day" : "days"} in a row</span>
+            <StreakCount n={streak} lang={lang} />
           </p>
           <p className="mt-1.5 text-[14px] text-[#686863]">
-            {streakMessage(streak, doneToday)}
-            {best > streak ? ` Best: ${best}.` : ""}
+            {streakMessage(streak, doneToday, lang)}
+            {best > streak ? tx(" Best: {n}.", { n: best }) : ""}
           </p>
         </div>
       </div>

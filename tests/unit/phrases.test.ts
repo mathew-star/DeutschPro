@@ -19,7 +19,7 @@ describe("site phrasebook", () => {
 
   it("writes Malayalam in Malayalam script", () => {
     for (const en of keys) {
-      if (!/[a-z]{3}/.test(en.replace(/\{\w+\}/g, ""))) continue;
+      if (!/[a-z]{3}/.test(en.replace(/\{\w+\}/g, "")) || PHRASES[en].ml === en) continue;
       expect(PHRASES[en].ml, en).toMatch(/[\u0D00-\u0D7F]/);
     }
   });

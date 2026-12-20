@@ -865,6 +865,341 @@ export const PHRASES = {
     tr: "Her adımı dinle, sonra biraz daha yavaş tekrar dene.",
     bs: "Poslušajte svaki korak, pa pokušajte ponovo malo sporije.",
   },
+  "Mock exams · B1": { ml: "മോക്ക് പരീക്ഷകൾ · B1", tr: "Deneme sınavları · B1", bs: "Probni ispiti · B1" },
+  "Practise the real exam, part by part": {
+    ml: "യഥാർത്ഥ പരീക്ഷ ഭാഗം ഭാഗമായി പ്രാക്ടീസ് ചെയ്യൂ",
+    tr: "Gerçek sınavı bölüm bölüm çalış",
+    bs: "Vježbajte pravi ispit, dio po dio",
+  },
+  "Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part.":
+    {
+      ml: "Goethe-Zertifikat B1, telc B1 പോലുള്ള ജർമ്മൻ B1 പരീക്ഷകളുടെ രീതിയിലുള്ള സമയബന്ധിത മോക്ക് പരീക്ഷകൾ. വായന, കേൾവി, വ്യാകരണം ഉടനെ മാർക്ക് ചെയ്യും, എഴുത്ത് AI തിരുത്തലുകളോടെ മാർക്ക് ചെയ്യും, ഓരോ ഭാഗത്തിനും ഫലം ലഭിക്കും.",
+      tr: "Goethe-Zertifikat B1 ve telc B1 gibi Almanca B1 sınavları tarzında süreli deneme sınavları. Okuma, dinleme ve dilbilgisi hemen puanlanır; yazını yapay zekâ düzeltmelerle puanlar ve her bölüm için bir sonuç alırsın.",
+      bs: "Probni ispiti s vremenskim ograničenjem u stilu njemačkih B1 ispita kao što su Goethe-Zertifikat B1 i telc B1. Čitanje, slušanje i gramatika se ocjenjuju odmah, a vaše pisanje ocjenjuje AI s ispravkama, uz rezultat za svaki dio.",
+    },
+  "{n} writing tasks": { ml: "{n} എഴുത്ത് ടാസ്കുകൾ", tr: "{n} yazma görevi", bs: "{n} zadatka pisanja" },
+  "{n} min": { ml: "{n} മിനിറ്റ്", tr: "{n} dk", bs: "{n} min" },
+  Open: { ml: "തുറക്കൂ", tr: "Aç", bs: "Otvori" },
+  "Coming next": { ml: "അടുത്തതായി വരുന്നത്", tr: "Sırada ne var", bs: "Uskoro" },
+  "Speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.": {
+    ml: "സംസാര പ്രാക്ടീസ്, കൂടുതൽ B1 മോക്കുകൾ, telc Deutsch B1·B2 Pflege രീതിയിലുള്ള ഒരു നഴ്സിങ് മോക്ക് പരീക്ഷ.",
+    tr: "Konuşma alıştırması, daha fazla B1 denemesi ve telc Deutsch B1·B2 Pflege tarzında bir hemşirelik deneme sınavı.",
+    bs: "Vježba govora, još B1 probnih ispita i probni ispit za njegu u stilu telc Deutsch B1·B2 Pflege.",
+  },
+  "Please note": { ml: "ശ്രദ്ധിക്കുക", tr: "Lütfen dikkat", bs: "Napomena" },
+  "These are WortSchicht practice exams with our own texts and questions. They are not official Goethe-Institut or telc exams, and the score is a guide, not a certificate.":
+    {
+      ml: "ഇവ ഞങ്ങളുടെ സ്വന്തം ടെക്സ്റ്റുകളും ചോദ്യങ്ങളുമുള്ള WortSchicht പ്രാക്ടീസ് പരീക്ഷകളാണ്. ഇവ ഔദ്യോഗിക Goethe-Institut അല്ലെങ്കിൽ telc പരീക്ഷകളല്ല, സ്കോർ ഒരു സൂചന മാത്രമാണ്, സർട്ടിഫിക്കറ്റല്ല.",
+      tr: "Bunlar kendi metin ve sorularımızla hazırlanmış WortSchicht deneme sınavlarıdır. Resmî Goethe-Institut veya telc sınavları değildir; puan bir sertifika değil, bir göstergedir.",
+      bs: "Ovo su WortSchicht probni ispiti s našim vlastitim tekstovima i pitanjima. Nisu službeni ispiti Goethe-Instituta ili telca, a rezultat je smjernica, ne certifikat.",
+    },
+  "B1 mock exam 1": { ml: "B1 മോക്ക് പരീക്ഷ 1", tr: "B1 deneme sınavı 1", bs: "B1 probni ispit 1" },
+  "Everyday life and work in Germany: a blog, a newspaper article, course ads, phone messages, announcements, a first day at work and a job application email.":
+    {
+      ml: "ജർമ്മനിയിലെ ദൈനംദിന ജീവിതവും ജോലിയും: ഒരു ബ്ലോഗ്, ഒരു പത്ര ലേഖനം, കോഴ്സ് പരസ്യങ്ങൾ, ഫോൺ സന്ദേശങ്ങൾ, അറിയിപ്പുകൾ, ജോലിയിലെ ആദ്യ ദിവസം, ഒരു ജോലി അപേക്ഷ ഇമെയിൽ.",
+      tr: "Almanya'da günlük yaşam ve iş: bir blog, bir gazete makalesi, kurs ilanları, telefon mesajları, anonslar, işte ilk gün ve bir iş başvurusu e-postası.",
+      bs: "Svakodnevni život i posao u Njemačkoj: blog, novinski članak, oglasi za kurseve, poruke na telefonu, obavještenja, prvi dan na poslu i e-mail za prijavu na posao.",
+    },
+  "All mock exams": { ml: "എല്ലാ മോക്ക് പരീക്ഷകളും", tr: "Tüm deneme sınavları", bs: "Svi probni ispiti" },
+  "Mock exam · {level}": { ml: "മോക്ക് പരീക്ഷ · {level}", tr: "Deneme sınavı · {level}", bs: "Probni ispit · {level}" },
+  "Do the parts in order, like the real exam, or one at a time. Your results stay on this device.": {
+    ml: "യഥാർത്ഥ പരീക്ഷ പോലെ ഭാഗങ്ങൾ ക്രമത്തിൽ ചെയ്യൂ, അല്ലെങ്കിൽ ഒന്നൊന്നായി. നിങ്ങളുടെ ഫലങ്ങൾ ഈ ഉപകരണത്തിൽ മാത്രം.",
+    tr: "Bölümleri gerçek sınavdaki gibi sırayla ya da tek tek yap. Sonuçların bu cihazda kalır.",
+    bs: "Radite dijelove redom, kao na pravom ispitu, ili jedan po jedan. Vaši rezultati ostaju na ovom uređaju.",
+  },
+  "{n} parts": { ml: "{n} ഭാഗങ്ങൾ", tr: "{n} bölüm", bs: "{n} dijela" },
+  "{n} min in total": { ml: "ആകെ {n} മിനിറ്റ്", tr: "Toplam {n} dk", bs: "Ukupno {n} min" },
+  "Mock exam {level} · Part {i} of {n}": {
+    ml: "മോക്ക് പരീക്ഷ {level} · ഭാഗം {i} / {n}",
+    tr: "Deneme sınavı {level} · Bölüm {i} / {n}",
+    bs: "Probni ispit {level} · Dio {i} od {n}",
+  },
+  Writing: { ml: "എഴുത്ത്", tr: "Yazma", bs: "Pisanje" },
+  "{n} minutes": { ml: "{n} മിനിറ്റ്", tr: "{n} dakika", bs: "{n} minuta" },
+  "{n} question": { ml: "{n} ചോദ്യം", tr: "{n} soru", bs: "{n} pitanje" },
+  "{n} task": { ml: "{n} ടാസ്ക്", tr: "{n} görev", bs: "{n} zadatak" },
+  "{n} tasks": { ml: "{n} ടാസ്കുകൾ", tr: "{n} görev", bs: "{n} zadatka" },
+  "Marked by AI": { ml: "AI മാർക്ക് ചെയ്യും", tr: "Yapay zekâ puanlar", bs: "Ocjenjuje AI" },
+  "Your result · all parts passed": {
+    ml: "നിങ്ങളുടെ ഫലം · എല്ലാ ഭാഗങ്ങളും പാസ്",
+    tr: "Sonucun · tüm bölümler geçildi",
+    bs: "Vaš rezultat · svi dijelovi položeni",
+  },
+  "Your result · not all parts passed yet": {
+    ml: "നിങ്ങളുടെ ഫലം · എല്ലാ ഭാഗങ്ങളും ഇതുവരെ പാസായില്ല",
+    tr: "Sonucun · henüz tüm bölümler geçilmedi",
+    bs: "Vaš rezultat · još nisu svi dijelovi položeni",
+  },
+  "Well done. You reached the pass line in every part. Try the parts again in a few weeks, or move on to B2 practice.":
+    {
+      ml: "നന്നായി. എല്ലാ ഭാഗത്തും പാസ് മാർക്ക് നേടി. ഏതാനും ആഴ്ചകൾക്ക് ശേഷം വീണ്ടും ശ്രമിക്കൂ, അല്ലെങ്കിൽ B2 പ്രാക്ടീസിലേക്ക് പോകൂ.",
+      tr: "Tebrikler. Her bölümde geçme sınırına ulaştın. Birkaç hafta sonra bölümleri tekrar dene ya da B2 alıştırmasına geç.",
+      bs: "Bravo. Dostigli ste prolaznu granicu u svakom dijelu. Ponovite dijelove za nekoliko sedmica ili pređite na B2 vježbu.",
+    },
+  "In B1 exams each part counts on its own, so you need {n}% in every part. Practise the parts marked below and try them again.":
+    {
+      ml: "B1 പരീക്ഷകളിൽ ഓരോ ഭാഗവും വെവ്വേറെ കണക്കാക്കുന്നു, അതുകൊണ്ട് ഓരോ ഭാഗത്തും {n}% വേണം. താഴെ അടയാളപ്പെടുത്തിയ ഭാഗങ്ങൾ പ്രാക്ടീസ് ചെയ്ത് വീണ്ടും ശ്രമിക്കൂ.",
+      tr: "B1 sınavlarında her bölüm ayrı sayılır, bu yüzden her bölümde %{n} gerekir. Aşağıda işaretli bölümleri çalış ve tekrar dene.",
+      bs: "Na B1 ispitima svaki dio se računa zasebno, pa vam treba {n}% u svakom dijelu. Vježbajte dijelove označene ispod i pokušajte ponovo.",
+    },
+  "Part {n} · {name}": { ml: "ഭാഗം {n} · {name}", tr: "Bölüm {n} · {name}", bs: "Dio {n} · {name}" },
+  "{summary} · {n} minutes": {
+    ml: "{summary} · {n} മിനിറ്റ്",
+    tr: "{summary} · {n} dakika",
+    bs: "{summary} · {n} minuta",
+  },
+  "{summary} · {n} minutes · marked by AI": {
+    ml: "{summary} · {n} മിനിറ്റ് · AI മാർക്ക് ചെയ്യും",
+    tr: "{summary} · {n} dakika · yapay zekâ puanlar",
+    bs: "{summary} · {n} minuta · ocjenjuje AI",
+  },
+  Start: { ml: "തുടങ്ങൂ", tr: "Başla", bs: "Počni" },
+  "Clear my results": { ml: "എന്റെ ഫലങ്ങൾ മായ്ക്കൂ", tr: "Sonuçlarımı sil", bs: "Obriši moje rezultate" },
+  "{n} question is not answered. Hand in anyway?": {
+    ml: "{n} ചോദ്യത്തിന് ഉത്തരം നൽകിയിട്ടില്ല. എന്നാലും സമർപ്പിക്കണോ?",
+    tr: "{n} soru cevaplanmadı. Yine de teslim edilsin mi?",
+    bs: "{n} pitanje nije odgovoreno. Ipak predati?",
+  },
+  "{n} questions are not answered. Hand in anyway?": {
+    ml: "{n} ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകിയിട്ടില്ല. എന്നാലും സമർപ്പിക്കണോ?",
+    tr: "{n} soru cevaplanmadı. Yine de teslim edilsin mi?",
+    bs: "{n} pitanja nije odgovoreno. Ipak predati?",
+  },
+  "Before you start": { ml: "തുടങ്ങുന്നതിന് മുമ്പ്", tr: "Başlamadan önce", bs: "Prije nego što počnete" },
+  "1 part, {q} questions, **{m} minutes**. The timer starts when you press Start.": {
+    ml: "1 ഭാഗം, {q} ചോദ്യങ്ങൾ, **{m} മിനിറ്റ്**. തുടങ്ങൂ അമർത്തുമ്പോൾ ടൈമർ തുടങ്ങും.",
+    tr: "1 bölüm, {q} soru, **{m} dakika**. Süre, Başla'ya bastığında başlar.",
+    bs: "1 dio, {q} pitanja, **{m} minuta**. Tajmer počinje kad pritisnete Počni.",
+  },
+  "{p} parts, {q} questions, **{m} minutes**. The timer starts when you press Start.": {
+    ml: "{p} ഭാഗങ്ങൾ, {q} ചോദ്യങ്ങൾ, **{m} മിനിറ്റ്**. തുടങ്ങൂ അമർത്തുമ്പോൾ ടൈമർ തുടങ്ങും.",
+    tr: "{p} bölüm, {q} soru, **{m} dakika**. Süre, Başla'ya bastığında başlar.",
+    bs: "{p} dijela, {q} pitanja, **{m} minuta**. Tajmer počinje kad pritisnete Počni.",
+  },
+  "When the time is up, your answers are handed in automatically.": {
+    ml: "സമയം കഴിയുമ്പോൾ നിങ്ങളുടെ ഉത്തരങ്ങൾ സ്വയം സമർപ്പിക്കപ്പെടും.",
+    tr: "Süre dolduğunda cevapların otomatik olarak teslim edilir.",
+    bs: "Kad vrijeme istekne, vaši odgovori se automatski predaju.",
+  },
+  "Each recording can only be played as often as in the exam (once or twice). Use headphones and read the questions before you press Play.":
+    {
+      ml: "ഓരോ റെക്കോർഡിങ്ങും പരീക്ഷയിലെ പോലെ മാത്രമേ പ്ലേ ചെയ്യാനാകൂ (ഒന്നോ രണ്ടോ തവണ). ഹെഡ്ഫോൺ ഉപയോഗിക്കൂ, പ്ലേ അമർത്തുന്നതിന് മുമ്പ് ചോദ്യങ്ങൾ വായിക്കൂ.",
+      tr: "Her kayıt yalnızca sınavdaki kadar (bir veya iki kez) çalınabilir. Kulaklık kullan ve Oynat'a basmadan önce soruları oku.",
+      bs: "Svaki snimak se može pustiti samo onoliko puta koliko na ispitu (jednom ili dvaput). Koristite slušalice i pročitajte pitanja prije nego pritisnete Pusti.",
+    },
+  "No tutor, no translations and no hints until you hand in, just like the real exam.": {
+    ml: "യഥാർത്ഥ പരീക്ഷ പോലെ, സമർപ്പിക്കുന്നത് വരെ ട്യൂട്ടറോ വിവർത്തനങ്ങളോ സൂചനകളോ ഇല്ല.",
+    tr: "Teslim edene kadar öğretmen, çeviri veya ipucu yok, tıpkı gerçek sınavdaki gibi.",
+    bs: "Nema tutora, prijevoda ni nagovještaja dok ne predate, baš kao na pravom ispitu.",
+  },
+  "You need {n}% to pass this part.": {
+    ml: "ഈ ഭാഗം പാസാകാൻ {n}% വേണം.",
+    tr: "Bu bölümü geçmek için %{n} gerekir.",
+    bs: "Za prolaz ovog dijela treba vam {n}%.",
+  },
+  "Start: {section} ({n} min)": {
+    ml: "തുടങ്ങൂ: {section} ({n} മിനിറ്റ്)",
+    tr: "Başla: {section} ({n} dk)",
+    bs: "Počni: {section} ({n} min)",
+  },
+  Passed: { ml: "പാസായി", tr: "Geçti", bs: "Položeno" },
+  "Not passed yet": { ml: "ഇതുവരെ പാസായില്ല", tr: "Henüz geçmedi", bs: "Još nije položeno" },
+  " · time was up": { ml: " · സമയം കഴിഞ്ഞു", tr: " · süre doldu", bs: " · vrijeme je isteklo" },
+  "You reached the {n}% pass line for {section}. Check the answers below to see what you missed.": {
+    ml: "{section} ന്റെ {n}% പാസ് മാർക്ക് നേടി. എന്താണ് തെറ്റിയതെന്ന് അറിയാൻ താഴെയുള്ള ഉത്തരങ്ങൾ നോക്കൂ.",
+    tr: "{section} için %{n} geçme sınırına ulaştın. Neyi kaçırdığını görmek için aşağıdaki cevaplara bak.",
+    bs: "Dostigli ste prolaznu granicu od {n}% za {section}. Pogledajte odgovore ispod da vidite šta ste propustili.",
+  },
+  "You need {n} correct answers to pass. Go through the answers below, then try again.": {
+    ml: "പാസാകാൻ {n} ശരിയുത്തരങ്ങൾ വേണം. താഴെയുള്ള ഉത്തരങ്ങൾ നോക്കി വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Geçmek için {n} doğru cevap gerekir. Aşağıdaki cevapları incele, sonra tekrar dene.",
+    bs: "Za prolaz vam treba {n} tačnih odgovora. Pregledajte odgovore ispod pa pokušajte ponovo.",
+  },
+  "Next: {section}": { ml: "അടുത്തത്: {section}", tr: "Sıradaki: {section}", bs: "Sljedeće: {section}" },
+  "All parts": { ml: "എല്ലാ ഭാഗങ്ങളും", tr: "Tüm bölümler", bs: "Svi dijelovi" },
+  "See your full result": { ml: "നിങ്ങളുടെ പൂർണ്ണ ഫലം കാണൂ", tr: "Tüm sonucunu gör", bs: "Pogledajte cijeli rezultat" },
+  "Time left {time}": { ml: "ബാക്കി സമയം {time}", tr: "Kalan süre {time}", bs: "Preostalo vrijeme {time}" },
+  "{a} / {b} answered": { ml: "{a} / {b} ഉത്തരം നൽകി", tr: "{a} / {b} cevaplandı", bs: "{a} / {b} odgovoreno" },
+  "Hand in": { ml: "സമർപ്പിക്കൂ", tr: "Teslim et", bs: "Predaj" },
+  "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam, and the score is only a guide.":
+    {
+      ml: "{title} B1 പരീക്ഷകളുടെ രീതിയിലുള്ള WortSchicht പ്രാക്ടീസ് മെറ്റീരിയലാണ്. ഇത് ഔദ്യോഗിക Goethe-Institut അല്ലെങ്കിൽ telc പരീക്ഷയല്ല, സ്കോർ ഒരു സൂചന മാത്രം.",
+      tr: "{title}, B1 sınavları tarzında WortSchicht alıştırma materyalidir. Resmî bir Goethe-Institut veya telc sınavı değildir ve puan yalnızca bir göstergedir.",
+      bs: "{title} je WortSchicht materijal za vježbu u stilu B1 ispita. Nije službeni ispit Goethe-Instituta ili telca, a rezultat je samo smjernica.",
+    },
+  "Transcript · {label}": {
+    ml: "ട്രാൻസ്ക്രിപ്റ്റ് · {label}",
+    tr: "Metin dökümü · {label}",
+    bs: "Transkript · {label}",
+  },
+  "Gap {n}": { ml: "വിടവ് {n}", tr: "Boşluk {n}", bs: "Praznina {n}" },
+  "Correct answer": { ml: "ശരിയുത്തരം", tr: "Doğru cevap", bs: "Tačan odgovor" },
+  "Your answer, not correct": {
+    ml: "നിങ്ങളുടെ ഉത്തരം, ശരിയല്ല",
+    tr: "Senin cevabın, doğru değil",
+    bs: "Vaš odgovor, nije tačan",
+  },
+  "Not answered.": { ml: "ഉത്തരം നൽകിയില്ല.", tr: "Cevaplanmadı.", bs: "Nije odgovoreno." },
+  "Read the blog post. Are the statements right (Richtig) or wrong (Falsch)?": {
+    ml: "ബ്ലോഗ് പോസ്റ്റ് വായിക്കൂ. പ്രസ്താവനകൾ ശരിയോ (Richtig) തെറ്റോ (Falsch)?",
+    tr: "Blog yazısını oku. İfadeler doğru (Richtig) mu, yanlış (Falsch) mı?",
+    bs: "Pročitajte blog. Jesu li tvrdnje tačne (Richtig) ili netačne (Falsch)?",
+  },
+  "Read the newspaper article and choose the right answer: a, b or c.": {
+    ml: "പത്ര ലേഖനം വായിച്ച് ശരിയുത്തരം തിരഞ്ഞെടുക്കൂ: a, b അല്ലെങ്കിൽ c.",
+    tr: "Gazete makalesini oku ve doğru cevabı seç: a, b veya c.",
+    bs: "Pročitajte novinski članak i izaberite tačan odgovor: a, b ili c.",
+  },
+  "Five people are looking for something. Read the ads a–f and choose the right ad for each person. One ad is not needed.":
+    {
+      ml: "അഞ്ച് പേർ എന്തോ അന്വേഷിക്കുന്നു. a–f പരസ്യങ്ങൾ വായിച്ച് ഓരോരുത്തർക്കും ശരിയായ പരസ്യം തിരഞ്ഞെടുക്കൂ. ഒരു പരസ്യം ആവശ്യമില്ല.",
+      tr: "Beş kişi bir şey arıyor. a–f ilanlarını oku ve her kişi için doğru ilanı seç. Bir ilan gerekmiyor.",
+      bs: "Pet osoba nešto traži. Pročitajte oglase a–f i izaberite pravi oglas za svaku osobu. Jedan oglas nije potreban.",
+    },
+  "You will hear four short texts. You can play each text twice. Answer two questions for each text.": {
+    ml: "നിങ്ങൾ നാല് ചെറിയ ടെക്സ്റ്റുകൾ കേൾക്കും. ഓരോന്നും രണ്ട് തവണ പ്ലേ ചെയ്യാം. ഓരോ ടെക്സ്റ്റിനും രണ്ട് ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകൂ.",
+    tr: "Dört kısa metin dinleyeceksin. Her metni iki kez çalabilirsin. Her metin için iki soruyu cevapla.",
+    bs: "Čut ćete četiri kratka teksta. Svaki tekst možete pustiti dvaput. Odgovorite na dva pitanja za svaki tekst.",
+  },
+  "You will hear a talk on the first day at a new job. You can play it once. Read the questions first, then choose a, b or c.":
+    {
+      ml: "പുതിയ ജോലിയിലെ ആദ്യ ദിവസത്തെ ഒരു സംസാരം നിങ്ങൾ കേൾക്കും. ഒരിക്കൽ മാത്രം പ്ലേ ചെയ്യാം. ആദ്യം ചോദ്യങ്ങൾ വായിക്കൂ, പിന്നെ a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+      tr: "Yeni bir işteki ilk günde yapılan bir konuşma dinleyeceksin. Bir kez çalabilirsin. Önce soruları oku, sonra a, b veya c'yi seç.",
+      bs: "Čut ćete govor prvog dana na novom poslu. Možete ga pustiti jednom. Prvo pročitajte pitanja, a zatim izaberite a, b ili c.",
+    },
+  "You will hear a conversation between two colleagues, Jana and Arjun. You can play it once. Are the statements right or wrong?":
+    {
+      ml: "രണ്ട് സഹപ്രവർത്തകരായ Jana-യും Arjun-ഉം തമ്മിലുള്ള സംഭാഷണം നിങ്ങൾ കേൾക്കും. ഒരിക്കൽ മാത്രം പ്ലേ ചെയ്യാം. പ്രസ്താവനകൾ ശരിയോ തെറ്റോ?",
+      tr: "İki iş arkadaşı Jana ve Arjun arasındaki bir konuşmayı dinleyeceksin. Bir kez çalabilirsin. İfadeler doğru mu, yanlış mı?",
+      bs: "Čut ćete razgovor dvoje kolega, Jane i Arjuna. Možete ga pustiti jednom. Jesu li tvrdnje tačne ili netačne?",
+    },
+  "Read the email. Choose the right word for each gap [1]–[10].": {
+    ml: "ഇമെയിൽ വായിക്കൂ. ഓരോ വിടവിനും [1]–[10] ശരിയായ വാക്ക് തിരഞ്ഞെടുക്കൂ.",
+    tr: "E-postayı oku. Her boşluk [1]–[10] için doğru kelimeyi seç.",
+    bs: "Pročitajte e-mail. Izaberite pravu riječ za svaku prazninu [1]–[10].",
+  },
+  "{n} task is still empty. Hand in anyway?": {
+    ml: "{n} ടാസ്ക് ഇപ്പോഴും ശൂന്യമാണ്. എന്നാലും സമർപ്പിക്കണോ?",
+    tr: "{n} görev hâlâ boş. Yine de teslim edilsin mi?",
+    bs: "{n} zadatak je još prazan. Ipak predati?",
+  },
+  "{n} tasks are still empty. Hand in anyway?": {
+    ml: "{n} ടാസ്കുകൾ ഇപ്പോഴും ശൂന്യമാണ്. എന്നാലും സമർപ്പിക്കണോ?",
+    tr: "{n} görev hâlâ boş. Yine de teslim edilsin mi?",
+    bs: "{n} zadatka su još prazna. Ipak predati?",
+  },
+  "{n} tasks, **{m} minutes** in total: {list}.": {
+    ml: "{n} ടാസ്കുകൾ, ആകെ **{m} മിനിറ്റ്**: {list}.",
+    tr: "{n} görev, toplam **{m} dakika**: {list}.",
+    bs: "{n} zadatka, ukupno **{m} minuta**: {list}.",
+  },
+  "{title} (about {words} words, {n} min)": {
+    ml: "{title} (ഏകദേശം {words} വാക്കുകൾ, {n} മിനിറ്റ്)",
+    tr: "{title} (yaklaşık {words} kelime, {n} dk)",
+    bs: "{title} (oko {words} riječi, {n} min)",
+  },
+  "Write in German, in your own words. Cover every point of each task.": {
+    ml: "നിങ്ങളുടെ സ്വന്തം വാക്കുകളിൽ ജർമ്മനിൽ എഴുതൂ. ഓരോ ടാസ്കിലെയും എല്ലാ പോയിന്റുകളും ഉൾപ്പെടുത്തൂ.",
+    tr: "Almanca ve kendi cümlelerinle yaz. Her görevin tüm maddelerini ele al.",
+    bs: "Pišite na njemačkom, svojim riječima. Obuhvatite svaku tačku svakog zadatka.",
+  },
+  "When the time is up, your texts are handed in automatically.": {
+    ml: "സമയം കഴിയുമ്പോൾ നിങ്ങളുടെ ടെക്സ്റ്റുകൾ സ്വയം സമർപ്പിക്കപ്പെടും.",
+    tr: "Süre dolduğunda metinlerin otomatik olarak teslim edilir.",
+    bs: "Kad vrijeme istekne, vaši tekstovi se automatski predaju.",
+  },
+  "An AI examiner marks each text on task, structure, vocabulary and grammar, and shows your mistakes with corrections. Its marks are a guide, not an official result.":
+    {
+      ml: "ഒരു AI പരീക്ഷകൻ ഓരോ ടെക്സ്റ്റും ടാസ്ക്, ഘടന, പദസമ്പത്ത്, വ്യാകരണം എന്നിവയിൽ മാർക്ക് ചെയ്യുകയും തെറ്റുകൾ തിരുത്തലുകളോടെ കാണിക്കുകയും ചെയ്യും. ഈ മാർക്കുകൾ ഒരു സൂചനയാണ്, ഔദ്യോഗിക ഫലമല്ല.",
+      tr: "Bir yapay zekâ sınav görevlisi her metni görev, yapı, kelime bilgisi ve dilbilgisi açısından puanlar ve hatalarını düzeltmelerle gösterir. Puanları resmî bir sonuç değil, bir göstergedir.",
+      bs: "AI ispitivač ocjenjuje svaki tekst po zadatku, strukturi, vokabularu i gramatici te pokazuje greške s ispravkama. Njegove ocjene su smjernica, ne službeni rezultat.",
+    },
+  "Start writing ({n} min)": {
+    ml: "എഴുതാൻ തുടങ്ങൂ ({n} മിനിറ്റ്)",
+    tr: "Yazmaya başla ({n} dk)",
+    bs: "Počnite pisati ({n} min)",
+  },
+  "Marking your writing…": {
+    ml: "നിങ്ങളുടെ എഴുത്ത് മാർക്ക് ചെയ്യുന്നു…",
+    tr: "Yazın puanlanıyor…",
+    bs: "Ocjenjujemo vaše pisanje…",
+  },
+  "This takes about 10–20 seconds. Please keep this page open.": {
+    ml: "ഇതിന് ഏകദേശം 10–20 സെക്കൻഡ് എടുക്കും. ഈ പേജ് തുറന്നുവെക്കൂ.",
+    tr: "Bu yaklaşık 10–20 saniye sürer. Lütfen bu sayfayı açık tut.",
+    bs: "Ovo traje oko 10–20 sekundi. Molimo ostavite ovu stranicu otvorenom.",
+  },
+  "Try marking again": {
+    ml: "വീണ്ടും മാർക്ക് ചെയ്യാൻ ശ്രമിക്കൂ",
+    tr: "Puanlamayı tekrar dene",
+    bs: "Pokušajte ponovo ocijeniti",
+  },
+  "The marking could not finish. Your texts are still here; please try again.": {
+    ml: "മാർക്കിങ് പൂർത്തിയാക്കാനായില്ല. നിങ്ങളുടെ ടെക്സ്റ്റുകൾ ഇവിടെത്തന്നെയുണ്ട്; വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Puanlama tamamlanamadı. Metinlerin hâlâ burada; lütfen tekrar dene.",
+    bs: "Ocjenjivanje nije završeno. Vaši tekstovi su još ovdje; pokušajte ponovo.",
+  },
+  "No connection. Your texts are still here; check your internet and try again.": {
+    ml: "കണക്ഷൻ ഇല്ല. നിങ്ങളുടെ ടെക്സ്റ്റുകൾ ഇവിടെത്തന്നെയുണ്ട്; ഇന്റർനെറ്റ് പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കൂ.",
+    tr: "Bağlantı yok. Metinlerin hâlâ burada; internetini kontrol et ve tekrar dene.",
+    bs: "Nema veze. Vaši tekstovi su još ovdje; provjerite internet i pokušajte ponovo.",
+  },
+  "Marked by AI against the usual B1 criteria. Read the corrections for each task below, then compare your text with the improved version.":
+    {
+      ml: "സാധാരണ B1 മാനദണ്ഡങ്ങൾ പ്രകാരം AI മാർക്ക് ചെയ്തു. താഴെ ഓരോ ടാസ്കിന്റെയും തിരുത്തലുകൾ വായിക്കൂ, പിന്നെ നിങ്ങളുടെ ടെക്സ്റ്റ് മെച്ചപ്പെടുത്തിയ പതിപ്പുമായി താരതമ്യം ചെയ്യൂ.",
+      tr: "Yapay zekâ olağan B1 ölçütlerine göre puanladı. Aşağıda her görevin düzeltmelerini oku, sonra metnini geliştirilmiş sürümle karşılaştır.",
+      bs: "AI je ocijenio prema uobičajenim B1 kriterijima. Pročitajte ispravke za svaki zadatak ispod, pa uporedite svoj tekst s poboljšanom verzijom.",
+    },
+  "Write again": { ml: "വീണ്ടും എഴുതൂ", tr: "Tekrar yaz", bs: "Piši ponovo" },
+  "{counts} words": { ml: "{counts} വാക്കുകൾ", tr: "{counts} kelime", bs: "{counts} riječi" },
+  "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam. AI marking can be wrong; use it as a guide.":
+    {
+      ml: "{title} B1 പരീക്ഷകളുടെ രീതിയിലുള്ള WortSchicht പ്രാക്ടീസ് മെറ്റീരിയലാണ്. ഇത് ഔദ്യോഗിക Goethe-Institut അല്ലെങ്കിൽ telc പരീക്ഷയല്ല. AI മാർക്കിങ് തെറ്റാകാം; ഒരു സൂചനയായി മാത്രം ഉപയോഗിക്കൂ.",
+      tr: "{title}, B1 sınavları tarzında WortSchicht alıştırma materyalidir. Resmî bir Goethe-Institut veya telc sınavı değildir. Yapay zekâ puanlaması yanılabilir; bir gösterge olarak kullan.",
+      bs: "{title} je WortSchicht materijal za vježbu u stilu B1 ispita. Nije službeni ispit Goethe-Instituta ili telca. AI ocjenjivanje može pogriješiti; koristite ga kao smjernicu.",
+    },
+  "Schreiben · {title} · about {words} words · {n} min": {
+    ml: "Schreiben · {title} · ഏകദേശം {words} വാക്കുകൾ · {n} മിനിറ്റ്",
+    tr: "Schreiben · {title} · yaklaşık {words} kelime · {n} dk",
+    bs: "Schreiben · {title} · oko {words} riječi · {n} min",
+  },
+  "Your text for {title}": {
+    ml: "{title} നുള്ള നിങ്ങളുടെ ടെക്സ്റ്റ്",
+    tr: "{title} için metnin",
+    bs: "Vaš tekst za {title}",
+  },
+  "{n} / about {words} words": {
+    ml: "{n} / ഏകദേശം {words} വാക്കുകൾ",
+    tr: "{n} / yaklaşık {words} kelime",
+    bs: "{n} / oko {words} riječi",
+  },
+  "AI marking": { ml: "AI മാർക്കിങ്", tr: "Yapay zekâ puanlaması", bs: "AI ocjena" },
+  Task: { ml: "ടാസ്ക്", tr: "Görev", bs: "Zadatak" },
+  Structure: { ml: "ഘടന", tr: "Yapı", bs: "Struktura" },
+  "All points covered, right text type, register and length": {
+    ml: "എല്ലാ പോയിന്റുകളും, ശരിയായ ടെക്സ്റ്റ് തരം, ശൈലി, നീളം",
+    tr: "Tüm maddeler, doğru metin türü, üslup ve uzunluk",
+    bs: "Sve tačke obuhvaćene, pravi tip teksta, stil i dužina",
+  },
+  "Greeting and closing, logical order, linking words": {
+    ml: "അഭിവാദ്യവും സമാപനവും, യുക്തിസഹമായ ക്രമം, ബന്ധിപ്പിക്കുന്ന വാക്കുകൾ",
+    tr: "Selamlama ve kapanış, mantıklı sıra, bağlaçlar",
+    bs: "Pozdrav i završetak, logičan redoslijed, veznici",
+  },
+  "Range and fitting words": {
+    ml: "വൈവിധ്യവും അനുയോജ്യമായ വാക്കുകളും",
+    tr: "Çeşitlilik ve uygun kelimeler",
+    bs: "Raznovrsnost i odgovarajuće riječi",
+  },
+  "Correct B1 structures": { ml: "ശരിയായ B1 ഘടനകൾ", tr: "Doğru B1 yapıları", bs: "Tačne B1 strukture" },
+  Corrections: { ml: "തിരുത്തലുകൾ", tr: "Düzeltmeler", bs: "Ispravke" },
+  "Improved version": { ml: "മെച്ചപ്പെടുത്തിയ പതിപ്പ്", tr: "Geliştirilmiş sürüm", bs: "Poboljšana verzija" },
+  "Tip:": { ml: "ടിപ്പ്:", tr: "İpucu:", bs: "Savjet:" },
+  Stop: { ml: "നിർത്തൂ", tr: "Durdur", bs: "Zaustavi" },
+  Play: { ml: "പ്ലേ", tr: "Oynat", bs: "Pusti" },
+  "{n} play left": { ml: "{n} തവണ കൂടി", tr: "{n} dinleme hakkı kaldı", bs: "Preostalo puštanja: {n}" },
+  "{n} plays left": { ml: "{n} തവണ കൂടി", tr: "{n} dinleme hakkı kaldı", bs: "Preostalo puštanja: {n}" },
+  "No plays left": { ml: "ഇനി പ്ലേ ചെയ്യാനാകില്ല", tr: "Dinleme hakkı kalmadı", bs: "Nema više puštanja" },
   "Get app": { ml: "ആപ്പ് നേടൂ", tr: "Uygulamayı al", bs: "Preuzmi aplikaciju" },
   "Daily practice · 5 minutes": {
     ml: "ദിവസേനയുള്ള പ്രാക്ടീസ് · 5 മിനിറ്റ്",

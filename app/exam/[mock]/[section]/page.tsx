@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { t } from "@/lib/design/tokens";
 import { allExamSectionParams, examSectionPath, getExamSection, mockExamPath, sectionSummary } from "@/lib/public/exam";
+import { Tx, TxAny, TxSummary } from "@/components/site/tx";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
@@ -42,13 +43,25 @@ export default async function ExamSectionPage({ params }: Props) {
       <PublicHeader />
       <main className="flex-1">
         <PageHeader
-          back={{ href: mockExamPath(m.slug), label: m.title }}
-          eyebrow={`Mock exam ${m.level} · Part ${index + 1} of ${m.sections.length}`}
-          title={`${s.title} · ${s.titleDe}`}
+          back={{ href: mockExamPath(m.slug), label: <TxAny en={m.title} /> }}
+          eyebrow={<Tx en="Mock exam {level} · Part {i} of {n}" vars={{ level: m.level, i: index + 1, n: m.sections.length }} />}
+          title={
+            <>
+              <TxAny en={s.title} /> · <span lang="de">{s.titleDe}</span>
+            </>
+          }
         >
-          <ReadingChip onInk>{s.minutes} minutes</ReadingChip>
-          <ReadingChip onInk>{sectionSummary(s)}</ReadingChip>
-          {s.writing ? <ReadingChip onInk>Marked by AI</ReadingChip> : null}
+          <ReadingChip onInk>
+            <Tx en="{n} minutes" vars={{ n: s.minutes }} />
+          </ReadingChip>
+          <ReadingChip onInk>
+            <TxSummary summary={sectionSummary(s)} />
+          </ReadingChip>
+          {s.writing ? (
+            <ReadingChip onInk>
+              <Tx en="Marked by AI" />
+            </ReadingChip>
+          ) : null}
         </PageHeader>
         <section className="px-5 sm:px-8 py-12">
           {s.writing ? (

@@ -7,6 +7,10 @@ import { t } from "@/lib/design/tokens";
 import { BOTTOM_BAR, PANEL, PANEL_BUTTON, PANEL_MUTED } from "../practice-styles";
 import { PASS_RATE, mockExamPath, percent, type ExamSection, type WritingTask } from "@/lib/public/exam";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 import {
   MAX_CRITERION_SCORE,
   MAX_TASK_SCORE,
@@ -40,6 +44,8 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
   const [feedback, setFeedback] = useState<WritingFeedback[] | null>(null);
   const [error, setError] = useState("");
   const [timedOut, setTimedOut] = useState(false);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   const submit = async (byTimer: boolean) => {
     setTimedOut((was) => was || byTimer);
@@ -113,29 +119,39 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
 
   const handIn = () => {
     const empty = texts.filter((x) => countWords(x) === 0).length;
-    if (empty > 0 && !window.confirm(`${empty} ${empty === 1 ? "task is" : "tasks are"} still empty. Hand in anyway?`)) return;
+    if (empty > 0 && !window.confirm(tx(empty === 1 ? "{n} task is still empty. Hand in anyway?" : "{n} tasks are still empty. Hand in anyway?", { n: empty }))) return;
     void submit(false);
   };
 
   if (phase === "intro") {
     return (
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto" lang={lang === "en" ? undefined : lang}>
         <div className="p-6 sm:p-8" style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}>
           <h2 className="text-[20px] font-bold" style={{ color: t.ink, ...unbounded }}>
-            Before you start
+            {tx("Before you start")}
           </h2>
           <ul className="mt-4 flex flex-col gap-2 text-[15px] leading-relaxed" style={{ color: t.ink }}>
             <li>
-              • {tasks.length} tasks, <strong>{section.minutes} minutes</strong> in total:{" "}
-              {tasks.map((x) => `${x.title} (about ${x.words} words, ${x.minutes} min)`).join(", ")}.
+              •{" "}
+              {withNodes(
+                tx("{n} tasks, **{m} minutes** in total: {list}.", {
+                  n: tasks.length,
+                  list: tasks
+                    .map((x) => tx("{title} (about {words} words, {n} min)", { title: x.title, words: x.words, n: x.minutes }))
+                    .join(", "),
+                }).replace(/\*\*(.+?)\*\*/, "{bold}"),
+                { bold: <strong>{tx("{n} minutes", { n: section.minutes })}</strong> },
+              )}
             </li>
-            <li>• Write in German, in your own words. Cover every point of each task.</li>
-            <li>• When the time is up, your texts are handed in automatically.</li>
+            <li>• {tx("Write in German, in your own words. Cover every point of each task.")}</li>
+            <li>• {tx("When the time is up, your texts are handed in automatically.")}</li>
             <li>
-              • An AI examiner marks each text on task, structure, vocabulary and grammar, and shows your mistakes with
-              corrections. Its marks are a guide, not an official result.
+              •{" "}
+              {tx(
+                "An AI examiner marks each text on task, structure, vocabulary and grammar, and shows your mistakes with corrections. Its marks are a guide, not an official result.",
+              )}
             </li>
-            <li>• You need {Math.round(PASS_RATE * 100)}% to pass this part.</li>
+            <li>• {tx("You need {n}% to pass this part.", { n: Math.round(PASS_RATE * 100) })}</li>
           </ul>
           <button
             type="button"
@@ -143,7 +159,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
             className="mt-6 inline-flex items-center gap-2 px-5 py-3 text-[14px] font-semibold"
             style={{ background: t.signal, color: t.prose }}
           >
-            <Play size={16} aria-hidden /> Start writing ({section.minutes} min)
+            <Play size={16} aria-hidden /> {tx("Start writing ({n} min)", { n: section.minutes })}
           </button>
         </div>
       </div>
@@ -156,14 +172,14 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
   const passed = totalPoints / maxPoints >= PASS_RATE;
 
   return (
-    <div className="max-w-3xl mx-auto pb-28">
+    <div className="max-w-3xl mx-auto pb-28" lang={lang === "en" ? undefined : lang}>
       {phase === "marking" ? (
         <div className="mb-10 p-6 flex items-center gap-4" style={PANEL} role="status">
           <Loader2 size={22} className="animate-spin" aria-hidden />
           <div>
-            <p className="font-semibold">Marking your writing…</p>
+            <p className="font-semibold">{tx("Marking your writing…")}</p>
             <p className="text-[13px]" style={{ color: PANEL_MUTED }}>
-              This takes about 10–20 seconds. Please keep this page open.
+              {tx("This takes about 10–20 seconds. Please keep this page open.")}
             </p>
           </div>
         </div>
@@ -172,7 +188,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
       {phase === "error" ? (
         <div className="mb-10 p-6 flex flex-col gap-3" style={{ background: t.paperRaised, border: `1.5px solid ${t.signal}` }} role="alert">
           <p className="font-semibold" style={{ color: t.ink }}>
-            {error}
+            {anyPhrase(error, lang)}
           </p>
           <button
             type="button"
@@ -180,7 +196,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
             className="self-start inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
             style={{ background: t.signal, color: t.prose }}
           >
-            <Send size={14} aria-hidden /> Try marking again
+            <Send size={14} aria-hidden /> {tx("Try marking again")}
           </button>
         </div>
       ) : null}
@@ -188,15 +204,16 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
       {done ? (
         <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={PANEL} role="status">
           <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
-            {passed ? "Passed" : "Not passed yet"}
-            {timedOut ? " · time was up" : ""}
+            {tx(passed ? "Passed" : "Not passed yet")}
+            {timedOut ? tx(" · time was up") : ""}
           </p>
           <p className="font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", ...unbounded }}>
             {totalPoints} / {maxPoints} · {percent({ correct: totalPoints, total: maxPoints })}%
           </p>
           <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
-            Marked by AI against the usual B1 criteria. Read the corrections for each task below, then compare your text
-            with the improved version.
+            {tx(
+              "Marked by AI against the usual B1 criteria. Read the corrections for each task below, then compare your text with the improved version.",
+            )}
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             <Link
@@ -204,7 +221,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={{ background: t.prose, color: t.signal }}
             >
-              See your full result <ArrowRight size={15} />
+              {tx("See your full result")} <ArrowRight size={15} />
             </Link>
             <button
               type="button"
@@ -212,7 +229,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={PANEL_BUTTON}
             >
-              <RotateCcw size={14} /> Write again
+              <RotateCcw size={14} /> {tx("Write again")}
             </button>
           </div>
         </div>
@@ -238,12 +255,12 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
               <span
                 className="inline-flex items-center gap-2 font-mono-tag text-[15px] font-semibold"
                 style={{ color: secondsLeft <= 120 ? t.error : t.ink }}
-                aria-label={`Time left ${clock(secondsLeft)}`}
+                aria-label={tx("Time left {time}", { time: clock(secondsLeft) })}
               >
                 <Clock size={16} aria-hidden /> {clock(secondsLeft)}
               </span>
               <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }}>
-                {texts.map((x) => countWords(x)).join(" · ")} words
+                {tx("{counts} words", { counts: texts.map((x) => countWords(x)).join(" · ") })}
               </span>
             </div>
             <button
@@ -252,7 +269,7 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={{ background: t.signal, color: t.prose }}
             >
-              <Check size={15} aria-hidden /> Hand in
+              <Check size={15} aria-hidden /> {tx("Hand in")}
             </button>
           </div>
         </div>
@@ -260,8 +277,10 @@ export function WritingRunner({ mockSlug, mockTitle, section }: Props) {
 
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
-          {mockTitle} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or
-          telc exam. AI marking can be wrong; use it as a guide.
+          {tx(
+            "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam. AI marking can be wrong; use it as a guide.",
+            { title: anyPhrase(mockTitle, lang) },
+          )}
         </p>
       ) : null}
     </div>
@@ -280,11 +299,19 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
   const words = countWords(text);
   const near = words >= Math.round(task.words * 0.8);
   const label = `${task.id}-text`;
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   return (
     <section>
       <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.signal }}>
-        Schreiben · {task.title} · about {task.words} words · {task.minutes} min
+        {withNodes(
+          tx("Schreiben · {title} · about {words} words · {n} min", { words: task.words, n: task.minutes }).replace(
+            "Schreiben",
+            "{de}",
+          ),
+          { de: <span lang="de">Schreiben</span>, title: <span lang="de">{task.title}</span> },
+        )}
       </p>
       <div className="mt-3 p-6 sm:p-7" style={{ background: t.paperRaised, borderLeft: `3px solid ${t.signal}`, borderRadius: "4px 16px 16px 4px" }} lang="de">
         {task.situation.split(/\n\s*\n/).map((para, i) => (
@@ -312,7 +339,7 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
       </div>
 
       <label htmlFor={label} className="sr-only">
-        Your text for {task.title}
+        {tx("Your text for {title}", { title: task.title })}
       </label>
       <textarea
         id={label}
@@ -330,7 +357,7 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
         style={{ background: locked ? t.paper : "#FBF9F4", border: `1.5px solid ${t.line}`, color: t.ink }}
       />
       <p className="mt-1 font-mono-tag text-[11px]" style={{ color: near ? t.moss : t.graphite }}>
-        {words} / about {task.words} words
+        {tx("{n} / about {words} words", { n: words, words: task.words })}
       </p>
 
       {feedback ? <TaskFeedback feedback={feedback} /> : null}
@@ -339,11 +366,13 @@ function TaskBlock({ task, text, locked, feedback, onChange }: TaskBlockProps) {
 }
 
 function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   return (
     <div className="mt-6 flex flex-col gap-6 p-6" style={{ background: t.paper, border: `1px solid ${t.line}` }}>
       <div className="flex items-baseline justify-between gap-4">
         <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-          AI marking
+          {tx("AI marking")}
         </p>
         <p className="text-[20px] font-bold" style={{ color: t.ink, ...unbounded }}>
           {f.total} / {MAX_TASK_SCORE}
@@ -354,7 +383,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
         {WRITING_CRITERIA.map((c) => (
           <div key={c.key}>
             <div className="flex justify-between text-[13px]" style={{ color: t.ink }}>
-              <span className="font-semibold">{c.label}</span>
+              <span className="font-semibold">{anyPhrase(c.label, lang)}</span>
               <span className="font-mono-tag">
                 {f.scores[c.key]} / {MAX_CRITERION_SCORE}
               </span>
@@ -365,7 +394,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
               ))}
             </div>
             <p className="mt-1 text-[11px]" style={{ color: t.graphite }}>
-              {c.hint}
+              {anyPhrase(c.hint, lang)}
             </p>
           </div>
         ))}
@@ -380,7 +409,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
       {f.corrections.length > 0 ? (
         <div>
           <h4 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-            Corrections
+            {tx("Corrections")}
           </h4>
           <ul className="flex flex-col gap-3">
             {f.corrections.map((c, i) => (
@@ -406,7 +435,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
       {f.improved ? (
         <div>
           <h4 className="mb-3 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-            Improved version
+            {tx("Improved version")}
           </h4>
           <p className="whitespace-pre-line text-[15px] leading-relaxed p-4" style={{ background: t.paperRaised, color: t.ink }} lang="de">
             {f.improved}
@@ -416,7 +445,7 @@ function TaskFeedback({ feedback: f }: { feedback: WritingFeedback }) {
 
       {f.tip ? (
         <p className="text-[14px]" style={{ color: t.ink }}>
-          <strong>Tip: </strong>
+          <strong>{tx("Tip:")} </strong>
           {f.tip}
         </p>
       ) : null}

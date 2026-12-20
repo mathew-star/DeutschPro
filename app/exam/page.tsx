@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { MOCK_EXAMS, mockExamPath, sectionQuestions } from "@/lib/public/exam";
+import { Tx, TxAny } from "@/components/site/tx";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
 import { ReadingChip, PageHeader } from "@/components/public/page-header";
@@ -20,10 +21,12 @@ export default function ExamIndexPage() {
       <PublicHeader />
       <main className="flex-1">
         <PageHeader
-          back={{ href: "/", label: "Home" }}
-          eyebrow="Mock exams · B1"
-          title="Practise the real exam, part by part"
-          description="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part."
+          back={{ href: "/", label: <Tx en="Home" /> }}
+          eyebrow={<Tx en="Mock exams · B1" />}
+          title={<Tx en="Practise the real exam, part by part" />}
+          description={
+            <Tx en="Timed mock exams in the style of German B1 exams such as Goethe-Zertifikat B1 and telc B1. Reading, listening and grammar are marked straight away, and the AI marks your writing with corrections, with a result for each part." />
+          }
         />
 
         <section className="px-5 sm:px-8 py-14">
@@ -41,23 +44,31 @@ export default function ExamIndexPage() {
                 >
                   <div className="flex-1">
                     <h2 className="text-[22px] font-bold" style={{ color: t.ink, fontFamily: "var(--font-unbounded), sans-serif" }}>
-                      {m.title}
+                      <TxAny en={m.title} />
                     </h2>
                     <p className="mt-3 max-w-2xl text-[14px] leading-relaxed" style={{ color: t.ink }}>
-                      {m.description}
+                      <TxAny en={m.description} />
                     </p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       <ReadingChip>{m.level}</ReadingChip>
                       {m.sections.map((s) => (
                         <ReadingChip key={s.id}>{s.titleDe}</ReadingChip>
                       ))}
-                      <ReadingChip>{questions} questions</ReadingChip>
-                      {tasks > 0 ? <ReadingChip>{tasks} writing tasks</ReadingChip> : null}
-                      <ReadingChip>{minutes} min</ReadingChip>
+                      <ReadingChip>
+                        <Tx en="{n} questions" vars={{ n: questions }} />
+                      </ReadingChip>
+                      {tasks > 0 ? (
+                        <ReadingChip>
+                          <Tx en="{n} writing tasks" vars={{ n: tasks }} />
+                        </ReadingChip>
+                      ) : null}
+                      <ReadingChip>
+                        <Tx en="{n} min" vars={{ n: minutes }} />
+                      </ReadingChip>
                     </div>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-[14px] font-semibold" style={{ color: t.signal }}>
-                    Open <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                    <Tx en="Open" /> <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
                   </span>
                 </Link>
               );
@@ -66,17 +77,18 @@ export default function ExamIndexPage() {
             <div className="mt-6 grid gap-6 text-[14px] leading-relaxed md:grid-cols-2" style={{ color: t.ink }}>
               <div>
                 <h2 className="mb-2 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-                  Coming next
+                  <Tx en="Coming next" />
                 </h2>
-                <p>Speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege.</p>
+                <p>
+                  <Tx en="Speaking practice, more B1 mocks and a nursing mock exam in the style of telc Deutsch B1·B2 Pflege." />
+                </p>
               </div>
               <div>
                 <h2 className="mb-2 font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-                  Please note
+                  <Tx en="Please note" />
                 </h2>
                 <p>
-                  These are WortSchicht practice exams with our own texts and questions. They are not official Goethe-Institut or telc
-                  exams, and the score is a guide, not a certificate.
+                  <Tx en="These are WortSchicht practice exams with our own texts and questions. They are not official Goethe-Institut or telc exams, and the score is a guide, not a certificate." />
                 </p>
               </div>
             </div>

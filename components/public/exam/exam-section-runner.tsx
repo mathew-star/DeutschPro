@@ -20,6 +20,10 @@ import {
 } from "@/lib/public/exam";
 import { mockResultsStore } from "@/lib/public/exam/results-store";
 import { ExamAudio } from "@/components/public/exam/exam-audio";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
+import { anyPhrase } from "@/lib/public/phrases";
+import { withNodes } from "@/components/site/tx";
 
 const unbounded = { fontFamily: "var(--font-unbounded), sans-serif" };
 
@@ -57,6 +61,8 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
   const [timedOut, setTimedOut] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [deadline, setDeadline] = useState(0);
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
 
   const answered = answers.filter((a) => a !== null).length;
 
@@ -113,7 +119,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
 
   const submit = () => {
     const open = questions.length - answered;
-    if (open > 0 && !window.confirm(`${open} ${open === 1 ? "question is" : "questions are"} not answered. Hand in anyway?`)) return;
+    if (open > 0 && !window.confirm(tx(open === 1 ? "{n} question is not answered. Hand in anyway?" : "{n} questions are not answered. Hand in anyway?", { n: open }))) return;
     finish(false);
   };
 
@@ -124,25 +130,32 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
 
   if (phase === "intro") {
     return (
-      <div className="max-w-3xl mx-auto">
+      <div className="max-w-3xl mx-auto" lang={lang === "en" ? undefined : lang}>
         <div className="p-6 sm:p-8" style={{ background: t.paperRaised, border: `1px solid ${t.line}` }}>
           <h2 className="text-[20px] font-bold" style={{ color: t.ink, ...unbounded }}>
-            Before you start
+            {tx("Before you start")}
           </h2>
           <ul className="mt-4 flex flex-col gap-2 text-[15px] leading-relaxed" style={{ color: t.ink }}>
             <li>
-              • {section.parts.length} {section.parts.length === 1 ? "part" : "parts"}, {questions.length} questions,{" "}
-              <strong>{section.minutes} minutes</strong>. The timer starts when you press Start.
+              •{" "}
+              {withNodes(
+                tx(
+                  section.parts.length === 1
+                    ? "1 part, {q} questions, **{m} minutes**. The timer starts when you press Start."
+                    : "{p} parts, {q} questions, **{m} minutes**. The timer starts when you press Start.",
+                  { p: section.parts.length, q: questions.length },
+                ).replace(/\*\*(.+?)\*\*/, "{bold}"),
+                { bold: <strong>{tx("{n} minutes", { n: section.minutes })}</strong> },
+              )}
             </li>
-            <li>• When the time is up, your answers are handed in automatically.</li>
+            <li>• {tx("When the time is up, your answers are handed in automatically.")}</li>
             {section.id === "hoeren" ? (
               <li>
-                • Each recording can only be played as often as in the exam (once or twice). Use headphones and read
-                the questions before you press Play.
+                • {tx("Each recording can only be played as often as in the exam (once or twice). Use headphones and read the questions before you press Play.")}
               </li>
             ) : null}
-            <li>• No tutor, no translations and no hints until you hand in, just like the real exam.</li>
-            <li>• You need {Math.round(PASS_RATE * 100)}% to pass this part.</li>
+            <li>• {tx("No tutor, no translations and no hints until you hand in, just like the real exam.")}</li>
+            <li>• {tx("You need {n}% to pass this part.", { n: Math.round(PASS_RATE * 100) })}</li>
           </ul>
           <button
             type="button"
@@ -150,7 +163,8 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
             className="mt-6 inline-flex items-center gap-2 px-5 py-3 text-[14px] font-semibold"
             style={{ background: t.signal, color: t.prose }}
           >
-            <Play size={16} aria-hidden /> Start {section.title.toLowerCase()} ({section.minutes} min)
+            <Play size={16} aria-hidden />{" "}
+            {tx("Start: {section} ({n} min)", { section: anyPhrase(section.title, lang), n: section.minutes })}
           </button>
         </div>
       </div>
@@ -160,20 +174,25 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
   const done = phase === "done";
 
   return (
-    <div className="max-w-3xl mx-auto pb-28">
+    <div className="max-w-3xl mx-auto pb-28" lang={lang === "en" ? undefined : lang}>
       {done && score ? (
         <div className="mb-10 p-6 sm:p-8 flex flex-col gap-3" style={PANEL} role="status">
           <p className="font-mono-tag text-[11px] uppercase" style={{ color: PANEL_MUTED }}>
-            {score.passed ? "Passed" : "Not passed yet"}
-            {timedOut ? " · time was up" : ""}
+            {tx(score.passed ? "Passed" : "Not passed yet")}
+            {timedOut ? tx(" · time was up") : ""}
           </p>
           <p className="font-bold" style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", ...unbounded }}>
             {score.correct} / {score.total} · {percent(score)}%
           </p>
           <p className="text-[14px]" style={{ color: PANEL_MUTED }}>
             {score.passed
-              ? `You reached the ${Math.round(PASS_RATE * 100)}% pass line for ${section.titleDe}. Check the answers below to see what you missed.`
-              : `You need ${Math.ceil(score.total * PASS_RATE)} correct answers to pass. Go through the answers below, then try again.`}
+              ? tx("You reached the {n}% pass line for {section}. Check the answers below to see what you missed.", {
+                  n: Math.round(PASS_RATE * 100),
+                  section: section.titleDe,
+                })
+              : tx("You need {n} correct answers to pass. Go through the answers below, then try again.", {
+                  n: Math.ceil(score.total * PASS_RATE),
+                })}
           </p>
           <div className="mt-2 flex flex-wrap gap-3">
             {next ? (
@@ -182,7 +201,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
                 className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
                 style={{ background: t.prose, color: t.signal }}
               >
-                Next: {next.title} <ArrowRight size={15} />
+                {tx("Next: {section}", { section: anyPhrase(next.title, lang) })} <ArrowRight size={15} />
               </Link>
             ) : null}
             <Link
@@ -190,7 +209,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={PANEL_BUTTON}
             >
-              {next ? "All parts" : "See your full result"}
+              {tx(next ? "All parts" : "See your full result")}
             </Link>
             <button
               type="button"
@@ -198,7 +217,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={PANEL_BUTTON}
             >
-              <RotateCcw size={14} /> Try again
+              <RotateCcw size={14} /> {tx("Try again")}
             </button>
           </div>
         </div>
@@ -208,10 +227,12 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
         {section.parts.map((part, pi) => (
           <section key={part.title}>
             <p className="font-mono-tag text-[11px] uppercase" style={{ color: t.signal }}>
-              {section.titleDe} · {part.title}
+              <span lang="de">
+                {section.titleDe} · {part.title}
+              </span>
             </p>
             <p className="mt-2 mb-6 text-[15px] font-semibold" style={{ color: t.ink }}>
-              {part.instructions}
+              {anyPhrase(part.instructions, lang)}
             </p>
             <div className="flex flex-col gap-10">
               {part.groups.map((group, gi) => {
@@ -242,12 +263,12 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               <span
                 className="inline-flex items-center gap-2 font-mono-tag text-[15px] font-semibold"
                 style={{ color: secondsLeft <= 60 ? t.error : t.ink }}
-                aria-label={`Time left ${clock(secondsLeft)}`}
+                aria-label={tx("Time left {time}", { time: clock(secondsLeft) })}
               >
                 <Clock size={16} aria-hidden /> {clock(secondsLeft)}
               </span>
               <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }}>
-                {answered} / {questions.length} answered
+                {tx("{a} / {b} answered", { a: answered, b: questions.length })}
               </span>
             </div>
             <button
@@ -256,7 +277,7 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
               className="inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold"
               style={{ background: t.signal, color: t.prose }}
             >
-              <Check size={15} aria-hidden /> Hand in
+              <Check size={15} aria-hidden /> {tx("Hand in")}
             </button>
           </div>
         </div>
@@ -264,8 +285,10 @@ export function ExamSectionRunner({ mockSlug, mockTitle, section, next }: Props)
 
       {done ? (
         <p className="mt-12 text-[13px]" style={{ color: t.graphite }}>
-          {mockTitle} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or
-          telc exam, and the score is only a guide.
+          {tx(
+            "{title} is WortSchicht practice material in the style of B1 exams. It is not an official Goethe-Institut or telc exam, and the score is only a guide.",
+            { title: anyPhrase(mockTitle, lang) },
+          )}
         </p>
       ) : null}
     </div>
@@ -282,6 +305,8 @@ interface GroupProps {
 }
 
 function Group({ group, firstIndex, answers, done, onChoose, audioLabel }: GroupProps) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   return (
     <div className="flex flex-col gap-5">
       {group.texts && group.texts.some((x) => x.label) ? (
@@ -321,7 +346,7 @@ function Group({ group, firstIndex, answers, done, onChoose, audioLabel }: Group
         done ? (
           <details className="p-4 text-[14px]" style={{ background: t.paperRaised, border: `1px solid ${t.line}` }} open>
             <summary className="cursor-pointer font-mono-tag text-[11px] uppercase" style={{ color: t.graphite }}>
-              Transcript · {audioLabel}
+              {tx("Transcript · {label}", { label: audioLabel })}
             </summary>
             <div className="mt-3 flex flex-col gap-2 leading-relaxed" style={{ color: t.ink }} lang="de">
               {group.audio.lines.map((line, i) => (
@@ -409,6 +434,8 @@ interface QuestionRowProps {
 }
 
 function QuestionRow({ number, question, chosen, done, gap, onChoose }: QuestionRowProps) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const compact = gap || question.options.every((o) => o.length <= 8);
 
   const optionStyle = (oi: number) => {
@@ -423,13 +450,13 @@ function QuestionRow({ number, question, chosen, done, gap, onChoose }: Question
   return (
     <li>
       <fieldset className="p-4 sm:p-5" style={{ border: `1px solid ${t.line}`, background: "#FFFFFF", borderRadius: 16 }}>
-        <legend className="sr-only">Question {number}</legend>
+        <legend className="sr-only">{tx("Question {n}", { n: number })}</legend>
         <div className={compact ? "flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between" : ""}>
           <p className={`text-[15px] flex gap-3 ${compact ? "" : "mb-3"}`} style={{ color: t.ink }}>
             <span className="font-mono-tag text-[12px] pt-0.5" style={{ color: t.graphite }}>
               {number}.
             </span>
-            <span className={gap ? "font-mono-tag" : "font-semibold"}>{gap ? `Gap ${question.prompt}` : question.prompt}</span>
+            <span className={gap ? "font-mono-tag" : "font-semibold"}>{gap ? tx("Gap {n}", { n: question.prompt }) : question.prompt}</span>
           </p>
           <div className={compact ? "flex flex-wrap gap-2 shrink-0" : "flex flex-col gap-2"}>
             {question.options.map((option, oi) => (
@@ -452,9 +479,9 @@ function QuestionRow({ number, question, chosen, done, gap, onChoose }: Question
                   </span>
                 ) : null}
                 <span className={compact ? "font-semibold" : "flex-1"}>{option}</span>
-                {done && question.answer === oi ? <Check size={15} style={{ color: t.moss }} aria-label="Correct answer" /> : null}
+                {done && question.answer === oi ? <Check size={15} style={{ color: t.moss }} aria-label={tx("Correct answer")} /> : null}
                 {done && chosen === oi && question.answer !== oi ? (
-                  <X size={15} style={{ color: t.signal }} aria-label="Your answer, not correct" />
+                  <X size={15} style={{ color: t.signal }} aria-label={tx("Your answer, not correct")} />
                 ) : null}
               </label>
             ))}
@@ -462,7 +489,7 @@ function QuestionRow({ number, question, chosen, done, gap, onChoose }: Question
         </div>
         {done && chosen === null ? (
           <p className="mt-2 text-[12px]" style={{ color: t.signalDark }}>
-            Not answered.
+            {tx("Not answered.")}
           </p>
         ) : null}
       </fieldset>

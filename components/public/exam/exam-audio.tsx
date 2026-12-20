@@ -5,6 +5,8 @@ import { Play, Square, Volume2 } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { canSpeak } from "@/lib/public/speech";
 import { splitSentences } from "@/lib/public/reading";
+import { useSiteLang } from "@/lib/public/site-lang";
+import { phrase, type Phrase } from "@/lib/public/phrases";
 import type { ExamAudio as ExamAudioData } from "@/lib/public/exam";
 
 const subscribe = () => () => {};
@@ -21,6 +23,8 @@ function germanVoices(): SpeechSynthesisVoice[] {
  * otherwise a different pitch.
  */
 export function ExamAudio({ audio, label }: { audio: ExamAudioData; label: string }) {
+  const lang = useSiteLang();
+  const tx = (en: Phrase, vars?: Record<string, string | number>) => phrase(en, lang, vars);
   const supported = useSyncExternalStore(subscribe, canSpeak, () => false);
   const [used, setUsed] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -101,10 +105,10 @@ export function ExamAudio({ audio, label }: { audio: ExamAudioData; label: strin
         style={{ background: playing ? t.signalDark : t.signal, color: t.prose }}
       >
         {playing ? <Square size={14} aria-hidden /> : <Play size={15} aria-hidden />}
-        {playing ? "Stop" : used === 0 ? "Play" : "Play again"}
+        {tx(playing ? "Stop" : used === 0 ? "Play" : "Play again")}
       </button>
       <span className="font-mono-tag text-[11px]" style={{ color: t.graphite }} aria-live="polite">
-        {left > 0 ? `${left} ${left === 1 ? "play" : "plays"} left` : "No plays left"}
+        {left > 0 ? tx(left === 1 ? "{n} play left" : "{n} plays left", { n: left }) : tx("No plays left")}
       </span>
     </div>
   );

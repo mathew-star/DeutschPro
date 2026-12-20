@@ -79,3 +79,14 @@ export function TxRich({ en }: { en: Phrase }) {
   const nodes = parts.map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : <Fragment key={i}>{part}</Fragment>));
   return lang === "en" ? <>{nodes}</> : <span lang={lang}>{nodes}</span>;
 }
+
+/** An exam part's "15 questions" / "3 tasks" summary in the learner's language. */
+export function localSummary(summary: string, lang: SiteLang): string {
+  const m = /^(\d+) (question|questions|task|tasks)$/.exec(summary);
+  return m ? anyPhrase(`{n} ${m[2]}`, lang, { n: m[1] }) : summary;
+}
+
+export function TxSummary({ summary }: { summary: string }) {
+  const lang = useSiteLang();
+  return <Lang lang={lang} text={localSummary(summary, lang)} />;
+}

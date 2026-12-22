@@ -9,6 +9,7 @@ import { PwaRegistration } from "@/components/public/pwa-registration";
 import { IosInstallGuide } from "@/components/pwa/install-app";
 import { INSTALL_CAPTURE_SCRIPT } from "@/lib/pwa/install-prompt";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // next/font injects each family as a CSS variable on <html>; globals.css maps
 // them into Tailwind's font-sans / font-mono / font-heading utilities.
@@ -85,6 +86,7 @@ export default function RootLayout({
                 <PwaRegistration />
                 <IosInstallGuide />
                 <Analytics />
+                <SpeedInsights />
             </body>
         </html>
     );

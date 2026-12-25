@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyListeningRedirects } from "./lib/public/reading/legacy-redirects";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -40,6 +41,7 @@ const nextConfig: NextConfig = {
       // Common names for the legal pages.
       { source: "/imprint", destination: "/impressum", permanent: true },
       { source: "/datenschutz", destination: "/privacy", permanent: true },
+      ...legacyListeningRedirects(),
     ];
   },
   async headers() {

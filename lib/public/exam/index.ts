@@ -1,14 +1,30 @@
 import { A1_MOCK_1 } from "./a1-mock-1";
+import { A1_MOCK_2 } from "./a1-mock-2";
 import { A2_MOCK_1 } from "./a2-mock-1";
+import { A2_MOCK_2 } from "./a2-mock-2";
 import { B1_MOCK_1 } from "./b1-mock-1";
+import { B1_MOCK_2 } from "./b1-mock-2";
 import { B2_MOCK_1 } from "./b2-mock-1";
+import { B2_MOCK_2 } from "./b2-mock-2";
 import { C1_MOCK_1 } from "./c1-mock-1";
+import { C1_MOCK_2 } from "./c1-mock-2";
 import type { ExamLevel, ExamQuestion, ExamSection, ExamSectionId, MockExam, PassRule } from "./types";
 
 export type * from "./types";
 
-/** In level order, A1 first. */
-export const MOCK_EXAMS: MockExam[] = [A1_MOCK_1, A2_MOCK_1, B1_MOCK_1, B2_MOCK_1, C1_MOCK_1];
+/** In level order, A1 first; within a level, mock 1 first. */
+export const MOCK_EXAMS: MockExam[] = [
+  A1_MOCK_1,
+  A1_MOCK_2,
+  A2_MOCK_1,
+  A2_MOCK_2,
+  B1_MOCK_1,
+  B1_MOCK_2,
+  B2_MOCK_1,
+  B2_MOCK_2,
+  C1_MOCK_1,
+  C1_MOCK_2,
+];
 
 export const EXAM_PATH = "/exam";
 export const mockExamPath = (mock: string) => `${EXAM_PATH}/${mock}`;

@@ -96,9 +96,36 @@ describe("mock exam content", () => {
 });
 
 describe("levels", () => {
-  it("offers one mock per level from A1 to C1, in order", () => {
-    expect(MOCK_EXAMS.map((m) => m.level)).toEqual(["A1", "A2", "B1", "B2", "C1"]);
-    expect(new Set(MOCK_EXAMS.map((m) => m.slug)).size).toBe(MOCK_EXAMS.length);
+  it("offers two mocks per level from A1 to C1, in order", () => {
+    expect(MOCK_EXAMS.map((m) => m.slug)).toEqual([
+      "a1-1",
+      "a1-2",
+      "a2-1",
+      "a2-2",
+      "b1-1",
+      "b1-2",
+      "b2-1",
+      "b2-2",
+      "c1-1",
+      "c1-2",
+    ]);
+    for (const m of MOCK_EXAMS) expect(m.slug.startsWith(m.level.toLowerCase())).toBe(true);
+    expect(new Set(MOCK_EXAMS.map((m) => m.title)).size).toBe(MOCK_EXAMS.length);
+  });
+
+  it("keeps the second mocks the same shape as the first", () => {
+    for (const level of ["A1", "A2", "B1", "B2", "C1"]) {
+      const [first, second] = MOCK_EXAMS.filter((m) => m.level === level);
+      const shape = (m: typeof first) =>
+        m.sections.map((s) => ({
+          id: s.id,
+          minutes: s.minutes,
+          parts: s.parts.map((p) => p.groups.map((g) => g.questions.length)),
+          writing: s.writing?.map((w) => [w.words, w.minutes]),
+          speaking: s.speaking?.map((t) => [t.kind, t.seconds, t.minutes]),
+        }));
+      expect(shape(second)).toEqual(shape(first));
+    }
   });
 
   it("passes A1 and A2 on the total, later levels part by part", () => {

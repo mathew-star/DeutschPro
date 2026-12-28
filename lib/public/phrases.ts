@@ -3632,6 +3632,94 @@ export const PHRASES = {
     tr: "Mantıklı sıra, bağlaçlar, söylenene tepki verme",
     bs: "Logičan redoslijed, veznici, reagovanje na rečeno",
   },
+  "A1 mock exam 2": { ml: "A1 മോക്ക് പരീക്ഷ 2", tr: "A1 deneme sınavı 2", bs: "A1 probni ispit 2" },
+  "A2 mock exam 2": { ml: "A2 മോക്ക് പരീക്ഷ 2", tr: "A2 deneme sınavı 2", bs: "A2 probni ispit 2" },
+  "B1 mock exam 2": { ml: "B1 മോക്ക് പരീക്ഷ 2", tr: "B1 deneme sınavı 2", bs: "B1 probni ispit 2" },
+  "B2 mock exam 2": { ml: "B2 മോക്ക് പരീക്ഷ 2", tr: "B2 deneme sınavı 2", bs: "B2 probni ispit 2" },
+  "C1 mock exam 2": { ml: "C1 മോക്ക് പരീക്ഷ 2", tr: "C1 deneme sınavı 2", bs: "C1 probni ispit 2" },
+  "Work and free time: a message from a colleague, signs in a hospital, ads, announcements in the supermarket and on the train, phone messages and a short email.":
+    {
+      ml: "ജോലിയും ഒഴിവുസമയവും: ഒരു സഹപ്രവർത്തകയുടെ സന്ദേശം, ആശുപത്രിയിലെ ബോർഡുകൾ, പരസ്യങ്ങൾ, സൂപ്പർമാർക്കറ്റിലെയും ട്രെയിനിലെയും അറിയിപ്പുകൾ, ഫോൺ സന്ദേശങ്ങൾ, ഒരു ചെറിയ ഇമെയിൽ.",
+      tr: "İş ve boş zaman: bir iş arkadaşından mesaj, hastanedeki tabelalar, ilanlar, süpermarkette ve trende anonslar, telefon mesajları ve kısa bir e-posta.",
+      bs: "Posao i slobodno vrijeme: poruka od kolegice, natpisi u bolnici, oglasi, obavještenja u supermarketu i u vozu, poruke na telefonu i kratak e-mail.",
+    },
+  "Living and working in Germany: a newspaper story about a city garden, a hospital guide, an email from a colleague, small ads, radio texts, a conversation about a weekend trip and a short interview.":
+    {
+      ml: "ജർമ്മനിയിലെ ജീവിതവും ജോലിയും: ഒരു നഗര തോട്ടത്തെക്കുറിച്ചുള്ള പത്രവാർത്ത, ഒരു ആശുപത്രി വഴികാട്ടി, ഒരു സഹപ്രവർത്തകയുടെ ഇമെയിൽ, ചെറിയ പരസ്യങ്ങൾ, റേഡിയോ ടെക്സ്റ്റുകൾ, ഒരു വാരാന്ത്യ യാത്രയെക്കുറിച്ചുള്ള സംഭാഷണം, ഒരു ചെറിയ അഭിമുഖം.",
+      tr: "Almanya'da yaşamak ve çalışmak: bir şehir bahçesi hakkında gazete haberi, bir hastane rehberi, bir iş arkadaşından e-posta, küçük ilanlar, radyo metinleri, bir hafta sonu gezisi hakkında konuşma ve kısa bir röportaj.",
+      bs: "Život i rad u Njemačkoj: novinska priča o gradskoj bašti, vodič kroz bolnicu, e-mail od kolegice, mali oglasi, radijski tekstovi, razgovor o vikend-putovanju i kratak intervju.",
+    },
+  "Health, neighbours and work: a blog about a first winter in Germany, an article on repair cafés, ads, phone messages, a talk at a care home, a conversation between colleagues and a complaint email.":
+    {
+      ml: "ആരോഗ്യം, അയൽക്കാർ, ജോലി: ജർമ്മനിയിലെ ആദ്യ ശൈത്യകാലത്തെക്കുറിച്ചുള്ള ബ്ലോഗ്, റിപ്പയർ കഫേകളെക്കുറിച്ചുള്ള ലേഖനം, പരസ്യങ്ങൾ, ഫോൺ സന്ദേശങ്ങൾ, ഒരു വൃദ്ധസദനത്തിലെ പ്രസംഗം, സഹപ്രവർത്തകർ തമ്മിലുള്ള സംഭാഷണം, ഒരു പരാതി ഇമെയിൽ.",
+      tr: "Sağlık, komşular ve iş: Almanya'daki ilk kış hakkında bir blog, tamir kafeleri üzerine bir makale, ilanlar, telefon mesajları, bir bakım evinde konuşma, iş arkadaşları arasında bir konuşma ve bir şikâyet e-postası.",
+      bs: "Zdravlje, komšije i posao: blog o prvoj zimi u Njemačkoj, članak o kafićima za popravke, oglasi, poruke na telefonu, govor u domu za starije, razgovor između kolega i e-mail s pritužbom.",
+    },
+  "Work, care and technology: four views on working abroad, an article on robots in care, a report on volunteering, radio texts, an interview with a trainer, a panel on AI in medicine and two writing tasks.":
+    {
+      ml: "ജോലി, പരിചരണം, സാങ്കേതികവിദ്യ: വിദേശത്ത് ജോലി ചെയ്യുന്നതിനെക്കുറിച്ചുള്ള നാല് കാഴ്ചപ്പാടുകൾ, പരിചരണത്തിലെ റോബോട്ടുകളെക്കുറിച്ചുള്ള ലേഖനം, സന്നദ്ധസേവനത്തെക്കുറിച്ചുള്ള റിപ്പോർട്ട്, റേഡിയോ ടെക്സ്റ്റുകൾ, ഒരു പരിശീലകനുമായുള്ള അഭിമുഖം, വൈദ്യശാസ്ത്രത്തിലെ AI-യെക്കുറിച്ചുള്ള ചർച്ച, രണ്ട് എഴുത്ത് ടാസ്കുകൾ.",
+      tr: "İş, bakım ve teknoloji: yurt dışında çalışmak üzerine dört görüş, bakımda robotlar hakkında bir makale, gönüllülük üzerine bir rapor, radyo metinleri, bir eğitmenle röportaj, tıpta yapay zekâ üzerine bir panel ve iki yazma görevi.",
+      bs: "Posao, njega i tehnologija: četiri mišljenja o radu u inostranstvu, članak o robotima u njezi, izvještaj o volontiranju, radijski tekstovi, intervju s trenerom, panel o AI u medicini i dva zadatka pisanja.",
+    },
+  "Work, health and society: an essay on constant availability, four views on recruiting nurses from abroad, a report on urban biodiversity, a lecture on multilingualism, an interview on telemedicine, a feature on night work and two writing tasks.":
+    {
+      ml: "ജോലി, ആരോഗ്യം, സമൂഹം: എപ്പോഴും ലഭ്യമായിരിക്കുന്നതിനെക്കുറിച്ചുള്ള ഒരു ലേഖനം, വിദേശത്തുനിന്ന് നഴ്സുമാരെ റിക്രൂട്ട് ചെയ്യുന്നതിനെക്കുറിച്ചുള്ള നാല് കാഴ്ചപ്പാടുകൾ, നഗരങ്ങളിലെ ജൈവവൈവിധ്യത്തെക്കുറിച്ചുള്ള റിപ്പോർട്ട്, ബഹുഭാഷാ പരിജ്ഞാനത്തെക്കുറിച്ചുള്ള പ്രഭാഷണം, ടെലിമെഡിസിനെക്കുറിച്ചുള്ള അഭിമുഖം, രാത്രി ജോലിയെക്കുറിച്ചുള്ള ഫീച്ചർ, രണ്ട് എഴുത്ത് ടാസ്കുകൾ.",
+      tr: "İş, sağlık ve toplum: sürekli ulaşılabilir olmak üzerine bir deneme, yurt dışından hemşire alımı üzerine dört görüş, şehirlerde biyolojik çeşitlilik üzerine bir rapor, çok dillilik üzerine bir ders, teletıp üzerine bir röportaj, gece çalışması üzerine bir radyo programı ve iki yazma görevi.",
+      bs: "Posao, zdravlje i društvo: esej o stalnoj dostupnosti, četiri mišljenja o zapošljavanju medicinskih sestara iz inostranstva, izvještaj o biološkoj raznolikosti u gradovima, predavanje o višejezičnosti, intervju o telemedicini, radijska reportaža o noćnom radu i dva zadatka pisanja.",
+    },
+  "Read the hospital guide. Where do you go? Choose a, b or c.": {
+    ml: "ആശുപത്രിയിലെ വഴികാട്ടി വായിക്കൂ. നിങ്ങൾ എവിടെ പോകണം? a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+    tr: "Hastane rehberini oku. Nereye gidersin? a, b veya c'yi seç.",
+    bs: "Pročitajte vodič kroz bolnicu. Gdje idete? Izaberite a, b ili c.",
+  },
+  "You will hear a conversation between Sara and her colleague Ben about Sara's weekend trip. You can play it once. What does Sara do on which day?":
+    {
+      ml: "സാറയും സഹപ്രവർത്തകൻ ബെന്നും തമ്മിൽ സാറയുടെ വാരാന്ത്യ യാത്രയെക്കുറിച്ചുള്ള സംഭാഷണം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. ഏത് ദിവസം സാറ എന്താണ് ചെയ്യുന്നത്?",
+      tr: "Sara ile iş arkadaşı Ben arasında Sara'nın hafta sonu gezisi hakkında bir konuşma dinleyeceksin. Bir kez çalabilirsin. Sara hangi gün ne yapıyor?",
+      bs: "Čut ćete razgovor između Sare i njenog kolege Bena o Sarinom vikend-putovanju. Možete ga pustiti jednom. Šta Sara radi kojeg dana?",
+    },
+  "You will hear a talk on the first day at a care home. You can play it once. Read the questions first, then choose a, b or c.":
+    {
+      ml: "ഒരു വൃദ്ധസദനത്തിലെ ആദ്യ ദിവസത്തെ ഒരു പ്രസംഗം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. ആദ്യം ചോദ്യങ്ങൾ വായിക്കൂ, പിന്നെ a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+      tr: "Bir bakım evinde ilk gün yapılan bir konuşmayı dinleyeceksin. Bir kez çalabilirsin. Önce soruları oku, sonra a, b veya c'yi seç.",
+      bs: "Čut ćete govor prvog dana u domu za starije. Možete ga pustiti jednom. Prvo pročitajte pitanja, pa izaberite a, b ili c.",
+    },
+  "You will hear a conversation between two colleagues, Nina and Thomas. You can play it once. Are the statements right or wrong?":
+    {
+      ml: "രണ്ട് സഹപ്രവർത്തകരായ നീനയും തോമസും തമ്മിലുള്ള സംഭാഷണം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. പ്രസ്താവനകൾ ശരിയോ തെറ്റോ?",
+      tr: "İki iş arkadaşı, Nina ve Thomas arasında bir konuşma dinleyeceksin. Bir kez çalabilirsin. İfadeler doğru mu, yanlış mı?",
+      bs: "Čut ćete razgovor između dvoje kolega, Nine i Thomasa. Možete ga pustiti jednom. Jesu li tvrdnje tačne ili netačne?",
+    },
+  "Four people write about moving abroad for work. Read their posts. Which person says what? Choose the right name for each statement.":
+    {
+      ml: "ജോലിക്കായി വിദേശത്തേക്ക് പോകുന്നതിനെക്കുറിച്ച് നാല് പേർ എഴുതുന്നു. അവരുടെ പോസ്റ്റുകൾ വായിക്കൂ. ആര് എന്ത് പറയുന്നു? ഓരോ പ്രസ്താവനയ്ക്കും ശരിയായ പേര് തിരഞ്ഞെടുക്കൂ.",
+      tr: "Dört kişi iş için yurt dışına taşınmak hakkında yazıyor. Paylaşımlarını oku. Kim ne diyor? Her ifade için doğru ismi seç.",
+      bs: "Četiri osobe pišu o odlasku u inostranstvo zbog posla. Pročitajte njihove objave. Ko šta kaže? Izaberite tačno ime za svaku tvrdnju.",
+    },
+  "You will hear a radio interview with a trainer who prepares hospital teams for working with colleagues from abroad. You can play it once. Choose a, b or c.":
+    {
+      ml: "വിദേശത്തുനിന്നുള്ള സഹപ്രവർത്തകരോടൊപ്പം ജോലി ചെയ്യാൻ ആശുപത്രി ടീമുകളെ തയ്യാറാക്കുന്ന ഒരു പരിശീലകനുമായുള്ള റേഡിയോ അഭിമുഖം നിങ്ങൾ കേൾക്കും. ഒരു തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+      tr: "Hastane ekiplerini yurt dışından gelen iş arkadaşlarıyla çalışmaya hazırlayan bir eğitmenle radyo röportajı dinleyeceksin. Bir kez çalabilirsin. a, b veya c'yi seç.",
+      bs: "Čut ćete radijski intervju s trenerom koji priprema bolničke timove za rad s kolegama iz inostranstva. Možete ga pustiti jednom. Izaberite a, b ili c.",
+    },
+  "You will hear a panel discussion on artificial intelligence in medicine. You can play it twice. Who says what: the presenter, Prof. Hartmann or Ms. Yıldız?":
+    {
+      ml: "വൈദ്യശാസ്ത്രത്തിലെ നിർമ്മിത ബുദ്ധിയെക്കുറിച്ചുള്ള ഒരു ചർച്ച നിങ്ങൾ കേൾക്കും. രണ്ട് തവണ പ്ലേ ചെയ്യാം. ആര് എന്ത് പറയുന്നു: അവതാരകൻ, പ്രൊഫ. ഹാർട്ട്മാൻ, അതോ യിൽഡിസ്?",
+      tr: "Tıpta yapay zekâ üzerine bir panel tartışması dinleyeceksin. İki kez çalabilirsin. Kim ne diyor: sunucu mu, Prof. Hartmann mı, yoksa Bayan Yıldız mı?",
+      bs: "Čut ćete panel-diskusiju o umjetnoj inteligenciji u medicini. Možete je pustiti dvaput. Ko šta kaže: voditelj, prof. Hartmann ili gospođa Yıldız?",
+    },
+  "Read four short texts on recruiting nurses from abroad. Which text matches each statement? Choose Text A, B, C or D.":
+    {
+      ml: "വിദേശത്തുനിന്ന് നഴ്സുമാരെ റിക്രൂട്ട് ചെയ്യുന്നതിനെക്കുറിച്ചുള്ള നാല് ചെറിയ ടെക്സ്റ്റുകൾ വായിക്കൂ. ഓരോ പ്രസ്താവനയ്ക്കും ചേരുന്ന ടെക്സ്റ്റ് ഏത്? Text A, B, C അല്ലെങ്കിൽ D തിരഞ്ഞെടുക്കൂ.",
+      tr: "Yurt dışından hemşire alımı üzerine dört kısa metni oku. Hangi metin hangi ifadeye uyuyor? Text A, B, C veya D'yi seç.",
+      bs: "Pročitajte četiri kratka teksta o zapošljavanju medicinskih sestara iz inostranstva. Koji tekst odgovara kojoj tvrdnji? Izaberite Text A, B, C ili D.",
+    },
+  "You will hear an interview with the founder of a telemedicine service for rural areas. You can play it twice. Choose a, b or c.":
+    {
+      ml: "ഗ്രാമപ്രദേശങ്ങൾക്കായുള്ള ഒരു ടെലിമെഡിസിൻ സേവനത്തിന്റെ സ്ഥാപകയുമായുള്ള അഭിമുഖം നിങ്ങൾ കേൾക്കും. രണ്ട് തവണ പ്ലേ ചെയ്യാം. a, b അല്ലെങ്കിൽ c തിരഞ്ഞെടുക്കൂ.",
+      tr: "Kırsal bölgeler için bir teletıp hizmetinin kurucusuyla bir röportaj dinleyeceksin. İki kez çalabilirsin. a, b veya c'yi seç.",
+      bs: "Čut ćete intervju s osnivačicom telemedicinske službe za ruralna područja. Možete ga pustiti dvaput. Izaberite a, b ili c.",
+    },
 } satisfies Record<string, Entry>;
 
 export type Phrase = keyof typeof PHRASES;

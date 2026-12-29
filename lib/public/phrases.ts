@@ -3720,6 +3720,7 @@ export const PHRASES = {
       tr: "Kırsal bölgeler için bir teletıp hizmetinin kurucusuyla bir röportaj dinleyeceksin. İki kez çalabilirsin. a, b veya c'yi seç.",
       bs: "Čut ćete intervju s osnivačicom telemedicinske službe za ruralna područja. Možete ga pustiti dvaput. Izaberite a, b ili c.",
     },
+  "German for {name}": { ml: "ജർമ്മൻ: {name}", tr: "{name} için Almanca", bs: "Njemački: {name}" },
 } satisfies Record<string, Entry>;
 
 export type Phrase = keyof typeof PHRASES;

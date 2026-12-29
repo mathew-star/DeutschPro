@@ -59,6 +59,7 @@ describe("profession names", () => {
     const { PROFESSION_NAMES, professionName } = await import("@/lib/public/profession-names");
     const slugs = [
       "automotive-technician",
+      "bakery",
       "chef",
       "civil-engineer",
       "doctor",
@@ -72,6 +73,7 @@ describe("profession names", () => {
       "physiotherapist",
       "plumber",
       "professional-truck-driver",
+      "renting-a-flat",
       "software-developer",
     ];
     for (const slug of slugs)
@@ -79,5 +81,13 @@ describe("profession names", () => {
     expect(professionName("nurse", "Nurse", "tr")).toBe("Hemşire");
     expect(professionName("nurse", "Nurse", "en")).toBe("Nurse");
     expect(professionName("new-job", "New job", "bs")).toBe("New job");
+  });
+
+  it("marks topics that are not jobs", async () => {
+    const { isTopic } = await import("@/lib/public/profession-names");
+    expect(isTopic("renting-a-flat")).toBe(true);
+    expect(isTopic("driving-test")).toBe(true);
+    expect(isTopic("bakery")).toBe(true);
+    expect(isTopic("nurse")).toBe(false);
   });
 });

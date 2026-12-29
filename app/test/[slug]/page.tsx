@@ -8,6 +8,7 @@ import { PublicHeader, PublicFooter } from "@/components/public/site-chrome";
 import { TestSetupCard } from "@/components/test/test-setup-card";
 import { PageHeader, ReadingChip } from "@/components/public/page-header";
 import { TT, TTProfession } from "@/components/test/tt";
+import { isTopic } from "@/lib/public/profession-names";
 
 // Content only changes through the admin panel, whose actions revalidate these
 // pages on demand; the hourly window is just a safety net.
@@ -36,7 +37,10 @@ export async function generateMetadata({
   }
 
   const title = `${profession.nameEn} German Test — Profession-Specific`;
-  const description = `Take a free German test built for ${profession.nameEn.toLowerCase()}s. Set your difficulty and timer, then get a CEFR estimate and AI insight.`;
+  const audience = isTopic(profession.slug)
+    ? profession.nameEn.toLowerCase()
+    : `${profession.nameEn.toLowerCase()}s`;
+  const description = `Take a free German test built for ${audience}. Set your difficulty and timer, then get a CEFR estimate and AI insight.`;
 
   return {
     title,
@@ -75,7 +79,14 @@ export default async function ProfessionTestSetupPage({
           back={{ href: "/test", label: <TT k="setup.allTests" /> }}
           eyebrow={<TTProfession k="setup.profEyebrow" slug={profession.slug} en={profession.nameEn} />}
           title={<TT k="setup.title" />}
-          description={<TTProfession k="setup.profLead" slug={profession.slug} en={profession.nameEn} lower />}
+          description={
+            <TTProfession
+              k={isTopic(profession.slug) ? "setup.topicLead" : "setup.profLead"}
+              slug={profession.slug}
+              en={profession.nameEn}
+              lower
+            />
+          }
         >
           {total > 0 ? (
             <ReadingChip>

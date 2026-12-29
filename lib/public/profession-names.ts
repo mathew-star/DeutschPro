@@ -8,6 +8,7 @@ type Translated = Record<Exclude<SiteLang, "en">, string>;
  */
 export const PROFESSION_NAMES: Record<string, Translated> = {
   "automotive-technician": { ml: "ഓട്ടോമോട്ടീവ് ടെക്നീഷ്യൻ", tr: "Oto teknisyeni", bs: "Automehaničar" },
+  "booking-appointments": { ml: "അപ്പോയിന്റ്മെന്റ് ബുക്ക് ചെയ്യൽ", tr: "Randevu alma", bs: "Zakazivanje termina" },
   bakery: { ml: "ബേക്കറി", tr: "Fırıncılık", bs: "Pekara" },
   chef: { ml: "ഷെഫ്", tr: "Aşçı", bs: "Kuhar" },
   "civil-engineer": { ml: "സിവിൽ എഞ്ചിനീയർ", tr: "İnşaat mühendisi", bs: "Građevinski inženjer" },
@@ -19,18 +20,29 @@ export const PROFESSION_NAMES: Record<string, Translated> = {
   "hvac-technician": { ml: "HVAC ടെക്നീഷ്യൻ", tr: "İklimlendirme teknisyeni", bs: "Serviser klime i grijanja" },
   nurse: { ml: "നഴ്സ്", tr: "Hemşire", bs: "Medicinska sestra" },
   pharmacist: { ml: "ഫാർമസിസ്റ്റ്", tr: "Eczacı", bs: "Farmaceut" },
+  police: { ml: "പോലീസുമായി ഇടപെടൽ", tr: "Polisle iletişim", bs: "Kontakt s policijom" },
   physiotherapist: { ml: "ഫിസിയോതെറാപ്പിസ്റ്റ്", tr: "Fizyoterapist", bs: "Fizioterapeut" },
   plumber: { ml: "പ്ലംബർ", tr: "Tesisatçı", bs: "Vodoinstalater" },
   "professional-truck-driver": { ml: "ട്രക്ക് ഡ്രൈവർ", tr: "Tır şoförü", bs: "Vozač kamiona" },
   "renting-a-flat": { ml: "വീട് വാടകയ്ക്ക് എടുക്കൽ", tr: "Ev kiralama", bs: "Iznajmljivanje stana" },
+  "sales-assistant": { ml: "സെയിൽസ് അസിസ്റ്റന്റ്", tr: "Satış danışmanı", bs: "Prodavač" },
+  shopping: { ml: "ഷോപ്പിംഗ്", tr: "Alışveriş", bs: "Kupovina" },
   "software-developer": { ml: "സോഫ്റ്റ്‌വെയർ ഡെവലപ്പർ", tr: "Yazılım geliştirici", bs: "Programer" },
+  waiter: { ml: "വെയിറ്റർ", tr: "Garson", bs: "Konobar" },
 };
 
 /**
  * Entries in the profession list that are topics rather than jobs, such as the driving test. Their
  * names are not people, so headings read "German for renting a flat", not "German for Renting a flats".
  */
-export const TOPIC_SLUGS: ReadonlySet<string> = new Set(["bakery", "driving-test", "renting-a-flat"]);
+export const TOPIC_SLUGS: ReadonlySet<string> = new Set([
+  "bakery",
+  "booking-appointments",
+  "driving-test",
+  "police",
+  "renting-a-flat",
+  "shopping",
+]);
 
 export function isTopic(slug: string): boolean {
   return TOPIC_SLUGS.has(slug);

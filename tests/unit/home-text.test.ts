@@ -60,6 +60,7 @@ describe("profession names", () => {
     const slugs = [
       "automotive-technician",
       "bakery",
+      "booking-appointments",
       "chef",
       "civil-engineer",
       "doctor",
@@ -72,9 +73,13 @@ describe("profession names", () => {
       "pharmacist",
       "physiotherapist",
       "plumber",
+      "police",
       "professional-truck-driver",
       "renting-a-flat",
+      "sales-assistant",
+      "shopping",
       "software-developer",
+      "waiter",
     ];
     for (const slug of slugs)
       for (const lang of LANGS) expect(PROFESSION_NAMES[slug]?.[lang], `${slug} ${lang}`).toBeTruthy();
@@ -88,6 +93,10 @@ describe("profession names", () => {
     expect(isTopic("renting-a-flat")).toBe(true);
     expect(isTopic("driving-test")).toBe(true);
     expect(isTopic("bakery")).toBe(true);
+    expect(isTopic("shopping")).toBe(true);
+    expect(isTopic("police")).toBe(true);
+    expect(isTopic("booking-appointments")).toBe(true);
+    expect(isTopic("waiter")).toBe(false);
     expect(isTopic("nurse")).toBe(false);
   });
 });

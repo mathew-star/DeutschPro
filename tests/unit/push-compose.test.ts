@@ -79,6 +79,8 @@ describe("composeReminder", () => {
     expect(composeReminder(ctx({ lang: "bs", dueCount: 21 })).body).toContain("21 riječ.");
     expect(composeReminder(ctx({ lang: "bs", dueCount: 11 })).body).toContain("11 riječi.");
     expect(composeReminder(ctx({ lang: "bs", dueCount: 4 })).body).toContain("4 riječi.");
+    expect(composeReminder(ctx({ lang: "hi", engagedDay: "2026-12-05" })).title).toBe("आपकी जर्मन आपका इंतज़ार कर रही है");
+    expect(composeReminder(ctx({ lang: "hi", dueCount: 3 })).body).toContain("रिव्यू के लिए 3 शब्द।");
   });
 
   it("keeps English for devices without a language", () => {

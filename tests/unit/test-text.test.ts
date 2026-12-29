@@ -3,7 +3,7 @@ import { TEST_TEXT, levelBoundText, shareText, testText, type TestKey } from "@/
 import { CEFR_ORDER, SKILL_LABEL, levelBoundNote } from "@/lib/public/test-config";
 import { shareResultText } from "@/lib/public/share-result";
 
-const LANGS = ["ml", "tr", "bs"] as const;
+const LANGS = ["ml", "tr", "bs", "hi"] as const;
 const keys = Object.keys(TEST_TEXT) as TestKey[];
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

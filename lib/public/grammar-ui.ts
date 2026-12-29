@@ -79,4 +79,20 @@ export const GRAMMAR_UI: Record<
       "Ovo je na početku teško. Ponovo pročitajte objašnjenje i pokušajte još jednom.",
     ],
   },
+  hi: {
+    tip: "टिप: ",
+    checkYourself: "ख़ुद को परखें",
+    markedStraightAway: "हर जवाब तुरंत जाँचा जाता है",
+    notQuite: "पूरी तरह सही नहीं। ",
+    yourResult: "आपका नतीजा",
+    correct: "सही",
+    tryAgain: "फिर से कोशिश करें",
+    answered: (a, t) => `${t} में से ${a} के जवाब दिए`,
+    score: [
+      "परफ़ेक्ट। यह नियम आपको आ गया।",
+      "बहुत अच्छा। जो छूट गया, उसकी व्याख्या पढ़ें।",
+      "अच्छी शुरुआत। ऊपर की टेबल फिर से पढ़ें, फिर एक बार और कोशिश करें।",
+      "शुरू में यह मुश्किल है। व्याख्या फिर से पढ़ें और एक बार और कोशिश करें।",
+    ],
+  },
 };

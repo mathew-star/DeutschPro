@@ -37,5 +37,12 @@ describe("translated grammar pages for search", () => {
     expect(String(landingMetadata("tr").title)).toMatch(/Almanca/);
     expect(String(landingMetadata("bs").title)).toMatch(/njemačkog/);
     expect(String(landingMetadata("ml").title)).toMatch(/[\u0D00-\u0D7F]/);
+    expect(String(landingMetadata("hi").title)).toMatch(/[\u0900-\u097F]/);
+    expect(landingMetadata("hi").alternates?.canonical).toBe("/hi");
+    expect(landingMetadata("hi").openGraph?.locale).toBe("hi_IN");
+  });
+
+  it("has no Hindi grammar pages until the Hindi lessons are written", () => {
+    expect(TRANSLATED_LANGS).not.toContain("hi");
   });
 });

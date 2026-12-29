@@ -130,7 +130,7 @@ describe("markWriting", () => {
   it("keeps English feedback by default", () => {
     expect(writingRequestSchema.parse({ mock: "b1-1", answers: [{ taskId: "b1-1-w1", text: "x" }] }).lang).toBe("en");
     expect(writingRequestSchema.safeParse({ mock: "b1-1", lang: "de", answers: [{ taskId: "b1-1-w1", text: "x" }] }).success).toBe(false);
-    for (const lang of ["en", "ml", "tr", "bs"] as const) {
+    for (const lang of ["en", "ml", "tr", "bs", "hi"] as const) {
       expect(writingSystemPrompt(lang)).not.toContain("FEEDBACK_LANGUAGE");
     }
   });

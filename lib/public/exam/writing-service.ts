@@ -79,6 +79,7 @@ export const FEEDBACK_LANGUAGE: Record<SiteLang, string> = {
   ml: "Malayalam (in Malayalam script; German words may stay in German)",
   tr: "Turkish",
   bs: "Bosnian (Latin script, understandable for Croatian and Serbian readers too)",
+  hi: "Hindi (in Devanagari script; German words may stay in German)",
 };
 
 /** The marking instructions for a level, with every explanation asked for in the learner's language. */
@@ -86,10 +87,10 @@ export function writingSystemPrompt(lang: SiteLang, level: ExamLevel = "B1"): st
   return systemTemplate(level).replaceAll("FEEDBACK_LANGUAGE", FEEDBACK_LANGUAGE[lang]);
 }
 
-/** Room for the reply: the improved text grows with the target length, and Malayalam script costs more tokens. */
+/** Room for the reply: the improved text grows with the target length; Malayalam and Hindi script cost more tokens. */
 export function writingMaxTokens(lang: SiteLang, words: number): number {
   const base = 900 + words * 6;
-  return Math.round(lang === "ml" ? base * 1.8 : lang === "en" ? base : base * 1.3);
+  return Math.round(lang === "ml" || lang === "hi" ? base * 1.8 : lang === "en" ? base : base * 1.3);
 }
 
 function userPrompt(task: WritingTask, text: string): string {

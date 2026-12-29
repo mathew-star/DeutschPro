@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { PHRASES, anyPhrase, phrase, type Phrase } from "@/lib/public/phrases";
 import { FOOTER_COLUMNS } from "@/components/site/site-footer";
 
-const LANGS = ["ml", "tr", "bs"] as const;
+const LANGS = ["ml", "tr", "bs", "hi"] as const;
 const keys = Object.keys(PHRASES) as Phrase[];
 const placeholders = (s: string) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
 

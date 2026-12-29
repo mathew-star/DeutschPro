@@ -26,6 +26,7 @@ import { serializeJsonLd } from "@/lib/security/json-ld";
 
 import { SiteLangProvider } from "@/lib/public/site-lang";
 import { LocalizedGrammarList } from "@/components/landing/localized-grammar-list";
+import { TRANSLATED_LANGS } from "@/lib/public/grammar-seo";
 import type { TranslatedLang } from "@/lib/public/grammar-titles";
 
 // Lets search engines tie the brand name, logo and site together (sitelinks, knowledge panel).
@@ -68,7 +69,7 @@ async function loadLandingData() {
 }
 
 /**
- * The homepage. Without `lang` it is the English page at /; with `lang` it is /tr, /bs or /ml,
+ * The homepage. Without `lang` it is the English page at /; with `lang` it is /tr, /bs, /ml or /hi,
  * rendered in that language on the server so search engines index it.
  */
 export async function LandingView({ lang }: { lang?: TranslatedLang }) {
@@ -118,7 +119,7 @@ export async function LandingView({ lang }: { lang?: TranslatedLang }) {
         <PracticePreview />
         <BlogTeaser posts={notes} />
         <FoundersTeaser />
-        {lang ? <LocalizedGrammarList lang={lang} /> : null}
+        {lang && TRANSLATED_LANGS.includes(lang) ? <LocalizedGrammarList lang={lang} /> : null}
         <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>
       <StickyTestCta />
@@ -134,4 +135,4 @@ export async function LandingView({ lang }: { lang?: TranslatedLang }) {
   );
 }
 
-export const LANDING_HREFS = { en: "/", ml: "/ml", tr: "/tr", bs: "/bs" } as const;
+export const LANDING_HREFS = { en: "/", ml: "/ml", tr: "/tr", bs: "/bs", hi: "/hi" } as const;

@@ -9,6 +9,7 @@ import {
 import { SITE_URL } from "@/lib/public/site-url";
 import { BASE_OPEN_GRAPH } from "@/lib/public/seo";
 
+/** Languages with translated grammar lessons. Hindi lessons are not written yet, so Hindi readers get the English lesson. */
 export const TRANSLATED_LANGS: readonly TranslatedLang[] = ["ml", "tr", "bs"];
 
 /** The same topic in every language, for hreflang links and the sitemap. */
@@ -47,4 +48,4 @@ export function grammarTopicMetadata(slug: string, lang?: TranslatedLang): Metad
   };
 }
 
-export const OG_LOCALE: Record<TranslatedLang, string> = { ml: "ml_IN", tr: "tr_TR", bs: "bs_BA" };
+export const OG_LOCALE: Record<TranslatedLang, string> = { ml: "ml_IN", tr: "tr_TR", bs: "bs_BA", hi: "hi_IN" };

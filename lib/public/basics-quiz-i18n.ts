@@ -152,6 +152,56 @@ const QUIZ: Record<Exclude<SiteLang, "en">, Translated[]> = {
       options: ["Ponedjeljak", "Srijeda", "Četvrtak", "Utorak"],
     },
   ],
+  hi: [
+    {
+      prompt: "जर्मन में W अक्षर कैसे बोलते हैं?",
+      explanation: "W अंग्रेज़ी v जैसा लगता है: “veh” (फ़े)। इसलिए Wasser “वासर” जैसा सुनाई देता है।",
+    },
+    {
+      prompt: "कौन-सा शब्द उमलाउट से शुरू होता है?",
+      explanation: "Ü एक उमलाउट है। Übergabe (हैंडओवर) Ü से शुरू होता है; Uhr सामान्य U से।",
+    },
+    {
+      prompt: "जर्मन में 21 क्या है?",
+      explanation:
+        "जर्मन में इकाई पहले बोली जाती है: ein-und-zwanzig (“एक और बीस”)। “und” से पहले eins बदलकर ein हो जाता है।",
+    },
+    {
+      prompt: "„siebenundvierzig“ कौन-सी संख्या है?",
+      explanation: "sieben (7) und vierzig (40) = 47। उल्टा पढ़ें: इकाई पहले आती है।",
+    },
+    {
+      prompt: "जर्मन में 16 कैसे लिखते हैं?",
+      explanation: "16 sechzehn है: sechs का “s” हट जाता है। 60 में भी: sechzig। और 17 = siebzehn।",
+    },
+    {
+      prompt: "मरीज़ „Zimmer zweihundertzwölf“ में है। कौन-सा कमरा?",
+      explanation: "zweihundert (200) + zwölf (12) = 212।",
+    },
+    {
+      prompt: "खाली जगह में कौन-सा शब्द आएगा? „Ich habe ___ August Urlaub.“",
+      explanation: "महीनों और मौसमों के साथ im: im August, im Winter। तारीख़ के साथ am: am 5. August।",
+    },
+    {
+      prompt: "जर्मन फ़ॉर्म पर 03.05.2027 का क्या मतलब है?",
+      explanation: "जर्मन लोग पहले दिन, फिर महीना लिखते हैं: 03.05. मतलब 3 मई (am dritten Mai)।",
+      options: ["5 मार्च 2027", "3 मई 2027", "3 मार्च 2027", "5 मई 2027"],
+    },
+    {
+      prompt: "„Dezember“ कौन-सा महीना है?",
+      explanation: "Dezember मतलब दिसंबर। Z की आवाज़ “ts” जैसी है: deh-TSEM-ber।",
+      options: ["अक्टूबर", "नवंबर", "दिसंबर", "सितंबर"],
+    },
+    {
+      prompt: "खाली जगह में कौन-सा शब्द आएगा? „___ Freitag habe ich Nachtdienst.“",
+      explanation: "दिनों के साथ am: am Freitag, am Wochenende। महीनों के साथ im: im Mai।",
+    },
+    {
+      prompt: "आपके शिफ़्ट प्लान में „Mi“ लिखा है। कौन-सा दिन है?",
+      explanation: "Mi मतलब Mittwoch (बुधवार)। Mo = Montag, Di = Dienstag, Do = Donnerstag।",
+      options: ["सोमवार", "बुधवार", "गुरुवार", "मंगलवार"],
+    },
+  ],
 };
 
 export function basicsQuiz(lang: SiteLang): GrammarQuestion[] {

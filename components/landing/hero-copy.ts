@@ -49,4 +49,15 @@ export const HERO_COPY: Record<Exclude<SiteLang, "en">, HeroCopy> = {
     todayTitle: "Današnjih 5 minuta njemačkog",
     todayText: "Svaki dan nove riječi i pitanja. Održite svoj niz.",
   },
+  hi: {
+    before: "",
+    after: " के रूप में अपनी पहली शिफ़्ट के लिए जर्मन",
+    jobs: { nurse: "नर्स", electrician: "इलेक्ट्रीशियन", "automotive-technician": "मैकेनिक" },
+    lead: "काम शुरू करने से पहले अपना लेवल टेस्ट करें और अपने कार्यस्थल के शब्द सीखें।",
+    primary: () => "टेस्ट शुरू करें",
+    secondary: "सामान्य जर्मन टेस्ट",
+    facts: ["मुफ़्त", "साइन-अप नहीं", "लगभग 5 मिनट"],
+    todayTitle: "आज की 5 मिनट की जर्मन",
+    todayText: "हर दिन नए शब्द और सवाल। अपनी स्ट्रीक बनाए रखें।",
+  },
 };

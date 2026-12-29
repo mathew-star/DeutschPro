@@ -9,7 +9,7 @@ import {
 
 const LEVELS = ["A1", "A2", "B1", "B2", "C1"] as const;
 
-/** Homepage section on /tr, /bs and /ml: every grammar topic, linked to its page in that language. */
+/** Homepage section on /tr, /bs, /ml and /hi: every grammar topic, linked to its page in that language. */
 export function LocalizedGrammarList({ lang }: { lang: TranslatedLang }) {
   const text = GRAMMAR_PAGE_TEXT[lang];
   return (

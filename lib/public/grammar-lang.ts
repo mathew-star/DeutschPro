@@ -2,6 +2,7 @@ import type { GrammarTopic } from "@/lib/public/grammar";
 import { GRAMMAR_ML } from "@/lib/public/grammar-ml";
 import { GRAMMAR_TR } from "@/lib/public/grammar-tr";
 import { GRAMMAR_BS } from "@/lib/public/grammar-bs";
+import { GRAMMAR_HI } from "@/lib/public/grammar-hi";
 import type { SiteLang } from "@/lib/public/site-langs";
 import { applyTranslation, type GrammarTranslation } from "@/lib/public/grammar-translate";
 import { A1_I18N } from "@/lib/public/grammar-i18n/a1";
@@ -23,8 +24,7 @@ export const GRAMMAR_TRANSLATIONS: Record<Exclude<GrammarLang, "en">, Record<str
   ml: merge("ml", GRAMMAR_ML),
   tr: merge("tr", GRAMMAR_TR),
   bs: merge("bs", GRAMMAR_BS),
-  // Hindi lessons are not written yet; topics show in English until they are.
-  hi: {},
+  hi: GRAMMAR_HI,
 };
 
 /** Every translated version of a topic, keyed by language (English not included). */

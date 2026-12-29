@@ -6,6 +6,7 @@ import { getGeneralVocabPage, getProfessionVocabPage } from "@/lib/public/conten
 import { pageHref, parsePageParam } from "@/lib/public/pagination";
 import { SITE_URL, VocabListView } from "@/components/public/vocab-list-view";
 import { BASE_OPEN_GRAPH, DEFAULT_OG_IMAGES } from "@/lib/public/seo";
+import { isTopic } from "@/lib/public/profession-names";
 
 /**
  * Shared loaders/renderers for `/vocabulary/[slug]` (+ `/page/[page]`) and
@@ -45,7 +46,9 @@ export async function professionVocabMetadata(slug: string, page: number): Promi
   const { profession, vocab } = data;
   const path = pageHref(professionPath(profession.slug), page);
   const title = `${SEO_TITLES[profession.slug] ?? `${profession.nameEn} German Vocabulary — Words & Phrases`}${pageSuffix(page, vocab.pageCount)}`;
-  const description = `Essential German vocabulary for ${profession.nameEn.toLowerCase()}s (${profession.nameDe}). Real on-the-job terms with pronunciation and example sentences. Free, no sign-up.`;
+  const description = isTopic(profession.slug)
+    ? `Essential German vocabulary for ${profession.nameEn.toLowerCase()} (${profession.nameDe}). Real-life words and phrases with pronunciation and example sentences. Free, no sign-up.`
+    : `Essential German vocabulary for ${profession.nameEn.toLowerCase()}s (${profession.nameDe}). Real on-the-job terms with pronunciation and example sentences. Free, no sign-up.`;
 
   return {
     title,
@@ -64,6 +67,7 @@ export async function ProfessionVocabRoute({ slug, page }: { slug: string; page:
 
   const { profession, vocab } = data;
   const color = CATEGORY_COLOR[profession.category];
+  const topic = isTopic(profession.slug);
 
   return (
     <VocabListView
@@ -75,10 +79,18 @@ export async function ProfessionVocabRoute({ slug, page }: { slug: string; page:
           <FieldName category={profession.category} /> · {profession.nameDe}
         </>
       }
-      heading={<Tx en="German for {name}s" prof={{ slug: profession.slug, en: profession.nameEn }} />}
+      heading={
+        topic ? (
+          <Tx en="German for {name}" prof={{ slug: profession.slug, en: profession.nameEn }} lower />
+        ) : (
+          <Tx en="German for {name}s" prof={{ slug: profession.slug, en: profession.nameEn }} />
+        )
+      }
       description={profession.description}
       breadcrumbName={profession.nameEn}
-      termSetName={`German vocabulary for ${profession.nameEn}s`}
+      termSetName={
+        topic ? `German vocabulary for ${profession.nameEn.toLowerCase()}` : `German vocabulary for ${profession.nameEn}s`
+      }
       test={{
         href: `/test/${profession.slug}`,
         label: <Tx en="Take the {name} test" prof={{ slug: profession.slug, en: profession.nameEn }} />,

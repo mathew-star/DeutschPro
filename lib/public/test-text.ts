@@ -119,6 +119,12 @@ export const TEST_TEXT = {
     tr: "Gerçek iş durumlarından sorular ({name}). Bir seviye ve soru sayısı seç, sonunda CEFR seviye tahmini ve geri bildirim al.",
     bs: "Pitanja iz stvarnih radnih situacija ({name}). Odaberite nivo i broj pitanja, a zatim dobijte procjenu CEFR nivoa i povratnu informaciju.",
   },
+  "setup.topicLead": {
+    en: "Questions on {name} from real situations in Germany. Choose a level and question count, then get a CEFR estimate and feedback.",
+    ml: "ജർമ്മനിയിലെ യഥാർത്ഥ സാഹചര്യങ്ങളിൽ നിന്നുള്ള ചോദ്യങ്ങൾ ({name}). ലെവലും ചോദ്യങ്ങളുടെ എണ്ണവും തിരഞ്ഞെടുക്കൂ, അവസാനം CEFR ലെവലും ഫീഡ്ബാക്കും കിട്ടും.",
+    tr: "Almanya'daki gerçek durumlardan sorular ({name}). Bir seviye ve soru sayısı seç, sonunda CEFR seviye tahmini ve geri bildirim al.",
+    bs: "Pitanja iz stvarnih situacija u Njemačkoj ({name}). Odaberite nivo i broj pitanja, a zatim dobijte procjenu CEFR nivoa i povratnu informaciju.",
+  },
   "setup.generalLead": {
     en: "Choose a level and question count. Adjust the timer or skill focus if you need to. Get a CEFR estimate and feedback at the end.",
     ml: "ലെവലും ചോദ്യങ്ങളുടെ എണ്ണവും തിരഞ്ഞെടുക്കൂ. വേണമെങ്കിൽ ടൈമറും സ്കിൽ ഫോക്കസും മാറ്റാം. അവസാനം CEFR ലെവലും ഫീഡ്ബാക്കും കിട്ടും.",

@@ -26,6 +26,16 @@ export const PROFESSION_NAMES: Record<string, Translated> = {
   "software-developer": { ml: "സോഫ്റ്റ്‌വെയർ ഡെവലപ്പർ", tr: "Yazılım geliştirici", bs: "Programer" },
 };
 
+/**
+ * Entries in the profession list that are topics rather than jobs, such as the driving test. Their
+ * names are not people, so headings read "German for renting a flat", not "German for Renting a flats".
+ */
+export const TOPIC_SLUGS: ReadonlySet<string> = new Set(["bakery", "driving-test", "renting-a-flat"]);
+
+export function isTopic(slug: string): boolean {
+  return TOPIC_SLUGS.has(slug);
+}
+
 /** The profession's name in `lang`, or its English name when there is no translation. */
 export function professionName(slug: string, en: string, lang: SiteLang): string {
   return lang === "en" ? en : (PROFESSION_NAMES[slug]?.[lang] ?? en);

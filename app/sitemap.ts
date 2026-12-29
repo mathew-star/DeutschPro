@@ -15,6 +15,7 @@ import { ROADMAP_PATH } from "@/lib/public/roadmap";
 import { grammarTopicAlternates, TRANSLATED_LANGS } from "@/lib/public/grammar-seo";
 import { grammarTopicLangPath } from "@/lib/public/grammar-titles";
 import { LANDING_ALTERNATES } from "@/lib/public/landing-seo";
+import { SITE_LANGS } from "@/lib/public/site-langs";
 
 // Rebuilt hourly so new professions and approved stories get listed.
 export const revalidate = 3600;
@@ -44,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     // The homepage and its translated versions, each listing the others for Google (hreflang).
-    ...["/", ...TRANSLATED_LANGS.map((l) => `/${l}`)].map((path) => ({
+    ...SITE_LANGS.map((l) => (l.value === "en" ? "/" : `/${l.value}`)).map((path) => ({
       ...page(path, path === "/" ? 1 : 0.9, "weekly"),
       alternates: { languages: LANDING_ALTERNATES },
     })),

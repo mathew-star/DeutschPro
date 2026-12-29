@@ -8,7 +8,7 @@ describe("basics quiz translations", () => {
   });
 
   it("keeps the answers and the number of options", () => {
-    for (const lang of ["ml", "tr", "bs"] as const) {
+    for (const lang of ["ml", "tr", "bs", "hi"] as const) {
       basicsQuiz(lang).forEach((q, i) => {
         expect(q.answer).toBe(BASICS_QUIZ[i].answer);
         expect(q.options).toHaveLength(BASICS_QUIZ[i].options.length);

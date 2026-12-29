@@ -3,7 +3,7 @@ import { HOME_TEXT, homeText, type HomeKey } from "@/components/landing/home-tex
 import { navDescription, navLabel } from "@/components/landing/nav-text";
 import { PRACTICE_NAV, PRIMARY_NAV } from "@/components/site/nav-links";
 
-const LANGS = ["ml", "tr", "bs"] as const;
+const LANGS = ["ml", "tr", "bs", "hi"] as const;
 const keys = Object.keys(HOME_TEXT) as HomeKey[];
 
 describe("homepage, tour and menu text", () => {

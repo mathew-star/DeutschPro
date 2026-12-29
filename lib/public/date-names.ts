@@ -48,6 +48,7 @@ const MONTHS: Record<SiteLang, string[]> = {
     "novembar",
     "decembar",
   ],
+  hi: ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"],
 };
 
 /** Monday first. */
@@ -56,6 +57,7 @@ const WEEKDAYS: Record<SiteLang, string[]> = {
   ml: ["തിങ്കൾ", "ചൊവ്വ", "ബുധൻ", "വ്യാഴം", "വെള്ളി", "ശനി", "ഞായർ"],
   tr: ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"],
   bs: ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"],
+  hi: ["सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार", "रविवार"],
 };
 
 /** 0 = January. */
@@ -82,6 +84,7 @@ export function longDate(key: string, lang: SiteLang): string {
   if (lang === "en") return `${wd} ${day} ${month}`;
   if (lang === "tr") return `${day} ${month}, ${wd}`;
   if (lang === "bs") return `${wd}, ${day}. ${month}`;
+  if (lang === "hi") return `${day} ${month}, ${wd}`;
   return `${month} ${day}, ${wd}`;
 }
 
@@ -105,6 +108,7 @@ const MONTHS_SHORT: Record<SiteLang, string[]> = {
   ml: ["ജനു", "ഫെബ്രു", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"],
   tr: ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"],
   bs: ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+  hi: ["जन", "फ़र", "मार्च", "अप्रै", "मई", "जून", "जुला", "अग", "सितं", "अक्टू", "नवं", "दिसं"],
 };
 
 /** Short month name for tight labels; 0 = January. */

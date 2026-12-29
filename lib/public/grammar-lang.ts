@@ -23,6 +23,8 @@ export const GRAMMAR_TRANSLATIONS: Record<Exclude<GrammarLang, "en">, Record<str
   ml: merge("ml", GRAMMAR_ML),
   tr: merge("tr", GRAMMAR_TR),
   bs: merge("bs", GRAMMAR_BS),
+  // Hindi lessons are not written yet; topics show in English until they are.
+  hi: {},
 };
 
 /** Every translated version of a topic, keyed by language (English not included). */

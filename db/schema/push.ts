@@ -45,7 +45,7 @@ export const pushDevices = pgTable(
     // The dispatcher's only query: due devices, oldest first.
     index("idx_push_devices_next_send").on(t.nextSendAt).where(sql`${t.nextSendAt} IS NOT NULL`),
     check("push_devices_reminder_minute_check", sql`${t.reminderMinute} BETWEEN 420 AND 1290`),
-    check("push_devices_lang_check", sql`${t.lang} IN ('en', 'ml', 'tr', 'bs')`),
+    check("push_devices_lang_check", sql`${t.lang} IN ('en', 'ml', 'tr', 'bs', 'hi')`),
     check("push_devices_counts_check", sql`${t.streak} >= 0 AND ${t.dueCount} >= 0 AND ${t.failureCount} >= 0`),
   ]
 );

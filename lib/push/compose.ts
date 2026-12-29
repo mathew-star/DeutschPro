@@ -97,6 +97,18 @@ const COPY: Record<SiteLang, ReminderCopy> = {
     defaultTitle: "Vaš dnevni njemački je spreman",
     defaultBody: "Nova riječ i pet kratkih pitanja, oko 2 minute.",
   },
+  hi: {
+    todayWord: (label, en) => `आज का शब्द: ${label} (${en})।`,
+    newWord: "एक नया शब्द आपका इंतज़ार कर रहा है।",
+    toReview: (n) => (n === 1 ? "रिव्यू के लिए 1 शब्द।" : `रिव्यू के लिए ${n} शब्द।`),
+    idleTitle: "आपकी जर्मन आपका इंतज़ार कर रही है",
+    idleBody: "वापस आने के लिए दो मिनट काफ़ी हैं।",
+    streakTitle: (n) => `🔥 अपनी ${n} दिन की स्ट्रीक बनाए रखें`,
+    quick: "पाँच छोटे सवाल, लगभग 2 मिनट।",
+    ready: "आज के आपके 5 सवाल तैयार हैं (2 मिनट)।",
+    defaultTitle: "आपकी आज की जर्मन तैयार है",
+    defaultBody: "एक नया शब्द और पाँच छोटे सवाल, लगभग 2 मिनट।",
+  },
 };
 
 function clip(text: string): string {

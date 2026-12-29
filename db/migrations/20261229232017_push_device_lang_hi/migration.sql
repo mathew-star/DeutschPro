@@ -1,0 +1,1 @@
+ALTER TABLE "push_devices" DROP CONSTRAINT "push_devices_lang_check", ADD CONSTRAINT "push_devices_lang_check" CHECK ("lang" IN ('en', 'ml', 'tr', 'bs', 'hi'));

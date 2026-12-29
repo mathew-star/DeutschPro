@@ -132,6 +132,8 @@ export function GrammarTopicView({ slug, lang }: { slug: string; lang?: Translat
     ml: grammarTopicLangPath(t.slug, "ml"),
     tr: grammarTopicLangPath(t.slug, "tr"),
     bs: grammarTopicLangPath(t.slug, "bs"),
+    // No Hindi lessons yet: Hindi readers get the English lesson.
+    hi: grammarTopicPath(t.slug),
   };
   return (
     <SiteLangProvider lang={lang} hrefs={hrefs}>

@@ -8,6 +8,7 @@ type Translated = Record<Exclude<SiteLang, "en">, string>;
  */
 export const PROFESSION_NAMES: Record<string, Translated> = {
   "automotive-technician": { ml: "ഓട്ടോമോട്ടീവ് ടെക്നീഷ്യൻ", tr: "Oto teknisyeni", bs: "Automehaničar" },
+  bakery: { ml: "ബേക്കറി", tr: "Fırıncılık", bs: "Pekara" },
   chef: { ml: "ഷെഫ്", tr: "Aşçı", bs: "Kuhar" },
   "civil-engineer": { ml: "സിവിൽ എഞ്ചിനീയർ", tr: "İnşaat mühendisi", bs: "Građevinski inženjer" },
   doctor: { ml: "ഡോക്ടർ", tr: "Doktor", bs: "Ljekar" },
@@ -21,6 +22,7 @@ export const PROFESSION_NAMES: Record<string, Translated> = {
   physiotherapist: { ml: "ഫിസിയോതെറാപ്പിസ്റ്റ്", tr: "Fizyoterapist", bs: "Fizioterapeut" },
   plumber: { ml: "പ്ലംബർ", tr: "Tesisatçı", bs: "Vodoinstalater" },
   "professional-truck-driver": { ml: "ട്രക്ക് ഡ്രൈവർ", tr: "Tır şoförü", bs: "Vozač kamiona" },
+  "renting-a-flat": { ml: "വീട് വാടകയ്ക്ക് എടുക്കൽ", tr: "Ev kiralama", bs: "Iznajmljivanje stana" },
   "software-developer": { ml: "സോഫ്റ്റ്‌വെയർ ഡെവലപ്പർ", tr: "Yazılım geliştirici", bs: "Programer" },
 };
 

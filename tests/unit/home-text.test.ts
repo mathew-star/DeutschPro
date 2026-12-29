@@ -59,6 +59,7 @@ describe("profession names", () => {
     const { PROFESSION_NAMES, professionName } = await import("@/lib/public/profession-names");
     const slugs = [
       "automotive-technician",
+      "bakery",
       "chef",
       "civil-engineer",
       "doctor",
@@ -72,6 +73,7 @@ describe("profession names", () => {
       "physiotherapist",
       "plumber",
       "professional-truck-driver",
+      "renting-a-flat",
       "software-developer",
     ];
     for (const slug of slugs)

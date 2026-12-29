@@ -12,9 +12,10 @@ const LETTERS = {
   ml: /[\u0D00-\u0D7F]/,
   tr: /[çğıöşüÇĞİÖŞÜ]/,
   bs: /[čćđšžČĆĐŠŽ]/,
+  hi: /[\u0900-\u097F]/,
 } as const;
 
-describe.each(["ml", "tr", "bs"] as const)("%s grammar explanations", (lang) => {
+describe.each(["ml", "tr", "bs", "hi"] as const)("%s grammar explanations", (lang) => {
   const data = GRAMMAR_TRANSLATIONS[lang];
   const slugs = Object.keys(data);
 
@@ -55,7 +56,7 @@ describe("topicTranslations", () => {
   it("offers every language for a translated topic and keeps the quiz answers", () => {
     const en = getGrammarTopic("dativ")!.topic;
     const all = topicTranslations(en);
-    expect(Object.keys(all).sort()).toEqual(["bs", "ml", "tr"]);
+    expect(Object.keys(all).sort()).toEqual(["bs", "hi", "ml", "tr"]);
     for (const t of Object.values(all)) {
       expect(t!.questions.map((q) => [q.prompt, q.options, q.answer])).toEqual(
         en.questions.map((q) => [q.prompt, q.options, q.answer]),
@@ -63,9 +64,9 @@ describe("topicTranslations", () => {
     }
   });
 
-  it("offers all three languages for every grammar topic", () => {
+  it("offers all four languages for every grammar topic", () => {
     for (const t of GRAMMAR_TOPICS) {
-      expect(Object.keys(topicTranslations(t)).sort(), t.slug).toEqual(["bs", "ml", "tr"]);
+      expect(Object.keys(topicTranslations(t)).sort(), t.slug).toEqual(["bs", "hi", "ml", "tr"]);
     }
   });
 });

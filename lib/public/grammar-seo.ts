@@ -9,8 +9,8 @@ import {
 import { SITE_URL } from "@/lib/public/site-url";
 import { BASE_OPEN_GRAPH } from "@/lib/public/seo";
 
-/** Languages with translated grammar lessons. Hindi lessons are not written yet, so Hindi readers get the English lesson. */
-export const TRANSLATED_LANGS: readonly TranslatedLang[] = ["ml", "tr", "bs"];
+/** Languages with translated grammar lessons. */
+export const TRANSLATED_LANGS: readonly TranslatedLang[] = ["ml", "tr", "bs", "hi"];
 
 /** The same topic in every language, for hreflang links and the sitemap. */
 export function grammarTopicAlternates(slug: string): Record<string, string> {

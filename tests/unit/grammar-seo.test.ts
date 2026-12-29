@@ -19,7 +19,7 @@ describe("translated grammar pages for search", () => {
     expect(alt.en).toBe(`${SITE_URL}/grammar/dativ`);
     expect(alt.tr).toBe(`${SITE_URL}/grammar/dativ/tr`);
     expect(alt["x-default"]).toBe(alt.en);
-    expect(Object.keys(alt).sort()).toEqual(["bs", "en", "ml", "tr", "x-default"]);
+    expect(Object.keys(alt).sort()).toEqual(["bs", "en", "hi", "ml", "tr", "x-default"]);
   });
 
   it("gives a translated page its own title, canonical address and locale", () => {
@@ -42,7 +42,11 @@ describe("translated grammar pages for search", () => {
     expect(landingMetadata("hi").openGraph?.locale).toBe("hi_IN");
   });
 
-  it("has no Hindi grammar pages until the Hindi lessons are written", () => {
-    expect(TRANSLATED_LANGS).not.toContain("hi");
+  it("has Hindi grammar pages", () => {
+    expect(TRANSLATED_LANGS).toContain("hi");
+    const meta = grammarTopicMetadata("dativ", "hi");
+    expect(String(meta.title)).toMatch(/[\u0900-\u097F]/);
+    expect(meta.alternates?.canonical).toBe(`${SITE_URL}/grammar/dativ/hi`);
+    expect(meta.openGraph?.locale).toBe("hi_IN");
   });
 });

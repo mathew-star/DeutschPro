@@ -26,7 +26,6 @@ import { serializeJsonLd } from "@/lib/security/json-ld";
 
 import { SiteLangProvider } from "@/lib/public/site-lang";
 import { LocalizedGrammarList } from "@/components/landing/localized-grammar-list";
-import { TRANSLATED_LANGS } from "@/lib/public/grammar-seo";
 import type { TranslatedLang } from "@/lib/public/grammar-titles";
 
 // Lets search engines tie the brand name, logo and site together (sitelinks, knowledge panel).
@@ -119,7 +118,7 @@ export async function LandingView({ lang }: { lang?: TranslatedLang }) {
         <PracticePreview />
         <BlogTeaser posts={notes} />
         <FoundersTeaser />
-        {lang && TRANSLATED_LANGS.includes(lang) ? <LocalizedGrammarList lang={lang} /> : null}
+        {lang ? <LocalizedGrammarList lang={lang} /> : null}
         <FinalCTA wordCount={wordCount} professionCount={trades.length} />
       </main>
       <StickyTestCta />

@@ -210,24 +210,28 @@ export const auth = betterAuth({
       update: {
         before: async (data, ctx) => {
           const userId = ctx?.context.session?.user.id;
-          const patch: Record<string, unknown> = { ...data };
+          // Better Auth always passes `name` and `image`, as undefined when the
+          // request didn't send them, so check values rather than keys.
+          const patch: Record<string, unknown> = Object.fromEntries(
+            Object.entries(data).filter(([, value]) => value !== undefined)
+          );
           // Belt and braces: role is `input: false`, but never let an update carry it.
           delete patch.role;
-          if ("username" in data) {
+          if ("username" in patch) {
             if (!userId) badRequest("Not signed in", "UNAUTHORIZED");
             patch.username = await assertUsernameAvailable(data.username, userId);
           }
-          if ("name" in data) {
+          if ("name" in patch) {
             const parsed = displayNameSchema.safeParse(data.name ?? "");
             if (!parsed.success) badRequest(parsed.error.issues[0]?.message ?? "Invalid name", "INVALID_NAME");
             patch.name = parsed.data;
           }
-          if ("bio" in data) {
+          if ("bio" in patch) {
             const bio = typeof data.bio === "string" ? data.bio.trim() : "";
             if (bio.length > BIO_MAX) badRequest(`Bio must be at most ${BIO_MAX} characters`, "INVALID_BIO");
             patch.bio = bio || null;
           }
-          if ("professionId" in data) {
+          if ("professionId" in patch) {
             const id = typeof data.professionId === "string" ? data.professionId : "";
             if (id && !(await activeProfessionExists(id).catch(() => false))) {
               badRequest("Choose a profession from the list", "INVALID_PROFESSION");

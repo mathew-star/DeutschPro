@@ -1,5 +1,5 @@
 import { MOCK_EXAMS, mockExamPath } from "@/lib/public/exam";
-import { B1_GUIDE_PATH } from "@/lib/public/exam/b1-guide";
+import { EXAM_GUIDES, examGuidePath } from "@/lib/public/exam/guides";
 import { GRAMMAR_PATH, GRAMMAR_TOPICS, grammarTopicPath } from "@/lib/public/grammar";
 import { SITE_URL } from "@/lib/public/site-url";
 
@@ -17,7 +17,9 @@ export function GET() {
     "",
     "## Mock exams",
     "",
-    `- [Free German B1 mock test](${url(B1_GUIDE_PATH)}): two full B1 mock exams, Goethe vs telc B1 format and pass marks`,
+    ...EXAM_GUIDES.map(
+      (g) => `- [${g.title}](${url(examGuidePath(g.slug))}): our mocks plus the official format and pass marks`,
+    ),
     `- [All mock exams](${url("/exam")}): A1 to C1 and a Pflege (nursing) B1·B2 mock`,
     ...MOCK_EXAMS.map((m) => `- [${m.title}](${url(mockExamPath(m.slug))}): ${m.level}`),
     "",

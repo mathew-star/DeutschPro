@@ -4,6 +4,7 @@ import { getPublishedBlogSitemapEntries } from "@/lib/public/blog";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PRACTICE_PROFESSIONS, practiceProfessionPath, practiceStoryPath } from "@/lib/public/reading";
 import { MOCK_EXAMS, mockExamPath } from "@/lib/public/exam";
+import { B1_GUIDE_PATH } from "@/lib/public/exam/b1-guide";
 import { GRAMMAR_PATH, GRAMMAR_TOPICS, grammarTopicPath } from "@/lib/public/grammar";
 import { DAILY_PATH } from "@/lib/public/daily";
 import { BASICS_PATH } from "@/lib/public/basics";
@@ -54,6 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...vocabPages("/vocabulary/general", generalVocabCount),
     page("/blog", 0.6, "daily"),
     page("/exam", 0.8, "weekly"),
+    page(B1_GUIDE_PATH, 0.8, "monthly"),
     ...MOCK_EXAMS.map((m) => page(mockExamPath(m.slug), 0.7, "monthly")),
     page(GRAMMAR_PATH, 0.8, "weekly"),
     page(DAILY_PATH, 0.7, "daily"),

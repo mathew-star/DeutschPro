@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { t } from "@/lib/design/tokens";
 import { MOCK_EXAMS, mockExamPath, sectionQuestions } from "@/lib/public/exam";
+import { B1_GUIDE_PATH } from "@/lib/public/exam/b1-guide";
 import { Tx, TxAny } from "@/components/site/tx";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PublicFooter, PublicHeader } from "@/components/public/site-chrome";
@@ -31,6 +32,9 @@ export default function ExamIndexPage() {
 
         <section className="px-5 sm:px-8 py-14">
           <div className="max-w-5xl mx-auto flex flex-col gap-5">
+            <Link href={B1_GUIDE_PATH} className="text-[14px] font-semibold underline" style={{ color: t.signal }}>
+              <TxAny en="Preparing for B1? Goethe vs telc B1 format, pass marks and our free B1 mock tests" />
+            </Link>
             {MOCK_EXAMS.map((m) => {
               const minutes = m.sections.reduce((n, s) => n + s.minutes, 0);
               const questions = m.sections.reduce((n, s) => n + sectionQuestions(s).length, 0);

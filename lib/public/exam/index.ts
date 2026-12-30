@@ -8,11 +8,12 @@ import { B2_MOCK_1 } from "./b2-mock-1";
 import { B2_MOCK_2 } from "./b2-mock-2";
 import { C1_MOCK_1 } from "./c1-mock-1";
 import { C1_MOCK_2 } from "./c1-mock-2";
+import { PFLEGE_MOCK_1 } from "./pflege-mock-1";
 import type { ExamLevel, ExamQuestion, ExamSection, ExamSectionId, MockExam, PassRule } from "./types";
 
 export type * from "./types";
 
-/** In level order, A1 first; within a level, mock 1 first. */
+/** In level order, A1 first; within a level, mock 1 first. Job-specific mocks (Pflege) come last. */
 export const MOCK_EXAMS: MockExam[] = [
   A1_MOCK_1,
   A1_MOCK_2,
@@ -24,6 +25,7 @@ export const MOCK_EXAMS: MockExam[] = [
   B2_MOCK_2,
   C1_MOCK_1,
   C1_MOCK_2,
+  PFLEGE_MOCK_1,
 ];
 
 export const EXAM_PATH = "/exam";

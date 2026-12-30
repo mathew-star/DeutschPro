@@ -96,7 +96,7 @@ describe("mock exam content", () => {
 });
 
 describe("levels", () => {
-  it("offers two mocks per level from A1 to C1, in order", () => {
+  it("offers two mocks per level from A1 to C1, in order, then the Pflege mock", () => {
     expect(MOCK_EXAMS.map((m) => m.slug)).toEqual([
       "a1-1",
       "a1-2",
@@ -108,8 +108,11 @@ describe("levels", () => {
       "b2-2",
       "c1-1",
       "c1-2",
+      "pflege-1",
     ]);
-    for (const m of MOCK_EXAMS) expect(m.slug.startsWith(m.level.toLowerCase())).toBe(true);
+    for (const m of MOCK_EXAMS.filter((x) => !x.slug.startsWith("pflege"))) {
+      expect(m.slug.startsWith(m.level.toLowerCase())).toBe(true);
+    }
     expect(new Set(MOCK_EXAMS.map((m) => m.title)).size).toBe(MOCK_EXAMS.length);
   });
 
@@ -192,5 +195,17 @@ describe("splitGapText", () => {
       2,
       " ich habe Zeit.",
     ]);
+  });
+});
+
+describe("Pflege mock exam", () => {
+  it("follows the B1·B2 Pflege layout: 18 reading, 23 listening and 18 language items", () => {
+    const m = getMockExam("pflege-1")!;
+    const count = (id: string) => sectionQuestions(m.sections.find((s) => s.id === id)!).length;
+    expect(count("lesen")).toBe(18);
+    expect(count("hoeren")).toBe(23);
+    expect(count("sprachbausteine")).toBe(18);
+    expect(m.sections.find((s) => s.id === "schreiben")!.writing).toHaveLength(1);
+    expect(m.sections.find((s) => s.id === "sprechen")!.speaking).toHaveLength(3);
   });
 });

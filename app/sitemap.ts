@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getActiveProfessions, getGeneralVocabCount } from "@/lib/public/content";
 import { getPublishedBlogSitemapEntries } from "@/lib/public/blog";
-import { allPageHrefs, VOCAB_PAGE_SIZE } from "@/lib/public/pagination";
 import { SITE_URL } from "@/lib/public/site-url";
 import { PRACTICE_PROFESSIONS, practiceProfessionPath, practiceStoryPath } from "@/lib/public/reading";
 import { MOCK_EXAMS, mockExamPath } from "@/lib/public/exam";
@@ -37,11 +36,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   });
 
-  // Every page of a vocabulary list is indexable (each canonicalises to itself),
-  // but pages 2+ are only linked from page 1's pager, so list them here. Empty
-  // lists are noindex, so they're left out.
-  const vocabPages = (basePath: string, total: number) =>
-    total === 0 ? [] : allPageHrefs(basePath, total, VOCAB_PAGE_SIZE).map((path) => page(path, 0.8, "weekly"));
+  // Only page 1 of each vocabulary list goes in the sitemap. Pages 2+ stay
+  // indexable and are reached through page 1's pager, but listing all of them
+  // (over 40% of the sitemap) spent Google's crawl on thin word lists.
+  // Empty lists are noindex, so they're left out.
+  const vocabPages = (basePath: string, total: number) => (total === 0 ? [] : [page(basePath, 0.8, "weekly")]);
 
   return [
     // The homepage and its translated versions, each listing the others for Google (hreflang).
